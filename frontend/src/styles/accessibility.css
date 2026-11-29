@@ -1,0 +1,44 @@
+/* User overrides complement native keyboard/reflow behavior; no remote accessibility overlay. */
+html[data-text-size='large'] {
+  font-size: 112.5%;
+}
+html[data-text-size='larger'] {
+  font-size: 125%;
+}
+html[data-underline-links] a {
+  text-decoration: underline !important;
+  text-underline-offset: 0.2em;
+}
+html[data-high-contrast] {
+  --text: #000;
+  --text-soft: #222;
+  --line: #555;
+  --line-strong: #333;
+  --canvas: #fff;
+  --surface: #fff;
+}
+html[data-theme='dark'][data-high-contrast] {
+  --text: #fff;
+  --text-soft: #eee;
+  --line: #bbb;
+  --line-strong: #ddd;
+  --canvas: #000;
+  --surface: #000;
+}
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html[data-text-size] body {
+  min-width: 320px;
+}
+html[data-text-size] :is(.site-header__inner, .home-page, main) {
+  min-width: 0;
+}
+html[data-text-size] {
+  min-width: 320px;
+}

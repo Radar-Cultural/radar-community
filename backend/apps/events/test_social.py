@@ -64,7 +64,7 @@ class SocialImageTests(TestCase):
         Event.objects.filter(pk=self.event.pk).update(time_zone='')
         self.assert_png(self.client.get(f'/og/events/{self.event.slug}.png'))
 
-    def test_authorized_event_image_is_used_directly_in_initial_metadata(self):
+    def test_event_metadata_uses_compatible_png_and_preserves_source_image(self):
         self.event.image_url = 'https://images.example.test/original.webp'
         self.event.image_license = Event.IMAGE_CC0
         self.event.image_credit = 'DEMO autor de prueba'
@@ -74,10 +74,11 @@ class SocialImageTests(TestCase):
         response = self.client.get(f'/eventos/{self.event.slug}/')
         self.assertContains(
             response,
-            '<meta property="og:image" content="https://images.example.test/original.webp">',
+            f'<meta property="og:image" content="http://testserver/og/events/{self.event.slug}.png">',
             html=True,
         )
-        self.assertNotContains(response, '<meta property="og:image:width" content="1200">')
+        self.assertContains(response, '<meta property="og:image:width" content="1200">')
+        self.assertContains(response, 'https://images.example.test/original.webp')
         self.event.include_image_in_open_data = False
         self.event.save()
         response = self.client.get(f'/eventos/{self.event.slug}/')
@@ -89,3 +90,32 @@ class SocialImageTests(TestCase):
         self.assert_png(home)
         self.assert_png(map_image)
         self.assertNotEqual(home.content, map_image.content)
+
+    def test_prepared_original_photo_becomes_social_png_without_network(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from django.test import override_settings
+
+        key = 'a' * 64
+        with TemporaryDirectory() as folder, override_settings(REVIEWED_IMAGE_CACHE_ROOT=folder):
+            Image.new('RGB', (640, 480), '#19b39a').save(Path(folder) / (key + '.webp'), 'WEBP')
+            self.event.image_url = 'https://radarcultural.mx/backend/media/events/' + key + '.webp'
+            self.event.image_license = Event.IMAGE_CC0
+            self.event.image_credit = 'Isolated fixture'
+            self.event.image_source_url = 'https://example.test/source'
+            self.event.include_image_in_open_data = True
+            self.event.save()
+            response = self.client.get(f'/og/events/{self.event.slug}.png')
+            self.assert_png(response)
+            image = Image.open(BytesIO(response.content))
+            self.assertLess(
+                sum(
+                    abs(a - b)
+                    for a, b in zip(image.getpixel((600, 315)), (25, 179, 154), strict=True)
+                ),
+                12,
+            )
+            self.event.visibility_status = Event.VISIBILITY_REMOVED
+            self.event.save()
+            self.assertEqual(self.client.get(f'/og/events/{self.event.slug}.png').status_code, 404)

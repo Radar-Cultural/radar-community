@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { onMounted, onUnmounted, ref } from 'vue'
 import BrandMark from './BrandMark.vue'
 import ThemeToggle from './ThemeToggle.vue'
+import DisplayPreferences from './DisplayPreferences.vue'
+const preferences = ref<InstanceType<typeof DisplayPreferences> | null>(null)
 defineProps<{ home?: boolean }>()
 const root = ref<HTMLElement | null>(null)
 const menuButton = ref<HTMLButtonElement | null>(null)
@@ -14,6 +17,10 @@ const links = [
   ['Widgets', '/widgets/'],
   ['Colaborar', '/colaborar/'],
 ] as const
+function openPreferences() {
+  closeMenu()
+  preferences.value?.open()
+}
 function closeMenu() {
   menuOpen.value = false
 }
@@ -46,7 +53,7 @@ onUnmounted(() => {
         id="site-navigation"
         class="site-nav"
         :class="{ 'site-nav--open': menuOpen }"
-        aria-label="Principal"
+        :aria-label="t('Principal')"
       >
         <a
           v-for="[label, href] in links"
@@ -54,20 +61,24 @@ onUnmounted(() => {
           :href="href"
           :aria-current="path === href ? 'page' : undefined"
           @click="closeMenu"
-          >{{ label }}<span aria-hidden="true">↗</span></a
+          >{{ t(label) }}<span aria-hidden="true">↗</span></a
         >
+        <button class="mobile-preferences" type="button" @click="openPreferences">
+          {{ t('Idioma y accesibilidad') }}
+        </button>
       </nav>
       <div class="site-header__actions">
+        <DisplayPreferences ref="preferences" />
         <ThemeToggle />
         <a
           class="site-header__account"
           href="/cuenta/"
-          aria-label="Abrir mi cuenta"
+          :aria-label="t('Abrir mi cuenta')"
           :aria-current="path === '/cuenta/' ? 'page' : undefined"
           ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="12" cy="8" r="3.5" />
             <path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg
-          ><span>Mi cuenta</span></a
+          ><span>{{ t('Mi cuenta') }} </span></a
         >
         <button
           ref="menuButton"
@@ -85,6 +96,9 @@ onUnmounted(() => {
   </header>
 </template>
 <style scoped>
+.mobile-preferences {
+  display: none;
+}
 .site-header {
   position: sticky;
   z-index: 100;
@@ -221,6 +235,11 @@ onUnmounted(() => {
   transform: translateY(-3.4px) rotate(-45deg);
 }
 @media (max-width: 1100px) {
+  .mobile-preferences {
+    display: block;
+    min-height: 44px;
+    font: inherit;
+  }
   .site-header__inner {
     grid-template-columns: 1fr auto;
   }
@@ -302,7 +321,7 @@ onUnmounted(() => {
     display: none;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 480px) {
   .site-header :deep(.brand > span) {
     position: absolute;
     width: 1px;

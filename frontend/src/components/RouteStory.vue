@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 // Scroll pinning is explicitly requested for this story. No wheel interception; reduced motion stays in normal flow.
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 const steps = [
@@ -22,7 +23,7 @@ const steps = [
 const zone = ref<HTMLElement | null>(null),
   sticky = ref<HTMLElement | null>(null)
 const media = matchMedia('(prefers-reduced-motion: reduce)'),
-  reduced = ref(media.matches),
+  reduced = ref(media.matches || document.documentElement.hasAttribute('data-reduce-motion')),
   compact = ref(window.innerHeight < 650),
   progress = ref(0)
 const flat = computed(() => reduced.value || compact.value)
@@ -64,7 +65,7 @@ function queue() {
   if (!frame) frame = requestAnimationFrame(update)
 }
 function motionChange() {
-  reduced.value = media.matches
+  reduced.value = media.matches || document.documentElement.hasAttribute('data-reduce-motion')
   compact.value = window.innerHeight < 650
   queue()
 }
@@ -82,6 +83,7 @@ onMounted(() => {
   window.addEventListener('scroll', queue, { passive: true })
   window.addEventListener('resize', motionChange)
   media.addEventListener('change', motionChange)
+  window.addEventListener('radar-accessibility-change', motionChange)
   observer = new ResizeObserver(queue)
   if (zone.value) observer.observe(zone.value)
   queue()
@@ -92,6 +94,7 @@ onUnmounted(() => {
   window.removeEventListener('scroll', queue)
   window.removeEventListener('resize', motionChange)
   media.removeEventListener('change', motionChange)
+  window.removeEventListener('radar-accessibility-change', motionChange)
 })
 </script>
 <template>
@@ -104,17 +107,22 @@ onUnmounted(() => {
   >
     <div class="route-story__intro page-width">
       <div>
-        <p class="flow-kicker">Ruta · De compartir a encontrarse</p>
+        <p class="flow-kicker">{{ t('Ruta · De compartir a encontrarse') }}</p>
         <h2 id="route-story-title">
-          Cada lugar<br /><mark class="home-annotation home-annotation--coral">abre una ruta</mark>
+          {{ t('Cada lugar') }}<br /><mark class="home-annotation home-annotation--coral">{{
+            t('abre una ruta')
+          }}</mark>
         </h2>
       </div>
       <div>
         <p>
-          De un borrador a un encuentro. Sigue el viaje de la información y descubre qué hace
-          posible cada paso.
+          {{
+            t(
+              'De un borrador a un encuentro. Sigue el viaje de la información y descubre qué hace posible cada paso.',
+            )
+          }}
         </p>
-        <a href="#proyecto">Continuar sin el recorrido ↓</a>
+        <a href="#proyecto">{{ t('Continuar sin el recorrido ↓') }}</a>
       </div>
     </div>
     <div ref="zone" class="route-story__scroll-zone">
@@ -125,7 +133,7 @@ onUnmounted(() => {
           :style="{ '--engage': engage, '--scene-scale': 1 + engage * 0.11 }"
         >
           <p class="route-story__caption">
-            Recorrido ilustrativo · No publica datos ni calcula rutas reales
+            {{ t('Recorrido ilustrativo · No publica datos ni calcula rutas reales') }}
           </p>
           <div
             class="story-panel story-panel--form"
@@ -133,13 +141,25 @@ onUnmounted(() => {
             aria-hidden="true"
           >
             <div class="story-draft">
-              <div class="story-draft__top"><span>Compartir un evento</span><span>↑</span></div>
-              <strong>Un nuevo encuentro</strong>
-              <div class="story-draft__field"><span>Lugar</span><i></i></div>
-              <div class="story-draft__field"><span>Horario</span><i></i></div>
-              <div class="story-draft__field"><span>Fuente</span><i></i></div>
-              <span class="story-draft__send">Enviar borrador a revisión <b>↗</b></span
-              ><small>Guardar un borrador aún no lo publica</small>
+              <div class="story-draft__top">
+                <span>{{ t('Compartir un evento') }}</span
+                ><span>↑</span>
+              </div>
+              <strong>{{ t('Un nuevo encuentro') }}</strong>
+              <div class="story-draft__field">
+                <span>{{ t('Lugar') }}</span
+                ><i></i>
+              </div>
+              <div class="story-draft__field">
+                <span>{{ t('Horario') }}</span
+                ><i></i>
+              </div>
+              <div class="story-draft__field">
+                <span>{{ t('Fuente') }}</span
+                ><i></i>
+              </div>
+              <span class="story-draft__send">{{ t('Enviar borrador a revisión') }}<b>↗</b></span
+              ><small>{{ t('Guardar un borrador aún no lo publica') }}</small>
             </div>
           </div>
           <div
@@ -148,19 +168,19 @@ onUnmounted(() => {
             aria-hidden="true"
           >
             <div class="story-receipt">
-              <span>↗</span><strong>Borrador recibido</strong
-              ><small>Información para revisar</small>
+              <span>↗</span><strong>{{ t('Borrador recibido') }}</strong
+              ><small>{{ t('Información para revisar') }}</small>
             </div>
             <span class="story-review__arrow">→</span>
             <div class="story-review">
-              <span class="story-review__eyebrow">Revisión editorial</span
-              ><strong>Antes de compartir</strong>
+              <span class="story-review__eyebrow">{{ t('Revisión editorial') }}</span
+              ><strong>{{ t('Antes de compartir') }}</strong>
               <ul>
-                <li><span>✓</span> Fuente verificable</li>
-                <li><span>✓</span> Lugar y horario</li>
-                <li><span>✓</span> Acceso público</li>
+                <li><span>✓</span>{{ t('Fuente verificable') }}</li>
+                <li><span>✓</span>{{ t('Lugar y horario') }}</li>
+                <li><span>✓</span>{{ t('Acceso público') }}</li>
               </ul>
-              <div>Revisado → agenda pública</div>
+              <div>{{ t('Revisado → agenda pública') }}</div>
             </div>
           </div>
           <div
@@ -227,9 +247,9 @@ onUnmounted(() => {
             <div class="route-story__bubble">
               <span>{{ step === 2 ? '⌖' : '↗' }}</span>
               <div>
-                <small>{{ step === 2 ? 'Elegir un punto' : 'Abrir la ficha' }}</small
+                <small>{{ t(step === 2 ? 'Elegir un punto' : 'Abrir la ficha') }}</small
                 ><strong>{{
-                  step === 2 ? 'Un evento cerca de aquí' : 'Sede, horario y detalles'
+                  t(step === 2 ? 'Un evento cerca de aquí' : 'Sede, horario y detalles')
                 }}</strong>
               </div>
             </div>
@@ -239,13 +259,15 @@ onUnmounted(() => {
           <div>
             <span class="route-story__number">0{{ step + 1 }}</span>
             <div>
-              <h3>{{ steps[step]?.title }}</h3>
-              <p>{{ steps[step]?.text }}</p>
+              <h3>{{ t(steps[step]?.title || '') }}</h3>
+              <p>{{ t(steps[step]?.text || '') }}</p>
             </div>
           </div>
-          <a href="#proyecto" aria-label="Continuar después del recorrido">Continuar ↓</a>
+          <a href="#proyecto" :aria-label="t('Continuar después del recorrido')">{{
+            t('Continuar ↓')
+          }}</a>
         </div>
-        <nav v-if="!flat" class="route-story__navigation" aria-label="Pasos del recorrido">
+        <nav v-if="!flat" class="route-story__navigation" :aria-label="t('Pasos del recorrido')">
           <button
             v-for="(item, index) in steps"
             :key="item.title"
@@ -254,16 +276,16 @@ onUnmounted(() => {
             @click="selectStep(index)"
           >
             <span aria-hidden="true">0{{ index + 1 }}</span
-            >{{ item.title }}</button
-          ><span>Desplázate para seguir</span>
+            >{{ t(item.title) }}</button
+          ><span>{{ t('Desplázate para seguir') }}</span>
         </nav>
       </div>
     </div>
     <ol v-if="flat" class="route-story__linear page-width">
       <li v-for="(item, index) in steps" :key="item.title">
         <span>0{{ index + 1 }}</span>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.text }}</p>
+        <h3>{{ t(item.title) }}</h3>
+        <p>{{ t(item.text) }}</p>
       </li>
     </ol>
   </section>

@@ -1,15 +1,17 @@
 """Original social artwork. Render bounded public text, never fetch remote media."""
 
+import re
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404
 from django.views.decorators.http import require_safe
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from apps.events.models import Event
 
@@ -149,6 +151,26 @@ def section_image(request, section):
 @require_safe
 def event_image(request, slug):
     event = get_object_or_404(Event.objects.public().select_related('place'), slug=slug)
+    # Reuse only an already prepared local image referenced by this public event.
+    # No remote downloads or untrusted filesystem paths while serving a crawler.
+    if event.include_image_in_open_data:
+        match = re.fullmatch(
+            r'.*/media/events/([a-f0-9]{64})\.webp', urlsplit(event.image_url).path
+        )
+        if match:
+            path = Path(settings.REVIEWED_IMAGE_CACHE_ROOT) / (match.group(1) + '.webp')
+            try:
+                with Image.open(path) as original:
+                    background = Image.new('RGB', (1200, 630), '#171c1b')
+                    photo = ImageOps.contain(original.convert('RGB'), (1200, 630))
+                    background.paste(photo, ((1200 - photo.width) // 2, (630 - photo.height) // 2))
+                    output = BytesIO()
+                    background.save(output, 'PNG', optimize=True)
+                response = HttpResponse(output.getvalue(), content_type='image/png')
+                response['Cache-Control'] = 'no-store'
+                return response
+            except OSError:
+                pass
     date = event.starts_at.astimezone(ZoneInfo(event.time_zone or 'UTC')).strftime(
         '%d/%m/%Y · %H:%M %Z'
     )

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 defineProps<{ text: string }>()
 </script>
 
@@ -10,7 +11,7 @@ defineProps<{ text: string }>()
       <circle class="request-loader__point" cx="20" cy="20" r="2" />
       <path class="request-loader__sweep" d="M20 20V4" />
     </svg>
-    <span>{{ text }}</span>
+    <span>{{ t(text) }}</span>
   </div>
 </template>
 

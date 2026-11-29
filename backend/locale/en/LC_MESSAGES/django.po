@@ -1,0 +1,1613 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\nLanguage: en\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid ", lo edita y confirma publicación y código de conducta antes de"
+msgstr ", edits it and confirms publication and the code of conduct before"
+
+msgid ". Activar el perfil difusor permite preparar propuestas; la publicación sigue requiriendo revisión editorial."
+msgstr ". The promoter profile allows you to prepare proposals; publication still requires editorial review."
+
+msgid ". El envío queda en revisión, sin publicación automática."
+msgstr ". The submission goes to review, without automatic publication."
+
+msgid ". El radio admite 1–500 km y la ventana temporal hasta 90 días."
+msgstr ". The radius supports 1–500 km and the time window up to 90 days."
+
+msgid ". Sigue la página siguiente conservando los filtros; comprueba el origen de la URL antes de usar credenciales. Las horas de la API incluyen zona: muestra la hora del visitante con"
+msgstr ". Follow the next page preserving filters; check the URL origin before using credentials. API times include a time zone: display visitor time with"
+
+msgid "01 · Inicio rápido"
+msgstr "01 · Quick start"
+
+msgid "02 · Catálogo"
+msgstr "02 · Catalog"
+
+msgid "03 · Descubrir"
+msgstr "03 · Discover"
+
+msgid "04 · Datos que viajan"
+msgstr "04 · Data exchange"
+
+msgid "05 · Sesiones de navegador"
+msgstr "05 · Browser sessions"
+
+msgid "06 · Tu agenda en otro sitio"
+msgstr "06 · Your agenda elsewhere"
+
+msgid "07 · Aportaciones nativas"
+msgstr "07 · Native contributions"
+
+msgid "08 · Sitios de organizaciones"
+msgstr "08 · Organization websites"
+
+msgid "09 · Respuestas y límites"
+msgstr "09 · Responses and limits"
+
+msgid "1 día antes"
+msgstr "1 day before"
+
+msgid "1 hora antes"
+msgstr "1 hour before"
+
+msgid "15 minutos antes"
+msgstr "15 minutes before"
+
+msgid "; cada función conserva su fecha, sede y entradas. Una agrupación no sustituye a sus funciones."
+msgstr "; each performance keeps its date, venue and admission. A group does not replace its performances."
+
+msgid "; invitaciones y roles requieren permisos del equipo. La publicación y las cuentas de organización se gestionan en Django Admin."
+msgstr "; invitations and roles require team permissions. Publication and organization accounts are managed in Django Admin."
+
+msgid "API y datos abiertos ↗"
+msgstr "API and open data ↗"
+
+msgid "API y documentación"
+msgstr "API and documentation"
+
+msgid "Aa"
+msgstr "Aa"
+
+msgid "Abre tu cuenta"
+msgstr "Create your account"
+
+msgid "Abriendo la cartelera…"
+msgstr "Loading events…"
+
+msgid "Abriendo una ficha…"
+msgstr "Opening an event…"
+
+msgid "Abrir API navegable ↗"
+msgstr "Open browsable API ↗"
+
+msgid "Abrir aportaciones en Radar ↗"
+msgstr "Open contributions in Radar ↗"
+
+msgid "Abrir el mapa de eventos"
+msgstr "Open event map"
+
+msgid "Abrir el mapa ↗"
+msgstr "Open map ↗"
+
+msgid "Abrir el panel de cuenta ↗"
+msgstr "Open account panel ↗"
+
+msgid "Abrir ficha completa"
+msgstr "Open full event page"
+
+msgid "Abrir generador visual ↗"
+msgstr "Open visual builder ↗"
+
+msgid "Abrir la ficha"
+msgstr "Open event page"
+
+msgid "Abrir menú"
+msgstr "Open menu"
+
+msgid "Abrir mi cuenta"
+msgstr "Open my account"
+
+msgid "Accesibilidad"
+msgstr "Accessibility"
+
+msgid "Acceso a la cuenta"
+msgstr "Account access"
+
+msgid "Acceso en línea"
+msgstr "Online access"
+
+msgid "Acceso público"
+msgstr "Public access"
+
+msgid "Acerca tu trabajo a nuevos públicos"
+msgstr "Bring your work to new audiences"
+
+msgid "Activa el perfil difusor para preparar borradores. Cada envío pasa por revisión editorial."
+msgstr "Enable the promoter profile to prepare drafts. Every submission undergoes editorial review."
+
+msgid "Activa el permiso y configura tus dispositivos en"
+msgstr "Enable permission and manage your devices in"
+
+msgid "Activar perfil difusor"
+msgstr "Enable promoter profile"
+
+msgid "Actividad"
+msgstr "Activity"
+
+msgid "Actualizar avisos"
+msgstr "Refresh notices"
+
+msgid "Actualizar vista previa"
+msgstr "Update preview"
+
+msgid "Administrar una conexión ↗"
+msgstr "Manage a connection ↗"
+
+msgid "Agenda"
+msgstr "Events"
+
+msgid "Agenda cultural"
+msgstr "Cultural agenda"
+
+msgid "Agenda cultural · Radar"
+msgstr "Cultural agenda · Radar"
+
+msgid "Agenda para tu sitio"
+msgstr "An agenda for your website"
+
+msgid "Agotado"
+msgstr "Sold out"
+
+msgid "Al comenzar"
+msgstr "At the start"
+
+msgid "Al mostrar el mapa se consultan teselas de OpenStreetMap. Calcular tu distancia requiere tu permiso; la ubicación se procesa en tu navegador."
+msgstr "Displaying the map requests OpenStreetMap tiles. Calculating your distance requires permission; location is processed in your browser."
+
+msgid "Animar puntos"
+msgstr "Animate points"
+
+msgid "Antes de compartir"
+msgstr "Before sharing"
+
+msgid "Anticipación guardada:"
+msgstr "Saved reminder time:"
+
+msgid "Anticipación por defecto"
+msgstr "Default reminder time"
+
+msgid "Aportación:"
+msgstr "Contribution:"
+
+msgid "Archivo de calendario iCalendar"
+msgstr "iCalendar file"
+
+msgid "Artistas"
+msgstr "Artists"
+
+msgid "Artistas y creadores"
+msgstr "Artists and creators"
+
+msgid "Asesoría de mercadotecnia, provisional"
+msgstr "Marketing advice, provisional"
+
+msgid "Así se conecta"
+msgstr "How it connects"
+
+msgid "Así se verá"
+msgstr "How it will look"
+
+msgid "Ayuda a que un evento encuentre a su público"
+msgstr "Help an event find its audience"
+
+msgid "Añadir Radar a tu pantalla"
+msgstr "Add Radar to your home screen"
+
+msgid "Añadir al calendario ↓"
+msgstr "Add to calendar ↓"
+
+msgid "Borrador recibido"
+msgstr "Draft received"
+
+msgid "Busca por disciplina, fechas o lugar. Con una cuenta, puedes orientar el descubrimiento con tus gustos."
+msgstr "Search by discipline, dates or place. With an account, you can shape discovery around your interests."
+
+msgid "Buscar eventos"
+msgstr "Search events"
+
+msgid "Búsqueda de hasta 120 caracteres"
+msgstr "Search up to 120 characters"
+
+msgid "Cada lugar"
+msgstr "Every place"
+
+msgid "Cambiar a modo claro"
+msgstr "Switch to light mode"
+
+msgid "Cambiar a modo oscuro"
+msgstr "Switch to dark mode"
+
+msgid "Cambios y retiradas de la propia conexión; cursor firmado, páginas acotadas y revalidación pública"
+msgstr "Changes and withdrawals for this connection only; signed cursor, bounded pages and public revalidation"
+
+msgid "Canal cerrado o servicio no disponible; conserva el borrador y ofrece alternativa"
+msgstr "Channel closed or service unavailable; keep the draft and offer an alternative"
+
+msgid "Cancelado"
+msgstr "Cancelled"
+
+msgid "Categoría"
+msgstr "Category"
+
+msgid "Catálogo y filtros"
+msgstr "Catalog and filters"
+
+msgid "Catálogos"
+msgstr "Catalogs"
+
+msgid "Cerrar"
+msgstr "Close"
+
+msgid "Cerrar menú"
+msgstr "Close menu"
+
+msgid "Cerrar sesión"
+msgstr "Sign out"
+
+msgid "Claro"
+msgstr "Light"
+
+msgid "CoAfina 2026"
+msgstr "CoAfina 2026"
+
+msgid "CoAfina 2026 · Reto 09"
+msgstr "CoAfina 2026 · Reto 09"
+
+msgid "Colaborar"
+msgstr "Contribute"
+
+msgid "Colaborar en el proyecto"
+msgstr "Contribute to the project"
+
+msgid "Colectivos"
+msgstr "Collectives"
+
+msgid "Comparte la cultura"
+msgstr "Share culture"
+
+msgid "Comparte los encuentros que construyen comunidad"
+msgstr "Share encounters that build community"
+
+msgid "Compartir"
+msgstr "Share"
+
+msgid "Compartir un evento"
+msgstr "Share an event"
+
+msgid "Compartir un evento ↗"
+msgstr "Share an event ↗"
+
+msgid "Compartir → revisar → conectar"
+msgstr "Share → review → connect"
+
+msgid "Comprueba sesión, CSRF, permisos o capacidad habilitada"
+msgstr "Check session, CSRF, permissions or enabled capability"
+
+msgid "Comprueba tu conexión y vuelve a consultar el servicio."
+msgstr "Check your connection and try the service again."
+
+msgid "Comprueba tu conexión. Si estabas guardando algo, revisa su estado antes de volver a enviarlo."
+msgstr "Check your connection. If you were saving something, check its status before submitting again."
+
+msgid "Con identidad y procedencia"
+msgstr "With identity and provenance"
+
+msgid "Concede ubicación o coloca un punto. Tiempo y distancia se filtran por separado; los eventos en línea también tienen su lugar en la agenda."
+msgstr "Allow location access or place a point. Time and distance are filtered separately; online events also belong in the agenda."
+
+msgid "Condiciones de reutilización ↗"
+msgstr "Reuse terms ↗"
+
+msgid "Conecta"
+msgstr "Connect"
+
+msgid "Conecta una agenda con datos culturales abiertos"
+msgstr "Connect an agenda with open cultural data"
+
+msgid "Conectar"
+msgstr "Connect"
+
+msgid "Conexiones de sitios"
+msgstr "Website connections"
+
+msgid "Configura una vista pública"
+msgstr "Configure a public view"
+
+msgid "Configurar agenda"
+msgstr "Configure agenda"
+
+msgid "Configurar recordatorios en Radar"
+msgstr "Configure reminders in Radar"
+
+msgid "Configurar un widget ↗"
+msgstr "Configure a widget ↗"
+
+msgid "Confirmar en la fuente ↗"
+msgstr "Confirm with source ↗"
+
+msgid "Conflicto de revisión, duplicado activo o transición incompatible; consulta el estado antes de reenviar"
+msgstr "Revision conflict, active duplicate or incompatible transition; check status before resubmitting"
+
+msgid "Conocer la API ↗"
+msgstr "Explore the API ↗"
+
+msgid "Consulta"
+msgstr "Check"
+
+msgid "Consulta eventos públicos, conserva su procedencia y conecta tu agenda. Los borradores pasan por revisión antes de formar parte del catálogo."
+msgstr "Browse public events, preserve their provenance and connect your agenda. Drafts are reviewed before joining the catalog."
+
+msgid "Consulta la entrada y la sede en cada función."
+msgstr "Check admission and venue for each performance."
+
+msgid "Consulta la fuente para conocer las indicaciones de quien organiza."
+msgstr "Check the source for the organizer’s instructions."
+
+msgid "Consulta la respuesta real del servicio. Para consumir JSON usa"
+msgstr "Check the actual service response. To consume JSON use"
+
+msgid "Consulta las opciones en la fuente."
+msgstr "Check options at the source."
+
+msgid "Consulta los datos estructurados de esta ficha y conserva su fuente al reutilizarlos."
+msgstr "View this entry’s structured data and preserve its source when reusing it."
+
+msgid "Consultar datos abiertos"
+msgstr "View open data"
+
+msgid "Consultar el origen"
+msgstr "Check the source"
+
+msgid "Consultar esta entrada ↗"
+msgstr "View this admission option ↗"
+
+msgid "Consultar fuente original ↗"
+msgstr "Check original source ↗"
+
+msgid "Consultar la fuente del evento ↗"
+msgstr "View the event source ↗"
+
+msgid "Consultar todas las funciones"
+msgstr "View all performances"
+
+msgid "Continuar después del recorrido"
+msgstr "Continue after the journey"
+
+msgid "Continuar sin el recorrido ↓"
+msgstr "Skip the journey ↓"
+
+msgid "Continuar ↓"
+msgstr "Continue ↓"
+
+msgid "Contraseña"
+msgstr "Password"
+
+msgid "Contraste reforzado"
+msgstr "Higher contrast"
+
+msgid "Contrato OpenAPI ↗"
+msgstr "OpenAPI contract ↗"
+
+msgid "Contribuir requiere identidad y revisión"
+msgstr "Contributing requires identity and review"
+
+msgid "Copiar comando"
+msgstr "Copy command"
+
+msgid "Correo de la cuenta"
+msgstr "Account email"
+
+msgid "Correo electrónico"
+msgstr "Email address"
+
+msgid "Crear cuenta"
+msgstr "Create account"
+
+msgid "Crear un widget"
+msgstr "Create a widget"
+
+msgid "Crear un widget · Radar Cultural"
+msgstr "Create a widget · Radar Cultural"
+
+msgid "Cuándo"
+msgstr "When"
+
+msgid "Código de conducta"
+msgstr "Code of conduct"
+
+msgid "Código para insertar en tu sitio"
+msgstr "Code to embed on your website"
+
+msgid "DEMO"
+msgstr "DEMO"
+
+msgid "Da visibilidad a lo que sucede en tu espacio"
+msgstr "Show what’s happening in your venue"
+
+msgid "Datos abiertos"
+msgstr "Open data"
+
+msgid "Datos de eventos publicados y revisados en Radar Cultural."
+msgstr "Data from published and reviewed events in Radar Cultural."
+
+msgid "Datos públicos"
+msgstr "Public data"
+
+msgid "Datos y procedencia"
+msgstr "Data and provenance"
+
+msgid "Datos · Radar Cultural"
+msgstr "Data · Radar Cultural"
+
+msgid "De la primera consulta a tu integración"
+msgstr "From first request to integration"
+
+msgid "De un borrador a un encuentro. Sigue el viaje de la información y descubre qué hace posible cada paso."
+msgstr "From draft to encounter. Follow the information’s journey and discover what makes each step possible."
+
+msgid "De un borrador a una propuesta pública"
+msgstr "From draft to public proposal"
+
+msgid "Del evento a los datos abiertos"
+msgstr "From event to open data"
+
+msgid "Desarrolladores"
+msgstr "Developers"
+
+msgid "Desarrollo técnico"
+msgstr "Technical development"
+
+msgid "Descargar OpenAPI"
+msgstr "Download OpenAPI"
+
+msgid "Descargar contrato OpenAPI ↗"
+msgstr "Download OpenAPI contract ↗"
+
+msgid "Descubre a tu manera y comparte lo que sucede."
+msgstr "Discover your way and share what’s happening."
+
+msgid "Descubre un plan y mira tu ciudad de otra manera"
+msgstr "Find an outing and see your city differently"
+
+msgid "Descubrimiento y cercanía"
+msgstr "Discovery and proximity"
+
+msgid "Descubrir"
+msgstr "Discover"
+
+msgid "Desde el punto que elijas"
+msgstr "From a point you choose"
+
+msgid "Desplázate para seguir"
+msgstr "Scroll to continue"
+
+msgid "Después de verificarlo, la credencial opaca se muestra una sola vez, con scopes"
+msgstr "After verification, the opaque credential is shown only once, with scopes"
+
+msgid "Detener"
+msgstr "Stop"
+
+msgid "Difusores"
+msgstr "Event promoters"
+
+msgid "Disponibilidad limitada"
+msgstr "Limited availability"
+
+msgid "Dispositivo"
+msgstr "Device"
+
+msgid "Dispositivo conectado. Usa la prueba para comprobar la recepción."
+msgstr "Device connected. Use the test to check delivery."
+
+msgid "Dispositivo revocado."
+msgstr "Device revoked."
+
+msgid "Dispositivos conectados"
+msgstr "Connected devices"
+
+msgid "Documentación"
+msgstr "Documentation"
+
+msgid "Dónde"
+msgstr "Where"
+
+msgid "El contrato especifica autenticación Bearer para estos clientes servidor a servidor. No uses esta credencial desde un navegador; el panel continúa usando sesión y CSRF."
+msgstr "The contract specifies Bearer authentication for server-to-server clients. Do not use this credential in a browser; the panel uses session and CSRF."
+
+msgid "El equipo comprueba la información y el acceso público. Sólo después de aprobarse aparece en la agenda."
+msgstr "The team checks the information and public access. Only approved events appear in the agenda."
+
+msgid "El lugar del encuentro"
+msgstr "The meeting place"
+
+msgid "El mapa interactivo estará disponible cuando se genere el build del frontend."
+msgstr "The interactive map will be available after the frontend is built."
+
+msgid "El navegador no concedió permiso. Puedes cambiarlo en sus ajustes."
+msgstr "The browser did not grant permission. You can change it in its settings."
+
+msgid "El permiso está bloqueado. Cambia los ajustes de notificaciones de este sitio en el navegador."
+msgstr "Permission is blocked. Change this site’s notification settings in your browser."
+
+msgid "El plan empieza"
+msgstr "Your outing starts"
+
+msgid "El próximo encuentro está por llegar. Los eventos aparecerán cuando estén verificados."
+msgstr "Your next encounter is on its way. Events will appear once verified."
+
+msgid "El registro público abrirá cuando se publiquen el aviso integral de privacidad y los términos definitivos. Las cuentas existentes pueden entrar."
+msgstr "Public registration will open when the full privacy notice and final terms are published. Existing accounts can sign in."
+
+msgid "El reto explora cómo publicar y compartir datos culturales entre agendas independientes. Colaboradores pueden trabajar en publicación, intercambio de datos y experiencias de descubrimiento."
+msgstr "The challenge explores how to publish and share cultural data between independent agendas. Contributors can work on publishing, data exchange and discovery experiences."
+
+msgid "El servicio no está disponible. Vuelve a intentar en unos momentos."
+msgstr "The service is unavailable. Try again shortly."
+
+msgid "El servicio push no está disponible temporalmente."
+msgstr "Push is temporarily unavailable."
+
+msgid "El widget público no escribe en Radar. Una conexión de sitio es un canal independiente, autenticado y moderado: el servidor externo propone cambios, y Radar conserva la publicación canónica."
+msgstr "The public widget does not write to Radar. A site connection is an independent, authenticated, moderated channel: the external server proposes changes and Radar keeps canonical publication."
+
+msgid "Elegir un punto"
+msgstr "Choose a point"
+
+msgid "Elige el aspecto y los eventos. La agenda conserva sus fuentes y se actualiza cada vez que se carga."
+msgstr "Choose the appearance and events. The agenda preserves its sources and updates each time it loads."
+
+msgid "Elige eventos, filtros y aspecto. Copia el widget y conserva el acceso a las fuentes y a cada ficha completa."
+msgstr "Choose events, filters and appearance. Copy the widget while keeping access to sources and full event pages."
+
+msgid "Empezar a integrar"
+msgstr "Start integrating"
+
+msgid "En el mapa"
+msgstr "On the map"
+
+msgid "En el radar"
+msgstr "On the radar"
+
+msgid "En iPhone o iPad, abre Compartir en Safari y elige «Añadir a pantalla de inicio». En otros navegadores, busca «Instalar» o «Añadir a pantalla de inicio» en su menú. La agenda necesita conexión para mostrar datos actuales."
+msgstr "On iPhone or iPad, open Share in Safari and choose “Add to Home Screen”. In other browsers, look for “Install” or “Add to Home Screen” in the menu. The agenda needs a connection for current data."
+
+msgid "En la agenda"
+msgstr "In the agenda"
+
+msgid "En la agenda ·"
+msgstr "In the agenda ·"
+
+msgid "En línea"
+msgstr "Online"
+
+msgid "En tu sitio"
+msgstr "On your website"
+
+msgid "En tu zona horaria"
+msgstr "In your time zone"
+
+msgid "Encontrar"
+msgstr "Find"
+
+msgid "Encuentra tu próximo evento"
+msgstr "Find your next event"
+
+msgid "Encuentra tu próximo plan"
+msgstr "Find your next outing"
+
+msgid "Encuentra un concierto, una exposición o una nueva forma de mirar. Eventos públicos, fuentes verificables y un mundo por descubrir."
+msgstr "Find a concert, an exhibition or a new perspective. Public events, verifiable sources and a world to discover."
+
+msgid "English"
+msgstr "English"
+
+msgid "Enlace con BUAP y Hackatón ARPA"
+msgstr "BUAP and ARPA Hackathon liaison"
+
+msgid "Entender relaciones e identidad externa ↗"
+msgstr "Understand relationships and external identity ↗"
+
+msgid "Entra a tu espacio"
+msgstr "Sign in to your space"
+
+msgid "Entra para guardar y recordar este evento ↗"
+msgstr "Sign in to save this event and set a reminder ↗"
+
+msgid "Entrada"
+msgstr "Admission"
+
+msgid "Entrar"
+msgstr "Sign in"
+
+msgid "Entre otros encuentros culturales"
+msgstr "Among other cultural encounters"
+
+msgid "Enviar borrador a revisión"
+msgstr "Submit draft for review"
+
+msgid "Equipo documentado"
+msgstr "Documented team"
+
+msgid "Equipos"
+msgstr "Teams"
+
+msgid "Errores y límites"
+msgstr "Errors and limits"
+
+msgid "Espacios culturales"
+msgstr "Cultural venues"
+
+msgid "Español"
+msgstr "Español"
+
+msgid "Esquema"
+msgstr "Schema"
+
+msgid "Esquema de eventos"
+msgstr "Event schema"
+
+msgid "Esquema de eventos · Radar Cultural"
+msgstr "Event schema · Radar Cultural"
+
+msgid "Esta es una cuenta administrada de organización. La coordinación administra su verificación; las nuevas organizaciones colaboran con membresías personales."
+msgstr "This is a managed organization account. Coordination manages verification; new organizations collaborate through personal memberships."
+
+msgid "Esta ficha muestra el horario actualizado; las fechas anteriores se conservan más abajo."
+msgstr "This entry shows the updated schedule; previous dates are kept below."
+
+msgid "Esta función se reprogramó. Consulta arriba su nueva fecha y estado."
+msgstr "This performance was rescheduled. Check its new date and status above."
+
+msgid "Estas preferencias se guardan sólo en este navegador. Los títulos y textos de los eventos conservan su idioma original."
+msgstr "These preferences are saved only in this browser. Event titles and descriptions keep their original language."
+
+msgid "Este navegador no ofrece Web Push. En iPhone o iPad instala Radar en la pantalla de inicio y ábrelo desde allí. Puedes seguir usando tus eventos guardados."
+msgstr "This browser does not offer Web Push. On iPhone or iPad, install Radar on the home screen and open it from there. You can still use saved events."
+
+msgid "Evento"
+msgstr "Event"
+
+msgid "Evento cancelado."
+msgstr "Event cancelled."
+
+msgid "Evento cultural"
+msgstr "Cultural event"
+
+msgid "Evento eliminado de guardados."
+msgstr "Event removed from saved items."
+
+msgid "Evento guardado"
+msgstr "Event saved"
+
+msgid "Evento pospuesto."
+msgstr "Event postponed."
+
+msgid "Eventos del catálogo público"
+msgstr "Events from the public catalog"
+
+msgid "Eventos guardados"
+msgstr "Saved events"
+
+msgid "Eventos públicos para descubrir"
+msgstr "Public events to discover"
+
+msgid "Eventos, experiencias y espacios culturales. Difusión gratuita y datos abiertos."
+msgstr "Cultural events, experiences and spaces. Free promotion and open data."
+
+msgid "Explora"
+msgstr "Explore"
+
+msgid "Explora sin cuenta. Entra para guardar tus gustos o preparar eventos con un perfil difusor."
+msgstr "Explore without an account. Sign in to save your interests or prepare events as a promoter."
+
+msgid "Explorar"
+msgstr "Explore"
+
+msgid "Explorar el esquema ↗"
+msgstr "Explore the schema ↗"
+
+msgid "Explorar el mapa"
+msgstr "Explore the map"
+
+msgid "Explorar es libre y no requiere una cuenta. Las aportaciones pasan por revisión antes de publicarse."
+msgstr "Exploring is free and requires no account. Contributions are reviewed before publication."
+
+msgid "Explorar festivales, giras y recorridos culturales."
+msgstr "Explore festivals, tours and cultural routes."
+
+msgid "Explorar la agenda"
+msgstr "Explore events"
+
+msgid "Explorar la agenda ↗"
+msgstr "Explore events ↗"
+
+msgid "Explorar la información de una ficha"
+msgstr "Explore an event’s information"
+
+msgid "Fechas ISO 8601 con zona explícita"
+msgstr "ISO 8601 dates with explicit time zone"
+
+msgid "Fechas anteriores"
+msgstr "Previous dates"
+
+msgid "Fechas y funciones"
+msgstr "Dates and performances"
+
+msgid "Ficha inexistente o no pública; deja de mostrarla"
+msgstr "Entry missing or not public; stop displaying it"
+
+msgid "Filtra sin perder el contexto"
+msgstr "Filter without losing context"
+
+msgid "Formatos y sincronización"
+msgstr "Formats and synchronization"
+
+msgid "Français"
+msgstr "Français"
+
+msgid "Fuente"
+msgstr "Source"
+
+msgid "Fuente de imagen"
+msgstr "Image source"
+
+msgid "Fuente original ↗"
+msgstr "Original source ↗"
+
+msgid "Fuente verificable"
+msgstr "Verifiable source"
+
+msgid "Funciones"
+msgstr "Performances"
+
+msgid "Funciones públicas descendientes, paginadas"
+msgstr "Paginated public child performances"
+
+msgid "Generador Django ↗"
+msgstr "Django builder ↗"
+
+msgid "Grande"
+msgstr "Large"
+
+msgid "Gratuita"
+msgstr "Free"
+
+msgid "Guarda un evento desde su tarjeta o ficha."
+msgstr "Save an event from its card or page."
+
+msgid "Guardando…"
+msgstr "Saving…"
+
+msgid "Guardar"
+msgstr "Save"
+
+msgid "Guardar evento y recordatorio"
+msgstr "Save event and reminder"
+
+msgid "Guardar preferencias"
+msgstr "Save preferences"
+
+msgid "Guardar un borrador aún no lo publica"
+msgstr "Saving a draft does not publish it"
+
+msgid "Gustos, tiempo y distancia"
+msgstr "Interests, time and distance"
+
+msgid "Hasta 150 caracteres. Letras, números y los signos @ . + - _"
+msgstr "Up to 150 characters. Letters, numbers and @ . + - _"
+
+msgid "Hasta 180 y 6000 caracteres de texto plano; no HTML"
+msgstr "Up to 180 and 6000 plain-text characters; no HTML"
+
+msgid "Hasta cinco URL públicas distintas; no se descargan"
+msgstr "Up to five different public URLs; not downloaded"
+
+msgid "Hasta doce UUID públicos distintos"
+msgstr "Up to twelve different public UUIDs"
+
+msgid "Historial privado paginado sin secretos ni payloads; consulta y revocación se conservan con el intercambio cerrado"
+msgstr "Paginated private history without secrets or payloads; reading and revocation remain available when exchange is closed"
+
+msgid "Hola,"
+msgstr "Hello,"
+
+msgid "Horario"
+msgstr "Time"
+
+msgid "Idempotencia"
+msgstr "Idempotency"
+
+msgid "Identidad externa"
+msgstr "External identity"
+
+msgid "Idioma de la interfaz"
+msgstr "Interface language"
+
+msgid "Idioma de notificaciones"
+msgstr "Notification language"
+
+msgid "Idioma y accesibilidad"
+msgstr "Language and accessibility"
+
+msgid "Imagen:"
+msgstr "Image:"
+
+msgid "Incluye funciones en curso con actividades pendientes"
+msgstr "Includes ongoing performances with upcoming activities"
+
+msgid "Información"
+msgstr "Information"
+
+msgid "Información con fuente"
+msgstr "Information with a source"
+
+msgid "Información editorial"
+msgstr "Editorial information"
+
+msgid "Información para revisar"
+msgstr "Information to review"
+
+msgid "Información publicada por:"
+msgstr "Information published by:"
+
+msgid "Iniciar simulación"
+msgstr "Start simulation"
+
+msgid "Inicio rápido"
+msgstr "Quick start"
+
+msgid "Instalar Radar Cultural"
+msgstr "Install Radar Cultural"
+
+msgid "Ir al enlace del evento ↗"
+msgstr "Open event link ↗"
+
+msgid "Ir al inicio"
+msgstr "Go home"
+
+msgid "JSON-LD con vocabulario Schema.org"
+msgstr "JSON-LD with Schema.org vocabulary"
+
+msgid "La consulta se ejecuta sólo cuando la solicitas."
+msgstr "The request runs only when you ask."
+
+msgid "La cuenta no está disponible"
+msgstr "Account unavailable"
+
+msgid "La cultura está"
+msgstr "Culture is"
+
+msgid "La cultura está sucediendo"
+msgstr "Culture is happening"
+
+msgid "La cultura se encuentra entre personas"
+msgstr "Culture brings people together"
+
+msgid "La cultura sucede. Que nadie se la pierda."
+msgstr "Culture is happening. Let nobody miss out."
+
+msgid "La cultura también empieza contigo"
+msgstr "Culture starts with you too"
+
+msgid "La disponibilidad pública no concede una licencia común sobre todas las fotografías y descripciones."
+msgstr "Public availability does not grant a common license over all photographs and descriptions."
+
+msgid "La fecha puede cambiar. Confirma la información en la fuente antes de planear tu visita."
+msgstr "The date may change. Confirm information at the source before planning your visit."
+
+msgid "La ficha no incluye un enlace de fuente."
+msgstr "This entry has no source link."
+
+msgid "La ficha reúne sede, hora y detalles para planear la visita. La ruta dibujada aquí es ilustrativa."
+msgstr "The page brings together the venue, time and details for a visit. The route shown here is illustrative."
+
+msgid "La identidad canónica es el UUID. El slug lleva a la ficha legible; cada función tiene fuente y condiciones de reutilización de sus textos e imágenes."
+msgstr "The canonical identity is the UUID. The slug leads to a readable page; each performance has a source and reuse terms for its text and images."
+
+msgid "La identidad compartida entre productos, favoritos, asistencia, recordatorios y notificaciones siguen pendientes de arquitectura. No generes claves permanentes ni reutilices cuentas de otro sistema."
+msgstr "Shared identity between products remains pending. Radar manages private saved events and reminders locally. Do not generate permanent keys or reuse accounts from another system."
+
+msgid "La información conecta"
+msgstr "Information connects"
+
+msgid "La lectura pública no necesita credenciales. Pide JSON de forma explícita. Esta consulta devuelve como máximo dos registros aprobados; también puede devolver una lista vacía."
+msgstr "Public reading needs no credentials. Request JSON explicitly. This request returns at most two approved records and may return an empty list."
+
+msgid "La lista normal muestra funciones concretas. Para series y festivales usa"
+msgstr "The normal list shows individual performances. For series and festivals use"
+
+msgid "La misma publicación aprobada puede estar en la agenda, en un mapa o en tu web. Cada vista conserva su origen y consulta los cambios al cargar."
+msgstr "The same approved event can appear in the agenda, on a map or on your website. Each view preserves its source and checks for changes when loaded."
+
+msgid "La persona conserva consulta y retirada propias aunque se cierre la recepción. La moderación requiere permiso editorial explícito y una razón privada. GitHub mantiene sus issues independientes: no se crea una issue ni se sincroniza una conversación por inferencia."
+msgstr "Users retain access to their own submissions and withdrawals when reception closes. Moderation requires explicit editorial permission and a private reason. GitHub issues remain independent: no issue or conversation is created or synchronized by inference."
+
+msgid "La respuesta incluye"
+msgstr "The response includes"
+
+msgid "La simulación es ilustrativa y no modifica datos."
+msgstr "The simulation is illustrative and does not change data."
+
+msgid "La solicitud contiene parámetros inválidos."
+msgstr "The request contains invalid parameters."
+
+msgid "Las contribuciones están temporalmente desactivadas mientras se completan los textos legales."
+msgstr "Contributions are temporarily disabled while legal notices are completed."
+
+msgid "Las fichas aparecerán cuando haya eventos publicados"
+msgstr "Entries will appear once events are published"
+
+msgid "Lectura sin cuenta"
+msgstr "Read without an account"
+
+msgid "Lee la primera página"
+msgstr "Read the first page"
+
+msgid "Licencia de la imagen ↗"
+msgstr "Image license ↗"
+
+msgid "Lo esencial"
+msgstr "The essentials"
+
+msgid "Los datos entran como borradores, pasan por revisión editorial y sólo entonces se exponen en la API. Cada función puede tener sede, entradas y estado propios."
+msgstr "Data arrives as drafts, undergoes editorial review and only then appears in the API. Each performance may have its own venue, admission and status."
+
+msgid "Los ejemplos se ejecutan en este servidor. No representan el estado de otro dominio."
+msgstr "Examples run on this server. They do not represent another domain’s state."
+
+msgid "Los eventos retirados desaparecen en la siguiente carga. No se solicita una cuenta a quienes consultan el widget."
+msgstr "Withdrawn events disappear on the next load. Widget visitors do not need an account."
+
+msgid "Los guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean."
+msgstr "Saved events and notices are private. Each device needs your permission. Radar cannot guarantee delivery if the browser or system blocks it."
+
+msgid "Lugar"
+msgstr "Place"
+
+msgid "Lugar y horario"
+msgstr "Place and time"
+
+msgid "Líneas de trabajo"
+msgstr "Work areas"
+
+msgid "Mapa"
+msgstr "Map"
+
+msgid "Mi cuenta"
+msgstr "My account"
+
+msgid "Mi perfil"
+msgstr "My profile"
+
+msgid "Mi sitio y Radar"
+msgstr "My website and Radar"
+
+msgid "Modalidad"
+msgstr "Attendance mode"
+
+msgid "Modelo seleccionado"
+msgstr "Selected model"
+
+msgid "Mostrar imágenes reutilizables con sus créditos"
+msgstr "Show reusable images with credits"
+
+msgid "Mostrar mapa interactivo"
+msgstr "Show interactive map"
+
+msgid "Muy grande"
+msgstr "Extra large"
+
+msgid "Más información"
+msgstr "More information"
+
+msgid "Máximo de eventos"
+msgstr "Maximum events"
+
+msgid "No hay dispositivos conectados."
+msgstr "No connected devices."
+
+msgid "No hay eventos publicados para estos filtros."
+msgstr "No published events match these filters."
+
+msgid "No hay funciones públicas para esta búsqueda y ventana de fechas."
+msgstr "No public performances match this search and date range."
+
+msgid "No precargues el catálogo entero ni consultes en cada pulsación. Conserva paginación, cancela peticiones anteriores y ofrece reintento. El contrato descargable especifica campos, enumeraciones, validaciones y respuestas de cada recurso."
+msgstr "Do not preload the full catalog or request on every keystroke. Preserve pagination, cancel previous requests and offer retry. The downloadable contract defines fields, enums, validation and responses."
+
+msgid "No pudimos abrir la cartelera"
+msgstr "We couldn’t load the events"
+
+msgid "No se pudieron cargar los recordatorios."
+msgstr "Could not load reminders."
+
+msgid "No se pudieron consultar tus eventos guardados."
+msgstr "Could not load your saved events."
+
+msgid "No se pudo abrir esta vista"
+msgstr "Couldn’t open this view"
+
+msgid "No se pudo abrir la ficha"
+msgstr "Couldn’t open the event"
+
+msgid "No se pudo conectar el dispositivo."
+msgstr "Could not connect the device."
+
+msgid "No se pudo eliminar."
+msgstr "Could not remove."
+
+msgid "No se pudo guardar."
+msgstr "Could not save."
+
+msgid "Nombre de usuario"
+msgstr "Username"
+
+msgid "Nombre público (opcional)"
+msgstr "Public name (optional)"
+
+msgid "Normal"
+msgstr "Normal"
+
+msgid "Nueva fecha"
+msgstr "New date"
+
+msgid "Nueva fecha."
+msgstr "New date."
+
+msgid "Obra"
+msgstr "Work"
+
+msgid "Opcional, hasta 12. Sin selección se muestra la agenda por filtros. Usa la búsqueda para encontrar otras funciones."
+msgstr "Optional, up to 12. Without a selection, filters determine the agenda. Use search to find other performances."
+
+msgid "Opciones de entrada"
+msgstr "Admission options"
+
+msgid "Organiza:"
+msgstr "Organized by:"
+
+msgid "Oscuro"
+msgstr "Dark"
+
+msgid "Otra persona abre el mapa, elige un punto y encuentra el evento publicado."
+msgstr "Someone else opens the map, chooses a point and finds the published event."
+
+msgid "Paginación; tamaño máximo 100"
+msgstr "Pagination; maximum page size 100"
+
+msgid "Para desarrolladores: JSON, JSON-LD, RDF e iCalendar. Revalida las fichas y respeta sus licencias y retiradas."
+msgstr "For developers: JSON, JSON-LD, RDF and iCalendar. Revalidate entries and respect their licenses and withdrawals."
+
+msgid "Para elegir tu próximo encuentro"
+msgstr "To choose your next encounter"
+
+msgid "Para encontrar un plan, compartir lo que sucede y conectar nuevas miradas. Hay una forma de participar para ti."
+msgstr "Find an outing, share what’s happening and connect new perspectives. There’s a way for you to take part."
+
+msgid "Para planear tu visita"
+msgstr "Plan your visit"
+
+msgid "Para quién:"
+msgstr "For whom:"
+
+msgid "Participación"
+msgstr "Participation"
+
+msgid "Pasos del recorrido"
+msgstr "Journey steps"
+
+msgid "Permiso registrado; consulta las condiciones de la fuente."
+msgstr "Permission recorded; check the source terms."
+
+msgid "Permitir notificaciones en este dispositivo"
+msgstr "Allow notifications on this device"
+
+msgid "Permitir recordatorios de mis eventos"
+msgstr "Allow reminders for my events"
+
+msgid "Personas curiosas"
+msgstr "Curious people"
+
+msgid "Português"
+msgstr "Português"
+
+msgid "Pospuesto"
+msgstr "Postponed"
+
+msgid "Preferencias guardadas."
+msgstr "Preferences saved."
+
+msgid "Preparar y revisar mis eventos ↗"
+msgstr "Prepare and review my events ↗"
+
+msgid "Presentación"
+msgstr "Layout"
+
+msgid "Principal"
+msgstr "Main"
+
+msgid "Privacidad"
+msgstr "Privacy"
+
+msgid "Probar lectura pública"
+msgstr "Test public reading"
+
+msgid "Probar notificación"
+msgstr "Test notification"
+
+msgid "Probar widgets y formatos abiertos."
+msgstr "Test widgets and open formats."
+
+msgid "Procedencia de la publicación"
+msgstr "Publication provenance"
+
+msgid "Producto"
+msgstr "Product"
+
+msgid "Programa"
+msgstr "Program"
+
+msgid "Programado"
+msgstr "Scheduled"
+
+msgid "Propone una versión con origin_id, revision y base_radar_revision; nunca publica por sí sola"
+msgstr "Proposes a version with origin_id, revision and base_radar_revision; never publishes by itself"
+
+msgid "Propuestas moderadas"
+msgstr "Moderated proposals"
+
+msgid "Proveedor push no admitido o no disponible."
+msgstr "Push provider unsupported or unavailable."
+
+msgid "Proyecto"
+msgstr "Project"
+
+msgid "Prueba en cola. Puede tardar hasta un minuto; el sistema operativo debe permitir notificaciones."
+msgstr "Test queued. It may take up to a minute; your operating system must allow notifications."
+
+msgid "Próximos días"
+msgstr "Coming days"
+
+msgid "Publicar"
+msgstr "Publish"
+
+msgid "Publicar eventos con información verificable."
+msgstr "Publish events with verifiable information."
+
+msgid "Que nadie"
+msgstr "Let nobody"
+
+msgid "Quitar"
+msgstr "Remove"
+
+msgid "Quitar de guardados"
+msgstr "Remove saved event"
+
+msgid "Qué me mueve"
+msgstr "My interests"
+
+msgid "Radar Cultural · Descubrir y conectar"
+msgstr "Radar Cultural · Descubrir y conectar"
+
+msgid "Recordatorio"
+msgstr "Reminder"
+
+msgid "Recorrido ilustrativo · No publica datos ni calcula rutas reales"
+msgstr "Illustrative journey · Does not publish data or calculate actual routes"
+
+msgid "Recursos públicos"
+msgstr "Public resources"
+
+msgid "Reducir movimiento"
+msgstr "Reduce motion"
+
+msgid "Reintenta el mismo payload/revisión; una base obsoleta o contenido incompatible devuelve 409"
+msgstr "Retry the same payload/revision; a stale base or incompatible content returns 409"
+
+msgid "Repositorio ↗"
+msgstr "Repository ↗"
+
+msgid "Representación RDF"
+msgstr "RDF representation"
+
+msgid "Reprogramado"
+msgstr "Rescheduled"
+
+msgid "Reserva anticipada"
+msgstr "Pre-order"
+
+msgid "Respeta Retry-After y evita reintentos continuos"
+msgstr "Respect Retry-After and avoid continuous retries"
+
+msgid "Restablecer accesibilidad"
+msgstr "Reset accessibility"
+
+msgid "Revalida las fichas antes de mostrarlas. Borradores, retiradas y contenido oculto responden como inexistentes; las retiradas deben desaparecer también de la agenda que los consume. El catálogo no concede una licencia común sobre fotografías o descripciones."
+msgstr "Revalidate entries before displaying them. Drafts, withdrawals and hidden content appear nonexistent; withdrawals must also disappear from consuming agendas. The catalog grants no common license over photographs or descriptions."
+
+msgid "Revisa la configuración"
+msgstr "Review configuration"
+
+msgid "Revisa los filtros o campos indicados por la respuesta"
+msgstr "Review the filters or fields indicated in the response"
+
+msgid "Revisado → agenda pública"
+msgstr "Reviewed → public agenda"
+
+msgid "Revisar"
+msgstr "Review"
+
+msgid "Revisión editorial"
+msgstr "Editorial review"
+
+msgid "Revocar"
+msgstr "Revoke"
+
+msgid "Roles documentados en la coordinación; la asesoría de mercadotecnia figura como provisional."
+msgstr "Roles documented by coordination; marketing advice is listed as provisional."
+
+msgid "Ruta · De compartir a encontrarse"
+msgstr "Journey · From sharing to meeting"
+
+msgid "Saltar al contenido"
+msgstr "Skip to content"
+
+msgid "Secciones de mi cuenta"
+msgstr "Account sections"
+
+msgid "Sede, horario y detalles"
+msgstr "Venue, time and details"
+
+msgid "Seguir explorando la agenda ↗"
+msgstr "Keep exploring events ↗"
+
+msgid "Selecciona un dato para ver cómo aparece en una publicación real del catálogo."
+msgstr "Select a detail to see it in a real catalog entry."
+
+msgid "Selecciona un modelo. En pantallas pequeñas puedes desplazar el diagrama horizontalmente o usar la lista inferior."
+msgstr "Select a model. On small screens, scroll the diagram horizontally or use the list below."
+
+msgid "Selecciona una caja del esquema o un modelo de la lista."
+msgstr "Select a schema box or a model from the list."
+
+msgid "Selecciona una caja para conocer el modelo y sus campos. El diagrama muestra la estructura de eventos, sin datos de cuentas ni registros privados."
+msgstr "Select a box to explore the model and its fields. The diagram shows event structure, without account data or private records."
+
+msgid "Selecciona y copia el código completo. La vista previa y el código usan la misma configuración."
+msgstr "Select and copy the entire code. Preview and code use the same configuration."
+
+msgid "Seleccionar eventos concretos"
+msgstr "Select specific events"
+
+msgid "Serie · festival · función"
+msgstr "Series · festival · performance"
+
+msgid "Sesiones y equipos"
+msgstr "Sessions and teams"
+
+msgid "Sesión privada"
+msgstr "Private session"
+
+msgid "Simular un recorrido"
+msgstr "Simulate a journey"
+
+msgid "Sin recordatorio"
+msgstr "No reminder"
+
+msgid "Slug del catálogo correspondiente"
+msgstr "Corresponding catalog slug"
+
+msgid "Sobre el evento"
+msgstr "About the event"
+
+msgid "Solicita permiso antes de usar ubicación. Radar no necesita conservar las coordenadas para mostrar resultados."
+msgstr "Ask permission before using location. Radar does not need to retain coordinates to display results."
+
+msgid "Soy mayor de edad, acepto los"
+msgstr "I am an adult, I accept the"
+
+msgid "Subir información de un evento"
+msgstr "Submit event information"
+
+msgid "Subrayar enlaces"
+msgstr "Underline links"
+
+msgid "Sólo en línea"
+msgstr "Online only"
+
+msgid "Sólo presencial"
+msgstr "In person only"
+
+msgid "Tamaño del texto"
+msgstr "Text size"
+
+msgid "Tema"
+msgstr "Theme"
+
+msgid "Tema claro"
+msgstr "Light theme"
+
+msgid "Tema oscuro"
+msgstr "Dark theme"
+
+msgid "Termina"
+msgstr "Ends"
+
+msgid "Terminal · GET"
+msgstr "Terminal · GET"
+
+msgid "Texto:"
+msgstr "Text:"
+
+msgid "Toda la agenda ↗"
+msgstr "All events ↗"
+
+msgid "Todas"
+msgstr "All"
+
+msgid "Todavía no tienes avisos."
+msgstr "You have no notices yet."
+
+msgid "Todos"
+msgstr "All"
+
+msgid "Trata cada estado de forma explícita"
+msgstr "Handle each status explicitly"
+
+msgid "Tu correo y tu sesión son privados. Consulta el"
+msgstr "Your email and session are private. Read the"
+
+msgid "Tu espacio cultural"
+msgstr "Your cultural space"
+
+msgid "Tu lugar en Radar Cultural"
+msgstr "Your place in Radar Cultural"
+
+msgid "Tus eventos y recordatorios"
+msgstr "Your events and reminders"
+
+msgid "Términos"
+msgstr "Terms"
+
+msgid "UUID del recinto o slug de la organización"
+msgstr "Venue UUID or organization slug"
+
+msgid "Ubicación en el mapa"
+msgstr "Map location"
+
+msgid "Ubicar"
+msgstr "Locate"
+
+msgid "Un canal entre servidores con permisos acotados"
+msgstr "A server-to-server channel with limited permissions"
+
+msgid "Un catálogo"
+msgstr "One catalog"
+
+msgid "Un evento"
+msgstr "One event"
+
+msgid "Un evento cerca de aquí"
+msgstr "An event near here"
+
+msgid "Un lugar para quienes"
+msgstr "A place for those who"
+
+msgid "Un nuevo encuentro"
+msgstr "A new encounter"
+
+msgid "Una agenda"
+msgstr "One agenda"
+
+msgid "Una agenda dentro de tu web"
+msgstr "An agenda on your website"
+
+msgid "Una ficha canónica, múltiples formas de conectar"
+msgstr "One canonical record, many ways to connect"
+
+msgid "Una ficha en Radar"
+msgstr "An event page in Radar"
+
+msgid "Una ficha, varios formatos"
+msgstr "One record, several formats"
+
+msgid "Una hora que puedes entender desde donde estás. Un lugar que puedes ubicar. Una fuente que puedes consultar. La ficha reúne lo necesario para decidir."
+msgstr "A time you can understand wherever you are. A place you can locate. A source you can check. The event page brings together what you need to decide."
+
+msgid "Una persona difusora prepara lugar, horario y fuente y envía el borrador a revisión."
+msgstr "An event promoter prepares the place, time and source and submits the draft for review."
+
+msgid "Una representación, varias salidas"
+msgstr "One representation, multiple outputs"
+
+msgid "Ver eventos alrededor ↗"
+msgstr "See nearby events ↗"
+
+msgid "Ver mapa del lugar ↗"
+msgstr "View venue map ↗"
+
+msgid "Ver respuesta JSON"
+msgstr "View JSON response"
+
+msgid "Ver todos los modelos y campos en una lista"
+msgstr "List all models and fields"
+
+msgid "Ver ubicación"
+msgstr "View location"
+
+msgid "Vincular una identidad externa"
+msgstr "Link an external identity"
+
+msgid "Volver a Radar Cultural"
+msgstr "Back to Radar Cultural"
+
+msgid "Volver a cargar"
+msgstr "Reload"
+
+msgid "Volver a comprobar sesión"
+msgstr "Check session again"
+
+msgid "Volver a consultar"
+msgstr "Try again"
+
+msgid "Volver a intentar"
+msgstr "Try again"
+
+msgid "Volver a la agenda ↗"
+msgstr "Back to events ↗"
+
+msgid "Volver arriba ↑"
+msgstr "Back to top ↑"
+
+msgid "Vuelve a cargar la página"
+msgstr "Reload the page"
+
+msgid "Widgets"
+msgstr "Widgets"
+
+msgid "Zona del evento:"
+msgstr "Event time zone:"
+
+msgid "abre una ruta"
+msgstr "opens a path"
+
+msgid "antes de ofrecer registro o contribuciones: en producción están desactivados por defecto mientras faltan términos y aviso integral. La sesión usa cookies y CSRF. Obtén"
+msgstr "before offering registration or contributions; availability depends on deployment settings. Sessions use cookies and CSRF. Obtain"
+
+msgid "aporta identidades externas que pueden enlazarse tras revisar la correspondencia. Los UUID de Radar mantienen la identidad de las fichas."
+msgstr "provides external identities that can be linked after reviewing the match. Radar UUIDs preserve record identity."
+
+msgid "aviso de privacidad"
+msgstr "privacy notice"
+
+msgid "buen contexto"
+msgstr "the right context"
+
+msgid "con"
+msgstr "with"
+
+msgid "conserva esa selección y"
+msgstr "preserves that selection and"
+
+msgid "conserva gustos privados;"
+msgstr "stores private interests;"
+
+msgid "controla el intercambio. La gestión privada vive en"
+msgstr "controls exchange. Private management is in"
+
+msgid "define el vocabulario con el que Radar publica sus eventos."
+msgstr "defines the vocabulary Radar uses to publish events."
+
+msgid "draft → submitted → public; withdrawn deja de ser público"
+msgstr "draft → submitted → public; withdrawn is no longer public"
+
+msgid "en capabilities."
+msgstr "in capabilities."
+
+msgid "en todas partes"
+msgstr "everywhere"
+
+msgid "hasta"
+msgstr "until"
+
+msgid "la cultura"
+msgstr "culture"
+
+msgid "los envía a revisión. Las organizaciones y membresías se consultan con"
+msgstr "sends them for review. Organizations and memberships are queried with"
+
+msgid "muchas conexiones"
+msgstr "many connections"
+
+msgid "muchas formas de encontrarlo"
+msgstr "many ways to find it"
+
+msgid "muchas manos"
+msgstr "many hands"
+
+msgid "muestra únicamente aportaciones aprobadas. Una cuenta guarda su borrador en"
+msgstr "shows only approved contributions. An account saves its draft in"
+
+msgid "muestra únicamente eventos públicos y admite la incrustación. El generador Vue ofrece además mapa y personalización visual; conserva su propia URL de configuración."
+msgstr "shows only public events and supports embedding. The Vue builder also offers a map and visual customization; preserve its own configuration URL."
+
+msgid "necesita"
+msgstr "requires"
+
+msgid "o"
+msgstr "or"
+
+msgid "ofrece descubrimiento con una semilla de orden estable. Sin sesión no usa preferencias privadas; con sesión puede usar los gustos declarados."
+msgstr "offers discovery with a stable ordering seed. Without a session it uses no private preferences; signed-in users can use their declared interests."
+
+msgid "ordena por distancia;"
+msgstr "sorts by distance;"
+
+msgid "para cada escritura."
+msgstr "for every write."
+
+msgid "permite borradores propios y"
+msgstr "allows personal drafts and"
+
+msgid "permite explorar al azar temporalmente sin modificar preferencias. La respuesta informa el modo aplicado."
+msgstr "allows temporary random exploration without changing preferences. The response reports the applied mode."
+
+msgid "prioriza fecha. Son filtros independientes. La distancia es geodésica, no una ruta de transporte."
+msgstr "prioritizes date. These are independent filters. Distance is geodesic, not a transport route."
+
+msgid "se la pierda"
+msgstr "miss out"
+
+msgid "términos"
+msgstr "terms"
+
+msgid "términos de uso"
+msgstr "terms of use"
+
+msgid "valida filtros y genera el iframe de Django."
+msgstr "validates filters and generates the Django iframe."
+
+msgid "viven la cultura"
+msgstr "live culture"
+
+msgid "y"
+msgstr "and"
+
+msgid "y envía su token en"
+msgstr "and send its token in"
+
+msgid "y exige administración activa de una organización verificada, sesión y CSRF. Crear una conexión no la activa: debes demostrar control del dominio mediante el TXT indicado por Radar."
+msgstr "and requires active administration of a verified organization, session and CSRF. Creating a connection does not activate it: prove domain control using the TXT record specified by Radar."
+
+msgid "y he leído el"
+msgstr "and I have read the"
+
+msgid "y los"
+msgstr "and the"
+
+msgid "y vigencia de uno a 90 días. Guárdala exclusivamente en el servidor de tu sitio. La rotación invalida la anterior; la revocación cierra su acceso. Nunca la incluyas en VITE_*, JavaScript público, localStorage o un iframe."
+msgstr "and a validity of one to 90 days. Store it only on your site’s server. Rotation invalidates the previous credential; revocation ends access. Never place it in VITE_*, public JavaScript, localStorage or an iframe."
+
+msgid "y/o"
+msgstr "and/or"
+
+msgid "· Publica:"
+msgstr "· Publisher:"
+
+msgid "Última fecha registrada"
+msgstr "Last recorded date"
+
+msgid "Últimos avisos"
+msgstr "Latest notices"
+
+msgid "← Volver a la agenda"
+msgstr "← Back to events"

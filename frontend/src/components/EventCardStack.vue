@@ -232,7 +232,14 @@ onUnmounted(() => {
             @click="onClick($event, index)"
           >
             <span class="event-stack__visual">
-              <img v-if="event.image" :src="event.image.url" alt="" loading="lazy" />
+              <img
+                v-if="event.image"
+                decoding="async"
+                fetchpriority="low"
+                :src="event.image.url"
+                alt=""
+                loading="lazy"
+              />
               <CulturalShape v-else-if="shapeFor(event)" :kind="shapeFor(event)!" />
               <svg v-else viewBox="0 0 180 180" aria-hidden="true" focusable="false">
                 <circle cx="90" cy="90" r="56" fill="none" stroke="var(--wine)" stroke-width="12" />

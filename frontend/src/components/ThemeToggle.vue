@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { useTheme } from '../composables/useTheme'
 const { theme, toggleTheme } = useTheme()
 </script>
@@ -7,7 +8,7 @@ const { theme, toggleTheme } = useTheme()
   <button
     class="theme-toggle"
     type="button"
-    :aria-label="theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+    :aria-label="t(theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro')"
     @click="toggleTheme"
   >
     <svg v-if="theme === 'dark'" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -19,7 +20,7 @@ const { theme, toggleTheme } = useTheme()
     <svg v-else viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M20.2 15.5A8.7 8.7 0 0 1 8.5 3.8a8.8 8.8 0 1 0 11.7 11.7Z" />
     </svg>
-    <span>{{ theme === 'dark' ? 'Claro' : 'Oscuro' }}</span>
+    <span>{{ t(theme === 'dark' ? 'Claro' : 'Oscuro') }}</span>
   </button>
 </template>
 

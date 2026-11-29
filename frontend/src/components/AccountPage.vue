@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { nextTick, onMounted, ref, watch } from 'vue'
 import {
   accountCapabilities,
@@ -13,6 +14,8 @@ import {
 } from '../api/radar'
 import { setPageMeta } from '../api/pageMeta'
 import PreferencePanel from './PreferencePanel.vue'
+import NotificationPanel from './NotificationPanel.vue'
+import { disconnectThisDevice } from '../api/notifications'
 import SiteConnectionPanel from './SiteConnectionPanel.vue'
 import TeamPanel from './TeamPanel.vue'
 import RequestLoader from './RequestLoader.vue'
@@ -103,6 +106,7 @@ async function closeSession() {
   saving.value = true
   error.value = ''
   try {
+    await disconnectThisDevice()
     await logoutPerson()
     user.value = null
     view.value = 'login'
@@ -138,48 +142,61 @@ onMounted(() => {
     <div v-else-if="user" class="page-width account-dashboard">
       <header class="account-dashboard__heading">
         <div>
-          <p class="flow-kicker">Tu espacio cultural</p>
-          <h1 id="account-title" tabindex="-1">Hola, {{ user.public_name || user.username }}</h1>
-          <p>Descubre a tu manera y comparte lo que sucede.</p>
+          <p class="flow-kicker">{{ t('Tu espacio cultural') }}</p>
+          <h1 id="account-title" tabindex="-1">
+            {{ t('Hola,') }}{{ user.public_name || user.username }}
+          </h1>
+          <p>{{ t('Descubre a tu manera y comparte lo que sucede.') }}</p>
         </div>
-        <a class="flow-button flow-button--quiet" href="/agenda/">Explorar la agenda ↗</a>
+        <a class="flow-button flow-button--quiet" href="/agenda/">{{
+          t('Explorar la agenda ↗')
+        }}</a>
       </header>
       <div class="account-dashboard__layout">
-        <nav class="account-nav" aria-label="Secciones de mi cuenta">
-          <a href="#perfil">Mi perfil <span aria-hidden="true">↘</span></a
-          ><a href="#gustos">Qué me mueve <span aria-hidden="true">↘</span></a
-          ><a href="#equipos">Equipos <span aria-hidden="true">↘</span></a
-          ><a href="#conectar-sitio">Mi sitio y Radar <span aria-hidden="true">↘</span></a>
+        <nav class="account-nav" :aria-label="t('Secciones de mi cuenta')">
+          <a href="#perfil">{{ t('Mi perfil') }}<span aria-hidden="true">↘</span></a
+          ><a href="#gustos">{{ t('Qué me mueve') }}<span aria-hidden="true">↘</span></a
+          ><a href="#equipos">{{ t('Equipos') }}<span aria-hidden="true">↘</span></a
+          ><a href="#conectar-sitio"
+            >{{ t('Mi sitio y Radar') }}<span aria-hidden="true">↘</span></a
+          >
         </nav>
         <div class="account-dashboard__content">
           <section id="perfil" class="flow-panel" aria-labelledby="profile-title">
-            <p class="flow-kicker">Sesión privada</p>
-            <h2 id="profile-title">Mi perfil</h2>
+            <p class="flow-kicker">{{ t('Sesión privada') }}</p>
+            <h2 id="profile-title">{{ t('Mi perfil') }}</h2>
             <dl class="account-identity">
               <div>
-                <dt>Nombre de usuario</dt>
+                <dt>{{ t('Nombre de usuario') }}</dt>
                 <dd>{{ user.username }}</dd>
               </div>
               <div>
-                <dt>Correo de la cuenta</dt>
+                <dt>{{ t('Correo de la cuenta') }}</dt>
                 <dd>{{ user.email }}</dd>
               </div>
               <div>
-                <dt>Participación</dt>
+                <dt>{{ t('Participación') }}</dt>
                 <dd>{{ user.is_organizer ? 'Difusor cultural' : 'Cuenta de exploración' }}</dd>
               </div>
             </dl>
             <p v-if="user.account_type === 'organization'" class="flow-note">
-              Esta es una cuenta administrada de organización. La coordinación administra su
-              verificación; las nuevas organizaciones colaboran con membresías personales.
+              {{
+                t(
+                  'Esta es una cuenta administrada de organización. La coordinación administra su verificación; las nuevas organizaciones colaboran con membresías personales.',
+                )
+              }}
             </p>
             <p v-if="!user.is_organizer" class="flow-note">
-              Activa el perfil difusor para preparar borradores. Cada envío pasa por revisión
-              editorial.
+              {{
+                t(
+                  'Activa el perfil difusor para preparar borradores. Cada envío pasa por revisión editorial.',
+                )
+              }}
             </p>
             <div class="flow-actions">
-              <a v-if="user.is_organizer" class="flow-button" href="/publicar/"
-                >Preparar y revisar mis eventos ↗</a
+              <a v-if="user.is_organizer" class="flow-button" href="/publicar/">{{
+                t('Preparar y revisar mis eventos ↗')
+              }}</a
               ><button
                 v-else-if="capabilities?.contributions_enabled && user.account_type === 'person'"
                 class="flow-button"
@@ -187,22 +204,28 @@ onMounted(() => {
                 :disabled="saving"
                 @click="activate"
               >
-                Activar perfil difusor</button
-              ><a href="/widgets/" class="flow-button flow-button--quiet">Crear un widget</a
+                {{ t('Activar perfil difusor') }}</button
+              ><a href="/widgets/" class="flow-button flow-button--quiet">{{
+                t('Crear un widget')
+              }}</a
               ><button
                 type="button"
                 class="account-signout"
                 :disabled="saving"
                 @click="closeSession"
               >
-                Cerrar sesión
+                {{ t('Cerrar sesión') }}
               </button>
             </div>
             <p v-if="!capabilities?.contributions_enabled" class="flow-note">
-              Las contribuciones están temporalmente desactivadas mientras se completan los textos
-              legales.
+              {{
+                t(
+                  'Las contribuciones están temporalmente desactivadas mientras se completan los textos legales.',
+                )
+              }}
             </p>
           </section>
+          <NotificationPanel />
           <div class="flow-panel"><PreferencePanel /></div>
           <div class="flow-panel">
             <TeamPanel :enabled="!!capabilities?.contributions_enabled" :user-id="user.id" />
@@ -213,23 +236,28 @@ onMounted(() => {
     </div>
     <div v-else class="page-width flow-layout account-access">
       <div class="flow-intro">
-        <p class="flow-kicker">Tu lugar en Radar Cultural</p>
-        <h1 id="account-title" tabindex="-1">La cultura también empieza contigo</h1>
+        <p class="flow-kicker">{{ t('Tu lugar en Radar Cultural') }}</p>
+        <h1 id="account-title" tabindex="-1">{{ t('La cultura también empieza contigo') }}</h1>
         <p>
-          Explora sin cuenta. Entra para guardar tus gustos o preparar eventos con un perfil
-          difusor.
+          {{
+            t(
+              'Explora sin cuenta. Entra para guardar tus gustos o preparar eventos con un perfil difusor.',
+            )
+          }}
         </p>
         <div class="account-access__art" aria-hidden="true"><i></i><i></i><i></i></div>
-        <a href="/agenda/">Seguir explorando la agenda ↗</a>
+        <a href="/agenda/">{{ t('Seguir explorando la agenda ↗') }}</a>
       </div>
       <div class="flow-panel">
         <div v-if="!capabilities || loadFailed" class="account-unavailable">
-          <h2>La cuenta no está disponible</h2>
-          <p>Comprueba tu conexión y vuelve a consultar el servicio.</p>
-          <button class="flow-button" type="button" @click="load">Volver a consultar</button>
+          <h2>{{ t('La cuenta no está disponible') }}</h2>
+          <p>{{ t('Comprueba tu conexión y vuelve a consultar el servicio.') }}</p>
+          <button class="flow-button" type="button" @click="load">
+            {{ t('Volver a consultar') }}
+          </button>
         </div>
         <template v-else>
-          <div class="flow-tabs" role="group" aria-label="Acceso a la cuenta">
+          <div class="flow-tabs" role="group" :aria-label="t('Acceso a la cuenta')">
             <button
               id="tab-login"
               type="button"
@@ -237,7 +265,7 @@ onMounted(() => {
               aria-controls="account-form"
               @click="selectView('login')"
             >
-              Entrar</button
+              {{ t('Entrar') }}</button
             ><button
               v-if="capabilities.registration_enabled"
               id="tab-register"
@@ -246,18 +274,22 @@ onMounted(() => {
               aria-controls="account-form"
               @click="selectView('register')"
             >
-              Crear cuenta
+              {{ t('Crear cuenta') }}
             </button>
           </div>
           <h2>{{ view === 'register' ? 'Abre tu cuenta' : 'Entra a tu espacio' }}</h2>
           <p v-if="!capabilities.registration_enabled" class="flow-note">
-            El registro público abrirá cuando se publiquen el aviso integral de privacidad y los
-            términos definitivos. Las cuentas existentes pueden entrar.
+            {{
+              t(
+                'El registro público abrirá cuando se publiquen el aviso integral de privacidad y los términos definitivos. Las cuentas existentes pueden entrar.',
+              )
+            }}
           </p>
           <form id="account-form" class="flow-form" :aria-busy="saving" @submit.prevent="submit">
             <template v-if="view === 'register' && capabilities.registration_enabled">
               <label for="account-username"
-                >Nombre de usuario<input
+                >{{ t('Nombre de usuario')
+                }}<input
                   id="account-username"
                   v-model="form.username"
                   name="username"
@@ -269,10 +301,11 @@ onMounted(() => {
                   maxlength="150"
               /></label>
               <p id="username-help" class="flow-note account-help">
-                Hasta 150 caracteres. Letras, números y los signos @ . + - _
+                {{ t('Hasta 150 caracteres. Letras, números y los signos @ . + - _') }}
               </p>
               <label for="account-public-name"
-                >Nombre público (opcional)<input
+                >{{ t('Nombre público (opcional)')
+                }}<input
                   id="account-public-name"
                   v-model="form.public_name"
                   name="nickname"
@@ -280,7 +313,8 @@ onMounted(() => {
                   maxlength="150"
               /></label> </template
             ><label for="account-email"
-              >Correo electrónico<input
+              >{{ t('Correo electrónico')
+              }}<input
                 id="account-email"
                 v-model.trim="form.email"
                 name="email"
@@ -291,7 +325,8 @@ onMounted(() => {
                 maxlength="254"
                 required /></label
             ><label for="account-password"
-              >Contraseña<input
+              >{{ t('Contraseña')
+              }}<input
                 id="account-password"
                 v-model="form.password"
                 name="password"
@@ -310,9 +345,13 @@ onMounted(() => {
             <label v-if="view === 'register'" class="account-legal-consent">
               <input v-model="acceptLegal" type="checkbox" required />
               <span
-                >Soy mayor de edad, acepto los
-                <a href="/terminos/" target="_blank" rel="noopener">términos</a> y he leído el
-                <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a>.</span
+                >{{ t('Soy mayor de edad, acepto los')
+                }}<a href="/terminos/" target="_blank" rel="noopener">{{ t('términos') }}</a
+                >{{ t('y he leído el')
+                }}<a href="/privacidad/" target="_blank" rel="noopener">{{
+                  t('aviso de privacidad')
+                }}</a
+                >.</span
               >
             </label>
             <button class="flow-button" type="submit" :disabled="saving">
@@ -325,18 +364,24 @@ onMounted(() => {
               }}
             </button>
             <p class="flow-note account-legal">
-              Tu correo y tu sesión son privados. Consulta el
-              <a href="/privacidad/">aviso de privacidad</a> y los
-              <a href="/terminos/">términos de uso</a>. Activar el perfil difusor permite preparar
-              propuestas; la publicación sigue requiriendo revisión editorial.
+              {{ t('Tu correo y tu sesión son privados. Consulta el')
+              }}<a href="/privacidad/">{{ t('aviso de privacidad') }}</a
+              >{{ t('y los') }}<a href="/terminos/">{{ t('términos de uso') }}</a
+              >{{
+                t(
+                  '. Activar el perfil difusor permite preparar propuestas; la publicación sigue requiriendo revisión editorial.',
+                )
+              }}
             </p>
           </form>
         </template>
       </div>
     </div>
     <div v-if="error" class="page-width">
-      <p class="flow-error" role="alert">{{ error }}</p>
-      <button class="account-retry" type="button" @click="load">Volver a comprobar sesión</button>
+      <p class="flow-error" role="alert">{{ t(error) }}</p>
+      <button class="account-retry" type="button" @click="load">
+        {{ t('Volver a comprobar sesión') }}
+      </button>
     </div>
   </section>
 </template>

@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import EventSaveControl from './EventSaveControl.vue'
 import { ref } from 'vue'
 import type { DiscoveryEvent } from '../api/discovery'
 import { formatEventDate } from '../api/formatDate'
 import CulturalShape from './CulturalShape.vue'
 
-defineProps<{ event: DiscoveryEvent }>()
+defineProps<{ event: DiscoveryEvent; priority?: boolean }>()
 const imageFailed = ref(false)
 const imageLoaded = ref(false)
 </script>
@@ -17,7 +18,11 @@ const imageLoaded = ref(false)
           v-if="event.image && !imageFailed"
           :src="event.image.url"
           alt=""
-          loading="lazy"
+          :loading="priority ? 'eager' : 'lazy'"
+          :fetchpriority="priority ? 'high' : 'low'"
+          decoding="async"
+          width="640"
+          height="420"
           :class="{ 'event-tile__image--loaded': imageLoaded }"
           @error="imageFailed = true"
           @load="imageLoaded = true"
@@ -65,6 +70,7 @@ const imageLoaded = ref(false)
         event.image.license
       }}</a>
     </p>
+    <EventSaveControl :event-id="event.id" />
   </article>
 </template>
 

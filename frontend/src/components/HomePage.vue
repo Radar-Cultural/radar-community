@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { listEvents, RadarApiError, type CulturalEvent } from '../api/radar'
 import { randomHighlights } from '../api/discovery'
@@ -52,38 +53,43 @@ onUnmounted(() => request.abort())
       <div class="page-width">
         <div class="home-section-head">
           <div>
-            <p>CoAfina 2026 · Reto 09</p>
-            <h2 id="home-coafina-title">Una agenda<br />muchas manos</h2>
+            <p>{{ t('CoAfina 2026 · Reto 09') }}</p>
+            <h2 id="home-coafina-title">{{ t('Una agenda') }} <br />{{ t('muchas manos') }}</h2>
           </div>
           <p>
-            El reto explora cómo publicar y compartir datos culturales entre agendas independientes.
-            Colaboradores pueden trabajar en publicación, intercambio de datos y experiencias de
-            descubrimiento.
+            {{
+              t(
+                'El reto explora cómo publicar y compartir datos culturales entre agendas independientes. Colaboradores pueden trabajar en publicación, intercambio de datos y experiencias de descubrimiento.',
+              )
+            }}
           </p>
         </div>
         <div class="home-coafina__grid">
           <div>
-            <h3>Líneas de trabajo</h3>
+            <h3>{{ t('Líneas de trabajo') }}</h3>
             <ol>
-              <li>Publicar eventos con información verificable.</li>
-              <li>Probar widgets y formatos abiertos.</li>
-              <li>Explorar festivales, giras y recorridos culturales.</li>
+              <li>{{ t('Publicar eventos con información verificable.') }}</li>
+              <li>{{ t('Probar widgets y formatos abiertos.') }}</li>
+              <li>{{ t('Explorar festivales, giras y recorridos culturales.') }}</li>
             </ol>
             <a class="home-text-link" href="/colaborar/"
-              >Colaborar en el proyecto <span aria-hidden="true">↗</span></a
+              >{{ t('Colaborar en el proyecto') }} <span aria-hidden="true">↗</span></a
             >
           </div>
           <div>
-            <h3>Equipo documentado</h3>
+            <h3>{{ t('Equipo documentado') }}</h3>
             <ul>
               <li v-for="person in team" :key="person.name">
                 <strong>{{ person.name }}</strong
-                ><span>{{ person.role }}</span>
+                ><span>{{ t(person.role) }}</span>
               </li>
             </ul>
             <p class="home-coafina__note">
-              Roles documentados en la coordinación; la asesoría de mercadotecnia figura como
-              provisional.
+              {{
+                t(
+                  'Roles documentados en la coordinación; la asesoría de mercadotecnia figura como provisional.',
+                )
+              }}
             </p>
           </div>
         </div>
@@ -93,9 +99,9 @@ onUnmounted(() => request.abort())
     <section class="home-close home-section" aria-labelledby="home-close-title">
       <div class="home-close__radar" aria-hidden="true"></div>
       <div class="page-width">
-        <h2 id="home-close-title">La cultura está sucediendo</h2>
+        <h2 id="home-close-title">{{ t('La cultura está sucediendo') }}</h2>
         <a class="home-action home-action--solid" href="/agenda/"
-          >Encuentra tu próximo evento <span aria-hidden="true">↗</span></a
+          >{{ t('Encuentra tu próximo evento') }} <span aria-hidden="true">↗</span></a
         >
       </div>
     </section>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { onMounted, onUnmounted, ref } from 'vue'
 interface InstallPrompt extends Event {
   prompt(): Promise<void>
@@ -38,17 +39,22 @@ onUnmounted(() => {
 <template>
   <div v-if="!installed" class="install-app">
     <button v-if="promptEvent" type="button" @click="install">
-      Instalar Radar Cultural <span aria-hidden="true">↗</span>
+      {{ t('Instalar Radar Cultural') }}<span aria-hidden="true">↗</span>
     </button>
     <details v-else>
-      <summary>Añadir Radar a tu pantalla</summary>
+      <summary>{{ t('Añadir Radar a tu pantalla') }}</summary>
       <p>
-        En iPhone o iPad, abre Compartir en Safari y elige «Añadir a pantalla de inicio». En otros
-        navegadores, busca «Instalar» o «Añadir a pantalla de inicio» en su menú. La agenda necesita
-        conexión para mostrar datos actuales.
+        {{
+          t(
+            'En iPhone o iPad, abre Compartir en Safari y elige «Añadir a pantalla de inicio». En otros navegadores, busca «Instalar» o «Añadir a pantalla de inicio» en su menú. La agenda necesita conexión para mostrar datos actuales.',
+          )
+        }}
       </p>
     </details>
   </div>
+  <a v-else class="install-app" href="/cuenta/#notificaciones"
+    >{{ t('Configurar recordatorios en Radar') }} ↗</a
+  >
 </template>
 <style scoped>
 .install-app {

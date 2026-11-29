@@ -249,6 +249,8 @@ defineExpose({
       <img
         v-for="tile in tiles"
         :key="tile.key"
+        decoding="async"
+        fetchpriority="auto"
         :src="tile.url"
         alt=""
         draggable="false"

@@ -25,7 +25,7 @@ export function pageMetadata(origin: string, development: boolean): Plugin {
           'Descubre eventos, experiencias y espacios culturales'
         const canonical = `${origin}${path}`
         const key = path === '/' ? 'inicio' : path.split('/')[1]
-        const image = `${origin}${development ? '' : '/backend'}/og/${key}.png`
+        const image = `${origin}${development ? '' : '/backend'}/og/${key}.png?v=20261129-2`
         html = html
           .replace(/<title>.*?<\/title>/s, `<title>${title}</title>`)
           .replace(/<meta\s+(?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*>/gs, '')
@@ -102,6 +102,7 @@ export function pageMetadata(origin: string, development: boolean): Plugin {
             'og:description': description,
             'og:url': canonical,
             'og:image': image,
+            'og:image:secure_url': image,
             'og:image:type': 'image/png',
             'og:image:width': '1200',
             'og:image:height': '630',

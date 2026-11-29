@@ -124,6 +124,8 @@ onUnmounted(() => {
           <li v-for="event in events" :id="`widget-event-${event.id}`" :key="event.id">
             <figure v-if="config?.images && event.image && !failedImages.has(event.id)">
               <img
+                decoding="async"
+                fetchpriority="low"
                 :src="event.image.url"
                 alt=""
                 loading="lazy"

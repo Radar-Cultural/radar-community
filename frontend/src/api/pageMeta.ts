@@ -1,9 +1,12 @@
+import { t } from '../i18n'
 export function setPageMeta(
   title: string,
   description: string,
   robots = document.querySelector('meta[name="robots"]')?.getAttribute('content') ||
     'index, follow',
 ) {
+  title = t(title)
+  description = t(description)
   document.title = `${title} | Radar Cultural`
   const canonical = new URL(
     window.location.pathname,

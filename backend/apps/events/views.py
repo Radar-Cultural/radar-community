@@ -32,14 +32,13 @@ def public_event_page(request, slug):
             {
                 'event': event,
                 'detail_map_assets': event_map_assets(request),
+                'detail_tools_assets': event_map_assets(request, entry_name='src/detailTools.ts'),
                 'public_performers': public_performers(event),
                 'public_children': Event.objects.public()
                 .filter(parent=event)
                 .order_by('starts_at', 'id')[:100],
                 'canonical_url': canonical_url,
-                'social_image_url': image['contentUrl']
-                if image
-                else request.build_absolute_uri(
+                'social_image_url': request.build_absolute_uri(
                     reverse('event-social-image', kwargs={'slug': event.slug})
                 ),
                 'schema_json': mark_safe(schema_json),
