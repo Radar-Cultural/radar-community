@@ -102,9 +102,7 @@ class ImageVisibilityTests(TestCase):
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response['Content-Type'], 'image/webp')
-            # Close only the stream; response.close sends request_finished and
-            # would close PostgreSQL inside this TestCase transaction.
-            response.file_to_stream.close()
+            self.assertEqual(b''.join(response.streaming_content), b'private-cache-placeholder')
             event.visibility_status = Event.VISIBILITY_HIDDEN
             event.save()
             self.assertEqual(self.client.get(path).status_code, 404)
