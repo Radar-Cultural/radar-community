@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t, language } from '../i18n'
 import type { CulturalEvent } from '../api/radar'
 defineProps<{ event: Pick<CulturalEvent, 'admission_type' | 'admission_options'> }>()
 const availability = {
@@ -11,7 +12,7 @@ const availability = {
 }
 function price(value: string | number, currency: string) {
   try {
-    return new Intl.NumberFormat('es-MX', {
+    return new Intl.NumberFormat(language.value, {
       style: 'currency',
       currency,
       currencyDisplay: 'code',
@@ -26,17 +27,19 @@ function price(value: string | number, currency: string) {
     <li v-for="(option, index) in event.admission_options" :key="`${option.name}-${index}`">
       <strong>{{ option.name }}</strong
       ><span>{{ price(option.price, option.price_currency) }}</span
-      ><span v-if="option.availability">{{ availability[option.availability] }}</span
-      ><a v-if="option.url" :href="option.url" target="_blank" rel="noopener noreferrer"
-        >Consultar entrada ↗</a
-      >
+      ><span v-if="option.availability">{{ t(availability[option.availability]) }}</span
+      ><a v-if="option.url" :href="option.url" target="_blank" rel="noopener noreferrer">{{
+        t('Consultar entrada ↗')
+      }}</a>
     </li>
   </ul>
   <p v-else>
     {{
-      event.admission_type === 'free'
-        ? 'Entrada libre'
-        : 'Consulta las opciones de entrada en la fuente de esta función.'
+      t(
+        event.admission_type === 'free'
+          ? 'Entrada libre'
+          : 'Consulta las opciones de entrada en la fuente de esta función.',
+      )
     }}
   </p>
 </template>

@@ -2683,5 +2683,45 @@
     "en": "Radar Cultural · Descubrir y conectar",
     "fr": "Radar Cultural · Descubrir y conectar",
     "pt": "Radar Cultural · Descubrir y conectar"
+  },
+  "Entrada libre": {
+    "en": "Free admission",
+    "fr": "Entrée libre",
+    "pt": "Entrada gratuita"
+  },
+  "Con costo": {
+    "en": "Paid admission",
+    "fr": "Entrée payante",
+    "pt": "Entrada paga"
+  },
+  "Híbrido": {
+    "en": "Hybrid",
+    "fr": "Hybride",
+    "pt": "Híbrido"
+  },
+  "km en línea recta": {
+    "en": "km in a straight line",
+    "fr": "km à vol d’oiseau",
+    "pt": "km em linha reta"
+  },
+  "hora local": {
+    "en": "local time",
+    "fr": "heure locale",
+    "pt": "hora local"
+  },
+  "Disponible": {
+    "en": "Available",
+    "fr": "Disponible",
+    "pt": "Disponível"
+  },
+  "Consultar entrada ↗": {
+    "en": "View admission ↗",
+    "fr": "Consulter les billets ↗",
+    "pt": "Consultar entrada ↗"
+  },
+  "Consulta las opciones de entrada en la fuente de esta función.": {
+    "en": "Check admission options at the performance source.",
+    "fr": "Consultez les billets à la source de cette représentation.",
+    "pt": "Consulte as opções de entrada na fonte desta sessão."
   }
 }
