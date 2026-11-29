@@ -25,6 +25,9 @@ from apps.integrations.models import EventBinding, SiteIntegration
     COMMUNITY_CONTRIBUTIONS_ENABLED=True,
     COMMUNITY_PROPOSALS_ENABLED=True,
     SITE_INTEGRATIONS_ENABLED=True,
+    LEGAL_CONTROLLER_NAME='DEMO responsable del contrato',
+    LEGAL_CONTROLLER_ADDRESS='DEMO domicilio del contrato',
+    LEGAL_CONTACT_EMAIL='privacy@example.test',
 )
 class ExtendedPrivateContractTests(TestCase):
     @classmethod
@@ -177,6 +180,13 @@ class ExtendedPrivateContractTests(TestCase):
                 'contributions_enabled': True,
                 'proposals_enabled': True,
                 'site_integrations_enabled': True,
+                'terms_version': settings.PUBLICATION_TERMS_VERSION,
+                'privacy_version': settings.PRIVACY_NOTICE_VERSION,
+                'legal': {
+                    'controller_name': settings.LEGAL_CONTROLLER_NAME,
+                    'controller_address': settings.LEGAL_CONTROLLER_ADDRESS,
+                    'contact_email': settings.LEGAL_CONTACT_EMAIL,
+                },
             },
         )
         with override_settings(COMMUNITY_PROPOSALS_ENABLED=False, SITE_INTEGRATIONS_ENABLED=False):

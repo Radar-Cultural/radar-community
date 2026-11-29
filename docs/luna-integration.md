@@ -115,3 +115,14 @@ El 29 de noviembre se importaron y revisaron siete eventos reales de Luna en tes
 con cuatro horarios internos en una temporada. Se conservaron identificadores y fechas,
 sin copiar datos personales ni imágenes. El lote público legacy aportó los hechos CC0;
 el nuevo v1 respondió vacío. Véanse [resultado y límites](test-release-2026-11-29.md).
+
+## Registro con documentos vigentes (#39)
+
+El registro requiere sesión de navegador con CSRF, aceptación afirmativa de términos,
+acuse del aviso y las dos versiones entregadas por capabilities. Se conservan versión y
+fecha de cada documento, sin marcar aceptaciones de cuentas anteriores. Una versión
+obsoleta se rechaza. En modo de despliegue, los flags no abren el registro ni el perfil
+difusor si faltan datos del responsable. El nombre, domicilio y contacto se inyectan en
+variables privadas de operación; no se incluyen domicilios particulares en Git.
+La persona puede activar difusión y enviar borradores propios a revisión; no publica
+ni verifica identidades Wikidata. No hay inicio de sesión compartido con Luna.

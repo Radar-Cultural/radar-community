@@ -1625,6 +1625,16 @@ paths:
                   contributions_enabled: {type: boolean}
                   proposals_enabled: {type: boolean}
                   site_integrations_enabled: {type: boolean}
+                  terms_version: {type: string, maxLength: 32}
+                  privacy_version: {type: string, maxLength: 32}
+                  legal:
+                    type: [object, 'null']
+                    description: Identidad y domicilio públicos del responsable; configurados fuera de Git.
+                    required: [controller_name, controller_address, contact_email]
+                    properties:
+                      controller_name: {type: string}
+                      controller_address: {type: string}
+                      contact_email: {type: string, format: email}
   /auth/csrf/:
     get:
       tags: [Cuenta]
@@ -1654,12 +1664,16 @@ paths:
           application/json:
             schema:
               type: object
-              required: [username, email, password]
+              required: [username, email, password, accept_terms, privacy_acknowledged, terms_version, privacy_version]
               properties:
                 username: {type: string, maxLength: 150}
                 email: {type: string, format: email}
                 password: {type: string, format: password, maxLength: 4096}
                 public_name: {type: string, maxLength: 150}
+                accept_terms: {type: boolean, const: true}
+                privacy_acknowledged: {type: boolean, const: true}
+                terms_version: {type: string, maxLength: 32}
+                privacy_version: {type: string, maxLength: 32}
       responses:
         '201':
           description: Cuenta creada; cookie de sesión emitida

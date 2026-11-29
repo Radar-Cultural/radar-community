@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
+import { accountCapabilities, type PublicLegalProfile } from '../api/radar'
 import { setPageMeta } from '../api/pageMeta'
 
 const props = defineProps<{ page: 'privacy' | 'terms' | 'conduct' }>()
@@ -10,20 +11,29 @@ const titles = {
   conduct: 'Código de conducta',
 }
 
-const metaTitles = {
-  privacy: 'Aviso de privacidad en preparación',
-  terms: 'Términos y condiciones en preparación',
-  conduct: 'Código de conducta',
+const legal = ref<PublicLegalProfile | null>(null)
+const legalError = ref(false)
+const termsVersion = ref('')
+const privacyVersion = ref('')
+async function loadLegal() {
+  legalError.value = false
+  try {
+    const data = await accountCapabilities()
+    legal.value = data.legal || null
+    termsVersion.value = data.terms_version || ''
+    privacyVersion.value = data.privacy_version || ''
+    if (!legal.value) legalError.value = true
+  } catch {
+    legalError.value = true
+  }
 }
-
 onMounted(() => {
   setPageMeta(
-    metaTitles[props.page],
-    props.page === 'conduct'
-      ? 'Normas de convivencia y participación de Radar Cultural.'
-      : `${titles[props.page]} en preparación para Radar Cultural.`,
+    titles[props.page],
+    `${titles[props.page]} de Radar Cultural.`,
     props.page === 'conduct' ? 'index, follow' : 'noindex, follow',
   )
+  if (props.page !== 'conduct') void loadLegal()
 })
 </script>
 
@@ -33,49 +43,187 @@ onMounted(() => {
     <p class="information__eyebrow">Radar Cultural · Comunidad</p>
     <h1>{{ titles[page] }}</h1>
 
-    <template v-if="page === 'privacy'">
-      <p class="information__lead">Documento en preparación.</p>
-      <p>
-        El aviso integral se publicará cuando estén definidos y verificados la identidad y el
-        domicilio de la persona o entidad responsable, el canal para ejercer derechos sobre datos
-        personales, las finalidades, los plazos de conservación y los terceros que intervienen en el
-        tratamiento.
+    <template v-if="page !== 'conduct'">
+      <p class="information__lead">
+        {{
+          page === 'privacy'
+            ? 'Tu información personal no forma parte del catálogo abierto.'
+            : 'Descubre y comparte cultura con fuentes, atribución y revisión.'
+        }}
       </p>
-      <p>
-        Esta página todavía no constituye un aviso de privacidad completo ni se presenta para
-        obtener consentimiento. La consulta pública de eventos no requiere crear una cuenta.
-      </p>
-      <h2>Funciones en preparación</h2>
-      <p>
-        El registro, cuando se habilite, tratará nombre de usuario, correo, nombre público y una
-        contraseña protegida por el servidor. Una sesión utilizará cookies HttpOnly y protección
-        CSRF. Las aportaciones conservarán la autoría interna y las decisiones de revisión, sin
-        exponer esos datos en el catálogo público.
-      </p>
-      <p>
-        El mapa pide ubicación sólo si eliges compartirla. Las coordenadas se envían en la URL de
-        búsqueda y pueden figurar en registros operativos; no se asocian con tu perfil. Al abrir el
-        mapa también se solicitan teselas a un proveedor externo. Antes de habilitar cuentas y el
-        mapa público a escala se definirá el tratamiento completo y su retención.
+      <section v-if="legal" aria-labelledby="legal-controller">
+        <h2 id="legal-controller">Responsable y contacto</h2>
+        <p>{{ legal.controller_name }} es responsable de Radar Cultural Community.</p>
+        <p>Domicilio de atención: {{ legal.controller_address }}.</p>
+        <p>
+          Contacto y solicitudes sobre datos personales:
+          <a :href="`mailto:${legal.contact_email}`">{{ legal.contact_email }}</a
+          >.
+        </p>
+        <p>
+          Versión: {{ page === 'privacy' ? privacyVersion : termsVersion }}. Vigente desde su
+          publicación.
+        </p>
+      </section>
+      <p v-else role="status">
+        {{
+          legalError
+            ? 'No pudimos cargar los datos del responsable. Reintenta antes de crear una cuenta.'
+            : 'Cargando los datos del responsable y la versión vigente…'
+        }}
+        <button v-if="legalError" type="button" @click="loadLegal">Reintentar</button>
       </p>
     </template>
-
+    <template v-if="page === 'privacy'">
+      <h2>Qué datos tratamos y para qué</h2>
+      <p>
+        Para crear y proteger una cuenta tratamos nombre de usuario, correo electrónico, contraseña
+        protegida mediante hash y, si lo eliges, nombre público. Conservamos fecha y versión de la
+        aceptación de los documentos de cuenta. El correo y la contraseña no aparecen en la API
+        pública.
+      </p>
+      <p>
+        Al aportar eventos se conservan borradores, fuentes, relación con el evento, declaraciones
+        de derechos y decisiones editoriales. Las organizaciones usan integrantes y permisos
+        propios; una cuenta no recibe acceso a información privada ajena.
+      </p>
+      <p>
+        Las preferencias de descubrimiento son opcionales: categorías, lugares, modalidades e
+        idiomas que tú eliges. Puedes modificarlas, desactivarlas o borrarlas desde tu cuenta. No
+        inferimos gustos de tu historial ni compartimos cuentas con Luna o Wikimedia. La consulta
+        anónima usa descubrimiento aleatorio.
+      </p>
+      <h2>Ubicación, cookies y servicios externos</h2>
+      <p>
+        La ubicación se solicita sólo al pulsar «Usar mi ubicación». En la búsqueda de proximidad
+        las coordenadas viajan en la URL de la consulta y pueden aparecer en registros operativos;
+        no se guardan como parte de tu perfil. Puedes colocar un punto manual sin conceder
+        geolocalización. En la ficha, la distancia local se calcula en tu navegador.
+      </p>
+      <p>
+        La sesión utiliza cookies necesarias HttpOnly y protección CSRF; el tema visual puede
+        guardarse en el navegador. No utilizamos estas funciones para vender perfiles ni enviar
+        publicidad. Las páginas e imágenes se sirven por Cloudflare y el origen administrado para
+        Radar; los mapas consultan teselas de OpenStreetMap. Las imágenes externas se solicitan a su
+        fuente. Estos proveedores reciben datos técnicos de conexión al prestar sus servicios.
+      </p>
+      <p>
+        Los widgets muestran el catálogo público dentro de otro sitio. No reciben credenciales de tu
+        cuenta de Radar. Si nos escribes, el correo se atiende en la cuenta del proyecto y puede ser
+        encaminado por Cloudflare hacia Gmail. Los enlaces a sitios ajenos quedan sujetos a sus
+        respectivos avisos.
+      </p>
+      <h2>Conservación y seguridad</h2>
+      <p>
+        La cuenta y sus preferencias se conservan mientras mantengas la cuenta o sean necesarias
+        para atender obligaciones y solicitudes. Los borradores y decisiones editoriales se
+        conservan para gestionar aportaciones, derechos y retiradas. Las sesiones tienen caducidad y
+        los recorridos de descubrimiento son temporales.
+      </p>
+      <p>
+        Los registros de acceso de Nginx rotan a catorce días y se conservan las catorce copias de
+        respaldo locales más recientes. Los respaldos tienen acceso restringido y no se publican. No
+        se promete borrado instantáneo de copias de respaldo; las solicitudes se aplican al
+        tratamiento activo y se mantienen las restricciones que correspondan durante su rotación.
+      </p>
+      <p>
+        Usamos permisos por objeto, HTTPS, validación, CSRF, límites de solicitudes y contraseñas
+        con hash. Ningún sistema ofrece riesgo cero; los incidentes relevantes se comunicarán por
+        los canales de contacto disponibles.
+      </p>
+      <h2>Tus derechos y opciones</h2>
+      <p>
+        Puedes solicitar acceso, rectificación, cancelación u oposición, limitar usos o revocar el
+        consentimiento escribiendo al contacto del responsable. Indica el derecho que deseas ejercer
+        y un medio para responder. Sólo se solicitará la información proporcional necesaria para
+        verificar tu identidad; nunca envíes contraseñas o tokens.
+      </p>
+      <p>
+        Las solicitudes se atienden por el responsable conforme a los plazos y supuestos legales
+        aplicables. Desactivar gustos no elimina tu cuenta; cerrar sesión tampoco. No existe
+        actualmente un borrado automático de cuenta desde el panel. Una ficha cultural y la
+        atribución que deba conservarse se distinguen de tus datos privados.
+      </p>
+      <h2>Datos abiertos, edad y cambios del aviso</h2>
+      <p>
+        El catálogo abierto contiene únicamente eventos aprobados y sus datos culturales
+        autorizados. Correos de cuenta, contraseñas, gustos y decisiones privadas no se convierten
+        en datos abiertos. No solicitamos datos sensibles ni datos financieros para crear la cuenta.
+        El registro está destinado a personas mayores de edad; no publiques datos privados de
+        menores.
+      </p>
+      <p>
+        Los cambios se publicarán en esta misma página con su versión. Si cambia una finalidad que
+        requiera tu consentimiento, deberá solicitarse de nuevo. Puedes seguir consultando el
+        catálogo público sin crear una cuenta.
+      </p>
+    </template>
     <template v-else-if="page === 'terms'">
-      <p class="information__lead">Documento en preparación.</p>
+      <h2>Servicio y alcance</h2>
       <p>
-        Las condiciones de uso y publicación se publicarán cuando la persona responsable, las reglas
-        editoriales y la versión definitiva de la licencia estén definidas. Esta página no solicita
-        ni registra aceptación de términos.
+        Radar Cultural Community permite descubrir actividades culturales reales y aportar
+        información para revisión. La consulta y difusión mediante estas funciones son gratuitas.
+        Radar no vende entradas ni se convierte en organizador de una actividad por mostrar su
+        ficha; confirma horarios, disponibilidad y condiciones con la fuente y el organizador real.
+      </p>
+      <h2>Cuentas y participación</h2>
+      <p>
+        El registro está destinado a personas mayores de edad. Debes proporcionar datos veraces y
+        proteger tu contraseña. No compartas una cuenta personal para gestionar un equipo: utiliza
+        las membresías de organización disponibles. Una cuenta de Radar no crea automáticamente una
+        cuenta en Luna o Wikidata.
       </p>
       <p>
-        Por ahora puedes consultar las publicaciones públicas y su fuente. La incorporación de
-        contenido por la comunidad todavía no está abierta en este sitio.
+        Activar el perfil difusor permite preparar borradores propios o del equipo autorizado y
+        enviarlos a revisión. No concede publicación automática ni facultad de modificar eventos
+        ajenos. Los administradores de organizaciones gestionan sus integrantes; la verificación y
+        publicación corresponden al personal editorial.
+      </p>
+      <h2>Contenido, derechos y revisión</h2>
+      <p>
+        Las fichas deben describir eventos reales, identificar fuentes, organizador, fecha y zona
+        horaria, lugar o enlace en línea y condiciones de entrada conocidas. Declara como
+        desconocido lo que no puedas comprobar. No publiques datos privados de personas ni imágenes
+        sin permiso y atribución suficientes.
       </p>
       <p>
-        El flujo previsto admite sólo actividades abiertas al público, gratuitas o con costo, con
-        fuente comprobable. Quien las comparta confirmará que la información es exacta y que tiene
-        derecho a publicarla. El equipo editorial revisará cada propuesta antes de hacerla visible.
-        Estas reglas describen el producto en preparación y no sustituyen los términos definitivos.
+        Al enviar una propuesta confirmas su exactitud y tus derechos para aportar cada componente
+        conforme a la licencia declarada. Hechos, descripción e imágenes pueden tener condiciones
+        distintas. La licencia CC BY 4.0 del código de Radar no cambia la licencia de esos
+        contenidos ni de los datos personales.
+      </p>
+      <p>
+        El equipo puede solicitar correcciones, rechazar, publicar o retirar contenido. Las
+        cancelaciones y reprogramaciones conservan identidad e historial cuando corresponde. La
+        moderación no certifica por sí sola todas las condiciones de un evento. Puedes comunicar
+        errores o reclamaciones al contacto del responsable, aportando fuente y contexto sin
+        secretos.
+      </p>
+      <h2>Uso permitido y límites</h2>
+      <p>
+        Respeta a las personas y el código de conducta. No suplantes identidades, eludas permisos o
+        límites, envíes spam, contenido falso o material ilícito, ni intentes acceder a datos
+        privados. La API pública es de lectura y paginada; las integraciones requieren sus permisos
+        y revisión propios.
+      </p>
+      <p>
+        Las cuentas o integraciones podrán limitarse o suspenderse de forma proporcionada ante abuso
+        o incidentes, conservando la información necesaria para atender reclamaciones. Una
+        credencial revocada deja de autorizar solicitudes. No se promete disponibilidad
+        ininterrumpida ni recuperación automatizada de contraseñas mientras esa función no exista.
+      </p>
+      <h2>Reutilización, baja y modificaciones</h2>
+      <p>
+        Los eventos abiertos pueden viajar a otros sitios conforme a sus licencias y atribuciones.
+        La retirada en Radar no elimina automáticamente copias que terceros hayan obtenido
+        legítimamente. Las solicitudes relativas a la cuenta y los datos personales se atienden
+        según el aviso de privacidad.
+      </p>
+      <p>
+        Los cambios de estos términos se publicarán aquí con nueva versión. Los envíos de eventos
+        requieren la aceptación vigente que presenta el formulario. La consulta sin cuenta no
+        equivale a aceptar publicidad ni finalidades opcionales. Las normas aplicables y los
+        derechos irrenunciables de las personas prevalecen sobre estos términos.
       </p>
     </template>
 

@@ -147,3 +147,14 @@ aplicación. Los nuevos modelos son aditivos; la entrada no publica ni reemplaza
 un evento y nunca deduce una retirada de una página ausente. Payloads y auditoría son privados;
 la salida usa el catálogo público existente. Los actores pueden anonimizarse al borrar su cuenta;
 no se exporta su identidad. La conservación y limpieza explícita se describen en harvesting.md.
+
+## Registro con documentos vigentes (#39)
+
+El registro requiere sesión de navegador con CSRF, aceptación afirmativa de términos,
+acuse del aviso y las dos versiones entregadas por capabilities. Se conservan versión y
+fecha de cada documento, sin marcar aceptaciones de cuentas anteriores. Una versión
+obsoleta se rechaza. En modo de despliegue, los flags no abren el registro ni el perfil
+difusor si faltan datos del responsable. El nombre, domicilio y contacto se inyectan en
+variables privadas de operación; no se incluyen domicilios particulares en Git.
+La persona puede activar difusión y enviar borradores propios a revisión; no publica
+ni verifica identidades Wikidata. No hay inicio de sesión compartido con Luna.

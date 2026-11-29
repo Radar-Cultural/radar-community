@@ -24,12 +24,14 @@ const loading = ref(true),
   saving = ref(false),
   error = ref(''),
   showPassword = ref(false)
+const acceptLegal = ref(false)
 const form = ref({ username: '', public_name: '', email: '', password: '' })
 function selectView(next: 'login' | 'register') {
   view.value = next
   error.value = ''
   form.value.password = ''
   showPassword.value = false
+  acceptLegal.value = false
 }
 async function load() {
   loading.value = true
@@ -68,6 +70,10 @@ async function submit() {
             username: form.value.username.trim(),
             public_name: form.value.public_name.trim(),
             email: form.value.email.trim(),
+            accept_terms: acceptLegal.value,
+            privacy_acknowledged: acceptLegal.value,
+            terms_version: capabilities.value?.terms_version || '',
+            privacy_version: capabilities.value?.privacy_version || '',
           })
         : await loginPerson({ email: form.value.email, password: form.value.password })
     form.value.password = ''
@@ -164,7 +170,7 @@ onMounted(() => {
               </div>
             </dl>
             <p v-if="user.account_type === 'organization'" class="flow-note">
-              Esta es una cuenta de organización heredada. La coordinación administra su
+              Esta es una cuenta administrada de organización. La coordinación administra su
               verificación; las nuevas organizaciones colaboran con membresías personales.
             </p>
             <p v-if="!user.is_organizer" class="flow-note">
@@ -299,8 +305,17 @@ onMounted(() => {
               :aria-pressed="showPassword"
               @click="showPassword = !showPassword"
             >
-              {{ showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña' }}</button
-            ><button class="flow-button" type="submit" :disabled="saving">
+              {{ showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña' }}
+            </button>
+            <label v-if="view === 'register'" class="account-legal-consent">
+              <input v-model="acceptLegal" type="checkbox" required />
+              <span
+                >Soy mayor de edad, acepto los
+                <a href="/terminos/" target="_blank" rel="noopener">términos</a> y he leído el
+                <a href="/privacidad/" target="_blank" rel="noopener">aviso de privacidad</a>.</span
+              >
+            </label>
+            <button class="flow-button" type="submit" :disabled="saving">
               {{
                 saving
                   ? 'Consultando…'
@@ -310,9 +325,10 @@ onMounted(() => {
               }}
             </button>
             <p class="flow-note account-legal">
-              Consulta el estado del <a href="/privacidad/">aviso de privacidad</a> y los
-              <a href="/terminos/">términos en preparación</a>. Esta vista no registra aceptación
-              legal.
+              Tu correo y tu sesión son privados. Consulta el
+              <a href="/privacidad/">aviso de privacidad</a> y los
+              <a href="/terminos/">términos de uso</a>. Activar el perfil difusor permite preparar
+              propuestas; la publicación sigue requiriendo revisión editorial.
             </p>
           </form>
         </template>
@@ -325,6 +341,22 @@ onMounted(() => {
   </section>
 </template>
 <style scoped>
+.account-legal-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.account-legal-consent input {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.2rem;
+}
+.account-legal-consent span {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .account-loading {
   min-height: 50svh;
 }
