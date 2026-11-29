@@ -131,7 +131,16 @@ export interface CurrentUser {
   is_organizer: boolean
 }
 
+export interface PublicLegalProfile {
+  controller_name: string
+  controller_address: string
+  contact_email: string
+}
+
 export interface AccountCapabilities {
+  terms_version?: string
+  privacy_version?: string
+  legal?: PublicLegalProfile | null
   registration_enabled: boolean
   contributions_enabled: boolean
   site_integrations_enabled?: boolean
@@ -383,6 +392,10 @@ export function registerPerson(data: {
   email: string
   password: string
   public_name: string
+  accept_terms: boolean
+  privacy_acknowledged: boolean
+  terms_version: string
+  privacy_version: string
 }) {
   return mutateJson<CurrentUser>('/auth/register/', 'POST', data)
 }

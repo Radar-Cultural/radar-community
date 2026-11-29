@@ -107,6 +107,11 @@ COMMUNITY_CONTRIBUTIONS_ENABLED = env.bool('COMMUNITY_CONTRIBUTIONS_ENABLED', de
 SITE_INTEGRATIONS_ENABLED = env.bool('SITE_INTEGRATIONS_ENABLED', default=DEBUG)
 COMMUNITY_PROPOSALS_ENABLED = env.bool('COMMUNITY_PROPOSALS_ENABLED', default=DEBUG)
 HARVESTING_ENABLED = env.bool('HARVESTING_ENABLED', default=False)
+# Public notice details belong to the operator's protected environment, never Git.
+LEGAL_CONTROLLER_NAME = env('LEGAL_CONTROLLER_NAME', default='')
+LEGAL_CONTROLLER_ADDRESS = env('LEGAL_CONTROLLER_ADDRESS', default='')
+LEGAL_CONTACT_EMAIL = env('LEGAL_CONTACT_EMAIL', default='')
+PRIVACY_NOTICE_VERSION = env('PRIVACY_NOTICE_VERSION', default='2026-11-29')
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},

@@ -31,6 +31,8 @@ class User(AbstractUser):
     is_organizer = models.BooleanField('puede publicar eventos', default=False, db_index=True)
     organizer_enabled_at = models.DateTimeField(null=True, blank=True, editable=False)
     terms_version = models.CharField(max_length=32, blank=True)
+    privacy_version = models.CharField(max_length=32, blank=True)
+    privacy_acknowledged_at = models.DateTimeField(null=True, blank=True, editable=False)
     terms_accepted_at = models.DateTimeField(null=True, blank=True, editable=False)
 
     REQUIRED_FIELDS = ['email']

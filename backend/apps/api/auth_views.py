@@ -5,6 +5,7 @@ from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import IntegrityError, transaction
 from django.middleware.csrf import get_token
+from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 from rest_framework import permissions, serializers, status
@@ -13,6 +14,15 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 User = get_user_model()
+
+
+def public_legal_profile():
+    values = {
+        'controller_name': settings.LEGAL_CONTROLLER_NAME,
+        'controller_address': settings.LEGAL_CONTROLLER_ADDRESS,
+        'contact_email': settings.LEGAL_CONTACT_EMAIL,
+    }
+    return values if all(values.values()) else None
 
 
 def current_user_data(user):
@@ -31,6 +41,10 @@ class RegistrationInput(serializers.Serializer):
     email = serializers.EmailField()
     password = serializers.CharField(write_only=True, trim_whitespace=False, max_length=4096)
     public_name = serializers.CharField(max_length=150, required=False, allow_blank=True)
+    accept_terms = serializers.BooleanField()
+    privacy_acknowledged = serializers.BooleanField()
+    terms_version = serializers.CharField(max_length=32)
+    privacy_version = serializers.CharField(max_length=32)
 
     def validate_username(self, value):
         if User.objects.filter(username__iexact=value).exists():
@@ -44,6 +58,13 @@ class RegistrationInput(serializers.Serializer):
         return value
 
     def validate(self, attrs):
+        if not attrs['accept_terms'] or not attrs['privacy_acknowledged']:
+            raise serializers.ValidationError('Lee y acepta los términos y el aviso de privacidad.')
+        if (
+            attrs['terms_version'] != settings.PUBLICATION_TERMS_VERSION
+            or attrs['privacy_version'] != settings.PRIVACY_NOTICE_VERSION
+        ):
+            raise serializers.ValidationError('Los documentos cambiaron. Recarga y revísalos.')
         candidate = User(username=attrs['username'], email=attrs['email'])
         try:
             validate_password(attrs['password'], user=candidate)
@@ -73,12 +94,17 @@ class CapabilitiesView(APIView):
     http_method_names = ('get', 'head', 'options')
 
     def get(self, request):
+        legal = public_legal_profile()
+        ready = settings.DEBUG or bool(legal)
         return Response(
             {
-                'registration_enabled': settings.PUBLIC_ACCOUNTS_ENABLED,
-                'contributions_enabled': settings.COMMUNITY_CONTRIBUTIONS_ENABLED,
+                'registration_enabled': settings.PUBLIC_ACCOUNTS_ENABLED and ready,
+                'contributions_enabled': settings.COMMUNITY_CONTRIBUTIONS_ENABLED and ready,
                 'site_integrations_enabled': settings.SITE_INTEGRATIONS_ENABLED,
                 'proposals_enabled': settings.COMMUNITY_PROPOSALS_ENABLED,
+                'terms_version': settings.PUBLICATION_TERMS_VERSION,
+                'privacy_version': settings.PRIVACY_NOTICE_VERSION,
+                'legal': legal,
             }
         )
 
@@ -92,7 +118,9 @@ class RegisterView(APIView):
     http_method_names = ('post', 'options')
 
     def post(self, request):
-        if not settings.PUBLIC_ACCOUNTS_ENABLED:
+        if not settings.PUBLIC_ACCOUNTS_ENABLED or (
+            not settings.DEBUG and not public_legal_profile()
+        ):
             return Response(
                 {'detail': 'El registro de cuentas aún no está disponible.'},
                 status=status.HTTP_403_FORBIDDEN,
@@ -106,6 +134,10 @@ class RegisterView(APIView):
                     email=serializer.validated_data['email'],
                     password=serializer.validated_data['password'],
                     public_name=serializer.validated_data.get('public_name', ''),
+                    terms_version=serializer.validated_data['terms_version'],
+                    terms_accepted_at=timezone.now(),
+                    privacy_version=serializer.validated_data['privacy_version'],
+                    privacy_acknowledged_at=timezone.now(),
                 )
         except IntegrityError as error:
             raise serializers.ValidationError(
@@ -164,7 +196,9 @@ class EnableOrganizerView(APIView):
     http_method_names = ('post', 'options')
 
     def post(self, request):
-        if not settings.COMMUNITY_CONTRIBUTIONS_ENABLED:
+        if not settings.COMMUNITY_CONTRIBUTIONS_ENABLED or (
+            not settings.DEBUG and not public_legal_profile()
+        ):
             return Response(
                 {'detail': 'Las contribuciones aún no están disponibles.'},
                 status=status.HTTP_403_FORBIDDEN,

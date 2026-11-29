@@ -12,8 +12,10 @@ settings: {}
 order: 11700
 body:
   type: json
-  content: "{\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\"\
-    : \"{{testPassword}}\"\n}"
+  content: "{\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\"\
+    ,\n  \"password\": \"{{testPassword}}\",\n  \"accept_terms\": true,\n  \"privacy_acknowledged\"\
+    : true,\n  \"terms_version\": \"{{termsVersion}}\",\n  \"privacy_version\": \"\
+    {{privacyVersion}}\"\n}"
 scripts:
 - type: afterResponse
   language: text/javascript
