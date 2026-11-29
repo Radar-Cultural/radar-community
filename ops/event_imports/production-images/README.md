@@ -51,3 +51,17 @@ Aplicación operativa (rutas y actor reales sólo en el servidor):
 import_reviewed.py BATCH --sha256 SHA --actor EDITOR --backend BACKEND --report PRIVATE_REPORT
 import_reviewed.py BATCH --sha256 SHA --actor EDITOR --backend BACKEND --report PRIVATE_REPORT --apply
 ```
+
+## Reproducción autorizada en TEST (#59)
+
+La petición posterior permite `--target test` de forma explícita; el valor por defecto
+sigue siendo producción. El selector exige su BD, puerto y origen exactos, con doble
+verificación SQL. No cambia las guardas de un destino al otro por inferencia. El lote y
+sus hashes se conservan: sólo cambian las URL locales de presentación por instancia.
+
+Un origen con barra final se considera equivalente sin reconfigurar la fuente. La identidad
+es `(source, external_id)`; varios anuncios pueden compartir una URL de colección, por lo
+que esa URL no se usa como clave única. Si pertenece a registros ajenos a la fuente, se
+detiene para revisión. Los dos eventos Luna existentes conservaron sus IDs; se añadieron
+48 y TEST pasó de 210 a 258 publicaciones. Dry-run y repetición: 50 revisados, repetición
+50 sin cambios. Se respaldó PostgreSQL antes de aplicar y no se copiaron usuarios.

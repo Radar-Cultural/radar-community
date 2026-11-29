@@ -1,4 +1,4 @@
-"""Explicitly reviewed, image-complete catalog import; only Radar production."""
+"""Explicitly reviewed, image-complete catalog import; explicit Radar production or TEST target."""
 
 import argparse
 import copy
@@ -10,14 +10,21 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
-def guard_target(database):
+def guard_target(database, target="production"):
+    expected = {
+        "production": "radar_community_prod",
+        "test": "radar_community_test",
+    }.get(target)
     if (
         database.get("ENGINE") != "django.db.backends.postgresql"
-        or database.get("NAME") != "radar_community_prod"
+        or not expected
+        or database.get("NAME") != expected
         or database.get("HOST") not in ("127.0.0.1", "localhost")
         or str(database.get("PORT")) != "55433"
     ):
-        raise ValueError("Only the exact production PostgreSQL instance is authorized")
+        raise ValueError(
+            "Only the explicitly selected Radar PostgreSQL instance is authorized"
+        )
 
 
 def read_batch(path, checksum):
@@ -48,7 +55,7 @@ def read_batch(path, checksum):
     return data
 
 
-def import_reviewed(data, checksum, actor_name, *, apply=False):
+def import_reviewed(data, checksum, actor_name, *, apply=False, target="production"):
     from apps.harvesting.services import (
         authorize,
     )
@@ -56,15 +63,16 @@ def import_reviewed(data, checksum, actor_name, *, apply=False):
     from django.contrib.auth import get_user_model
     from django.db import connection
 
-    guard_target(connection.settings_dict)
-    if (
-        settings.DEBUG
-        or settings.FRONTEND_ORIGIN.rstrip("/") != "https://radarcultural.mx"
-    ):
+    guard_target(connection.settings_dict, target)
+    origin = {
+        "production": "https://radarcultural.mx",
+        "test": "https://test.radarcultural.mx",
+    }[target]
+    if settings.DEBUG or settings.FRONTEND_ORIGIN.rstrip("/") != origin:
         raise ValueError("The live production origin and DEBUG=False are required")
     with connection.cursor() as cursor:
         cursor.execute("SELECT current_database(), inet_server_port()")
-        if cursor.fetchone() != ("radar_community_prod", 55433):
+        if cursor.fetchone() != (connection.settings_dict["NAME"], 55433):
             raise ValueError("Connected database identity mismatch")
     actor = authorize(
         get_user_model().objects.get(username=actor_name), "harvesting.configure_source"
@@ -84,6 +92,7 @@ def _apply_reviewed_rows(data, checksum, actor, *, apply):
         configure_source,
         review,
     )
+    from django.conf import settings
     from django.db import transaction
     from django.test.utils import override_settings
 
@@ -108,7 +117,8 @@ def _apply_reviewed_rows(data, checksum, actor, *, apply):
             existing = Source.objects.filter(slug=specification["slug"]).first()
             if existing:
                 if (
-                    existing.base_url != specification["base_url"]
+                    existing.base_url.rstrip("/")
+                    != specification["base_url"].rstrip("/")
                     or not existing.is_active
                 ):
                     raise ValueError(
@@ -153,6 +163,17 @@ def _apply_reviewed_rows(data, checksum, actor, *, apply):
                 raise ValueError(
                     "A reviewed row failed normalization: " + str(normalized)
                 )
+            known = Record.objects.filter(source=source, event__isnull=False).values(
+                "event_id"
+            )
+            if (
+                Event.objects.filter(source_url=row["node"]["url"])
+                .exclude(pk__in=known)
+                .exists()
+            ):
+                raise ValueError(
+                    "Canonical source already exists outside its reviewed record"
+                )
             result = _persist(
                 actor=actor,
                 source=source,
@@ -193,7 +214,7 @@ def _apply_reviewed_rows(data, checksum, actor, *, apply):
                 event.full_clean()
                 event.save(update_fields=["links", "updated_at"])
             if not event.image_url.startswith(
-                "https://radarcultural.mx/backend/media/events/"
+                settings.FRONTEND_ORIGIN.rstrip("/") + "/backend/media/events/"
             ):
                 raise ValueError(
                     "Prepared local image was not applied: "
@@ -212,7 +233,7 @@ def _apply_reviewed_rows(data, checksum, actor, *, apply):
             transaction.set_rollback(True)
     return {
         "applied": apply,
-        "target": "production_only",
+        "target": settings.FRONTEND_ORIGIN,
         "created_revisions": created,
         "unchanged": unchanged,
         "reviewed_public_events": len(accepted_ids),
@@ -227,16 +248,25 @@ def main():
     parser.add_argument("--sha256", required=True)
     parser.add_argument("--actor", required=True)
     parser.add_argument("--backend", required=True)
+    parser.add_argument(
+        "--target", choices=["production", "test"], default="production"
+    )
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
+    if args.report.exists():
+        parser.error(
+            "Choose a new private report path; existing reports are preserved."
+        )
     data = read_batch(args.batch, args.sha256)
     sys.path.insert(0, args.backend)
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "radar_api.settings")
     import django
 
     django.setup()
-    result = import_reviewed(data, args.sha256, args.actor, apply=args.apply)
+    result = import_reviewed(
+        data, args.sha256, args.actor, apply=args.apply, target=args.target
+    )
     with args.report.open("x") as output:
         json.dump(result, output, indent=2)
     args.report.chmod(0o600)

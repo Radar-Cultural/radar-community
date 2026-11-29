@@ -76,3 +76,20 @@ class ReviewedImportTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ExplicitTestTargetTests(unittest.TestCase):
+    def test_test_requires_explicit_selection_and_exact_database(self):
+        database = {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": "radar_community_test",
+            "HOST": "127.0.0.1",
+            "PORT": "55433",
+        }
+        with self.assertRaises(ValueError):
+            operator.guard_target(database)
+        operator.guard_target(database, "test")
+        with self.assertRaises(ValueError):
+            operator.guard_target({**database, "NAME": "radar_community_prod"}, "test")
+        with self.assertRaises(ValueError):
+            operator.guard_target(database, "unknown")
