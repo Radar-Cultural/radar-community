@@ -61,11 +61,12 @@ export function nearbyDiscovery(
     attendance_mode?: string
     proximity_order: 'starts_at' | 'distance'
     page: number
+    page_size?: number
   },
   signal?: AbortSignal,
 ) {
   return requestJson<{ count: number; next: string | null; results: NearbyEvent[] }>(
-    `/events/nearby/?${params({ ...query, page_size: 12 })}`,
+    `/events/nearby/?${params({ ...query, page_size: query.page_size ?? 12 })}`,
     signal,
     'omit',
   )

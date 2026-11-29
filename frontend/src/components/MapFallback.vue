@@ -34,6 +34,8 @@ const root = ref<HTMLElement | null>(null),
   view = ref<MapCenter>(props.center || { lat: 22, lon: 0 }),
   tileFailed = ref(false)
 let observer: ResizeObserver | null = null
+let movingOrigin = false
+const originPreview = ref<MapCenter | null>(null)
 let drag: { x: number; y: number; center: { x: number; y: number }; moved: boolean } | null = null
 const origin = computed(() => project(view.value, zoom.value))
 function screen(p: MapCenter) {
@@ -44,9 +46,14 @@ function screen(p: MapCenter) {
   }
 }
 const ring = computed(() =>
-  props.center && props.radiusKm ? radiusRing(props.center, props.radiusKm).map(screen) : [],
+  (originPreview.value || props.center) && props.radiusKm
+    ? radiusRing((originPreview.value || props.center)!, props.radiusKm).map(screen)
+    : [],
 )
-const centerScreen = computed(() => (props.center ? screen(props.center) : { x: 0, y: 0 }))
+const centerScreen = computed(() => {
+  const point = originPreview.value || props.center
+  return point ? screen(point) : { x: 0, y: 0 }
+})
 const connection = computed(() =>
   props.connectOrigin && props.center && props.points[0]
     ? [screen(props.center), screen(props.points[0])]
@@ -131,6 +138,30 @@ function key(event: KeyboardEvent) {
     zoomBy(event.key === '-' ? -1 : 1)
   }
 }
+function cancelDrag() {
+  drag = null
+  movingOrigin = false
+  originPreview.value = null
+}
+function wheel(event: WheelEvent) {
+  if (!event.ctrlKey) return
+  event.preventDefault()
+  zoomBy(event.deltaY < 0 ? 1 : -1)
+}
+function originDown(event: PointerEvent) {
+  event.stopPropagation()
+  event.preventDefault()
+  movingOrigin = true
+  root.value?.setPointerCapture(event.pointerId)
+}
+function pointAt(event: PointerEvent): MapCenter {
+  const r = root.value!.getBoundingClientRect()
+  return unproject(
+    origin.value.x + event.clientX - r.left - width.value / 2,
+    origin.value.y + event.clientY - r.top - height.value / 2,
+    zoom.value,
+  )
+}
 function down(event: PointerEvent) {
   if ((event.target as HTMLElement).closest('button,a')) return
   if (event.pointerType === 'mouse') {
@@ -139,6 +170,10 @@ function down(event: PointerEvent) {
   }
 }
 function move(event: PointerEvent) {
+  if (movingOrigin) {
+    originPreview.value = pointAt(event)
+    return
+  }
   if (!drag) return
   const dx = event.clientX - drag.x,
     dy = event.clientY - drag.y
@@ -146,6 +181,12 @@ function move(event: PointerEvent) {
   if (drag.moved) view.value = unproject(drag.center.x - dx, drag.center.y - dy, zoom.value)
 }
 function up(event: PointerEvent) {
+  if (movingOrigin) {
+    movingOrigin = false
+    originPreview.value = null
+    emit('pick', pointAt(event))
+    return
+  }
   if ((event.target as HTMLElement).closest('button,a')) return
   const moved = drag?.moved
   drag = null
@@ -196,12 +237,13 @@ defineExpose({
     class="cultural-map__fallback"
     tabindex="0"
     role="region"
-    aria-label="Mapa 2D. Flechas para mover; más y menos para ampliar."
+    aria-label="Mapa 2D. Flechas para mover; más y menos o Ctrl y rueda para ampliar."
     @keydown="key"
     @pointerdown="down"
     @pointermove="move"
     @pointerup="up"
-    @pointercancel="drag = null"
+    @pointercancel="cancelDrag"
+    @wheel="wheel"
   >
     <div class="cultural-map__tiles" aria-hidden="true">
       <img
@@ -228,11 +270,13 @@ defineExpose({
         stroke-width="3"
         stroke-dasharray="6 6"
       /></svg
-    ><span
+    ><button
       v-if="center && showOrigin"
       class="cultural-map__fallback-origin"
       :style="{ left: `${centerScreen.x}px`, top: `${centerScreen.y}px` }"
-      aria-hidden="true"
+      type="button"
+      aria-label="Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa."
+      @pointerdown="originDown"
     /><button
       v-for="group in groups"
       :key="group.key"

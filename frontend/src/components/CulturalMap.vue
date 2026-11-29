@@ -368,7 +368,7 @@ function updateCenter() {
       const dot = document.createElement('span')
       dot.className = 'cultural-map__origin-dot'
       node.append(dot)
-      centerMarker = new lib.Marker({ element: node, draggable: props.picking })
+      centerMarker = new lib.Marker({ element: node, draggable: true })
         .setLngLat([props.center.lon, props.center.lat])
         .addTo(map)
       centerMarker.on('dragstart', () => node.classList.add('is-dragging'))
@@ -378,7 +378,7 @@ function updateCenter() {
         emit('pick', { lat: p.lat, lon: p.wrap().lng })
       })
     }
-    centerMarker.setDraggable(props.picking).setLngLat([props.center.lon, props.center.lat])
+    centerMarker.setDraggable(true).setLngLat([props.center.lon, props.center.lat])
   } else {
     centerMarker?.remove()
     centerMarker = null
@@ -436,7 +436,7 @@ watch(() => [props.center, props.radiusKm, props.showOrigin], updateCenter, { de
 watch(
   () => props.picking,
   (value) => {
-    centerMarker?.setDraggable(value)
+    centerMarker?.setDraggable(true)
     if (map) map.getCanvas().style.cursor = value ? 'crosshair' : ''
   },
 )
