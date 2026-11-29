@@ -1,0 +1,193 @@
+{
+  "prepared_at": "2026-11-29T12:07:11.548987+00:00",
+  "source_file_sha256": "a04a5a5ec7af733f0818af7bf9e222ca1091dba27d79ad990ab910f5c5b13f38",
+  "source_factual_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "license_evidence": "https://luna.alf4.org/licencias-y-datos/",
+  "batch_sha256": "e5e0344b74abba149fa0f76b3398fa37be0c1cd97065f58adc42d09b0185328f",
+  "source_total": 15,
+  "selected_total": 7,
+  "excluded_total": 8,
+  "selected": [
+    {
+      "id": "5d8617f3-0b45-47ff-9a0e-6e48d87b4d2a",
+      "name": "Acercándose al Mundo Laboral",
+      "source_url": "https://luna.alf4.org/e/acercandose-al-mundo-laboral/",
+      "original_start": "2026-09-23T20:00:00+00:00",
+      "normalized_start": "2026-09-23T14:00:00-06:00",
+      "original_end": "2026-09-23T22:00:00+00:00",
+      "normalized_end": "2026-09-23T16:00:00-06:00",
+      "time_zone": "America/Mexico_City",
+      "zone_evidence": "Explicit Puebla de Zaragoza, Puebla, México address in source; reviewed geographic IANA assignment.",
+      "schedule": [],
+      "classification_at_preparation": "historical_or_unknown_end",
+      "image": "omitted",
+      "description": "original factual Radar text; source description not copied",
+      "account_data": "no account names/identifiers/profile URIs copied"
+    },
+    {
+      "id": "8e543899-ed8c-466b-b9e1-7cfebcea8310",
+      "name": "Temporada de Música de Cámara 2026",
+      "source_url": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/",
+      "original_start": "2026-09-25T00:00:00+00:00",
+      "normalized_start": "2026-09-24T18:00:00-06:00",
+      "original_end": "2026-12-11T00:00:00+00:00",
+      "normalized_end": "2026-12-10T18:00:00-06:00",
+      "time_zone": "America/Mexico_City",
+      "zone_evidence": "Explicit Puebla de Zaragoza, Puebla, México address in source; reviewed geographic IANA assignment.",
+      "schedule": [
+        {
+          "original_id": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/#activity-13",
+          "normalized_id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-13",
+          "start_original": "2026-09-25T00:00:00+00:00",
+          "start_normalized": "2026-09-24T18:00:00-06:00"
+        },
+        {
+          "original_id": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/#activity-14",
+          "normalized_id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-14",
+          "start_original": "2026-10-23T00:00:00+00:00",
+          "start_normalized": "2026-10-22T18:00:00-06:00"
+        },
+        {
+          "original_id": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/#activity-15",
+          "normalized_id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-15",
+          "start_original": "2026-11-20T00:00:00+00:00",
+          "start_normalized": "2026-11-19T18:00:00-06:00"
+        },
+        {
+          "original_id": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/#activity-16",
+          "normalized_id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-16",
+          "start_original": "2026-12-11T00:00:00+00:00",
+          "start_normalized": "2026-12-10T18:00:00-06:00"
+        }
+      ],
+      "classification_at_preparation": "future_or_ongoing",
+      "image": "omitted",
+      "description": "original factual Radar text; source description not copied",
+      "account_data": "no account names/identifiers/profile URIs copied"
+    },
+    {
+      "id": "600ff103-9a49-4aa3-ac08-4d17989baed9",
+      "name": "Historias del tiempo presente a veinte años",
+      "source_url": "https://luna.alf4.org/e/historias-del-tiempo-presente-a-veinte-anos/",
+      "original_start": "2026-09-29T19:00:00+00:00",
+      "normalized_start": "2026-09-29T13:00:00-06:00",
+      "original_end": "2026-10-03T19:00:00+00:00",
+      "normalized_end": "2026-10-03T13:00:00-06:00",
+      "time_zone": "America/Mexico_City",
+      "zone_evidence": "Explicit Puebla de Zaragoza, Puebla, México address in source; reviewed geographic IANA assignment.",
+      "schedule": [],
+      "classification_at_preparation": "historical_or_unknown_end",
+      "image": "omitted",
+      "description": "original factual Radar text; source description not copied",
+      "account_data": "no account names/identifiers/profile URIs copied"
+    },
+    {
+      "id": "bb4d5112-6482-42b9-981a-5142de58b930",
+      "name": "“Ecos de una América Fantástica”",
+      "source_url": "https://luna.alf4.org/e/ecos-de-una-america-fantastica/",
+      "original_start": "2026-10-15T19:00:00+00:00",
+      "normalized_start": "2026-10-15T13:00:00-06:00",
+      "original_end": null,
+      "normalized_end": null,
+      "time_zone": "America/Mexico_City",
+      "zone_evidence": "Explicit Puebla de Zaragoza, Puebla, México address in source; reviewed geographic IANA assignment.",
+      "schedule": [],
+      "classification_at_preparation": "historical_or_unknown_end",
+      "image": "omitted",
+      "description": "original factual Radar text; source description not copied",
+      "account_data": "no account names/identifiers/profile URIs copied"
+    },
+    {
+      "id": "1d33593c-003a-4f65-bd25-755639cf836f",
+      "name": "XVII Seminario de Tecnología de Alimentos y Bebidas Enlatados",
+      "source_url": "https://luna.alf4.org/e/xvii-seminario-de-tecnologia-de-alimentos-y-bebidas-enlatados/",
+      "original_start": "2026-10-27T14:00:00+00:00",
+      "normalized_start": "2026-10-27T08:00:00-06:00",
+      "original_end": "2026-10-27T20:00:00+00:00",
+      "normalized_end": "2026-10-27T14:00:00-06:00",
+      "time_zone": "America/Mexico_City",
+      "zone_evidence": "Explicit Puebla de Zaragoza, Puebla, México address in source; reviewed geographic IANA assignment.",
+      "schedule": [],
+      "classification_at_preparation": "historical_or_unknown_end",
+      "image": "omitted",
+      "description": "original factual Radar text; source description not copied",
+      "account_data": "no account names/identifiers/profile URIs copied"
+    },
+    {
+      "id": "9b2f9826-4723-412b-bbd0-dee7f3c7f1e1",
+      "name": "Bailaré K-Pop",
+      "source_url": "https://luna.alf4.org/e/bailare-k-pop/",
+      "original_start": "2026-11-24T21:00:00+00:00",
+      "normalized_start": "2026-11-24T15:00:00-06:00",
+      "original_end": "2026-11-25T01:00:00+00:00",
+      "normalized_end": "2026-11-24T19:00:00-06:00",
+      "time_zone": "America/Mexico_City",
+      "zone_evidence": "Explicit Puebla de Zaragoza, Puebla, México address in source; reviewed geographic IANA assignment.",
+      "schedule": [],
+      "classification_at_preparation": "historical_or_unknown_end",
+      "image": "omitted",
+      "description": "original factual Radar text; source description not copied",
+      "account_data": "no account names/identifiers/profile URIs copied"
+    },
+    {
+      "id": "80bdc7d8-daf2-45f5-843a-6a48b7012010",
+      "name": "Curso: Cromatografía de gases.",
+      "source_url": "https://luna.alf4.org/e/curso-cromatografia-de-gases/",
+      "original_start": "2026-12-02T15:00:00+00:00",
+      "normalized_start": "2026-12-02T09:00:00-06:00",
+      "original_end": "2026-12-04T15:00:00+00:00",
+      "normalized_end": "2026-12-04T09:00:00-06:00",
+      "time_zone": "America/Mexico_City",
+      "zone_evidence": "Explicit Puebla de Zaragoza, Puebla, México address in source; reviewed geographic IANA assignment.",
+      "schedule": [],
+      "classification_at_preparation": "future_or_ongoing",
+      "image": "omitted",
+      "description": "original factual Radar text; source description not copied",
+      "account_data": "no account names/identifiers/profile URIs copied"
+    }
+  ],
+  "excluded": [
+    {
+      "id": "0f4da9ff-3409-407f-b0b7-6863485a786d",
+      "name": "Creciendo en México",
+      "reason": "no explicit complete Puebla/Mexico address; country/locality not inferred"
+    },
+    {
+      "id": "ed90d88e-9251-404e-9bd0-6979284738f6",
+      "name": "Taller: Uso de datos de población (INEGI) en Excel",
+      "reason": "paid: no reliable complete currency/offer contract; not imported"
+    },
+    {
+      "id": "20406128-c30b-40dc-8a2b-504b4cb8f803",
+      "name": "2do. Editatón del Wikiclub BUAP",
+      "reason": "no explicit complete Puebla/Mexico address; country/locality not inferred"
+    },
+    {
+      "id": "f4e1d388-8384-443e-815c-02af53a0ed5d",
+      "name": "Convocatoria: Exposición “Bestias Eternas”",
+      "reason": "no explicit complete Puebla/Mexico address; country/locality not inferred"
+    },
+    {
+      "id": "0ad18d8a-ffbf-4670-b134-328ce917bcdc",
+      "name": "Conversatorio. PENSAR E INVESTIGAR EN LA ERA DE LA  INTELIGENCIA ARTIFICIAL",
+      "reason": "no explicit complete Puebla/Mexico address; country/locality not inferred"
+    },
+    {
+      "id": "d0683a7a-54fc-460e-8d73-f896f6c6588c",
+      "name": "Premio Filosofía y Letras Cuento y Poesía 2026",
+      "reason": "no explicit complete Puebla/Mexico address; country/locality not inferred"
+    },
+    {
+      "id": "91cacc16-542d-42a7-a3f9-1607369d661d",
+      "name": "3er. Editatón del Wikiclub BUAP",
+      "reason": "no explicit complete Puebla/Mexico address; country/locality not inferred"
+    },
+    {
+      "id": "088572bb-7caf-4dfd-a3e1-6070e6b7714f",
+      "name": "Diplomado Virtual: Sistemas de alcantarillado sanitario y tratamiento de aguas residuales",
+      "reason": "paid: no reliable complete currency/offer contract; not imported"
+    }
+  ],
+  "verification": "Seven canonical HTTPS pages returned HTTP200; UUID JSON-LD links returned404. Internal dates extracted from canonical page JSON-LD only.",
+  "limits": "No new dates, organizer profiles, images or promotional descriptions. Past records remain past. No real import executed by preparer."
+}

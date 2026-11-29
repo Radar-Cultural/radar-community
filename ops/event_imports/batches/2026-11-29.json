@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "target": "test.radarcultural.mx only",
+  "reviewed_at": "2026-11-29",
+  "events": [
+    {
+      "external_id": "http://kg.artsdata.ca/resource/K23-9349",
+      "provider": "Artsdata y página oficial del evento",
+      "title": "Sir András Schiff | L’absolu Bach",
+      "summary": "Concierto de piano de Sir András Schiff en la Maison symphonique de Montréal.",
+      "description": "Programa dedicado a Johann Sebastian Bach, presentado por Festival International Bach Montréal. La fuente anuncia una duración de dos horas con intermedio y una tarifa regular de 85,50 a 175 CAD, impuestos y cargos incluidos. No se afirma disponibilidad actual de entradas. Resumen editorial original a partir de hechos publicados; consultar la fuente antes de asistir.",
+      "starts_at": "2026-11-30T19:30:00-05:00",
+      "ends_at": null,
+      "time_zone": "America/Montreal",
+      "language_code": "",
+      "organizer_name": "Festival International Bach Montréal",
+      "category": "Música",
+      "source_url": "https://www.placedesarts.com/evenement/sir-andras-schiff-labsolu-bach",
+      "admission_type": "paid",
+      "admission_options": [
+        {
+          "name": "Tarifa regular desde (ver rango en la fuente)",
+          "price": "85.50",
+          "price_currency": "CAD",
+          "url": "https://www.placedesarts.com/evenement/sir-andras-schiff-labsolu-bach"
+        }
+      ],
+      "place": {
+        "external_id": "http://kg.artsdata.ca/resource/K11-23",
+        "name": "Maison symphonique de Montréal",
+        "address": "1600, rue Saint-Urbain",
+        "locality": "Montréal",
+        "region": "QC",
+        "country_code": "CA",
+        "postal_code": "H2X 0S1",
+        "latitude": "45.509280",
+        "longitude": "-73.566727",
+        "wikidata_candidate": "Q3280275"
+      },
+      "accessibility": "La fuente consultada no detalla las condiciones de accesibilidad; confirmar directamente con la sede.",
+      "links": [
+        {
+          "label": "Datos de procedencia: Artsdata",
+          "url": "http://kg.artsdata.ca/resource/K23-9349"
+        },
+        {
+          "label": "Fuente oficial del evento",
+          "url": "https://www.placedesarts.com/evenement/sir-andras-schiff-labsolu-bach"
+        }
+      ],
+      "review_notes": [
+        "Hora de finalización exacta no confirmada: queda vacía.",
+        "No se copiaron imágenes ni textos promocionales.",
+        "Datos geográficos de Wikidata; correspondencia pendiente de revisión humana.",
+        "Resumen editorial original CC0; hechos y fuentes conservados."
+      ]
+    },
+    {
+      "external_id": "http://kg.artsdata.ca/resource/K43-9381",
+      "provider": "Artsdata y página oficial del evento",
+      "title": "Derek Edwards: Oxy Moron (Part Two)",
+      "summary": "Espectáculo de comedia de Derek Edwards en el Roxy Theatre de Owen Sound.",
+      "description": "Función presentada por Shantero Productions. La página oficial publica un precio base de 67,50 CAD, con HST y cargos de servicio adicionales. No se afirma disponibilidad actual de entradas. Resumen editorial original; confirmar condiciones y horario en la fuente.",
+      "starts_at": "2026-11-30T19:30:00-05:00",
+      "ends_at": null,
+      "time_zone": "America/Toronto",
+      "language_code": "",
+      "organizer_name": "Shantero Productions",
+      "category": "Comedia",
+      "source_url": "https://roxytheatre.ca/shows/derek-edwards-oxy-moron-part-two/",
+      "admission_type": "paid",
+      "admission_options": [
+        {
+          "name": "Precio base, impuestos y cargos adicionales",
+          "price": "67.50",
+          "price_currency": "CAD",
+          "url": "https://roxytheatre.ca/shows/derek-edwards-oxy-moron-part-two/"
+        }
+      ],
+      "place": {
+        "external_id": "http://kg.artsdata.ca/resource/K2-6486",
+        "name": "Roxy Theatre",
+        "address": "251 9th Street East",
+        "locality": "Owen Sound",
+        "region": "ON",
+        "country_code": "CA",
+        "postal_code": "N4K 1N8",
+        "latitude": "44.565795",
+        "longitude": "-80.941907",
+        "wikidata_candidate": "Q137925977"
+      },
+      "accessibility": "La fuente consultada no detalla las condiciones de accesibilidad; confirmar directamente con la sede.",
+      "links": [
+        {
+          "label": "Datos de procedencia: Artsdata",
+          "url": "http://kg.artsdata.ca/resource/K43-9381"
+        },
+        {
+          "label": "Fuente oficial del evento",
+          "url": "https://roxytheatre.ca/shows/derek-edwards-oxy-moron-part-two/"
+        }
+      ],
+      "review_notes": [
+        "Hora de finalización exacta no confirmada: queda vacía.",
+        "No se copiaron imágenes ni textos promocionales.",
+        "Datos geográficos de Wikidata; correspondencia pendiente de revisión humana.",
+        "Resumen editorial original CC0; hechos y fuentes conservados."
+      ]
+    },
+    {
+      "external_id": "https://api.hel.fi/linkedevents/v1/event/hko:2-4374/",
+      "provider": "Linked Events, Ciudad de Helsinki",
+      "title": "HPO: Encounters Club – UMO Helsinki Ensemble: Latin jazz",
+      "summary": "Concierto de latin jazz de UMO Helsinki Ensemble en el programa Encounters Club.",
+      "description": "Actividad de jazz latino anunciada por la Orquesta Filarmónica de Helsinki en Musiikkitalo. La API oficial indica entrada gratuita y una función de una hora. Resumen editorial original basado en datos de Linked Events; consultar la fuente antes de asistir.",
+      "starts_at": "2026-12-04T19:00:00+00:00",
+      "ends_at": "2026-12-04T20:00:00+00:00",
+      "time_zone": "Europe/Helsinki",
+      "language_code": "",
+      "organizer_name": "Helsingin kaupunginorkesteri",
+      "category": "Música",
+      "source_url": "https://helsinginkaupunginorkesteri.fi/en/node/4374",
+      "admission_type": "free",
+      "admission_options": [],
+      "place": {
+        "external_id": "https://api.hel.fi/linkedevents/v1/place/tprek:20633/",
+        "name": "Musiikkitalo - Helsinki Music Centre",
+        "address": "Mannerheimintie 13a",
+        "locality": "Helsinki",
+        "region": "",
+        "country_code": "FI",
+        "postal_code": "00100",
+        "latitude": "60.1737",
+        "longitude": "24.935074"
+      },
+      "accessibility": "Las condiciones específicas de accesibilidad de esta función no están detalladas en el registro consultado; confirmar con Musiikkitalo.",
+      "links": [
+        {
+          "label": "Datos: Ciudad de Helsinki, Linked Events",
+          "url": "https://api.hel.fi/linkedevents/v1/event/hko:2-4374/"
+        },
+        {
+          "label": "Licencia de los datos: CC BY 4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "label": "Fuente oficial de la programación",
+          "url": "https://helsinginkaupunginorkesteri.fi/en/node/4374"
+        }
+      ],
+      "review_notes": [
+        "Imagen event_only omitida del catálogo abierto.",
+        "Resumen editorial original CC0; datos originales CC BY 4.0 con atribución.",
+        "Confirmar horario de la función al aprobar el borrador."
+      ]
+    }
+  ]
+}

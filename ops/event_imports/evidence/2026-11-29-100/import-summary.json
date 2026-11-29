@@ -1,0 +1,31 @@
+{
+  "applied": true,
+  "target": "radar_community_test",
+  "events_before": 3,
+  "events_after": 103,
+  "public_after": 103,
+  "production_events_after": 0,
+  "chunks": 5,
+  "events_per_chunk": 20,
+  "import_seconds": 1.8462,
+  "publication_seconds": 3.3702,
+  "total_seconds": 5.2177,
+  "cpu_seconds": 3.8852,
+  "sql_statements": 6398,
+  "sql_seconds": 2.0702,
+  "slowest_sql_ms": 5.439,
+  "cli_max_rss_kib": 64928,
+  "database_bytes_before": 11138739,
+  "database_bytes_after": 11892403,
+  "service_restarts": 0,
+  "repeat": {
+    "created": 0,
+    "skipped": 100,
+    "new_publications": 0,
+    "total_seconds": 0.5315
+  },
+  "list_sql_queries": {
+    "page_size_5": 9,
+    "page_size_20": 9
+  }
+}

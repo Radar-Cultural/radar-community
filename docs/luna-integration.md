@@ -1,8 +1,8 @@
-# Integración futura de Luna
+# Integración cultural con Luna
 
 ## Frontera de responsabilidades
 
-Radar Cultural será la fuente canónica de categorías, públicos, lugares, organizaciones, eventos, horarios, licencias y estado editorial público. Por decisión del propietario, también será la fuente principal de preferencias culturales, favoritos, asistencia, notificaciones y recordatorios. Luna será un consumidor de esos datos y conservará únicamente funciones propias de su presentación y contexto académico. La identidad compartida y las operaciones privadas todavía no están implementadas; el inventario de brechas está en [Radar como API central](radar-api-central-gap.md).
+Radar Cultural será la fuente canónica de categorías, públicos, lugares, organizaciones, eventos, horarios, licencias y estado editorial público. Por decisión del propietario, también será la fuente principal de preferencias culturales, favoritos, asistencia, notificaciones y recordatorios. Luna será un consumidor de esos datos y conservará únicamente funciones propias de su presentación y contexto académico. Las operaciones privadas de sesión propia existen localmente; la identidad compartida y el acceso privado de clientes externos siguen pendientes; el inventario de brechas está en [Radar como API central](radar-api-central-gap.md).
 
 No se copia a Radar la personalización visual de tarjetas ni se trasladan tokens OAuth, suscripciones push o historiales personales desde la base de Luna. Si Radar ofrece esos canales en el futuro, necesitará consentimiento y conexiones propias. Tampoco se importan automáticamente eventos actuales: cada publicación necesita fuente y revisión.
 
@@ -15,7 +15,7 @@ No se copia a Radar la personalización visual de tarjetas ni se trasladan token
    de Django actualizan el cursor del evento. Cargas masivas con `QuerySet.update()` o SQL directo
    deben tocar `Event.updated_at` de los eventos afectados.
 4. La importación es idempotente por `radar_event_id`; no usa título, slug ni URL como identidad.
-5. Una cancelación o reprogramación actualiza la ficha y los recordatorios gestionados por Radar según el consentimiento vigente; Luna muestra el estado recibido.
+5. Una cancelación o reprogramación actualiza la ficha; la gestión de recordatorios privados en Radar sigue pendiente; Luna muestra el estado recibido.
 6. Si un evento antes conocido deja de estar disponible, Luna lo retira de descubrimiento y conserva sólo la caché mínima necesaria para continuidad. Las relaciones privadas siguen siendo autoridad de Radar.
 7. `updated_since` no comunica retiradas porque filtra eventos todavía públicos. Antes del corte hace falta un registro de cambios con retiradas explícitas y reconciliación, descrito en [el inventario de brechas](radar-api-central-gap.md).
 
@@ -28,7 +28,8 @@ No se copia a Radar la personalización visual de tarjetas ni se trasladan token
 | `starts_at`, `ends_at`, `schedule`, `time_zone` | instantes, actividades y zona IANA del evento cuando está verificada |
 | `event_status`, `attendance_mode` | estado y modalidad |
 | `place`, `online_url` | ubicación pública |
-| `organizer` | responsable público |
+| `organizer`, `publisher`, `contribution_role` | organizador real, organización publicadora verificada y atribución |
+| `event_kind`, `parent`, `work`, `performers` | agrupación, funciones y contenido artístico público |
 | `categories`, `audiences` | descubrimiento y preferencias |
 | `admission_type`, `admission_options` | acceso y costos |
 | `source_url`, `description_license`, `license_url` | procedencia y licencia pública cuando exista; `license_url` es `null` si sólo hay un permiso registrado |
@@ -40,3 +41,77 @@ No se copia a Radar la personalización visual de tarjetas ni se trasladan token
 La integración no se activa hasta que la API de Radar esté desplegada, tenga publicaciones reales aprobadas y pase pruebas de contrato, permisos, rendimiento y retirada. El cambio se hace detrás de una bandera en Luna: primero lectura paralela y comparación, después un grupo limitado y finalmente el corte. La bandera permite volver temporalmente al origen anterior durante la migración sin modificar ni borrar los datos canónicos de Radar.
 
 Luna debe aplicar timeout, reintento con retroceso y caché de última respuesta válida. Un fallo de Radar no puede convertir borradores en contenido público ni provocar la eliminación masiva de eventos; las retiradas se confirman individualmente o mediante una ventana de reconciliación.
+
+
+## Contrato de preferencias y descubrimiento (#19)
+
+Radar conserva preferencias culturales explícitas y privadas: categorías, lugares,
+modalidades e idiomas. No se infieren del historial ni se trasladan a Luna. La API
+propia permite consultarlas/exportarlas, corregirlas, desactivarlas o borrarlas;
+la autenticación compartida con clientes externos sigue pendiente. No se recopila
+ubicación automática ni horarios/radio en esta fase. El feed anónimo es aleatorio;
+una cuenta sin gustos vuelve a esa mezcla. Los snapshots duran 15 minutos y no
+constituyen perfiles persistentes de visitantes. La API privada usa sesión y CSRF,
+no-store y aislamiento por persona. La cronología y los filtros explícitos permanecen
+separados del feed, que reserva exploración y limita concentración por organización
+para reducir la burbuja de preferencias. El alcance y límites exactos preceden al
+código en OpenAPI 0.4. No habilitar cuentas de producción antes de resolver los datos
+legales pendientes de #12.
+
+
+## Integraciones y propuestas nativas (#21 y #22)
+
+Decisiones y contratos previos al código: `backend/apps/integrations/CONTRACT.md`,
+`backend/apps/proposals/CONTRACT.md` y OpenAPI 0.5. Radar conserva la autoridad de los eventos
+canónicos y de las propuestas nativas. Una issue de GitHub sigue siendo autoridad de su propio
+contenido; un enlace editorial no crea una sincronización ni publica automáticamente.
+
+Las conexiones pertenecen a una organización verificada y sólo las administra su equipo con
+permiso suficiente. Las sesiones de navegador conservan CSRF. Los clientes servidor a servidor
+usan credenciales opacas con ámbitos mínimos, caducidad, rotación y revocación; no reciben la
+sesión personal, y el navegador no conserva secretos en localStorage, HTML público o VITE_*.
+La propiedad del dominio se demuestra mediante TXT DNS consultado a un proveedor fijo; Radar
+no descarga el sitio ni sigue sus redirecciones. El panel sólo declara estados observados.
+
+Las propuestas externas tienen ID/revisión del origen, hash e idempotencia. Crear, cambiar o
+retirar contenido requiere revisión editorial; el cliente no adquiere permiso para publicar.
+Un feed acotado y durable de cambios/retiradas se limita a los vínculos de su propia integración.
+No constituye identidad compartida de personas ni migra datos o credenciales de Luna.
+
+Las propuestas y sugerencias nativas requieren una persona autenticada, permisos por objeto,
+texto plano, límites, deduplicación, consentimiento al enviar y moderación antes de lectura
+pública. Las retiradas desaparecen del catálogo público sin exponer autoría privada, correos,
+consentimiento ni auditoría. El canal de vulnerabilidades sigue siendo SECURITY.md. Se documenta
+conservación de borradores y retiradas en el contrato; la purga es explícita, sin timer nuevo.
+
+Las migraciones nuevas son aditivas y deben probarse desde vacío y sobre una copia con filas
+existentes. El propietario autorizó aplicarlas sólo después de verificar conservación de datos.
+La recepción pública sigue cerrada por defecto con SITE_INTEGRATIONS_ENABLED y
+COMMUNITY_PROPOSALS_ENABLED hasta resolver los datos legales reales. Esto no sustituye la
+implementación ni sus pruebas con capacidades activas en una base aislada. Los estados de
+capabilities permiten a Vue mostrar disponibilidad real y conservar la continuación GitHub.
+
+## Recopilación editorial CoAfina y fuente Luna (#23–#24)
+
+El propietario autorizó el 29 de noviembre de 2026 preparar a Luna como fuente del catálogo
+cultural público. Esta excepción de alcance no incluye cuentas, secretos, preferencias,
+asistencia ni suscripciones. Radar sigue siendo autoridad del catálogo revisado y del estado
+personal de sus clientes. El despliegue de los cambios de Luna lo realizará el propietario.
+
+La decisión de [recopilación](harvesting.md) es CLI y Admin privados, con archivos locales
+acotados, propuestas, derechos por campo y revisión humana. No hay un recolector remoto activo,
+ni se descargan URLs o contextos indicados por un archivo. `HARVESTING_ENABLED=False` por defecto;
+su activación para una carga editorial de test es independiente del registro público.
+
+Sólo personal con permisos explícitos configura fuentes, prepara revisiones y decide su
+aplicación. Los nuevos modelos son aditivos; la entrada no publica ni reemplaza automáticamente
+un evento y nunca deduce una retirada de una página ausente. Payloads y auditoría son privados;
+la salida usa el catálogo público existente. Los actores pueden anonimizarse al borrar su cuenta;
+no se exporta su identidad. La conservación y limpieza explícita se describen en harvesting.md.
+
+## Carga real de test observada
+
+El 29 de noviembre se importaron y revisaron siete eventos reales de Luna en test,
+con cuatro horarios internos en una temporada. Se conservaron identificadores y fechas,
+sin copiar datos personales ni imágenes. El lote público legacy aportó los hechos CC0;
+el nuevo v1 respondió vacío. Véanse [resultado y límites](test-release-2026-11-29.md).

@@ -8,9 +8,9 @@ Radar Cultural conecta a las personas con eventos, experiencias y espacios cultu
 
 La fase actual desarrolla `v0.2.0`:
 
-- `frontend/`: landing y futura aplicación pública en Vue 3, Vite y TypeScript.
+- `frontend/`: portada, agenda, mapa, cuentas, contribución y widgets en Vue 3, Vite y TypeScript.
 - `backend/`: Django 5.2, Django REST Framework y PostgreSQL en producción.
-- `backend/openapi.yaml`: contrato autoritativo de la API pública.
+- `backend/openapi.yaml`: contrato autoritativo de la API pública y privada.
 - `docs/`: arquitectura, API, desarrollo, despliegue y releases.
 
 No inventes eventos, fechas, cifras, alianzas, integrantes, redes sociales, formularios funcionales ni fuentes de datos. Los datos estructurados de eventos sólo se publican a partir de eventos reales y aprobados.
@@ -25,11 +25,12 @@ descubrimiento, asistencia, recordatorios y notificaciones de las personas usuar
 próximas agendas serán clientes; no deben crear una segunda autoridad para esos datos. La
 personalización visual de tarjetas de Luna no se traslada a Radar.
 
-Esto es una **decisión de arquitectura, no una función ya implementada**. Hoy Radar sólo expone
-lecturas públicas de eventos y catálogos; Django Admin gestiona publicaciones. Faltan identidad
-compartida y autenticación de clientes, modelos y endpoints privados con permisos por persona,
-flujo de contribución revisada, entrega de recordatorios y notificaciones, y sincronización de
-retiradas para consumidores. El inventario, las dependencias y los criterios de aceptación están
+Radar implementa localmente lecturas públicas, sesiones de navegador, preferencias privadas,
+descubrimiento y borradores personales/de equipo enviados a revisión; Django Admin conserva la
+publicación. La identidad compartida y el resto del estado personal centralizado siguen como
+**decisión de arquitectura pendiente**. En producción, registro y contribuciones están desactivados
+por defecto mientras faltan aviso integral y términos. Quedan pendientes autenticación de clientes,
+favoritos, asistencia, recordatorios, notificaciones y sincronización de retiradas. El inventario está
 en `docs/radar-api-central-gap.md`; `docs/luna-integration.md` describe el puente de consumo.
 Actualiza ambos documentos, `backend/openapi.yaml`, las pruebas y la documentación de privacidad
 antes de implementar cada capacidad. No copies cuentas,
@@ -37,24 +38,24 @@ credenciales, tokens OAuth, suscripciones push ni datos personales de Luna.
 
 ## Invariantes de seguridad
 
-1. El catálogo público y anónimo es de sólo lectura. Las futuras operaciones privadas de personas y organizaciones requieren autenticación, una issue de arquitectura, permisos por objeto, moderación cuando corresponda y pruebas de abuso; nunca abras escrituras anónimas por inferencia.
+1. El catálogo público y anónimo es de sólo lectura. Las operaciones privadas de personas y organizaciones requieren autenticación, una issue de arquitectura, permisos por objeto, moderación cuando corresponda y pruebas de abuso; nunca abras escrituras anónimas por inferencia.
 2. Sólo `Event.objects.public()` puede alimentar endpoints públicos. Borradores, contenido oculto y retirado deben responder como inexistentes.
-3. Django Admin y las futuras escrituras desde navegadores con sesión usan CSRF. La autenticación de clientes externos requiere una decisión y pruebas propias. No guardes tokens de larga duración en `localStorage`.
+3. Django Admin y las escrituras desde navegadores con sesión usan CSRF. La autenticación de clientes externos requiere una decisión y pruebas propias. No guardes tokens de larga duración en `localStorage`.
 4. No habilites `CORS_ALLOW_ALL_ORIGINS`, comodines en `ALLOWED_HOSTS`, `AllowAny` global ni desactives CSRF.
 5. No expongas campos internos como `created_by`, `published_by`, decisiones de moderación, correos, permisos o claves de identidad.
 6. Toda consulta de lista debe permanecer paginada y con filtros acotados. Throttling complementa, pero no sustituye, los límites de Nginx/Cloudflare.
 7. Los secretos viven fuera de Git. Las variables `VITE_*` son públicas y nunca contienen credenciales.
-8. No copies datos, credenciales, OAuth, notificaciones o integraciones de otros proyectos. Luna es una referencia de dominio, no una dependencia.
+8. No copies cuentas, credenciales, OAuth, notificaciones o integraciones privadas de otros proyectos. La recopilación cultural pública desde Luna fue autorizada expresamente y se rige por `docs/harvesting.md`: fuente, derechos y revisión editorial; no convierte Luna en dependencia del runtime ni comparte identidad personal.
 9. El modelo de usuario personalizado existe desde la migración inicial. No cambies `AUTH_USER_MODEL` después de crear datos.
 10. No uses `--fake`, borres migraciones publicadas ni elimines datos para resolver una migración. Prueba cambios con filas heredadas.
 
 ## Reglas de diseño
 
 - Identidad: cartografía cultural viva, radar como sistema de conexión y no como decoración genérica.
-- Dirección vigente: “cartografía cultural viva”. El hero centra la marca y la rodea con fragmentos editoriales de distintas prácticas culturales; al desplazarse, las imágenes caen, se separan, pierden nitidez y entregan el protagonismo al relato. La propuesta se explica como punto, ruta y red.
-- Los símbolos de libro, música, escena, cine y artes visuales pueden funcionar como máscaras tipográficas o geometría narrativa, no como una cuadrícula genérica de iconos.
-- El radar se reserva para el cierre y debe aparecer incompleto, recortado por el borde de la pantalla. No repitas radares ni uses interfaces de ciencia ficción.
-- Paleta vigente: tinta `#08090d`, blanco `#f7f8fa`, señal `#3157ff`, vino `#6b1536` y coral `#ff5a4f` como acento contenido.
+- Dirección vigente: “cartografía cultural viva” con composición editorial asimétrica. La portada enfrenta una invitación tipográfica con fotografías de atmósfera identificadas como tales; la agenda muestra eventos reales del API en filas legibles. El relato se organiza en descubrir, explorar y conectar.
+- El movimiento acompaña la lectura: entrada breve, parallax ligero de imágenes y apariciones al entrar al viewport. No fijes secciones completas ni ocultes contenido cuando se solicita movimiento reducido.
+- Los arcos abiertos y las rutas son acentos de composición. No repitas radares completos ni uses interfaces de ciencia ficción.
+- El manual de identidad compartido por el equipo usa tinta `#0d1321`, violeta `#6d4aff`, coral `#ff5b5b`, menta `#19b39a` y blanco editorial `#f2f4f7`. La interfaz vigente adapta esa identidad a fondo cálido `#f5f4ef`, tinta `#171c1b` y coral `#b83730`, sin azul/violeta visible, por petición de diseño. Poppins Semibold guía la marca y los títulos.
 - Debe funcionar en tema claro y oscuro, teclado, lector de pantalla, zoom y `prefers-reduced-motion`.
 - Mantén HTML y controles como código. No sustituyas UI real con una captura.
 - Conserva loaders, estados de foco, hover y error con propósito; evita animación si no explica jerarquía o estado.
@@ -108,4 +109,4 @@ Si cambia un modelo, genera la migración de la app afectada, revisa manualmente
 
 ## Despliegue
 
-La producción actual sirve el build de Vue mediante Nginx y un túnel dedicado de Cloudflare. El backend aún no está desplegado. Consulta `docs/deployment.md`; no edites unidades systemd, Nginx ni Cloudflare desde una tarea de frontend sin ampliar explícitamente el alcance.
+La producción actual sirve Vue y el backend Django mediante Nginx y un túnel dedicado de Cloudflare. Las instancias principal y test tienen bases separadas; consulta `docs/production-runtime.md` y `docs/deployment.md`. No edites unidades systemd, Nginx ni Cloudflare desde una tarea de frontend sin ampliar explícitamente el alcance.

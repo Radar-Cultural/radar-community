@@ -22,12 +22,15 @@ de corrección y retirada.
 
 - **Radar local:** modelos UUID de usuarios, organizaciones, eventos, catálogos y moderación;
   publicación y revisión mediante Django Admin; API DRF pública paginada para eventos y
-  catálogos; filtros, ficha HTML, Schema.org JSON-LD/RDF/XML e iCalendar. Vue consume esa API
-  en desarrollo local.
+  catálogos; filtro geográfico, ficha HTML, Schema.org JSON-LD/RDF/XML e iCalendar. Sesiones de
+  navegador, preferencias privadas, descubrimiento y borradores personales/de equipo se prueban localmente. Vue consume esa API
+  en desarrollo local y ofrece mapa y widgets configurables.
 - **Radar pendiente:** identidad compartida y autenticación de clientes externos; endpoints
-  privados y modelos de preferencias, favoritos, asistencia, recordatorios y notificaciones;
-  contribución por API; entrega programada; registro de retiradas para consumidores.
-- **Producción:** el backend aún no está desplegado. Los tres eventos DEMO se generan sólo en
+  privados y modelos de favoritos, asistencia, recordatorios y notificaciones;
+  reportes por API, entrega programada y registro de retiradas para consumidores. La decisión
+  para cuentas de navegador, borradores, mapa y widgets se registra en
+  [interacciones de Community](community-interactions.md); su implementación se comprueba por separado.
+- **Operación:** el backend está desplegado en ambos dominios; la entrega actual se activó sólo en test ([estado](production-runtime.md)). Los tres eventos DEMO se generan sólo en
   SQLite con `DEBUG=True`; no son programación real ni datos para sincronizar con Luna.
 
 ## Inventario de paridad
@@ -35,14 +38,14 @@ de corrección y retirada.
 | Capacidad existente en Luna | Radar hoy | Resultado necesario en Radar |
 |---|---|---|
 | Eventos, actividades, categorías, públicos, lugares, organizadores, licencias y Schema.org | Modelos, Admin y lectura pública | Operar con publicaciones reales aprobadas y pruebas de contrato. |
-| Cuentas y perfil de gustos | Usuario UUID básico; sin cuenta pública ni preferencias | Identidad entre agendas, preferencias culturales privadas, consentimiento y gestión de cuenta. Los estilos de tarjeta quedan fuera. |
-| Descubrimiento por intereses y exploración general | Búsqueda y filtros públicos; selección aleatoria limitada al hero | Descubrimiento paginado y estable con intereses optativos y exploración amplia, sin ordenar por métricas de interacción. |
+| Cuentas y perfil de gustos | Sesión local y gustos explícitos privados; registro desactivado por defecto en producción | Identidad entre agendas, consentimiento definitivo y gestión integral de cuenta. Los estilos de tarjeta quedan fuera. |
+| Descubrimiento por intereses y exploración general | Agenda, proximidad y feed estable de 15 minutos: aleatorio anónimo o por gustos explícitos | Integrar feed/preferencias en clientes autorizados y comprobar diversidad en operación; sin métricas personales. |
 | Eventos guardados (`EventBookmark`) | Sin modelo ni endpoint | Favoritos por persona y evento, lista paginada y alta/baja idempotente. |
 | Asistencia (`EventAttendance`) | Sin modelo ni endpoint | Estado privado por persona y evento, transiciones válidas y reglas para eventos retirados o pasados. |
 | Recordatorios (`EventReminder`, `ReminderDelivery`) | iCalendar sin estado personal | Preferencias, programación, entregas idempotentes y actualización por reprogramación/cancelación. |
 | Notificaciones y lectura (`Notification`) | Sin modelo ni endpoint | Bandeja privada paginada, marcar como leída y política de retención. |
 | Push y Google Calendar | Sin conexión ni entrega | Consentimiento, secretos protegidos, revocación y trabajos aislados antes de ofrecer esos canales. |
-| Creación, colaboración y reportes | Gestión y moderación mediante Admin; sin API de contribución | Borradores autenticados, propiedad y permisos por objeto, revisión, reportes y auditoría. Evaluar invitaciones sin copiar mecánicas específicas de Luna. |
+| Creación, colaboración y reportes | Borradores personales/de equipo, membresías, invitaciones y auditoría local; publicación y moderación en Admin | Reportes por API e integración de clientes; textos legales y operación de equipos antes de habilitar producción. |
 | Consumo desde otras agendas | `updated_since` sobre eventos todavía públicos | Cursor estable y registro de altas, cambios y retiradas; contrato de errores, cuotas y versión. |
 
 El inventario no obliga a publicar todo en una versión. Push y Google Calendar tienen más
@@ -55,7 +58,7 @@ y presentación visual de Luna no son parte automática del motor cultural comú
    cuentas de Luna, autenticación de navegador y servidor a servidor, alcance por cliente,
    revocación, consentimiento y política de datos. Diseñar la API privada en
    `backend/openapi.yaml` antes del código. Probar aislamiento entre personas y clientes.
-2. **Estado personal esencial.** Crear preferencias, favoritos, asistencia y recordatorios con
+2. **Estado personal esencial.** Completar favoritos, asistencia y recordatorios sobre las preferencias privadas ya implementadas con
    migraciones, unicidad, permisos por objeto, operaciones idempotentes y respuestas privadas
    sin caché compartida. Añadir bandeja y entrega de notificaciones con reintentos acotados y
    deduplicación. Probar CSRF con sesiones, abuso, borrado, corrección y revocación.
@@ -66,7 +69,7 @@ y presentación visual de Luna no son parte automática del motor cultural comú
    no informa que uno fue ocultado, retirado o perdió una organización verificada. Añadir
    registro/cursor de cambios con retiradas explícitas y reconciliación probada. Conservar el
    UUID como identidad estable; no sincronizar por slug, título ni URL.
-5. **Canales y descubrimiento.** Añadir selección por intereses sin ranking basado en vistas,
+5. **Canales y descubrimiento.** Integrar en clientes la selección por intereses ya disponible en la API, sin ranking basado en vistas,
    guardados o asistencia. Incorporar correo, push o calendario externo sólo tras definir
    consentimiento, seguridad de credenciales, trabajos, observabilidad y bajas.
 6. **Operación y corte.** Completar aviso de privacidad y términos con datos legales reales;
@@ -77,3 +80,70 @@ y presentación visual de Luna no son parte automática del motor cultural comú
 Cada bloque debe convertirse en issues enfocadas. No se considera terminado por tener un
 modelo, un test local o un build: exige pruebas de contrato, permisos, integración de cliente y,
 para el corte, evidencia del dominio público.
+
+
+## Contrato de preferencias y descubrimiento (#19)
+
+Radar conserva preferencias culturales explícitas y privadas: categorías, lugares,
+modalidades e idiomas. No se infieren del historial ni se trasladan a Luna. La API
+propia permite consultarlas/exportarlas, corregirlas, desactivarlas o borrarlas;
+la autenticación compartida con clientes externos sigue pendiente. No se recopila
+ubicación automática ni horarios/radio en esta fase. El feed anónimo es aleatorio;
+una cuenta sin gustos vuelve a esa mezcla. Los snapshots duran 15 minutos y no
+constituyen perfiles persistentes de visitantes. La API privada usa sesión y CSRF,
+no-store y aislamiento por persona. La cronología y los filtros explícitos permanecen
+separados del feed, que reserva exploración y limita concentración por organización
+para reducir la burbuja de preferencias. El alcance y límites exactos preceden al
+código en OpenAPI 0.4. No habilitar cuentas de producción antes de resolver los datos
+legales pendientes de #12.
+
+
+## Integraciones y propuestas nativas (#21 y #22)
+
+Decisiones y contratos previos al código: `backend/apps/integrations/CONTRACT.md`,
+`backend/apps/proposals/CONTRACT.md` y OpenAPI 0.5. Radar conserva la autoridad de los eventos
+canónicos y de las propuestas nativas. Una issue de GitHub sigue siendo autoridad de su propio
+contenido; un enlace editorial no crea una sincronización ni publica automáticamente.
+
+Las conexiones pertenecen a una organización verificada y sólo las administra su equipo con
+permiso suficiente. Las sesiones de navegador conservan CSRF. Los clientes servidor a servidor
+usan credenciales opacas con ámbitos mínimos, caducidad, rotación y revocación; no reciben la
+sesión personal, y el navegador no conserva secretos en localStorage, HTML público o VITE_*.
+La propiedad del dominio se demuestra mediante TXT DNS consultado a un proveedor fijo; Radar
+no descarga el sitio ni sigue sus redirecciones. El panel sólo declara estados observados.
+
+Las propuestas externas tienen ID/revisión del origen, hash e idempotencia. Crear, cambiar o
+retirar contenido requiere revisión editorial; el cliente no adquiere permiso para publicar.
+Un feed acotado y durable de cambios/retiradas se limita a los vínculos de su propia integración.
+No constituye identidad compartida de personas ni migra datos o credenciales de Luna.
+
+Las propuestas y sugerencias nativas requieren una persona autenticada, permisos por objeto,
+texto plano, límites, deduplicación, consentimiento al enviar y moderación antes de lectura
+pública. Las retiradas desaparecen del catálogo público sin exponer autoría privada, correos,
+consentimiento ni auditoría. El canal de vulnerabilidades sigue siendo SECURITY.md. Se documenta
+conservación de borradores y retiradas en el contrato; la purga es explícita, sin timer nuevo.
+
+Las migraciones nuevas son aditivas y deben probarse desde vacío y sobre una copia con filas
+existentes. El propietario autorizó aplicarlas sólo después de verificar conservación de datos.
+La recepción pública sigue cerrada por defecto con SITE_INTEGRATIONS_ENABLED y
+COMMUNITY_PROPOSALS_ENABLED hasta resolver los datos legales reales. Esto no sustituye la
+implementación ni sus pruebas con capacidades activas en una base aislada. Los estados de
+capabilities permiten a Vue mostrar disponibilidad real y conservar la continuación GitHub.
+
+## Recopilación editorial CoAfina y fuente Luna (#23–#24)
+
+El propietario autorizó el 29 de noviembre de 2026 preparar a Luna como fuente del catálogo
+cultural público. Esta excepción de alcance no incluye cuentas, secretos, preferencias,
+asistencia ni suscripciones. Radar sigue siendo autoridad del catálogo revisado y del estado
+personal de sus clientes. El despliegue de los cambios de Luna lo realizará el propietario.
+
+La decisión de [recopilación](harvesting.md) es CLI y Admin privados, con archivos locales
+acotados, propuestas, derechos por campo y revisión humana. No hay un recolector remoto activo,
+ni se descargan URLs o contextos indicados por un archivo. `HARVESTING_ENABLED=False` por defecto;
+su activación para una carga editorial de test es independiente del registro público.
+
+Sólo personal con permisos explícitos configura fuentes, prepara revisiones y decide su
+aplicación. Los nuevos modelos son aditivos; la entrada no publica ni reemplaza automáticamente
+un evento y nunca deduce una retirada de una página ausente. Payloads y auditoría son privados;
+la salida usa el catálogo público existente. Los actores pueden anonimizarse al borrar su cuenta;
+no se exporta su identidad. La conservación y limpieza explícita se describen en harvesting.md.

@@ -1,0 +1,397 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": "urn:uuid:5d8617f3-0b45-47ff-9a0e-6e48d87b4d2a",
+      "url": "https://luna.alf4.org/e/acercandose-al-mundo-laboral/",
+      "name": "Acercándose al Mundo Laboral",
+      "description": "Evento «Acercándose al Mundo Laboral». Inicio registrado: 2026-09-23T14:00:00-06:00. Término registrado: 2026-09-23T16:00:00-06:00. Sede: Economia BUAP, Puebla de Zaragoza, Puebla, México. Entrada gratuita según el catálogo público de Luna. Consulta la fuente para confirmar detalles y cambios.",
+      "abstract": "Acercándose al Mundo Laboral. Entrada gratuita en Economia BUAP, Puebla, México. Inicio registrado: 2026-09-23T14:00:00-06:00.",
+      "startDate": "2026-09-23T14:00:00-06:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Economia BUAP",
+        "url": "https://luna.alf4.org/lugares/67b3c8f8-713a-4eb6-9684-f899599cb09f/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Economia BUAP, S/N, Calle de la Academia, Fraccionamiento la aldea, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72570, México",
+          "addressLocality": "Puebla de Zaragoza",
+          "addressRegion": "Puebla",
+          "addressCountry": "MX",
+          "postalCode": "72570"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "19.001766",
+          "longitude": "-98.1975729"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Facultad de Economía"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "es-MX",
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://luna.alf4.org/e/acercandose-al-mundo-laboral/"
+      },
+      "endDate": "2026-09-23T16:00:00-06:00"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310",
+      "url": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/",
+      "name": "Temporada de Música de Cámara 2026",
+      "description": "Evento «Temporada de Música de Cámara 2026». Inicio registrado: 2026-09-24T18:00:00-06:00. Término registrado: 2026-12-10T18:00:00-06:00. Sede: Complejo Cultural Universitario, Puebla de Zaragoza, Puebla, México. Entrada gratuita según el catálogo público de Luna. Consulta la fuente para confirmar detalles y cambios.",
+      "abstract": "Temporada de Música de Cámara 2026. Entrada gratuita en Complejo Cultural Universitario, Puebla, México. Inicio registrado: 2026-09-24T18:00:00-06:00.",
+      "startDate": "2026-09-24T18:00:00-06:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Complejo Cultural Universitario",
+        "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+          "addressLocality": "Puebla de Zaragoza",
+          "addressRegion": "Puebla",
+          "addressCountry": "MX",
+          "postalCode": "72450"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "19.0197401",
+          "longitude": "-98.2394834"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "BUAP / Complejo Cultural Universitario"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "es-MX",
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/"
+      },
+      "endDate": "2026-12-10T18:00:00-06:00",
+      "subEvent": [
+        {
+          "@type": "Event",
+          "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-13",
+          "name": "Las luces de la Ilustración",
+          "startDate": "2026-09-24T18:00:00-06:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "Complejo Cultural Universitario",
+            "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+              "addressLocality": "Puebla de Zaragoza",
+              "addressRegion": "Puebla",
+              "addressCountry": "MX",
+              "postalCode": "72450"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": "19.0197401",
+              "longitude": "-98.2394834"
+            }
+          }
+        },
+        {
+          "@type": "Event",
+          "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-14",
+          "name": "Puentes y Vanguardistas",
+          "startDate": "2026-10-22T18:00:00-06:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "Complejo Cultural Universitario",
+            "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+              "addressLocality": "Puebla de Zaragoza",
+              "addressRegion": "Puebla",
+              "addressCountry": "MX",
+              "postalCode": "72450"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": "19.0197401",
+              "longitude": "-98.2394834"
+            }
+          }
+        },
+        {
+          "@type": "Event",
+          "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-15",
+          "name": "Licht und Schatten",
+          "startDate": "2026-11-19T18:00:00-06:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "Complejo Cultural Universitario",
+            "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+              "addressLocality": "Puebla de Zaragoza",
+              "addressRegion": "Puebla",
+              "addressCountry": "MX",
+              "postalCode": "72450"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": "19.0197401",
+              "longitude": "-98.2394834"
+            }
+          }
+        },
+        {
+          "@type": "Event",
+          "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-16",
+          "name": "Diálogos y Danzas",
+          "startDate": "2026-12-10T18:00:00-06:00",
+          "eventStatus": "https://schema.org/EventScheduled",
+          "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+          "location": {
+            "@type": "Place",
+            "name": "Complejo Cultural Universitario",
+            "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+              "addressLocality": "Puebla de Zaragoza",
+              "addressRegion": "Puebla",
+              "addressCountry": "MX",
+              "postalCode": "72450"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": "19.0197401",
+              "longitude": "-98.2394834"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": "urn:uuid:600ff103-9a49-4aa3-ac08-4d17989baed9",
+      "url": "https://luna.alf4.org/e/historias-del-tiempo-presente-a-veinte-anos/",
+      "name": "Historias del tiempo presente a veinte años",
+      "description": "Evento «Historias del tiempo presente a veinte años». Inicio registrado: 2026-09-29T13:00:00-06:00. Término registrado: 2026-10-03T13:00:00-06:00. Sede: Facultad de Filosofía y Letras BUAP, Puebla de Zaragoza, Puebla, México. Entrada gratuita según el catálogo público de Luna. Consulta la fuente para confirmar detalles y cambios.",
+      "abstract": "Historias del tiempo presente a veinte años. Entrada gratuita en Facultad de Filosofía y Letras BUAP, Puebla, México. Inicio registrado: 2026-09-29T13:00:00-06:00.",
+      "startDate": "2026-09-29T13:00:00-06:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Facultad de Filosofía y Letras BUAP",
+        "url": "https://luna.alf4.org/lugares/7bbeef66-cb79-4a07-ad14-721b9f924f37/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Facultad de Filosofía y Letras BUAP, 229, Avenida Don Juan de Palafox y Mendoza, Centro Histórico de Puebla, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72000, México",
+          "addressLocality": "Puebla de Zaragoza",
+          "addressRegion": "Puebla",
+          "addressCountry": "MX",
+          "postalCode": "72000"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "19.0429633",
+          "longitude": "-98.1963108"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Facultad de Filosofía y Letras, BUAP"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "es-MX",
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://luna.alf4.org/e/historias-del-tiempo-presente-a-veinte-anos/"
+      },
+      "endDate": "2026-10-03T13:00:00-06:00"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": "urn:uuid:bb4d5112-6482-42b9-981a-5142de58b930",
+      "url": "https://luna.alf4.org/e/ecos-de-una-america-fantastica/",
+      "name": "“Ecos de una América Fantástica”",
+      "description": "Evento «“Ecos de una América Fantástica”». Inicio registrado: 2026-10-15T13:00:00-06:00. Sede: Museo Universitario, Puebla de Zaragoza, Puebla, México. Entrada gratuita según el catálogo público de Luna. Consulta la fuente para confirmar detalles y cambios.",
+      "abstract": "“Ecos de una América Fantástica”. Entrada gratuita en Museo Universitario, Puebla, México. Inicio registrado: 2026-10-15T13:00:00-06:00.",
+      "startDate": "2026-10-15T13:00:00-06:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Museo Universitario",
+        "url": "https://luna.alf4.org/lugares/82099bcd-2d2b-436e-a7b9-b8521895a4cc/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Museo Universitario, Avenida 3 Oriente, Analco, Centro Histórico de Puebla, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72420, México",
+          "addressLocality": "Puebla de Zaragoza",
+          "addressRegion": "Puebla",
+          "addressCountry": "MX",
+          "postalCode": "72420"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "19.0404945",
+          "longitude": "-98.1922441"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Facultad de Artes Plásticas y Audiovisuales y Dirección General de Museos Universitarios, BUAP"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "es-MX",
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://luna.alf4.org/e/ecos-de-una-america-fantastica/"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": "urn:uuid:1d33593c-003a-4f65-bd25-755639cf836f",
+      "url": "https://luna.alf4.org/e/xvii-seminario-de-tecnologia-de-alimentos-y-bebidas-enlatados/",
+      "name": "XVII Seminario de Tecnología de Alimentos y Bebidas Enlatados",
+      "description": "Evento «XVII Seminario de Tecnología de Alimentos y Bebidas Enlatados». Inicio registrado: 2026-10-27T08:00:00-06:00. Término registrado: 2026-10-27T14:00:00-06:00. Sede: C. U. BUAP, Puebla de Zaragoza, Puebla, México. Entrada gratuita según el catálogo público de Luna. Consulta la fuente para confirmar detalles y cambios.",
+      "abstract": "XVII Seminario de Tecnología de Alimentos y Bebidas Enlatados. Entrada gratuita en C. U. BUAP, Puebla, México. Inicio registrado: 2026-10-27T08:00:00-06:00.",
+      "startDate": "2026-10-27T08:00:00-06:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "C. U. BUAP",
+        "url": "https://luna.alf4.org/lugares/73735303-f739-433b-a95a-1e202d83991f/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "C. U. BUAP, Boulevard Valsequillo, Universitaria, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72570, México",
+          "addressLocality": "Puebla de Zaragoza",
+          "addressRegion": "Puebla",
+          "addressCountry": "MX",
+          "postalCode": "72570"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "19.0003067",
+          "longitude": "-98.2045871"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "BUAP y CANAFEM"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "es-MX",
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://luna.alf4.org/e/xvii-seminario-de-tecnologia-de-alimentos-y-bebidas-enlatados/"
+      },
+      "endDate": "2026-10-27T14:00:00-06:00"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": "urn:uuid:9b2f9826-4723-412b-bbd0-dee7f3c7f1e1",
+      "url": "https://luna.alf4.org/e/bailare-k-pop/",
+      "name": "Bailaré K-Pop",
+      "description": "Evento «Bailaré K-Pop». Inicio registrado: 2026-11-24T15:00:00-06:00. Término registrado: 2026-11-24T19:00:00-06:00. Sede: Complejo Cultural Universitario, Puebla de Zaragoza, Puebla, México. Entrada gratuita según el catálogo público de Luna. Consulta la fuente para confirmar detalles y cambios.",
+      "abstract": "Bailaré K-Pop. Entrada gratuita en Complejo Cultural Universitario, Puebla, México. Inicio registrado: 2026-11-24T15:00:00-06:00.",
+      "startDate": "2026-11-24T15:00:00-06:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Complejo Cultural Universitario",
+        "url": "https://luna.alf4.org/lugares/2916166a-55ca-45cc-8533-d29c276cd22e/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Complejo Cultural Universitario, Acacias Sur, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+          "addressLocality": "Puebla de Zaragoza",
+          "addressRegion": "Puebla",
+          "addressCountry": "MX",
+          "postalCode": "72450"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "19.0197401",
+          "longitude": "-98.2394834"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Vicerrectoría de Extensión y Difusión de la Cultura, BUAP"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "es-MX",
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://luna.alf4.org/e/bailare-k-pop/"
+      },
+      "endDate": "2026-11-24T19:00:00-06:00"
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Event",
+      "@id": "urn:uuid:80bdc7d8-daf2-45f5-843a-6a48b7012010",
+      "url": "https://luna.alf4.org/e/curso-cromatografia-de-gases/",
+      "name": "Curso: Cromatografía de gases.",
+      "description": "Evento «Curso: Cromatografía de gases.». Inicio registrado: 2026-12-02T09:00:00-06:00. Término registrado: 2026-12-04T09:00:00-06:00. Sede: Estadio Universitario BUAP, Puebla de Zaragoza, Puebla, México. Entrada gratuita según el catálogo público de Luna. Consulta la fuente para confirmar detalles y cambios.",
+      "abstract": "Curso: Cromatografía de gases.. Entrada gratuita en Estadio Universitario BUAP, Puebla, México. Inicio registrado: 2026-12-02T09:00:00-06:00.",
+      "startDate": "2026-12-02T09:00:00-06:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Estadio Universitario BUAP",
+        "url": "https://luna.alf4.org/lugares/7f17fd96-7e54-4c24-bfd4-567ab69b968b/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Estadio Universitario BUAP, S/N, Boulevard José María Lafragua, Fraccionamiento la aldea, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72570, México",
+          "addressLocality": "Puebla de Zaragoza",
+          "addressRegion": "Puebla",
+          "addressCountry": "MX",
+          "postalCode": "72570"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "18.997133",
+          "longitude": "-98.1973216"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "Instituto de ciencias BUAP"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "es-MX",
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://luna.alf4.org/e/curso-cromatografia-de-gases/"
+      },
+      "endDate": "2026-12-04T09:00:00-06:00"
+    }
+  ]
+}

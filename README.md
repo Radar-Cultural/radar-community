@@ -1,33 +1,75 @@
-# Radar Community
+# Radar Cultural · Radar Community
 
-Radar Cultural es una iniciativa mexicana para descubrir, compartir y preservar la vida cultural mediante difusión gratuita, datos abiertos y tecnología responsable.
+**Un catálogo cultural revisado para descubrir eventos y compartirlos entre agendas.**
 
-Este repositorio contiene **Radar Community**, la edición colaborativa. **Radar Institutional** es un producto separado para organizaciones con necesidades comerciales de agendas, integraciones y analítica.
+Radar Community conecta a las personas con eventos, experiencias y espacios culturales mediante difusión gratuita y datos abiertos con procedencia. Reúne la consulta pública, la aportación de información y la revisión editorial en una plataforma que otras agendas pueden consumir.
 
-## Estado
+**CoAfina 2026 · Reto 09**
 
-- `v0.1.0`: landing “Próximamente”, publicada.
-- `v0.2.0` en desarrollo: nueva identidad de la landing y primera API de lectura pública.
-- La API y el backend todavía no están desplegados en producción.
+[Repositorio público](https://github.com/Radar-Cultural/radar-community) · [Plataforma](https://radarcultural.mx) · [Instancia de pruebas](https://test.radarcultural.mx) · [Contrato OpenAPI](backend/openapi.yaml)
 
-No se mantienen eventos ficticios, fechas de lanzamiento, cifras, alianzas ni formularios simulados.
+## Guía para el jurado
 
-## Stack
+1. Abre la [instancia de pruebas](https://test.radarcultural.mx): recorre la agenda, consulta una ficha y explora el mapa. Cada publicación conserva su fuente y sus condiciones de reutilización.
+2. Compara las tres vías de intercambio descritas abajo: un widget integrado, datos Schema.org en una página y archivos estructurados descargables.
+3. Revisa la [matriz de requisitos CoAfina](docs/coafina-backend-requirements.md), el [perfil de modelado](docs/coafina-model-profile.md) y la [evidencia técnica](docs/backend-issue-audit-2026-11-29.md) para distinguir implementación, pruebas y despliegue.
 
-- Frontend: Vue 3, Vite, TypeScript y pnpm.
-- Backend: Python, Django 5.2, Django REST Framework y PostgreSQL.
-- Producción actual: Nginx y Cloudflare Tunnel; Gunicorn se incorporará cuando se autorice el backend.
-- Calidad: GitHub Actions, Ruff, ESLint, Vue TypeScript y pruebas de Django.
+Los dos dominios ya cuentan con Vue y backend desplegados. La revisión exacta activa y sus comprobaciones se documentan en [operación de producción](docs/production-runtime.md); disponer de una función en el código de esta entrega no identifica por sí solo la versión activa en el servidor.
 
-## Desarrollo rápido
+## Qué ofrece el prototipo
 
-Frontend:
+El código de `v0.2.0` incluye agenda con filtros, descubrimiento, mapa, fichas públicas y widgets configurables. Una misma publicación revisada alimenta la interfaz, la API JSON y sus representaciones Schema.org JSON-LD, microdatos HTML, RDF/XML e iCalendar.
 
-```bash
-cd frontend
-pnpm install --frozen-lockfile
-pnpm dev
-```
+El descubrimiento anónimo es aleatorio. Una cuenta puede configurar gustos explícitos y privados, modificarlos, desactivarlos o volver temporalmente al modo aleatorio. La personalización reserva espacio para explorar eventos fuera de esos gustos.
+
+La edición distingue al organizador real, la organización publicadora y quien aporta la información. Los borradores personales o de equipo pasan por revisión; los permisos de una organización no conceden publicación automática. Django Admin conserva la decisión editorial sobre publicaciones y retiradas.
+
+| Participante | Función |
+| --- | --- |
+| Visitante | Consultar y descubrir el catálogo público sin cuenta. |
+| Persona con cuenta | Gestionar sus gustos privados y sus aportaciones autorizadas. |
+| Difusor o creador | Preparar borradores con fuente, fechas, ubicación y derechos; enviarlos a revisión. |
+| Equipo de organización | Colaborar con permisos por objeto y gestionar integrantes e integraciones según su rol. |
+| Personal editorial de Radar | Revisar, publicar, corregir y retirar contenido. |
+
+**El registro y las contribuciones públicas permanecen cerrados** mientras se completan los datos reales del responsable y la documentación de privacidad. Las funciones privadas tienen pruebas aisladas y requieren acceso autorizado. No se publican credenciales de demostración.
+
+## Tres métodos de intercambio cultural
+
+| Método | Funcionamiento y evidencia |
+| --- | --- |
+| Widget | Un sitio incorpora mediante iframe una vista pública de Radar; la información se consulta en origen. Hay configuración de agenda, presentación y filtros, y una alternativa servida por el backend. Véase [widgets](docs/widgets-backend.md). |
+| Schema.org en páginas | Las fichas publicadas incluyen JSON-LD y microdatos HTML del mismo evento. El recolector admite HTML estructurado sin ejecutar scripts y conserva procedencia y derechos. |
+| Archivos descargables | Radar ofrece páginas JSON-LD acotadas; el exportador de Luna prepara JSON, JSON-LD y NDJSON con identidad estable, revisiones, licencias por campo y recibos de retirada. Véase [recopilación editorial](docs/harvesting.md). |
+
+La entrada sigue el flujo **fuente → validación y derechos → cuarentena o revisión editorial → catálogo aprobado → agendas y widgets**. Importar información no la publica automáticamente. Los errores, páginas incompletas o ausencias no se interpretan como permiso para borrar eventos; las retiradas requieren evidencia explícita y revisión.
+
+**Luna ya aporta siete eventos reales revisados en test**, incluidos cuatro horarios internos de la Temporada de Música de Cámara 2026. La instancia reúne 110 publicaciones: 100 de Artsdata, siete de Luna y tres existentes. Se conservaron las fechas originales, incluidos eventos históricos; los filtros de próximas fechas pueden mostrar sólo una parte del catálogo. No se trasladaron cuentas, credenciales, OAuth ni preferencias. El nuevo exportador v1 de Luna respondió sin elementos durante la comprobación; esta importación usó el archivo público legacy con hechos CC0 y revisión individual. Véanse [integración con Luna](docs/luna-integration.md) y [verificación de datos abiertos](docs/wikidata-lod-verification.md).
+
+## Datos abiertos, Schema.org y Wikidata
+
+Schema.org aporta un vocabulario común para fechas, sedes, organizadores, estados y relaciones entre eventos. Wikidata permite enlazar entidades culturales con identificadores compartidos; las equivalencias se revisan antes de publicarse. La implementación no escribe automáticamente en Wikidata.
+
+La procedencia y los derechos se conservan por componente: un dato factual, una descripción y una imagen pueden tener condiciones distintas. Una URL pública no concede por sí misma una licencia. Los registros con derechos o ubicación incompletos pueden permanecer en cuarentena hasta completar su revisión.
+
+El modelo actual cubre agrupaciones y funciones, programas internos sencillos, sedes, zonas IANA verificadas, estados y entradas. Las ampliaciones del perfil complejo —exposiciones, horarios de visita, repertorios y pertenencias múltiples— quedan para la siguiente etapa, en las issues [#25](https://github.com/Radar-Cultural/radar-community/issues/25), [#26](https://github.com/Radar-Cultural/radar-community/issues/26), [#27](https://github.com/Radar-Cultural/radar-community/issues/27), [#28](https://github.com/Radar-Cultural/radar-community/issues/28) y [#29](https://github.com/Radar-Cultural/radar-community/issues/29), y el [perfil documentado](docs/coafina-model-profile.md).
+
+## Arquitectura y calidad
+
+| Capa | Tecnologías |
+| --- | --- |
+| Interfaz | Vue 3, Vite, TypeScript, MapLibre GL JS, Luxon y pnpm. |
+| API y dominio | Python, Django 5.2, Django REST Framework y PostgreSQL. |
+| Publicación | Gunicorn, Nginx y Cloudflare Tunnel. |
+| Verificación | Pruebas de Django en SQLite y PostgreSQL, contratos OpenAPI/Postman, Ruff, ESLint, comprobación de tipos y build de Vue. |
+
+Las lecturas públicas sólo incluyen publicaciones aprobadas. Las escrituras privadas usan autenticación, permisos por objeto y CSRF para sesiones de navegador. Las listas tienen límites y paginación; las pruebas cubren aislamiento, abuso, concurrencia, derechos y retiradas. Las comprobaciones locales, de servidor y del dominio público se registran por separado.
+
+Radar conserva la autoridad sobre el catálogo. La identidad compartida entre clientes, favoritos, asistencia, recordatorios y notificaciones centralizados siguen el [inventario de capacidades pendientes](docs/radar-api-central-gap.md).
+
+## Ejecutar en desarrollo
+
+Sigue primero la [guía de desarrollo](docs/development.md) para configurar un entorno y una base locales.
 
 Backend:
 
@@ -40,33 +82,43 @@ cp .env.example .env
 .venv/bin/python manage.py runserver
 ```
 
-Vite envía `/api` a `http://127.0.0.1:8000` durante el desarrollo, de forma que no se necesita CORS abierto.
+Frontend, en otra terminal:
 
-## Estructura
-
-```text
-frontend/          Landing y futura aplicación Vue
-backend/           Django, DRF, modelos, migraciones y OpenAPI
-postman/           Colección local generada desde el contrato y sus aserciones
-docs/              Arquitectura, desarrollo, API y despliegue
-.github/           CI, plantillas y automatización de dependencias
-AGENTS.md          Contexto seguro para contribuciones asistidas por IA
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## Documentación
+Vite usa el proxy de desarrollo hacia Django. En los dominios desplegados, el cliente consulta la API bajo `/backend/`; los secretos de cada instancia permanecen fuera del repositorio. Consulta [despliegue](docs/deployment.md) antes de operar un servidor.
 
-- [Arquitectura](docs/architecture.md)
-- [Backend y seguridad](docs/backend.md)
-- [Contrato de API](docs/api.md)
-- [Integración futura con Luna](docs/luna-integration.md)
-- [Brechas para que Radar sea la API central](docs/radar-api-central-gap.md)
-- [Desarrollo](docs/development.md)
-- [Despliegue](docs/deployment.md)
-- [Sistema visual](docs/design-system.md)
-- [Trabajo pendiente](docs/roadmap.md)
-- [Contribuir](CONTRIBUTING.md)
-- [Seguridad](SECURITY.md)
+## Documentación del proyecto
 
-## Licencia
+- [Reto CoAfina](docs/coafina.md) y [matriz de requisitos y evidencia](docs/coafina-backend-requirements.md).
+- [Contrato OpenAPI](backend/openapi.yaml) y [guía de API](docs/api.md).
+- [Recopilación, cuarentena y revisión de fuentes](docs/harvesting.md).
+- [Integración y fronteras con Luna](docs/luna-integration.md).
+- [Modelo de eventos](docs/architecture-events.md) y [perfil ampliado de la siguiente etapa](docs/coafina-model-profile.md).
+- [Arquitectura](docs/architecture.md), [backend](docs/backend.md) y [equipos de organizaciones](docs/organization-teams.md).
+- [Desarrollo](docs/development.md), [despliegue](docs/deployment.md) y [estado de operación](docs/production-runtime.md).
+- [Contribuciones](CONTRIBUTING.md), [seguridad](SECURITY.md) y [contexto para agentes](AGENTS.md).
 
-La licencia definitiva de Radar Community continúa en evaluación. El archivo [LICENSE](LICENSE) es un aviso provisional y no concede automáticamente permisos de uso, modificación, distribución o explotación comercial. El proyecto no debe presentarse todavía como open source aprobado.
+## Video de presentación
+
+Enlace pendiente de incorporar por el equipo. La presentación de hasta cinco minutos, con audio y demostración en movimiento, queda a cargo del equipo.
+
+## Créditos
+
+| Colaboración | Aportación |
+| --- | --- |
+| [Abigail Narcizo](https://github.com/Abigail0546) | Todo el frontend. |
+| [Carlos Sotelo](https://github.com/lakecg2) | Participación en el backend. |
+| [netobunobi](https://github.com/netobunobi) | Testing, DevOps y despliegues. |
+
+Las atribuciones de componentes, tipografías y otros recursos de terceros se conservan en sus avisos correspondientes.
+
+## Licencia y atribución
+
+El **código y la documentación propios de Radar Community** se publican bajo **Creative Commons Atribución 4.0 Internacional (CC BY 4.0)**. El texto legal oficial completo está en [LICENSE](LICENSE). Al reutilizarlos, atribuye a Radar Cultural y a sus autores, enlaza el repositorio y la licencia e indica los cambios conforme a sus condiciones.
+
+Las dependencias, componentes adaptados, tipografías, fotografías y otros materiales de terceros conservan sus licencias y atribuciones: consulta los [avisos del frontend](frontend/THIRD_PARTY_NOTICES.md), los [avisos del backend](backend/THIRD_PARTY_NOTICES.md) y los archivos de licencia junto a cada recurso. Los datos de eventos, sus descripciones e imágenes mantienen los permisos declarados por componente; la licencia del código no los relicencia.

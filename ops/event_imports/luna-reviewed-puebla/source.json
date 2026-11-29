@@ -1,0 +1,20 @@
+{
+  "slug": "luna-reviewed-puebla",
+  "name": "Luna: hechos revisados de Puebla",
+  "base_url": "https://luna.alf4.org/",
+  "formats": [
+    "jsonld"
+  ],
+  "time_zone": "America/Mexico_City",
+  "rights": {
+    "facts": {
+      "id": "CC0-1.0",
+      "evidence": "https://luna.alf4.org/licencias-y-datos/"
+    },
+    "description": {
+      "id": "CC0-1.0",
+      "evidence": "Redacción factual original de Radar para este lote: no copia descripciones fuente. El editor confirma su liberación CC0 al aceptar el lote."
+    }
+  },
+  "authorization": "Importación de hechos públicos CC0 autorizada por el propietario sólo en test.radarcultural.mx; selección revisada de ubicaciones explícitas Puebla/México, sin imágenes ni cuentas."
+}
