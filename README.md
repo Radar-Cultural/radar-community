@@ -10,7 +10,7 @@ Radar Community conecta a las personas con eventos, experiencias y espacios cult
 
 ## Guía para el jurado
 
-1. Abre la [instancia de pruebas](https://test.radarcultural.mx): recorre la agenda, consulta una ficha y explora el mapa. Cada publicación conserva su fuente y sus condiciones de reutilización.
+1. Abre la [plataforma pública](https://radarcultural.mx/agenda/): recorre los 50 eventos reales con imagen, consulta una ficha y explora el mapa. La [instancia de pruebas](https://test.radarcultural.mx) conserva el catálogo ampliado de evaluación. Cada publicación conserva su fuente y sus condiciones de reutilización.
 2. Compara las tres vías de intercambio descritas abajo: un widget integrado, datos Schema.org en una página y archivos estructurados descargables.
 3. Revisa la [matriz de requisitos CoAfina](docs/coafina-backend-requirements.md), el [perfil de modelado](docs/coafina-model-profile.md) y la [evidencia técnica](docs/backend-issue-audit-2026-11-29.md) para distinguir implementación, pruebas y despliegue.
 
@@ -45,6 +45,13 @@ La edición distingue al organizador real, la organización publicadora y quien 
 La entrada sigue el flujo **fuente → validación y derechos → cuarentena o revisión editorial → catálogo aprobado → agendas y widgets**. Importar información no la publica automáticamente. Los errores, páginas incompletas o ausencias no se interpretan como permiso para borrar eventos; las retiradas requieren evidencia explícita y revisión.
 
 **Luna ya aporta siete eventos reales revisados en test**, incluidos cuatro horarios internos de la Temporada de Música de Cámara 2026. La instancia TEST reúne 210 publicaciones: 200 importadas de Artsdata, siete de Luna y tres existentes. La segunda carga de cien eventos conservó las fichas previas y tardó 6.66 s en importación y publicación editorial. Seis imágenes originales autorizadas de Luna ya se sirven como WebP (37 % menos bytes en conjunto); las imágenes Artsdata sin licencia declarada permanecen pendientes de evidencia. Se conservaron las fechas originales, incluidos eventos históricos; los filtros de próximas fechas pueden mostrar sólo una parte del catálogo. No se trasladaron cuentas, credenciales, OAuth ni preferencias. El nuevo exportador v1 de Luna respondió sin elementos durante la comprobación; esta importación usó el archivo público legacy con hechos CC0 y revisión individual. Véanse [integración con Luna](docs/luna-integration.md) y [verificación de datos abiertos](docs/wikidata-lod-verification.md).
+
+**Producción ya contiene 50 eventos reales con imágenes originales autorizadas**, de
+Finlandia (41), Taiwán (6), Francia (1) y México (2). Se optimizaron a WebP con calidad 92;
+se conservan fuente, crédito y derechos por fotografía. Esta selección revisada proviene
+de Helsinki Linked Events, el Ministerio de Cultura de Taiwán, OpenAgenda y Luna; no se
+atribuyen a Artsdata imágenes cuya licencia no está acreditada. Véase la
+[verificación de producción](docs/production-images-2026-11-29.md).
 
 El [guion de demostración](docs/demostracion-reto.md) contiene un recorrido de 4:40,
 URLs reales y una página técnica que simula un sitio tercero. Incluye extracción real de

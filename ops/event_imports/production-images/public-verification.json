@@ -1,0 +1,643 @@
+{
+  "origin": "https://radarcultural.mx",
+  "checked_at": "2026-11-29T14:36:37.919Z",
+  "images": [
+    {
+      "slug": "temporada-de-musica-de-camara-2026",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 290384,
+      "ms": 473,
+      "cloudflare": true
+    },
+    {
+      "slug": "400",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 202278,
+      "ms": 309,
+      "cloudflare": true
+    },
+    {
+      "slug": "curso-cromatografia-de-gases",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 229208,
+      "ms": 233,
+      "cloudflare": true
+    },
+    {
+      "slug": "me-kaymme-joulun-viettohon-joulukonsertti",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 979366,
+      "ms": 577,
+      "cloudflare": true
+    },
+    {
+      "slug": "joulukonsertti-joulun-lumoa",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 81420,
+      "ms": 135,
+      "cloudflare": true
+    },
+    {
+      "slug": "kitararyhmien-soittajaiset",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 155074,
+      "ms": 142,
+      "cloudflare": true
+    },
+    {
+      "slug": "koilliskuoron-joulukonsertti",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 312482,
+      "ms": 189,
+      "cloudflare": true
+    },
+    {
+      "slug": "poikkihuilistien-joulusoitto",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 110172,
+      "ms": 148,
+      "cloudflare": true
+    },
+    {
+      "slug": "valkia-christmas-christmas-concert",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 358578,
+      "ms": 327,
+      "cloudflare": true
+    },
+    {
+      "slug": "vauva-aamu",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 313104,
+      "ms": 230,
+      "cloudflare": true
+    },
+    {
+      "slug": "taidetuokio",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 338478,
+      "ms": 222,
+      "cloudflare": true
+    },
+    {
+      "slug": "iloisesti-liikkuen",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 146544,
+      "ms": 143,
+      "cloudflare": true
+    },
+    {
+      "slug": "omatoimista-ompelua",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 80230,
+      "ms": 123,
+      "cloudflare": true
+    },
+    {
+      "slug": "taideaamu",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 46874,
+      "ms": 167,
+      "cloudflare": true
+    },
+    {
+      "slug": "perheiden-puuhat",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 410354,
+      "ms": 272,
+      "cloudflare": true
+    },
+    {
+      "slug": "pienten-biisit-lauluja-ja-loruja-kaikenikaisille",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 570156,
+      "ms": 398,
+      "cloudflare": true
+    },
+    {
+      "slug": "retki-tuomaan-markkinoille",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 167910,
+      "ms": 147,
+      "cloudflare": true
+    },
+    {
+      "slug": "yhteislaulut",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 252644,
+      "ms": 164,
+      "cloudflare": true
+    },
+    {
+      "slug": "kormyt-mieslaulajat",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 252644,
+      "ms": 250,
+      "cloudflare": true
+    },
+    {
+      "slug": "mielikuvamaalarit",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 265928,
+      "ms": 193,
+      "cloudflare": true
+    },
+    {
+      "slug": "karaoke",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 252644,
+      "ms": 163,
+      "cloudflare": true
+    },
+    {
+      "slug": "luovan-kirjoittamisen-ryhma",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 529612,
+      "ms": 291,
+      "cloudflare": true
+    },
+    {
+      "slug": "sticka-pa-svenska",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 536650,
+      "ms": 489,
+      "cloudflare": true
+    },
+    {
+      "slug": "entresses-book-club-in-swedish",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 189264,
+      "ms": 186,
+      "cloudflare": true
+    },
+    {
+      "slug": "shakkikerho",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 111854,
+      "ms": 130,
+      "cloudflare": true
+    },
+    {
+      "slug": "jouluista-yhteislaulua",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 282636,
+      "ms": 217,
+      "cloudflare": true
+    },
+    {
+      "slug": "lukukoira-totti",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 426476,
+      "ms": 295,
+      "cloudflare": true
+    },
+    {
+      "slug": "taitaa-olla-pikkujouluaika",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 549254,
+      "ms": 448,
+      "cloudflare": true
+    },
+    {
+      "slug": "emba",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 97278,
+      "ms": 159,
+      "cloudflare": true
+    },
+    {
+      "slug": "evento-e8c6c4cc",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 165976,
+      "ms": 155,
+      "cloudflare": true
+    },
+    {
+      "slug": "suomalaisen-klubin-kuoro-christmas-concert",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 347150,
+      "ms": 231,
+      "cloudflare": true
+    },
+    {
+      "slug": "christmas-concert-of-the-mikaelin-laulajat-choir",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 260860,
+      "ms": 189,
+      "cloudflare": true
+    },
+    {
+      "slug": "helsinki-art-walk",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 354024,
+      "ms": 530,
+      "cloudflare": true
+    },
+    {
+      "slug": "kurdit-ystavien-silmin-nelja-nakokulmaa-kurdien-maailmaan",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 334046,
+      "ms": 210,
+      "cloudflare": true
+    },
+    {
+      "slug": "bridge-korttipeli",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 252644,
+      "ms": 165,
+      "cloudflare": true
+    },
+    {
+      "slug": "alettan-jimin-joulukonsertti",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 145170,
+      "ms": 833,
+      "cloudflare": true
+    },
+    {
+      "slug": "juurilauluja-tarinat-lauluiksi",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 355940,
+      "ms": 282,
+      "cloudflare": true
+    },
+    {
+      "slug": "rdvdumardi-histoire-de-lart-rosa-bonheur",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 80486,
+      "ms": 194,
+      "cloudflare": true
+    },
+    {
+      "slug": "lauttasaaren-laulajien-joulukonsertit",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 549254,
+      "ms": 334,
+      "cloudflare": true
+    },
+    {
+      "slug": "hamalais-osakunnan-laulajat-choir-lullabies",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 751364,
+      "ms": 803,
+      "cloudflare": true
+    },
+    {
+      "slug": "pk-live-duo-neljat-kulkuset-christmas-special",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 753870,
+      "ms": 755,
+      "cloudflare": true
+    },
+    {
+      "slug": "evento-025b850e",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 308512,
+      "ms": 404,
+      "cloudflare": true
+    },
+    {
+      "slug": "design-christmas-market",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 62242,
+      "ms": 161,
+      "cloudflare": true
+    },
+    {
+      "slug": "winter-salon",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 957354,
+      "ms": 573,
+      "cloudflare": true
+    },
+    {
+      "slug": "jouluhartaus-ja-kuvaelma",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 209468,
+      "ms": 172,
+      "cloudflare": true
+    },
+    {
+      "slug": "helpot-tilkkutyot",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 252644,
+      "ms": 183,
+      "cloudflare": true
+    },
+    {
+      "slug": "ruohiksessa-raikaa",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 294620,
+      "ms": 217,
+      "cloudflare": true
+    },
+    {
+      "slug": "akvarelliryhma",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 243952,
+      "ms": 247,
+      "cloudflare": true
+    },
+    {
+      "slug": "196",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 166058,
+      "ms": 184,
+      "cloudflare": true
+    },
+    {
+      "slug": "52",
+      "status": 200,
+      "type": "image/webp",
+      "bytes": 212438,
+      "ms": 171,
+      "cloudflare": true
+    }
+  ],
+  "pages": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "path": "/agenda/",
+      "title": "Agenda cultural | Radar Cultural",
+      "viewport": 1440,
+      "scroll": 1440,
+      "loadedPhotos": 6,
+      "ogImage": "https://radarcultural.mx/backend/og/agenda.png",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "path": "/mapa/?page_size=100",
+      "title": "Mapa cultural | Radar Cultural",
+      "viewport": 1440,
+      "scroll": 1440,
+      "loadedPhotos": 0,
+      "ogImage": "https://radarcultural.mx/backend/og/mapa.png",
+      "renderer": "webgl",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "path": "/eventos/temporada-de-musica-de-camara-2026/",
+      "title": "Temporada de Música de Cámara 2026 | Radar Cultural",
+      "viewport": 1440,
+      "scroll": 1440,
+      "loadedPhotos": 1,
+      "ogImage": "https://radarcultural.mx/backend/media/events/6634562beaa3c3acaa306ae8a0dfd19d1235b1c9a3199dbf127dda9c99813c65.webp",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "path": "/agenda/",
+      "title": "Agenda cultural | Radar Cultural",
+      "viewport": 1440,
+      "scroll": 1440,
+      "loadedPhotos": 1,
+      "ogImage": "https://radarcultural.mx/backend/og/agenda.png",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "path": "/mapa/?page_size=100",
+      "title": "Mapa cultural | Radar Cultural",
+      "viewport": 1440,
+      "scroll": 1440,
+      "loadedPhotos": 0,
+      "ogImage": "https://radarcultural.mx/backend/og/mapa.png",
+      "renderer": "webgl",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "path": "/eventos/temporada-de-musica-de-camara-2026/",
+      "title": "Temporada de Música de Cámara 2026 | Radar Cultural",
+      "viewport": 1440,
+      "scroll": 1440,
+      "loadedPhotos": 1,
+      "ogImage": "https://radarcultural.mx/backend/media/events/6634562beaa3c3acaa306ae8a0dfd19d1235b1c9a3199dbf127dda9c99813c65.webp",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "path": "/agenda/",
+      "title": "Agenda cultural | Radar Cultural",
+      "viewport": 768,
+      "scroll": 768,
+      "loadedPhotos": 2,
+      "ogImage": "https://radarcultural.mx/backend/og/agenda.png",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "path": "/mapa/?page_size=100",
+      "title": "Mapa cultural | Radar Cultural",
+      "viewport": 768,
+      "scroll": 768,
+      "loadedPhotos": 0,
+      "ogImage": "https://radarcultural.mx/backend/og/mapa.png",
+      "renderer": "webgl",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "path": "/eventos/temporada-de-musica-de-camara-2026/",
+      "title": "Temporada de Música de Cámara 2026 | Radar Cultural",
+      "viewport": 768,
+      "scroll": 768,
+      "loadedPhotos": 1,
+      "ogImage": "https://radarcultural.mx/backend/media/events/6634562beaa3c3acaa306ae8a0dfd19d1235b1c9a3199dbf127dda9c99813c65.webp",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "path": "/agenda/",
+      "title": "Agenda cultural | Radar Cultural",
+      "viewport": 768,
+      "scroll": 768,
+      "loadedPhotos": 3,
+      "ogImage": "https://radarcultural.mx/backend/og/agenda.png",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "path": "/mapa/?page_size=100",
+      "title": "Mapa cultural | Radar Cultural",
+      "viewport": 768,
+      "scroll": 768,
+      "loadedPhotos": 0,
+      "ogImage": "https://radarcultural.mx/backend/og/mapa.png",
+      "renderer": "webgl",
+      "errors": []
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "path": "/eventos/temporada-de-musica-de-camara-2026/",
+      "title": "Temporada de Música de Cámara 2026 | Radar Cultural",
+      "viewport": 768,
+      "scroll": 768,
+      "loadedPhotos": 1,
+      "ogImage": "https://radarcultural.mx/backend/media/events/6634562beaa3c3acaa306ae8a0dfd19d1235b1c9a3199dbf127dda9c99813c65.webp",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "path": "/agenda/",
+      "title": "Agenda cultural | Radar Cultural",
+      "viewport": 390,
+      "scroll": 390,
+      "loadedPhotos": 1,
+      "ogImage": "https://radarcultural.mx/backend/og/agenda.png",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "path": "/mapa/?page_size=100",
+      "title": "Mapa cultural | Radar Cultural",
+      "viewport": 390,
+      "scroll": 390,
+      "loadedPhotos": 0,
+      "ogImage": "https://radarcultural.mx/backend/og/mapa.png",
+      "renderer": "webgl",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "path": "/eventos/temporada-de-musica-de-camara-2026/",
+      "title": "Temporada de Música de Cámara 2026 | Radar Cultural",
+      "viewport": 390,
+      "scroll": 390,
+      "loadedPhotos": 1,
+      "ogImage": "https://radarcultural.mx/backend/media/events/6634562beaa3c3acaa306ae8a0dfd19d1235b1c9a3199dbf127dda9c99813c65.webp",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "path": "/agenda/",
+      "title": "Agenda cultural | Radar Cultural",
+      "viewport": 390,
+      "scroll": 390,
+      "loadedPhotos": 3,
+      "ogImage": "https://radarcultural.mx/backend/og/agenda.png",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "path": "/mapa/?page_size=100",
+      "title": "Mapa cultural | Radar Cultural",
+      "viewport": 390,
+      "scroll": 390,
+      "loadedPhotos": 0,
+      "ogImage": "https://radarcultural.mx/backend/og/mapa.png",
+      "renderer": "webgl",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "path": "/eventos/temporada-de-musica-de-camara-2026/",
+      "title": "Temporada de Música de Cámara 2026 | Radar Cultural",
+      "viewport": 390,
+      "scroll": 390,
+      "loadedPhotos": 1,
+      "ogImage": "https://radarcultural.mx/backend/media/events/6634562beaa3c3acaa306ae8a0dfd19d1235b1c9a3199dbf127dda9c99813c65.webp",
+      "errors": []
+    }
+  ],
+  "catalog": {
+    "status": 200,
+    "count": 50,
+    "returned": 50,
+    "ms": 475,
+    "cloudflare": true
+  },
+  "capabilities": {
+    "registration_enabled": true,
+    "contributions_enabled": true,
+    "site_integrations_enabled": false,
+    "proposals_enabled": false,
+    "terms_version": "2026-11-29",
+    "privacy_version": "2026-11-29"
+  },
+  "/robots.txt": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "text": "User-agent: *\nAllow: /\nDisallow: /backend/admin/\nDisallow: /backend/api/v1/auth/\nDisallow: /backend/api/v1/me/\nDisallow: /api/v1/auth/\nDisallow: /api/v1/me/\nDisallow: /cuenta/\nDisa"
+  },
+  "/llms.txt": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8",
+    "text": "# Radar Cultural\n\n> Plataforma de descubrimiento y difusión gratuita de eventos culturales reales revisados.\n\n## Entradas públicas\n- [Inicio](https://radarcultural.mx/): descubre, "
+  },
+  "/sitemap.xml": {
+    "status": 200,
+    "type": "application/xml",
+    "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<sitemap><loc>https://radarcultural.mx/backend/sitemap-static.xml</loc></s"
+  },
+  "detail": "temporada-de-musica-de-camara-2026"
+}

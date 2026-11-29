@@ -1,14 +1,19 @@
 # Estado operativo actual: 29 de noviembre de 2026
 
-La entrega vigente se activa **sólo en test.radarcultural.mx**. TEST contiene 210 eventos,
-seis imágenes WebP verificadas, cuenta publicadora de Luna, registro y perfil difusor con
-avisos versionados, mapa con clusters y alternativa 2D, SEO y metadatos de intercambio.
-La versión final y sus pruebas están en [la entrega TEST](test-map-accounts-2026-11-29.md).
-Producción conserva `20261129-verified-8006f58` y no recibió estas importaciones.
+La última autorización amplió la entrega a **radarcultural.mx**. Producción ejecuta
+`20261129-map-polish-v4` y contiene 50 eventos reales revisados con imagen: 41 de Finlandia,
+seis de Taiwán, uno de Francia y dos de México. Las 45 imágenes originales distintas se
+sirven localmente como WebP; se conserva crédito, licencia y fuente por ficha. El lote,
+las guardas y las comprobaciones están en [la entrega de producción](production-images-2026-11-29.md).
+El registro y el perfil difusor están habilitados con avisos versionados y moderación;
+las integraciones privadas, propuestas nativas y recolección pública permanecen cerradas.
 
-La unidad test usa `/opt/radar-community/instances/test/current`; el enlace global se
-conserva para producción. El timer específico de Luna recopila para revisión cada quince
-minutos, sin publicación automática; su exportador v1 todavía no tiene recibos aprobados.
+TEST conserva su versión y sus 210 eventos anteriores; esta importación no modificó esa
+base ni sus enlaces. La unidad test usa `/opt/radar-community/instances/test/current`;
+el enlace global sirve a producción. Su timer específico de Luna recopila para revisión
+cada quince minutos, sin publicación automática. El exportador v1 de Luna todavía no tenía
+recibos aprobados en la comprobación previa; los dos eventos Luna de producción proceden
+del archivo público legacy revisado, con sus imágenes originales y sin copiar cuentas.
 R2 no se utiliza y el cron Cloudflare de operaciones permanece pausado. Los respaldos
 locales conservan su programación.
 

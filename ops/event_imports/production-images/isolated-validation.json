@@ -1,0 +1,8 @@
+{
+  "isolated_database": "in-memory SQLite",
+  "dry_run_rolled_back": true,
+  "published": 50,
+  "repeat_unchanged": 50,
+  "public_with_image": 50,
+  "live_databases_modified": false
+}
