@@ -320,6 +320,8 @@ onUnmounted(() => {
           <CulturalMap
             :points="points"
             :center="center"
+            :radius-km="radius"
+            :fit-points="!center"
             :picking="picking"
             :busy="state === 'loading' && !!center"
             :selected-id="selected?.id"
@@ -337,7 +339,8 @@ onUnmounted(() => {
             <p class="flow-kicker">{{ center ? 'Alrededor de tu punto' : 'Sin límite de país' }}</p>
             <h2 id="map-results-title">{{ center ? 'Cerca de aquí' : 'Por descubrir' }}</h2>
             <p v-if="state === 'ready'">
-              {{ count }} {{ count === 1 ? 'evento' : 'eventos' }} · Página {{ page }}
+              {{ count }} {{ count === 1 ? 'evento' : 'eventos' }} · Página {{ page }} ·
+              {{ events.length }} en esta página
             </p>
           </div>
           <RequestLoader v-if="state === 'loading'" text="Buscando eventos publicados" />
@@ -383,8 +386,8 @@ onUnmounted(() => {
         </section>
       </div>
       <p class="explore-map__privacy">
-        Los pines corresponden a esta página de resultados. Las distancias son aproximadas y no
-        calculan trayectos. <a href="/agenda/">Explorar en la agenda</a>
+        Los puntos y grupos sólo incluyen los eventos de esta página de resultados. Las distancias
+        son aproximadas y no calculan trayectos. <a href="/agenda/">Explorar en la agenda</a>
       </p>
     </div>
     <dialog
