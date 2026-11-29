@@ -22,8 +22,8 @@ SECTIONS = {
     'cuenta': ('Cuenta', 'Participa en Radar Cultural'),
     'publicar': ('Compartir', 'Comparte un evento cultural'),
     'embed': ('Widget', 'Eventos culturales publicados'),
-    'privacidad': ('Privacidad', 'Aviso de privacidad en preparación'),
-    'terminos': ('Términos', 'Condiciones de uso en preparación'),
+    'privacidad': ('Privacidad', 'Aviso de privacidad'),
+    'terminos': ('Términos', 'Condiciones de uso'),
     'codigo-de-conducta': ('Comunidad', 'Código de conducta'),
     'datos': ('Datos abiertos', 'Conecta tu proyecto con el catálogo cultural'),
     'esquema': ('Esquema', 'Cómo se conectan los datos culturales'),
@@ -92,13 +92,55 @@ def social_png(label, title, detail='', demo=False, dark=False):
     return output.getvalue()
 
 
+@lru_cache(maxsize=8)
+def entry_png(section, dark=False):
+    """Original schematic map, not fabricated event pins or a fetched tile map."""
+    canvas, ink = ('#0b0a0f', '#f7f5f0') if dark else ('#faf8f5', '#121116')
+    image = Image.new('RGB', (1200, 630), canvas)
+    draw = ImageDraw.Draw(image)
+    font_path = (
+        Path(settings.BASE_DIR) / 'apps/events/static/events/fonts/poppins-latin-600-normal.woff2'
+    )
+    if section == 'mapa':
+        grid = '#302b33' if dark else '#ddd9ce'
+        for offset in range(-300, 1500, 150):
+            draw.line((offset, 0, offset + 380, 630), fill=grid, width=3)
+        for y in range(90, 630, 100):
+            draw.line((0, y, 1200, y - 60), fill=grid, width=3)
+        draw.line(
+            [(100, 540), (370, 430), (540, 480), (830, 200), (1100, 100)], fill='#b83730', width=12
+        )
+        for x, y in ((100, 540), (370, 430), (830, 200), (1100, 100)):
+            draw.ellipse((x - 14, y - 14, x + 14, y + 14), fill=ink)
+        draw.rounded_rectangle((65, 65, 800, 340), radius=24, fill=canvas)
+    draw.arc((85, 90, 175, 180), 0, 270, fill=ink, width=18)
+    draw.rounded_rectangle((160, 84, 199, 123), radius=7, fill='#b83730')
+    draw.ellipse((160, 160, 182, 182), fill='#b83730')
+    draw.text((85, 225), 'Radar Cultural', font=ImageFont.truetype(str(font_path), 64), fill=ink)
+    if section == 'mapa':
+        draw.text(
+            (85, 315),
+            'Explora el mapa cultural',
+            font=ImageFont.truetype(str(font_path), 27),
+            fill=ink,
+        )
+    output = BytesIO()
+    image.save(output, 'PNG', optimize=True)
+    return output.getvalue()
+
+
 @require_safe
 def section_image(request, section):
     if section not in SECTIONS:
         raise Http404
     label, title = SECTIONS[section]
     response = HttpResponse(
-        social_png(label, title, dark=request.GET.get('theme') == 'dark'), content_type='image/png'
+        (
+            entry_png(section, dark=request.GET.get('theme') == 'dark')
+            if section in {'inicio', 'mapa'}
+            else social_png(label, title, dark=request.GET.get('theme') == 'dark')
+        ),
+        content_type='image/png',
     )
     response['Cache-Control'] = 'public, max-age=3600'
     return response

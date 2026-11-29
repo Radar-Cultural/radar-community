@@ -63,3 +63,29 @@ class SocialImageTests(TestCase):
     def test_legacy_event_without_timezone_uses_utc(self):
         Event.objects.filter(pk=self.event.pk).update(time_zone='')
         self.assert_png(self.client.get(f'/og/events/{self.event.slug}.png'))
+
+    def test_authorized_event_image_is_used_directly_in_initial_metadata(self):
+        self.event.image_url = 'https://images.example.test/original.webp'
+        self.event.image_license = Event.IMAGE_CC0
+        self.event.image_credit = 'DEMO autor de prueba'
+        self.event.image_source_url = 'https://images.example.test/source'
+        self.event.include_image_in_open_data = True
+        self.event.save()
+        response = self.client.get(f'/eventos/{self.event.slug}/')
+        self.assertContains(
+            response,
+            '<meta property="og:image" content="https://images.example.test/original.webp">',
+            html=True,
+        )
+        self.assertNotContains(response, '<meta property="og:image:width" content="1200">')
+        self.event.include_image_in_open_data = False
+        self.event.save()
+        response = self.client.get(f'/eventos/{self.event.slug}/')
+        self.assertContains(response, f'/og/events/{self.event.slug}.png')
+
+    def test_home_and_schematic_map_artworks_have_social_dimensions(self):
+        home = self.client.get('/og/inicio.png')
+        map_image = self.client.get('/og/mapa.png')
+        self.assert_png(home)
+        self.assert_png(map_image)
+        self.assertNotEqual(home.content, map_image.content)
