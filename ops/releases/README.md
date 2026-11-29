@@ -213,3 +213,13 @@ Evidencia, logs y respaldos privados: `/var/lib/radar-community/activations/<id>
 La salida no contiene DSN ni filas. No sobrescribe/reanuda intentos anteriores. SIGKILL,
 pérdida de energía y cambios concurrentes requieren recuperación manual desde activation.json
 y los respaldos. No existe una transacción conjunta de DB, enlaces y systemd.
+
+## Activación aislada de producción autorizada
+
+La petición posterior del propietario autoriza `--only-production`. Es mutuamente
+excluyente con `--only-test`: selecciona únicamente la BD y unidad de producción,
+conserva los enlaces aislados de TEST y no pausa sus timers. Exige el hash explícito
+`--approved-plan-production`, backup, gate del clon y conservación real de filas.
+La protección de respaldos compartidos se mantiene: si están activos o vencen durante
+la ventana se aborta, sin detenerlos. Los perfiles privados de ambas instancias no se
+copian entre bases. La evidencia del lote de cincuenta imágenes se registra aparte.
