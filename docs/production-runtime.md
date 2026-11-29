@@ -1,21 +1,24 @@
 # Estado operativo actual: 29 de noviembre de 2026
 
-La última autorización amplió la entrega a **radarcultural.mx**. Producción ejecuta
-`20261129-map-polish-v4` y contiene 50 eventos reales revisados con imagen: 41 de Finlandia,
-seis de Taiwán, uno de Francia y dos de México. Las 45 imágenes originales distintas se
-sirven localmente como WebP; se conserva crédito, licencia y fuente por ficha. El lote,
-las guardas y las comprobaciones están en [la entrega de producción](production-images-2026-11-29.md).
-El registro y el perfil difusor están habilitados con avisos versionados y moderación;
-las integraciones privadas, propuestas nativas y recolección pública permanecen cerradas.
+**Producción y TEST ejecutan `20261129-reminders-languages-v4`**, con migraciones aditivas
+verificadas, idiomas, accesibilidad, guardados, recordatorios y Web Push activos. Cada
+instancia conserva su base, usuarios, secretos VAPID, estáticos y timer propios. Registro
+y contribuciones están habilitados con aviso vigente; integraciones privadas, propuestas
+nativas y recolección pública conservan sus flags cerrados.
 
-TEST conserva su versión y sus 210 eventos anteriores; esta importación no modificó esa
-base ni sus enlaces. La unidad test usa `/opt/radar-community/instances/test/current`;
-el enlace global sirve a producción. Su timer específico de Luna recopila para revisión
-cada quince minutos, sin publicación automática. El exportador v1 de Luna todavía no tenía
-recibos aprobados en la comprobación previa; los dos eventos Luna de producción proceden
-del archivo público legacy revisado, con sus imágenes originales y sin copiar cuentas.
-R2 no se utiliza y el cron Cloudflare de operaciones permanece pausado. Los respaldos
-locales conservan su programación.
+Producción contiene **50 eventos reales, todos con imagen**: 41 de Finlandia, seis de
+Taiwán, uno de Francia y dos de México. TEST contiene **258 publicaciones, 54 con imagen**.
+El mismo lote revisado se reprodujo en TEST: 48 altas y dos Luna existentes actualizados,
+sin copiar usuarios y sin duplicados al repetir. Se conservan derechos, crédito y fuente.
+Véanse [el lote](production-images-2026-11-29.md) y [la entrega actual con evidencia](notifications-languages-release.md).
+
+El enlace global `/opt/radar-community/current` sirve producción; TEST usa
+`/opt/radar-community/instances/test/current`. Ambos apuntan a la release indicada y sus
+raíces de estáticos apuntan al directorio correspondiente a esta versión por instancia.
+Los timers `radar-community-reminders-production.timer` y
+`radar-community-reminders-test.timer` ejecutan lotes acotados cada minuto. El timer de Luna
+en TEST y los respaldos locales conservan su programación. R2 no se utiliza; el cron
+Cloudflare de operaciones sigue pausado. Otros despliegues no se modificaron.
 
 ---
 

@@ -27,12 +27,14 @@ La edición distingue al organizador real, la organización publicadora y quien 
 | Participante | Función |
 | --- | --- |
 | Visitante | Consultar y descubrir el catálogo público sin cuenta. |
-| Persona con cuenta | Gestionar sus gustos privados y sus aportaciones autorizadas. |
+| Persona con cuenta | Gestionar gustos privados, guardar eventos, configurar recordatorios y preparar aportaciones autorizadas. |
 | Difusor o creador | Preparar borradores con fuente, fechas, ubicación y derechos; enviarlos a revisión. |
 | Equipo de organización | Colaborar con permisos por objeto y gestionar integrantes e integraciones según su rol. |
 | Personal editorial de Radar | Revisar, publicar, corregir y retirar contenido. |
 
 **El registro y la difusión se habilitan por instancia**, con aviso vigente, aceptación explícita y sesión protegida. Cada difusor prepara borradores para revisión; no publica automáticamente. La disponibilidad real se consulta en `/backend/api/v1/auth/capabilities/`. No se publican credenciales de demostración ni datos privados del responsable en Git.
+
+La navegación «Aa» permite elegir español, inglés, francés o portugués y ajustar tamaño de texto, contraste, movimiento y enlaces. Los títulos y descripciones culturales conservan su idioma original. Con cuenta se pueden guardar eventos y configurar recordatorios Web Push en [Mi cuenta](https://radarcultural.mx/cuenta/#notificaciones), con permiso explícito y revocación por dispositivo. En iPhone/iPad se requiere instalar la PWA. Véanse [uso, límites y evidencia de la entrega](docs/notifications-languages-release.md).
 
 ## Tres métodos de intercambio cultural
 
@@ -44,7 +46,7 @@ La edición distingue al organizador real, la organización publicadora y quien 
 
 La entrada sigue el flujo **fuente → validación y derechos → cuarentena o revisión editorial → catálogo aprobado → agendas y widgets**. Importar información no la publica automáticamente. Los errores, páginas incompletas o ausencias no se interpretan como permiso para borrar eventos; las retiradas requieren evidencia explícita y revisión.
 
-**Luna ya aporta siete eventos reales revisados en test**, incluidos cuatro horarios internos de la Temporada de Música de Cámara 2026. La instancia TEST reúne 210 publicaciones: 200 importadas de Artsdata, siete de Luna y tres existentes. La segunda carga de cien eventos conservó las fichas previas y tardó 6.66 s en importación y publicación editorial. Seis imágenes originales autorizadas de Luna ya se sirven como WebP (37 % menos bytes en conjunto); las imágenes Artsdata sin licencia declarada permanecen pendientes de evidencia. Se conservaron las fechas originales, incluidos eventos históricos; los filtros de próximas fechas pueden mostrar sólo una parte del catálogo. No se trasladaron cuentas, credenciales, OAuth ni preferencias. El nuevo exportador v1 de Luna respondió sin elementos durante la comprobación; esta importación usó el archivo público legacy con hechos CC0 y revisión individual. Véanse [integración con Luna](docs/luna-integration.md) y [verificación de datos abiertos](docs/wikidata-lod-verification.md).
+**TEST reúne 258 publicaciones**, incluidas 200 importadas de Artsdata, siete de Luna y el lote internacional revisado con imágenes. De sus publicaciones, 54 tienen imagen autorizada. El lote de producción se reprodujo con 48 altas y dos Luna existentes actualizados, conservando sus identificadores; repetirlo no creó duplicados. Se conservaron las fechas originales, incluidos eventos históricos. Las fotografías Artsdata sin licencia acreditada no se reutilizan. No se copiaron cuentas, credenciales ni preferencias. Véanse [integración con Luna](docs/luna-integration.md), [reproducción del lote](ops/event_imports/production-images/README.md) y [verificación de datos abiertos](docs/wikidata-lod-verification.md).
 
 **Producción ya contiene 50 eventos reales con imágenes originales autorizadas**, de
 Finlandia (41), Taiwán (6), Francia (1) y México (2). Se optimizaron a WebP con calidad 92;
@@ -83,7 +85,7 @@ El modelo actual cubre agrupaciones y funciones, programas internos sencillos, s
 
 Las lecturas públicas sólo incluyen publicaciones aprobadas. Las escrituras privadas usan autenticación, permisos por objeto y CSRF para sesiones de navegador. Las listas tienen límites y paginación; las pruebas cubren aislamiento, abuso, concurrencia, derechos y retiradas. Las comprobaciones locales, de servidor y del dominio público se registran por separado.
 
-Radar conserva la autoridad sobre el catálogo. La identidad compartida entre clientes, favoritos, asistencia, recordatorios y notificaciones centralizados siguen el [inventario de capacidades pendientes](docs/radar-api-central-gap.md).
+Radar conserva la autoridad sobre el catálogo y el estado privado implementado. Guardados, recordatorios y notificaciones ya funcionan en Radar; la identidad compartida entre clientes y la asistencia siguen el [inventario de capacidades](docs/radar-api-central-gap.md).
 
 ## Ejecutar en desarrollo
 
