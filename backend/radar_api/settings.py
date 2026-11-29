@@ -56,6 +56,7 @@ INSTALLED_APPS = [
     'apps.integrations.apps.IntegrationsConfig',
     'apps.proposals.apps.ProposalsConfig',
     'apps.harvesting.apps.HarvestingConfig',
+    'apps.notifications',
 ]
 
 MIDDLEWARE = [
@@ -240,3 +241,9 @@ REVIEWED_IMAGE_CACHE_ROOT = env(
     'REVIEWED_IMAGE_CACHE_ROOT', default=str(BASE_DIR / 'media' / 'reviewed-images')
 )
 REVIEWED_IMAGE_SOURCE_HOSTS = env.list('REVIEWED_IMAGE_SOURCE_HOSTS', default=['luna.alf4.org'])
+
+# Separate VAPID key pairs per deployment; never expose private keys through VITE_*.
+WEB_PUSH_ENABLED = env.bool('WEB_PUSH_ENABLED', default=False)
+WEB_PUSH_PRIVATE_KEY = env('WEB_PUSH_PRIVATE_KEY', default='')
+WEB_PUSH_PUBLIC_KEY = env('WEB_PUSH_PUBLIC_KEY', default='')
+WEB_PUSH_CONTACT = env('WEB_PUSH_CONTACT', default='mailto:info@radarcultural.mx')

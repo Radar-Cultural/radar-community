@@ -140,3 +140,10 @@ El propietario debe actualizar ese despliegue y autorizar registros para su expo
 Antes de otra migración o gate de filas, detener sólo ese timer y esperar su servicio
 inactivo; reactivarlo después. Las revisiones no se publican sin decisión editorial.
 No se han abierto integraciones de escritura de sitios ni sesiones compartidas.
+
+## Estado personal y notificaciones (#56)
+
+Los nuevos guardados/recordatorios de Radar pertenecen a la sesión personal de Radar.
+Luna continúa consumiendo catálogo público; no accede a favoritos, suscripciones push ni
+claves VAPID, y no se importan sus cuentas o notificaciones. La identidad compartida entre
+clientes sigue pendiente. Sólo los datos culturales revisados se reproducen en TEST.

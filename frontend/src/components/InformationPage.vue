@@ -93,6 +93,28 @@ onMounted(() => {
         inferimos gustos de tu historial ni compartimos cuentas con Luna o Wikimedia. La consulta
         anónima usa descubrimiento aleatorio.
       </p>
+      <h2>Eventos guardados y recordatorios opcionales</h2>
+      <p>
+        Si guardas eventos, Radar conserva de forma privada la relación con tu cuenta y la
+        anticipación del recordatorio. Puedes quitar cada guardado. Las notificaciones están
+        apagadas inicialmente: sólo se activan cuando lo eliges y das permiso en el navegador.
+        Puedes pausarlas, cambiar idioma y anticipación, revocar dispositivos y borrar avisos desde
+        tu cuenta.
+      </p>
+      <p>
+        Para Web Push conservamos el endpoint y las claves públicas de cifrado del dispositivo,
+        fecha y versión del consentimiento. El envío utiliza el proveedor del navegador (Google,
+        Mozilla o Apple), que recibe los datos técnicos necesarios para entregar el mensaje cifrado.
+        El título de un evento puede aparecer en la pantalla bloqueada si tu sistema lo permite. No
+        usamos este canal para publicidad, no copiamos suscripciones desde Luna y no compartimos tus
+        guardados con otras agendas.
+      </p>
+      <p>
+        Los avisos se conservan hasta 90 días y las pruebas hasta un día; revocar un dispositivo
+        elimina su endpoint y claves. El permiso del sistema se controla también desde los ajustes
+        del navegador. La entrega depende del dispositivo, conexión y proveedor; no es una garantía
+        de acceso, cambio de programación ni asistencia.
+      </p>
       <h2>Ubicación, cookies y servicios externos</h2>
       <p>
         La ubicación se solicita sólo al pulsar «Usar mi ubicación». En la búsqueda de proximidad
@@ -101,11 +123,12 @@ onMounted(() => {
         geolocalización. En la ficha, la distancia local se calcula en tu navegador.
       </p>
       <p>
-        La sesión utiliza cookies necesarias HttpOnly y protección CSRF; el tema visual puede
-        guardarse en el navegador. No utilizamos estas funciones para vender perfiles ni enviar
-        publicidad. Las páginas e imágenes se sirven por Cloudflare y el origen administrado para
-        Radar; los mapas consultan teselas de OpenStreetMap. Las imágenes externas se solicitan a su
-        fuente. Estos proveedores reciben datos técnicos de conexión al prestar sus servicios.
+        La sesión utiliza cookies necesarias HttpOnly y protección CSRF; el idioma, el tema y las
+        preferencias de accesibilidad pueden guardarse en el navegador. No utilizamos estas
+        funciones para vender perfiles ni enviar publicidad. Las páginas e imágenes se sirven por
+        Cloudflare y el origen administrado para Radar; los mapas consultan teselas de
+        OpenStreetMap. Las imágenes externas se solicitan a su fuente. Estos proveedores reciben
+        datos técnicos de conexión al prestar sus servicios.
       </p>
       <p>
         Los widgets muestran el catálogo público dentro de otro sitio. No reciben credenciales de tu

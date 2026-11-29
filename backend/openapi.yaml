@@ -30,6 +30,263 @@ tags:
   - name: Cuenta
   - name: Contribuciones
 paths:
+  /me/bookmarks/:
+    get:
+      tags: [Cuenta]
+      summary: "Favoritos privados paginados. POST event_id UUID y reminder_minutes null o 0/15/60/1440; máximo 500. Sólo eventos públicos. Alta idempotente."
+      security:
+        - SessionCookie: []
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+    post:
+      tags: [Cuenta]
+      summary: "Favoritos privados paginados. POST event_id UUID y reminder_minutes null o 0/15/60/1440; máximo 500. Sólo eventos públicos. Alta idempotente."
+      security:
+        - SessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type": "object", "additionalProperties": false, "properties": {"event_id": {"type": "string", "format": "uuid"}, "reminder_minutes": {"type": ["integer", "null"], "enum": [null, 0, 15, 60, 1440]}}, "required": ["event_id", "reminder_minutes"]}
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+  /me/bookmarks/{event_id}/:
+    delete:
+      tags: [Cuenta]
+      summary: "Eliminar favorito propio y sus entregas futuras. Idempotente; nunca accede al favorito de otra persona."
+      security:
+        - SessionCookie: []
+      parameters:
+        - in: path
+          name: event_id
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+  /me/notifications/settings/:
+    get:
+      tags: [Cuenta]
+      summary: "Preferencias propias: enabled boolean, language es/en/fr/pt, default_minutes 0/15/60/1440. Estado inicial deshabilitado. GET incluye public_key VAPID pública y available."
+      security:
+        - SessionCookie: []
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+    patch:
+      tags: [Cuenta]
+      summary: "Preferencias propias: enabled boolean, language es/en/fr/pt, default_minutes 0/15/60/1440. Estado inicial deshabilitado. GET incluye public_key VAPID pública y available."
+      security:
+        - SessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type": "object", "additionalProperties": false, "properties": {"enabled": {"type": "boolean"}, "language": {"type": "string", "enum": ["es", "en", "fr", "pt"]}, "default_minutes": {"type": "integer", "enum": [0, 15, 60, 1440]}}}
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+  /me/notifications/subscriptions/:
+    get:
+      tags: [Cuenta]
+      summary: "Dispositivos privados, máximo cinco. POST endpoint HTTPS de proveedor permitido, keys {p256dh,auth}, consent true. GET sólo id y created_at, nunca endpoint ni claves."
+      security:
+        - SessionCookie: []
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+    post:
+      tags: [Cuenta]
+      summary: "Dispositivos privados, máximo cinco. POST endpoint HTTPS de proveedor permitido, keys {p256dh,auth}, consent true. GET sólo id y created_at, nunca endpoint ni claves."
+      security:
+        - SessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type": "object", "additionalProperties": false, "properties": {"endpoint": {"type": "string", "format": "uri", "maxLength": 2048}, "keys": {"type": "object", "required": ["p256dh", "auth"], "additionalProperties": false, "properties": {"p256dh": {"type": "string", "maxLength": 128}, "auth": {"type": "string", "maxLength": 64}}}, "consent": {"const": true}, "privacy_version": {"type": "string", "maxLength": 32}}, "required": ["endpoint", "keys", "consent", "privacy_version"]}
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+  /me/notifications/subscriptions/{subscription_id}/:
+    delete:
+      tags: [Cuenta]
+      summary: "Revocar dispositivo propio; ajenos responden 404."
+      security:
+        - SessionCookie: []
+      parameters:
+        - in: path
+          name: subscription_id
+          required: true
+          schema: {type: string, format: uuid}
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+  /me/notifications/:
+    get:
+      tags: [Cuenta]
+      summary: "Bandeja privada paginada de recordatorios y cambios; DELETE elimina historial propio."
+      security:
+        - SessionCookie: []
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+    delete:
+      tags: [Cuenta]
+      summary: "Bandeja privada paginada de recordatorios y cambios; DELETE elimina historial propio."
+      security:
+        - SessionCookie: []
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
+  /me/notifications/test/:
+    post:
+      tags: [Cuenta]
+      summary: "Encola una notificación de prueba al dispositivo propio subscription_id; máximo tres por hora. Requiere consentimiento y preferencias activas. No realiza HTTP en la solicitud."
+      security:
+        - SessionCookie: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {"type": "object", "additionalProperties": false, "properties": {"subscription_id": {"type": "string", "format": "uuid"}}, "required": ["subscription_id"]}
+      responses:
+        "200":
+          description: Resultado privado sin caché compartida; listas usan count/next/previous/results y máximo 100 por página.
+        "201":
+          description: Recurso privado creado.
+        "204":
+          description: Eliminado o baja idempotente.
+        "400":
+          description: Entrada inválida, consentimiento ausente o cuota excedida.
+        "403":
+          description: Sesión o CSRF ausentes.
+        "404":
+          description: Recurso inexistente o ajeno.
+        "503":
+          description: Canal push no configurado.
   /proposals/:
     get:
       tags:

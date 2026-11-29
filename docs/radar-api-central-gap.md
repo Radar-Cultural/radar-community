@@ -158,3 +158,11 @@ difusor si faltan datos del responsable. El nombre, domicilio y contacto se inye
 variables privadas de operación; no se incluyen domicilios particulares en Git.
 La persona puede activar difusión y enviar borradores propios a revisión; no publica
 ni verifica identidades Wikidata. No hay inicio de sesión compartido con Luna.
+
+## Favoritos y recordatorios de navegador (#56)
+
+La nueva decisión y contrato viven en `backend/apps/notifications/CONTRACT.md` y OpenAPI.
+Radar conserva favoritos y anticipación privados; ajustes globales, dispositivos consentidos
+y bandeja propia, con sesión/CSRF y borrado/revocación. No incluye identidad compartida,
+asistencia ni Google Calendar. Los endpoints push y sus claves son privados; VAPID distinto
+por instancia. El despliegue y recepción efectiva se documentan por separado al validar.
