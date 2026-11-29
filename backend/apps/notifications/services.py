@@ -7,11 +7,13 @@ import json
 import socket
 from datetime import timedelta
 from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import transaction
-from django.utils import timezone
+from django.utils import timezone, translation
+from django.utils.formats import date_format
 
 from apps.events.models import Event
 
@@ -188,13 +190,15 @@ def payload(note, *, delivery=True):
         )
     ):
         return None
+    body = 'Radar Cultural'
+    if event:
+        with translation.override(language), timezone.override(ZoneInfo(event.time_zone or 'UTC')):
+            date = date_format(timezone.localtime(event.starts_at), 'SHORT_DATETIME_FORMAT')
+            status = translation.gettext(event.get_event_status_display())
+            body = f'{event.title[:150]} · {date} {event.time_zone or "UTC"} · {status}'
     return {
         'title': messages[note.kind],
-        'body': (
-            event.title[:150] + ' · ' + event.starts_at.isoformat() + ' · ' + event.event_status
-        )
-        if event
-        else 'Radar Cultural',
+        'body': body,
         'url': '/eventos/' + event.slug + '/' if event else '/cuenta/',
         'tag': str(note.pk),
     }
@@ -256,7 +260,12 @@ def deliver(limit=100):
             user=item.subscription.user, enabled=True
         ).exists()
         data = payload(item.notification)
-        if not pref or not item.subscription.user.is_active or not data:
+        if (
+            not pref
+            or not item.subscription.user.is_active
+            or not data
+            or item.subscription.user_id != item.notification.user_id
+        ):
             PushDelivery.objects.filter(pk=item.pk).update(failed=True)
             continue
         status = None
