@@ -1,0 +1,3606 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-11-29",
+  "target": "radarcultural.mx",
+  "sources": {
+    "fi": {
+      "slug": "helsinki-cultural-photos",
+      "name": "Linked Events: Helsinki",
+      "base_url": "https://api.hel.fi",
+      "time_zone": "Europe/Helsinki",
+      "rights": {
+        "facts": {
+          "id": "permission-recorded",
+          "evidence": "https://avoindata.suomi.fi/data/en_GB/dataset/linked-events-tapahtumarajapinta"
+        },
+        "description": {
+          "id": "CC0-1.0",
+          "evidence": "Resumen factual original de Radar, liberado CC0 por el editor; no copia texto promocional."
+        },
+        "image": {
+          "id": "CC-BY-4.0",
+          "evidence": "https://avoindata.suomi.fi/data/en_GB/dataset/linked-events-tapahtumarajapinta",
+          "credit": "Ver crédito individual en el lote revisado"
+        }
+      },
+      "authorization": "El propietario autoriza importar este lote cultural público revisado con imágenes y atribuciones en radarcultural.mx el 29-11-2026; sin cuentas de terceros y sin publicación automática posterior."
+    },
+    "tw": {
+      "slug": "taiwan-moc-cultural-photos",
+      "name": "Ministry of Culture: Taiwan",
+      "base_url": "https://cloud.culture.tw",
+      "time_zone": "Asia/Taipei",
+      "rights": {
+        "facts": {
+          "id": "permission-recorded",
+          "evidence": "https://data.gov.tw/en/datasets/6478"
+        },
+        "description": {
+          "id": "CC0-1.0",
+          "evidence": "Resumen factual original de Radar, liberado CC0 por el editor; no copia texto promocional."
+        },
+        "image": {
+          "id": "CC-BY-4.0",
+          "evidence": "https://data.gov.tw/en/datasets/6478",
+          "credit": "Ver crédito individual en el lote revisado"
+        }
+      },
+      "authorization": "El propietario autoriza importar este lote cultural público revisado con imágenes y atribuciones en radarcultural.mx el 29-11-2026; sin cuentas de terceros y sin publicación automática posterior."
+    },
+    "fr": {
+      "slug": "bordeaux-cultural-photos",
+      "name": "Bibliothèques de Bordeaux / OpenAgenda",
+      "base_url": "https://openagenda.com",
+      "time_zone": "Europe/Paris",
+      "rights": {
+        "facts": {
+          "id": "permission-recorded",
+          "evidence": "https://developers.openagenda.com/licence/"
+        },
+        "description": {
+          "id": "CC0-1.0",
+          "evidence": "Resumen factual original de Radar, liberado CC0 por el editor; no copia texto promocional."
+        },
+        "image": {
+          "id": "CC0-1.0",
+          "evidence": "https://developers.openagenda.com/licence/",
+          "credit": "Ver crédito individual en el lote revisado"
+        }
+      },
+      "authorization": "El propietario autoriza importar este lote cultural público revisado con imágenes y atribuciones en radarcultural.mx el 29-11-2026; sin cuentas de terceros y sin publicación automática posterior."
+    },
+    "mx": {
+      "slug": "luna-reviewed-puebla",
+      "name": "Luna: hechos revisados de Puebla",
+      "base_url": "https://luna.alf4.org",
+      "time_zone": "America/Mexico_City",
+      "rights": {
+        "facts": {
+          "id": "permission-recorded",
+          "evidence": "https://luna.alf4.org/licencias-y-datos/"
+        },
+        "description": {
+          "id": "CC0-1.0",
+          "evidence": "Resumen factual original de Radar, liberado CC0 por el editor; no copia texto promocional."
+        },
+        "image": {
+          "id": "CC0-1.0",
+          "evidence": "https://luna.alf4.org/licencias-y-datos/",
+          "credit": "Ver crédito individual en el lote revisado"
+        }
+      },
+      "authorization": "El propietario autoriza importar este lote cultural público revisado con imágenes y atribuciones en radarcultural.mx el 29-11-2026; sin cuentas de terceros y sin publicación automática posterior."
+    }
+  },
+  "events": [
+    {
+      "source": "tw",
+      "country": "TW",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "urn:uuid:840e7dbb-60ac-5faf-97c7-0b644115cb73",
+        "url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=all",
+        "name": "魯特琴與歌曲，紀念道蘭逝世400週年",
+        "description": "Actividad cultural anunciada por 國立陽明交通大學藝文中心 en 國立陽明交通大學演藝廳, Hsinchu, Taiwán. Entrada gratuita con inscripción; confirma cupo y condiciones en la fuente. Horarios locales interpretados en Asia/Taipei. Resumen factual original de Radar; imagen del catálogo oficial del Ministerio de Cultura, con atribución y licencia gubernamental compatible con CC BY 4.0.",
+        "abstract": "魯特琴與歌曲，紀念道蘭逝世400週年. 國立陽明交通大學演藝廳, Hsinchu; entrada gratuita con inscripción.",
+        "startDate": "2026-12-02T19:30:00+08:00",
+        "endDate": "2026-12-02T21:30:00+08:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "國立陽明交通大學藝文中心"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "國立陽明交通大學演藝廳",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "陽明交大演藝廳 / 學生活動中心二樓 (新竹市大學路1001號)",
+            "addressLocality": "Hsinchu",
+            "addressCountry": "TW"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://cloud.culture.tw/e_new_upload/signinImage/2026-09-02/8072d3a8-67f5-41a1-842b-844a1da0af26/20261202.png",
+          "acquireLicensePage": "https://data.gov.tw/en/datasets/6478",
+          "creditText": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 國立陽明交通大學藝文中心; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://data.gov.tw/license",
+      "image_credit": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 國立陽明交通大學藝文中心; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+      "official_url": "https://arts.nycu.edu.tw/john-dowlands-400th-death-anniversary/",
+      "review_notes": [
+        "Government Open Data License 1.0 explicitly includes materials and permits CC BY 4.0 reuse, clause 4.2.",
+        "Removed one duplicated cloud.culture.tw prefix from the source image URL; no host or filename guessed."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "399241560a1140e734e7692df22f36e6ef2b72f360589c96f5f963e1e5c7b30a",
+        "original_sha256": "33bbf2b8be305e90da76ca0a12cb7941456488cf2b9aeaa931ab9856ddf4f487",
+        "sha256": "978c386725dec35df9c2379d132a2c5aa0bc18dbe1a69f20787fbe2576118765",
+        "original_bytes": 988588,
+        "webp_bytes": 202278,
+        "width": 763,
+        "height": 763,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "tw",
+      "country": "TW",
+      "category": "Cine",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "urn:uuid:00bb9eff-798f-5d57-95c1-44d08d705c0c",
+        "url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=all",
+        "name": "EMBA雜誌 《關鍵的一刻》 紀錄片特別放映_線上場",
+        "description": "Actividad cultural anunciada por EMBA 雜誌 en Zoom會議室, Taipei, Taiwán. Entrada gratuita con inscripción; confirma cupo y condiciones en la fuente. Horarios locales interpretados en Asia/Taipei. Resumen factual original de Radar; imagen del catálogo oficial del Ministerio de Cultura, con atribución y licencia gubernamental compatible con CC BY 4.0.",
+        "abstract": "EMBA雜誌 《關鍵的一刻》 紀錄片特別放映_線上場. Zoom會議室, Taipei; entrada gratuita con inscripción.",
+        "startDate": "2026-12-10T19:30:00+08:00",
+        "endDate": "2026-12-10T21:00:00+08:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OnlineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "EMBA 雜誌"
+        },
+        "location": {
+          "@type": "VirtualLocation",
+          "url": "https://www.plus.emba.com.tw/%E7%B4%80%E9%8C%84%E7%89%87%E7%89%B9%E5%88%A5%E6%94%BE%E6%98%A0"
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://cloud.culture.tw/e_new_upload/signinImage/2026-11-12/135416a8-2aa5-4245-9520-1f4c186bbbc0/%E6%94%BE%E6%98%A0%E6%9C%83-1200.jpg",
+          "acquireLicensePage": "https://data.gov.tw/en/datasets/6478",
+          "creditText": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / EMBA 雜誌; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://data.gov.tw/license",
+      "image_credit": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / EMBA 雜誌; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+      "official_url": "https://www.plus.emba.com.tw/%E7%B4%80%E9%8C%84%E7%89%87%E7%89%B9%E5%88%A5%E6%94%BE%E6%98%A0",
+      "review_notes": [
+        "Government Open Data License 1.0 explicitly includes materials and permits CC BY 4.0 reuse, clause 4.2.",
+        "Removed one duplicated cloud.culture.tw prefix from the source image URL; no host or filename guessed.",
+        "Original image path encoded as a valid URI (same image and bytes); no whitespace sent to the API."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "435adc575d120e6047a0ad257b8658cb2e07308c2d7fb3e673d6416558c50a21",
+        "original_sha256": "02dd380a3f4630e301cd117592adb9a64f524fea6c6635bd882f1db2a5f6afac",
+        "sha256": "788fe29aca5f7e3c9804fdefadbb1a7fddf6503905bac73814e2793dd94f4e17",
+        "original_bytes": 220051,
+        "webp_bytes": 97278,
+        "width": 1200,
+        "height": 600,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "tw",
+      "country": "TW",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "urn:uuid:327ca303-e658-57e2-8e14-c789efdb9822",
+        "url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=all",
+        "name": "蔡宇歆鋼琴演奏會",
+        "description": "Actividad cultural anunciada por 國立陽明交通大學藝文中心 en 國立陽明交通大學演藝廳, Hsinchu, Taiwán. Entrada gratuita con inscripción; confirma cupo y condiciones en la fuente. Horarios locales interpretados en Asia/Taipei. Resumen factual original de Radar; imagen del catálogo oficial del Ministerio de Cultura, con atribución y licencia gubernamental compatible con CC BY 4.0.",
+        "abstract": "蔡宇歆鋼琴演奏會. 國立陽明交通大學演藝廳, Hsinchu; entrada gratuita con inscripción.",
+        "startDate": "2026-12-10T19:30:00+08:00",
+        "endDate": "2026-12-10T21:30:00+08:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "國立陽明交通大學藝文中心"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "國立陽明交通大學演藝廳",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "陽明交大演藝廳 / 學生活動中心二樓 (新竹市大學路1001號)",
+            "addressLocality": "Hsinchu",
+            "addressCountry": "TW"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://cloud.culture.tw/e_new_upload/signinImage/2026-09-02/ee8abf4c-7659-4c20-a0d0-c18bdd7de7ac/20261210.png",
+          "acquireLicensePage": "https://data.gov.tw/en/datasets/6478",
+          "creditText": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 國立陽明交通大學藝文中心; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://data.gov.tw/license",
+      "image_credit": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 國立陽明交通大學藝文中心; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+      "official_url": "https://arts.nycu.edu.tw/yu-hsin-tsai-piano-recital/",
+      "review_notes": [
+        "Government Open Data License 1.0 explicitly includes materials and permits CC BY 4.0 reuse, clause 4.2.",
+        "Removed one duplicated cloud.culture.tw prefix from the source image URL; no host or filename guessed."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "1278515ba5d608b6ec51b89d859945235951952417f838ffbcfa300dba198671",
+        "original_sha256": "edb2be89647cad0485fb84750d868e7d4bf8938037b2907a698e6202442439fc",
+        "sha256": "b1eb7397224c690cfc598f95f11d6dce3f592b71cf35a182e3443e0771125430",
+        "original_bytes": 943117,
+        "webp_bytes": 165976,
+        "width": 763,
+        "height": 763,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "tw",
+      "country": "TW",
+      "category": "Patrimonio",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "urn:uuid:9dfe98de-430e-522f-abf7-16218ae7fa78",
+        "url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=all",
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "description": "Actividad cultural anunciada por 松山霞海城隍廟 en 松山霞海城隍廟, Taipei, Taiwán. Entrada gratuita con inscripción; confirma cupo y condiciones en la fuente. Horarios locales interpretados en Asia/Taipei. Resumen factual original de Radar; imagen del catálogo oficial del Ministerio de Cultura, con atribución y licencia gubernamental compatible con CC BY 4.0.",
+        "abstract": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰. 松山霞海城隍廟, Taipei; entrada gratuita con inscripción.",
+        "startDate": "2026-12-20T14:30:00+08:00",
+        "endDate": "2026-12-20T16:00:00+08:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "松山霞海城隍廟"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "松山霞海城隍廟",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "松山區八德路四段439號 ",
+            "addressLocality": "Taipei",
+            "addressCountry": "TW"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "25.049901",
+            "longitude": "121.570236"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://cloud.culture.tw/e_new_upload/signinImage/2026-11-23/c5c916e5-9bad-4bf5-a767-9d076ce91d93/%E6%9D%BE%E5%B1%B1%E9%9C%9E%E6%B5%B7%E6%96%87%E5%8C%96%E5%B0%8F%E6%97%85%E8%A1%8C%20JPG.jpg",
+          "acquireLicensePage": "https://data.gov.tw/en/datasets/6478",
+          "creditText": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 松山霞海城隍廟; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://data.gov.tw/license",
+      "image_credit": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 松山霞海城隍廟; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+      "official_url": "https://nicetrip.tw/activity-detail.html?event=temple-songshan-xiahai-20261220",
+      "review_notes": [
+        "Government Open Data License 1.0 explicitly includes materials and permits CC BY 4.0 reuse, clause 4.2.",
+        "Removed one duplicated cloud.culture.tw prefix from the source image URL; no host or filename guessed.",
+        "Original image path encoded as a valid URI (same image and bytes); no whitespace sent to the API."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "891a3623f974402d677bad70540724334154a6c15a977f1be601f3e6d3224570",
+        "original_sha256": "a1a29bcfb924b9240553d1d730f50fb8c3da675311c420adca1df31436a4d62f",
+        "sha256": "263ca6d3febea7c0367cebf6ca2ca7611c0481cd64874d6eb52c0ef095a95d69",
+        "original_bytes": 470096,
+        "webp_bytes": 308512,
+        "width": 1080,
+        "height": 540,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "tw",
+      "country": "TW",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "urn:uuid:2ccc8e47-abad-5c5e-a17c-4f02b452875d",
+        "url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=all",
+        "name": "【日午音樂會196】從挪威森林到福爾摩沙",
+        "description": "Actividad cultural anunciada por 財團法人紀念林建生教育基金會 en 林建生紀念圖書館, New Taipei, Taiwán. Entrada gratuita con inscripción; confirma cupo y condiciones en la fuente. Horarios locales interpretados en Asia/Taipei. Resumen factual original de Radar; imagen del catálogo oficial del Ministerio de Cultura, con atribución y licencia gubernamental compatible con CC BY 4.0.",
+        "abstract": "【日午音樂會196】從挪威森林到福爾摩沙. 林建生紀念圖書館, New Taipei; entrada gratuita con inscripción.",
+        "startDate": "2027-01-10T14:30:00+08:00",
+        "endDate": "2027-01-10T16:10:00+08:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "財團法人紀念林建生教育基金會"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "林建生紀念圖書館",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "蘆洲區三民路178號",
+            "addressLocality": "New Taipei",
+            "addressCountry": "TW"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://cloud.culture.tw/e_new_upload/signinImage/2026-10-27/e7270d4f-59d5-4fad-a1ec-035034e271cf/2027-01-10%20%E5%BE%9E%E6%8C%AA%E5%A8%81%E6%A3%AE%E6%9E%97%E5%88%B0%E7%A6%8F%E7%88%BE%E6%91%A9%E6%B2%991000.jpg",
+          "acquireLicensePage": "https://data.gov.tw/en/datasets/6478",
+          "creditText": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 財團法人紀念林建生教育基金會; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://data.gov.tw/license",
+      "image_credit": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 財團法人紀念林建生教育基金會; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+      "official_url": "https://www.accupass.com/go/1160110",
+      "review_notes": [
+        "Government Open Data License 1.0 explicitly includes materials and permits CC BY 4.0 reuse, clause 4.2.",
+        "Removed one duplicated cloud.culture.tw prefix from the source image URL; no host or filename guessed.",
+        "Original image path encoded as a valid URI (same image and bytes); no whitespace sent to the API."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "d58ed2cbb2ca577df44a70bb61b98ad9e812467be0b20801bf12eda0321cfef4",
+        "original_sha256": "1af6e6e9d231af90b2ed1c3aff177a56a39bda7006db6eb2e2d665aaf9f98c10",
+        "sha256": "27acb9fcc74ea41a46dd2dd185896e8afcb87585a6bc55389c478e0495d10ce7",
+        "original_bytes": 555076,
+        "webp_bytes": 166058,
+        "width": 709,
+        "height": 1000,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "tw",
+      "country": "TW",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "urn:uuid:7aea6a13-5924-50da-b9ed-ddeb77edf265",
+        "url": "https://cloud.culture.tw/frontsite/trans/SearchShowAction.do?method=doFindTypeJ&category=all",
+        "name": "【藝文講座】民歌52～永恆的未央歌",
+        "description": "Actividad cultural anunciada por 財團法人紀念林建生教育基金會 en 林建生紀念圖書館, New Taipei, Taiwán. Entrada gratuita con inscripción; confirma cupo y condiciones en la fuente. Horarios locales interpretados en Asia/Taipei. Resumen factual original de Radar; imagen del catálogo oficial del Ministerio de Cultura, con atribución y licencia gubernamental compatible con CC BY 4.0.",
+        "abstract": "【藝文講座】民歌52～永恆的未央歌. 林建生紀念圖書館, New Taipei; entrada gratuita con inscripción.",
+        "startDate": "2027-01-23T14:00:00+08:00",
+        "endDate": "2027-01-23T16:00:00+08:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "財團法人紀念林建生教育基金會"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "林建生紀念圖書館",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "蘆洲區三民路178號",
+            "addressLocality": "New Taipei",
+            "addressCountry": "TW"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://cloud.culture.tw/e_new_upload/signinImage/2026-11-12/51c0e145-b7e8-4a8a-8916-52b33d71bf1b/2027-01-23%20%E6%B0%91%E6%AD%8C521000.jpg",
+          "acquireLicensePage": "https://data.gov.tw/en/datasets/6478",
+          "creditText": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 財團法人紀念林建生教育基金會; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://data.gov.tw/license",
+      "image_credit": "Ministry of Culture (Taiwan), 2026, Arts and Culture Events / 財團法人紀念林建生教育基金會; autor de imagen no especificado; OGDL-1.0 → CC BY 4.0",
+      "official_url": "https://www.accupass.com/go/116123",
+      "review_notes": [
+        "Government Open Data License 1.0 explicitly includes materials and permits CC BY 4.0 reuse, clause 4.2.",
+        "Removed one duplicated cloud.culture.tw prefix from the source image URL; no host or filename guessed.",
+        "Original image path encoded as a valid URI (same image and bytes); no whitespace sent to the API."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "6b56c1513b334503061eb293902723ae7f89af2d2b9b7203b55aa92b8d23589e",
+        "original_sha256": "30a87ba4892cba847b151b5403a7cfead7ed00f7b25a165bdfe76d16579be410",
+        "sha256": "6115b7ad7118b1435c9ecda289dccc8dbe14ad0fab5926bb86ad2be0a5c08bf9",
+        "original_bytes": 682057,
+        "webp_bytes": 212438,
+        "width": 709,
+        "height": 1000,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fr",
+      "country": "FR",
+      "category": "Artes visuales",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://openagenda.com/ville-de-bordeaux/events/rdvdumardi-histoire-de-lart-rosa-bonheur",
+        "url": "https://openagenda.com/ville-de-bordeaux/events/rdvdumardi-histoire-de-lart-rosa-bonheur",
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "description": "Encuentro de historia del arte sobre Rosa Bonheur en la Bibliothèque Grand Parc de Bordeaux. La agenda de Bibliothèques de Bordeaux indica entrada libre el 15 de diciembre de 2026. Resumen factual original de Radar; la imagen está declarada Creative Commons Zero en el crédito de la fuente.",
+        "abstract": "Historia del arte: Rosa Bonheur. Bibliothèque Grand Parc, Bordeaux; entrada libre según la agenda.",
+        "startDate": "2026-12-15T15:00:00+01:00",
+        "endDate": "2026-12-15T16:30:00+01:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Bibliothèques de Bordeaux"
+        },
+        "location": {
+          "@type": "Place",
+          "name": "Bibliothèque Grand Parc",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "34 rue Pierre Trébod, 33300 Bordeaux",
+            "addressLocality": "Bordeaux",
+            "addressCountry": "FR"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "44.857732",
+            "longitude": "-0.584172"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://img.openagenda.com/main/e07825b6a56a4277a2fc059033f2fe67.base.image.jpg",
+          "acquireLicensePage": "https://openagenda.com/ville-de-bordeaux/events/rdvdumardi-histoire-de-lart-rosa-bonheur",
+          "creditText": "Bibliothèques de Bordeaux / OpenAgenda; crédito original: Creative Commons Zero; autor no especificado",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      "image_license": "CC0-1.0",
+      "image_evidence": "https://openagenda.com/ville-de-bordeaux/events/rdvdumardi-histoire-de-lart-rosa-bonheur",
+      "image_credit": "Bibliothèques de Bordeaux / OpenAgenda; crédito original: Creative Commons Zero; autor no especificado",
+      "official_url": "https://openagenda.com/ville-de-bordeaux/events/rdvdumardi-histoire-de-lart-rosa-bonheur",
+      "source_updated_at": "2026-10-07T08:26:04+00:00",
+      "review_notes": [
+        "Source imagecredits explicitly states Creative Commons Zero."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "5cc42afed3cb4268185314066d33cd6b7f476a765350f35d2f943f0548bc89a7",
+        "original_sha256": "364d4c2b5e7352186580d3191aa31018c51c41127b682ad4e275e2de1f945d05",
+        "sha256": "eb8990feee95a4600255c32f0cabe91bbf881b2b51c26c4be3add5d9af576581",
+        "original_bytes": 65722,
+        "webp_bytes": 80486,
+        "width": 700,
+        "height": 700,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "mx",
+      "country": "MX",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310",
+        "url": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/",
+        "name": "Temporada de Música de Cámara 2026",
+        "description": "Evento «Temporada de Música de Cámara 2026». Inicio registrado: 2026-09-24T18:00:00-06:00. Término registrado: 2026-12-10T18:00:00-06:00. Sede: Complejo Cultural Universitario, Puebla de Zaragoza, Puebla, México. Entrada gratuita según el catálogo público de Luna. Consulta la fuente para confirmar detalles y cambios.",
+        "abstract": "Temporada de Música de Cámara 2026. Entrada gratuita en Complejo Cultural Universitario, Puebla, México. Inicio registrado: 2026-09-24T18:00:00-06:00.",
+        "startDate": "2026-09-24T18:00:00-06:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Complejo Cultural Universitario",
+          "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+            "addressLocality": "Puebla de Zaragoza",
+            "addressRegion": "Puebla",
+            "addressCountry": "MX",
+            "postalCode": "72450"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "19.019740",
+            "longitude": "-98.239483"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "BUAP / Complejo Cultural Universitario"
+        },
+        "isAccessibleForFree": true,
+        "inLanguage": "es-MX",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/"
+        },
+        "endDate": "2026-12-10T18:00:00-06:00",
+        "subEvent": [
+          {
+            "@type": "Event",
+            "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-13",
+            "name": "Las luces de la Ilustración",
+            "startDate": "2026-09-24T18:00:00-06:00",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Complejo Cultural Universitario",
+              "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+                "addressLocality": "Puebla de Zaragoza",
+                "addressRegion": "Puebla",
+                "addressCountry": "MX",
+                "postalCode": "72450"
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": "19.019740",
+                "longitude": "-98.239483"
+              }
+            }
+          },
+          {
+            "@type": "Event",
+            "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-14",
+            "name": "Puentes y Vanguardistas",
+            "startDate": "2026-10-22T18:00:00-06:00",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Complejo Cultural Universitario",
+              "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+                "addressLocality": "Puebla de Zaragoza",
+                "addressRegion": "Puebla",
+                "addressCountry": "MX",
+                "postalCode": "72450"
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": "19.019740",
+                "longitude": "-98.239483"
+              }
+            }
+          },
+          {
+            "@type": "Event",
+            "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-15",
+            "name": "Licht und Schatten",
+            "startDate": "2026-11-19T18:00:00-06:00",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Complejo Cultural Universitario",
+              "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+                "addressLocality": "Puebla de Zaragoza",
+                "addressRegion": "Puebla",
+                "addressCountry": "MX",
+                "postalCode": "72450"
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": "19.019740",
+                "longitude": "-98.239483"
+              }
+            }
+          },
+          {
+            "@type": "Event",
+            "@id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310#activity-16",
+            "name": "Diálogos y Danzas",
+            "startDate": "2026-12-10T18:00:00-06:00",
+            "eventStatus": "https://schema.org/EventScheduled",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+              "@type": "Place",
+              "name": "Complejo Cultural Universitario",
+              "url": "https://luna.alf4.org/lugares/d762ad0a-297d-4c52-aaeb-410801b942cb/",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "Complejo Cultural Universitario, Calle Cúmulo de Virgo, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72450, México",
+                "addressLocality": "Puebla de Zaragoza",
+                "addressRegion": "Puebla",
+                "addressCountry": "MX",
+                "postalCode": "72450"
+              },
+              "geo": {
+                "@type": "GeoCoordinates",
+                "latitude": "19.019740",
+                "longitude": "-98.239483"
+              }
+            }
+          }
+        ],
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://luna.alf4.org/media/events/images/14344.jpg",
+          "acquireLicensePage": "https://www.facebook.com/share/18AWZ5NQUY/",
+          "creditText": "BUAP / Complejo Cultural Universitario",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      "image_license": "CC0-1.0",
+      "image_evidence": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/",
+      "image_credit": "BUAP / Complejo Cultural Universitario",
+      "official_url": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/",
+      "review_notes": [
+        "Real reviewed Luna event, image originally declared CC0; future session/program preserved."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "6634562beaa3c3acaa306ae8a0dfd19d1235b1c9a3199dbf127dda9c99813c65",
+        "original_sha256": "9bbbb99d808e549051207bab7a8a604b2570c315f6747a6ef3050d51fde9794e",
+        "sha256": "84f60a2c7ae67c8ba4a908a1aa65665bc60bd092089842037c1366670f44b10c",
+        "original_bytes": 266110,
+        "webp_bytes": 290384,
+        "width": 1000,
+        "height": 1441,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "mx",
+      "country": "MX",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "urn:uuid:80bdc7d8-daf2-45f5-843a-6a48b7012010",
+        "url": "https://luna.alf4.org/e/curso-cromatografia-de-gases/",
+        "name": "Curso: Cromatografía de gases.",
+        "description": "Evento «Curso: Cromatografía de gases.». Inicio registrado: 2026-12-02T09:00:00-06:00. Término registrado: 2026-12-04T09:00:00-06:00. Sede: Estadio Universitario BUAP, Puebla de Zaragoza, Puebla, México. Entrada gratuita según el catálogo público de Luna. Consulta la fuente para confirmar detalles y cambios.",
+        "abstract": "Curso: Cromatografía de gases.. Entrada gratuita en Estadio Universitario BUAP, Puebla, México. Inicio registrado: 2026-12-02T09:00:00-06:00.",
+        "startDate": "2026-12-02T09:00:00-06:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+          "@type": "Place",
+          "name": "Estadio Universitario BUAP",
+          "url": "https://luna.alf4.org/lugares/7f17fd96-7e54-4c24-bfd4-567ab69b968b/",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Estadio Universitario BUAP, S/N, Boulevard José María Lafragua, Fraccionamiento la aldea, Puebla de Zaragoza, Municipio de Puebla, Puebla, 72570, México",
+            "addressLocality": "Puebla de Zaragoza",
+            "addressRegion": "Puebla",
+            "addressCountry": "MX",
+            "postalCode": "72570"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "18.997133",
+            "longitude": "-98.197322"
+          }
+        },
+        "organizer": {
+          "@type": "Organization",
+          "name": "Instituto de ciencias BUAP"
+        },
+        "isAccessibleForFree": true,
+        "inLanguage": "es-MX",
+        "subjectOf": {
+          "@type": "WebPage",
+          "url": "https://luna.alf4.org/e/curso-cromatografia-de-gases/"
+        },
+        "endDate": "2026-12-04T09:00:00-06:00",
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://luna.alf4.org/media/events/images/147622.jpg",
+          "acquireLicensePage": "https://www.facebook.com/share/18AWZ5NQUY/",
+          "creditText": "Instituto de ciencias BUAP",
+          "license": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      "image_license": "CC0-1.0",
+      "image_evidence": "https://luna.alf4.org/e/curso-cromatografia-de-gases/",
+      "image_credit": "Instituto de ciencias BUAP",
+      "official_url": "https://luna.alf4.org/e/curso-cromatografia-de-gases/",
+      "review_notes": [
+        "Real reviewed Luna event, image originally declared CC0; future session/program preserved."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "963f45ca20b07a7bbd3b641edff71cfc70378798b91755caa66650c11eba607b",
+        "original_sha256": "97bb1544284558e94b51aff519e2a97d7f727941a4ba9b450607cb800ba9a02d",
+        "sha256": "12ce65618ebba9eba7cb6c65bcfbcff6b2a931699b2fb7b2d9a1cca92db860d7",
+        "original_bytes": 426357,
+        "webp_bytes": 229208,
+        "width": 1440,
+        "height": 1782,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/kursor:9860542/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/kursor:9860542/",
+        "name": "”Me käymme joulun viettohon” -joulukonsertti",
+        "description": "Actividad cultural publicada por Helsingin työväenopisto en Kallio Library, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: ”Me käymme joulun viettohon” -joulukonsertti. Kallio Library, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-02T18:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Helsingin työväenopisto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:8215/",
+          "name": "Kallio Library",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Viides linja 11",
+            "addressLocality": "Helsinki",
+            "postalCode": "00530",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.183720",
+            "longitude": "24.953560"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://ilmonet.fi/static/public/image/imagebank/Musiikki/Helsinkikuoro%202026.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/165539/",
+          "creditText": "Helsinkikuoro",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-02T19:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/165539/",
+      "image_credit": "Helsinkikuoro",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/kursor:9860542/",
+      "source_updated_at": "2026-11-26T04:53:18.232672Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "729284dba70edf5086703df58c89a971a52dcdaa3208b12123f0c8b56d7c8974",
+        "original_sha256": "7e77f7fb3b61a87a8ac2ef5f513c5ec4cc69053b0723aeab56c176d7a8d668ce",
+        "sha256": "1337d2b09544c15430b578c6b03a2cc6ffc008166f87bbda5b5db4b04a7c4a6b",
+        "original_bytes": 3141848,
+        "webp_bytes": 979366,
+        "width": 2560,
+        "height": 1441,
+        "quality": 92,
+        "status": 200
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq4aybgiu/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq4aybgiu/",
+        "name": "Joulukonsertti: Joulun lumoa",
+        "description": "Actividad cultural publicada por Kallion kirjasto en Kallio Library, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Joulukonsertti: Joulun lumoa. Kallio Library, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-03T18:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kallion kirjasto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:8215/",
+          "name": "Kallio Library",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Viides linja 11",
+            "addressLocality": "Helsinki",
+            "postalCode": "00530",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.183720",
+            "longitude": "24.953560"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/joulukonsertti_W8RssiK.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/414891/",
+          "creditText": "Metropolian ammattikorkeakoulu",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-03T19:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/414891/",
+      "image_credit": "Metropolian ammattikorkeakoulu",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq4aybgiu/",
+      "source_updated_at": "2026-11-09T12:54:49.220894Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "254ab2b9538ff6da8696599eeb472d8ab4d48c452ddabe18cc1f615330621193",
+        "original_sha256": "2873b4d5796773fb8506d7c3f5ceb947be357f8031c61a3ac2a558a004d6a30f",
+        "sha256": "0743a65880ba0572e8b185e02bb07dd4aae3ddbf61616ffd74fbe821e9039667",
+        "original_bytes": 108412,
+        "webp_bytes": 81420,
+        "width": 1130,
+        "height": 753,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/kursor:9460552/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/kursor:9460552/",
+        "name": "Kitararyhmien soittajaiset",
+        "description": "Actividad cultural publicada por Helsingin työväenopisto en Opistotalo main building, The Finnish Adult Education Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Kitararyhmien soittajaiset. Opistotalo main building, The Finnish Adult Education Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-04T15:30:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Helsingin työväenopisto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:7606/",
+          "name": "Opistotalo main building, The Finnish Adult Education Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Helsinginkatu 26, Kallio",
+            "addressLocality": "Helsinki",
+            "postalCode": "00530",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.186375",
+            "longitude": "24.949156"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://ilmonet.fi/static/public/image/imagebank/Musiikki/Kitararyhmien%20soittajaiset.png",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/163787/",
+          "creditText": "Adobe stock",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-04T16:30:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/163787/",
+      "image_credit": "Adobe stock",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/kursor:9460552/",
+      "source_updated_at": "2026-10-29T04:53:54.054378Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "bcd2f94414887b9aa267676c1f2921d0267bb57e3855bc81db0cbac776a4c808",
+        "original_sha256": "824a2aaf9a5f21e96b224e32dd5a825353588699aa5413624aca2413635887c0",
+        "sha256": "55bbfe1eb30e5df2b3f4e854d81e4862d45b4faae48cdba0f3b21f31fb74de74",
+        "original_bytes": 1517968,
+        "webp_bytes": 155074,
+        "width": 1280,
+        "height": 720,
+        "quality": 92,
+        "status": 200
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/kursor:9773061/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/kursor:9773061/",
+        "name": "Koilliskuoron joulukonsertti",
+        "description": "Actividad cultural publicada por Helsingin työväenopisto en Viikki church, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Koilliskuoron joulukonsertti. Viikki church, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-04T18:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Helsingin työväenopisto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:43189/",
+          "name": "Viikki church",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Agronominkatu 5",
+            "addressLocality": "Helsinki",
+            "postalCode": "00790",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.233707",
+            "longitude": "25.034536"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://ilmonet.fi/static/public/image/imagebank/Musiikki/christmas-motif-6712704_1920.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/97959/",
+          "creditText": "Pixabay",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-04T19:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/97959/",
+      "image_credit": "Pixabay",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/kursor:9773061/",
+      "source_updated_at": "2026-11-21T04:53:29.613849Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "d673ec4248721f549d310dec9b004b72f258e3aecbe254088f065883a180e55a",
+        "original_sha256": "5d296279b59697a2b3843ca4c87f5c4f1394efae22e7e39fc6ea07a1d600951a",
+        "sha256": "b25b07f9c731bac82c996f00a5a1e99f5897c7c8d7370861d973a632075a214b",
+        "original_bytes": 258403,
+        "webp_bytes": 312482,
+        "width": 1920,
+        "height": 1225,
+        "quality": 92,
+        "status": 200
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/kursor:9557884/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/kursor:9557884/",
+        "name": "Poikkihuilistien joulusoitto",
+        "description": "Actividad cultural publicada por Helsingin työväenopisto en Opistotalo main building, The Finnish Adult Education Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Poikkihuilistien joulusoitto. Opistotalo main building, The Finnish Adult Education Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-04T19:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Helsingin työväenopisto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:7606/",
+          "name": "Opistotalo main building, The Finnish Adult Education Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Helsinginkatu 26, Kallio",
+            "addressLocality": "Helsinki",
+            "postalCode": "00530",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.186375",
+            "longitude": "24.949156"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://ilmonet.fi/static/public/image/imagebank/Musiikki/Poikkihuilu%20kurssikuva.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/408060/",
+          "creditText": "Pixabay / Ida Olsson",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-04T20:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/408060/",
+      "image_credit": "Pixabay / Ida Olsson",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/kursor:9557884/",
+      "source_updated_at": "2026-10-24T03:53:59.201385Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "52e2ba549ecb6e52bc0e5b377f290b5e79b54c738cc45deb48f480989419e9c2",
+        "original_sha256": "0441ed0e867ab05fb3198899a2dbce248a7379b2c3cb1ea64000d670ac7ef5de",
+        "sha256": "40a76f77cd96cca721568edfb1d7255d839010aab2af15397e7eab9925136ceb",
+        "original_bytes": 115196,
+        "webp_bytes": 110172,
+        "width": 1280,
+        "height": 847,
+        "quality": 92,
+        "status": 200
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq64b5u44/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq64b5u44/",
+        "name": "Valkia Christmas – Christmas Concert",
+        "description": "Actividad cultural publicada por Mieskuoro Valkia en Olaus Petri Church, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Valkia Christmas – Christmas Concert. Olaus Petri Church, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-05T16:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Mieskuoro Valkia"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:21079/",
+          "name": "Olaus Petri Church",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Minervankatu 6",
+            "addressLocality": "Helsinki",
+            "postalCode": "00100",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.175903",
+            "longitude": "24.924477"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/photo_6048839632985722918_y.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/415260/",
+          "creditText": "Mieskuoro Valkia",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-05T17:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/415260/",
+      "image_credit": "Mieskuoro Valkia",
+      "official_url": "https://valkia.org/konsertit/2026-12-05-joulukonsertti",
+      "source_updated_at": "2026-11-18T10:40:23.477175Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "062be3deaf6695957dc4557515427ffa4eb5d0132af816cc7d51bd7a65361ece",
+        "original_sha256": "13400d149b35dc2461d07c569d2dadb3378c64ce68a3221122ce0f455293cf56",
+        "sha256": "026ea4fdfecced83f0c418e0a92fa85aa906df4112e27912d18dce2d8d24f8f7",
+        "original_bytes": 305619,
+        "webp_bytes": 358578,
+        "width": 1199,
+        "height": 798,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Artes visuales",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp6xbxlyu/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp6xbxlyu/",
+        "name": "Taideaamu",
+        "description": "Actividad cultural publicada por Leikkipuisto Kimmo en Playground Kimmo, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Artes visuales: Taideaamu. Playground Kimmo, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T10:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Leikkipuisto Kimmo"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:131/",
+          "name": "Playground Kimmo",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Turjantie 3",
+            "addressLocality": "Helsinki",
+            "postalCode": "00610",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.209743",
+            "longitude": "24.941471"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/pensselit_31972.png",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/154304/",
+          "creditText": "-",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T11:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/154304/",
+      "image_credit": "-",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp6xbxlyu/",
+      "source_updated_at": "2026-08-10T11:55:15.793073Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "dfbcf5491b85dddf2992e633593e370a719caba055944aac181eef0ec32e486f",
+        "original_sha256": "717664b8a05f6e9289175cd987fca3ba225bb7004a06f9109147a7f349ef79eb",
+        "sha256": "b727bb55e69d423f1465008b02d8c12c68223f4cb5715e9796a911b319744f47",
+        "original_bytes": 153831,
+        "webp_bytes": 46874,
+        "width": 1049,
+        "height": 699,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Artes visuales",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq7prwt2e/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq7prwt2e/",
+        "name": "Taidetuokio",
+        "description": "Actividad cultural publicada por Leikkipuisto Hilleri en Playground Hilleri, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Artes visuales: Taidetuokio. Playground Hilleri, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T10:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Leikkipuisto Hilleri"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:199/",
+          "name": "Playground Hilleri",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Hillerikuja 6",
+            "addressLocality": "Helsinki",
+            "postalCode": "00800",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.209650",
+            "longitude": "25.044352"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Kuutin_taidepaja_AR8rhlg.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/162726/",
+          "creditText": "Perhetalo Kuutti",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T11:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/162726/",
+      "image_credit": "Perhetalo Kuutti",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq7prwt2e/",
+      "source_updated_at": "2026-11-20T07:06:05.145537Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "fa27c71eda2d89ba73125488a3ef787b5315fdb6c875fbd76d9d3e1c58706ac4",
+        "original_sha256": "72cebc0a09fda69f9322cb3c7d5a1b7f8264c12b5eb53f67b80a2f1ee691a344",
+        "sha256": "07b3822a7e3ee61edd1bb88ddf3cfa67f62d038accebc8aef4cd1cf1d7347827",
+        "original_bytes": 494848,
+        "webp_bytes": 338478,
+        "width": 2166,
+        "height": 1444,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqdqa32ue/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqdqa32ue/",
+        "name": "Perheiden puuhat",
+        "description": "Actividad cultural publicada por Leikkipuisto Viiri en Playground Viiri, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Perheiden puuhat. Playground Viiri, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T10:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Leikkipuisto Viiri"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:330/",
+          "name": "Playground Viiri",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Herukkakuja 3",
+            "addressLocality": "Helsinki",
+            "postalCode": "00300",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.203983",
+            "longitude": "24.889843"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/child-7610744_1280.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/137818/",
+          "creditText": "Gregor Ritter",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T11:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/137818/",
+      "image_credit": "Gregor Ritter",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqdqa32ue/",
+      "source_updated_at": "2026-08-25T08:22:27.245021Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "43a0fe6789a17aeb79a6ad9e3fa38c3e00c93600baded6918464664fbe5b2922",
+        "original_sha256": "0b4762c74a7b31b48122f202bc74ef432a1b6b96c6ab3ce0adc66399fe9619fb",
+        "sha256": "be66ef86476c7b398c75a890bfc3766958e6292b5370d442861c8bd812529091",
+        "original_bytes": 519840,
+        "webp_bytes": 410354,
+        "width": 1915,
+        "height": 1279,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqdgi62n4/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqdgi62n4/",
+        "name": "Vauva-aamu",
+        "description": "Actividad cultural publicada por Leikkipuisto Rudolf en Playground Rudolf, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Vauva-aamu. Playground Rudolf, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T10:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Leikkipuisto Rudolf"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:203/",
+          "name": "Playground Rudolf",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Rudolfintie 8",
+            "addressLocality": "Helsinki",
+            "postalCode": "00870",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.171467",
+            "longitude": "25.039518"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/vauva-aamu2_8xcwk3r.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/158882/",
+          "creditText": "Lp Mäkitorppa",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T10:45:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/158882/",
+      "image_credit": "Lp Mäkitorppa",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqdgi62n4/",
+      "source_updated_at": "2026-08-24T09:55:06.724674Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "03b08ebddbc7032b0f7c33734aa8c325ff9b4a73596dc5803a62001ec370398a",
+        "original_sha256": "af7a3ddce6216a3b951c8eb34268c1899a0b411a8676335b2c57903e738c13c9",
+        "sha256": "48118d57493af1c60f1bbd754a7c936069ad0f709d2d8ab7e0b636034f276499",
+        "original_bytes": 458358,
+        "webp_bytes": 313104,
+        "width": 2326,
+        "height": 1551,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqtt534dq/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqtt534dq/",
+        "name": "Iloisesti Liikkuen",
+        "description": "Actividad cultural publicada por Leikkipuisto Kannelmäki en Playground Kannelmäki, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Iloisesti Liikkuen. Playground Kannelmäki, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T10:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Leikkipuisto Kannelmäki"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:13/",
+          "name": "Playground Kannelmäki",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Kanneltie 1a",
+            "addressLocality": "Helsinki",
+            "postalCode": "00420",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.241436",
+            "longitude": "24.880224"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/IMG_20220826_143017_246_ECD3uvC.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/143154/",
+          "creditText": "Perhetalo Kuutti",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T11:30:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/143154/",
+      "image_credit": "Perhetalo Kuutti",
+      "official_url": "https://www.hel.fi/fi/kasvatus-ja-koulutus/leikkipuisto-kannelmaki",
+      "source_updated_at": "2026-10-14T10:31:22.921946Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "206077d0fa8dd225cfabab95887c8ef0872ab00fe05215831abd0d13ed9699e0",
+        "original_sha256": "4e6c93541d818d6576d2b7798f2c1a989b026e2f8c0cfcdf517d0fb9292ed93d",
+        "sha256": "5019ba35f5ce2cae56c6d960878dc64fe81803816f08f371b8452c2ec8fcce3d",
+        "original_bytes": 229270,
+        "webp_bytes": 146544,
+        "width": 1619,
+        "height": 1079,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp2p7x3gu/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp2p7x3gu/",
+        "name": "Omatoimista ompelua",
+        "description": "Actividad cultural publicada por Kinaporin palvelukeskuksen vapaaehtoistoiminta en Kinapori Senior Centre / Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Omatoimista ompelua. Kinapori Senior Centre / Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T10:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kinaporin palvelukeskuksen vapaaehtoistoiminta"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:48547/",
+          "name": "Kinapori Senior Centre / Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Kinaporinkatu 7-9 A",
+            "addressLocality": "Helsinki",
+            "postalCode": "00500",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.189010",
+            "longitude": "24.962286"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Korjausompelua_2.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/154989/",
+          "creditText": "Pixapay",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T14:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/154989/",
+      "image_credit": "Pixapay",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp2p7x3gu/",
+      "source_updated_at": "2026-07-28T09:12:13.374074Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "f04a9c7c05872fdada4f227a445b2bb09a4c95b92be7972dad8a7e229371771c",
+        "original_sha256": "306859e7b36c6aa5d082954a219fce0513f2062fd166426760d0af481c29b923",
+        "sha256": "b1b9bea3ddaba5845fcaf9e1c90957ac866d09f90f5d0ca137d4561185513805",
+        "original_bytes": 100171,
+        "webp_bytes": 80230,
+        "width": 1316,
+        "height": 877,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqgb2nwfu/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqgb2nwfu/",
+        "name": "Pienten biisit - lauluja ja loruja kaikenikäisille",
+        "description": "Actividad cultural publicada por Leikkipuisto Linja en Playground Linja, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Pienten biisit - lauluja ja loruja kaikenikäisille. Playground Linja, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T10:30:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Leikkipuisto Linja"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:134/",
+          "name": "Playground Linja",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Toinen linja 6",
+            "addressLocality": "Helsinki",
+            "postalCode": "00530",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.183006",
+            "longitude": "24.943993"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Kuutti_musisoi_vauvat_xiWa7Lb.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/162725/",
+          "creditText": "Perhetalo Kuutti",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T11:30:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/162725/",
+      "image_credit": "Perhetalo Kuutti",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqgb2nwfu/",
+      "source_updated_at": "2026-09-02T06:58:44.408789Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "e893b469b8ad09f24d9bc3d570097e8aea4647006cae6045533db9df63a510b1",
+        "original_sha256": "2294d223f3763b24a3fa5b8a0a7ddcf3e5ae881a205dcd8a9498577c7da9cd06",
+        "sha256": "7097feea39108d5b037b5a85e364d52c5f298482610d66480e36a96b4d965286",
+        "original_bytes": 993670,
+        "webp_bytes": 570156,
+        "width": 2280,
+        "height": 1520,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq6ucnzpy/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq6ucnzpy/",
+        "name": "Retki Tuomaan markkinoille",
+        "description": "Actividad cultural publicada por Stadin yhteisötalo Alppila en Community house Alppila, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Retki Tuomaan markkinoille. Community house Alppila, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T10:30:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Stadin yhteisötalo Alppila"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:78466/",
+          "name": "Community house Alppila",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Sturenkatu 11",
+            "addressLocality": "Helsinki",
+            "postalCode": "00510",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.188473",
+            "longitude": "24.946104"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Tuomaan_markkinat_Kimmo_Brandt_LE.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/415239/",
+          "creditText": "Kimmo Brandt",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T13:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/415239/",
+      "image_credit": "Kimmo Brandt",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq6ucnzpy/",
+      "source_updated_at": "2026-11-17T15:04:28.333517Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "023217992477ed06ad753d1a13041b99a2a773692aa76d8decccc414ef7d1cea",
+        "original_sha256": "9cd48c501c8185c4f02cbd3051956f7cefc1ce0656db1e5d7b4c69b349356634",
+        "sha256": "ab056dbc2b091982b24deffb2b1bffe7bf1dd6aefbedd6d6021113a7fa4f87a8",
+        "original_bytes": 252285,
+        "webp_bytes": 167910,
+        "width": 1621,
+        "height": 1077,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp23gadnu/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp23gadnu/",
+        "name": "Yhteislaulut",
+        "description": "Actividad cultural publicada por Kampin palvelukeskus en Kamppi Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Yhteislaulut. Kamppi Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T12:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kampin palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:1923/",
+          "name": "Kamppi Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Salomonkatu 21 B",
+            "addressLocality": "Helsinki",
+            "postalCode": "00100",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.168217",
+            "longitude": "24.926855"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Kampin_palvelukeskus_-_Vapaaehtoistoiminta_-_Helsinki_-_Helsingfors.png",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/400167/",
+          "creditText": "Lille Santanen / Kampin palvelukeskus",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T13:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/400167/",
+      "image_credit": "Lille Santanen / Kampin palvelukeskus",
+      "official_url": "https://www.hel.fi/kampin-palvelukeskus",
+      "source_updated_at": "2026-07-30T11:12:50.370118Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "e6cae868405fc3ad5bd7105ff87cfa8643ddb318a5eac92a67a45afbb285a1e5",
+        "original_sha256": "78186e3e909409805d313963583ce665b083f40ff47865fe9dbe12c966b0c20e",
+        "sha256": "2dcb382ff5a11b4fca699fbb459786a2a8362b92bfed0b84f1ead7facee45c6a",
+        "original_bytes": 749584,
+        "webp_bytes": 252644,
+        "width": 1618,
+        "height": 1081,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp23iivb4/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp23iivb4/",
+        "name": "Körmyt-mieslaulajat",
+        "description": "Actividad cultural publicada por Kampin palvelukeskus en Kamppi Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Körmyt-mieslaulajat. Kamppi Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T12:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kampin palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:1923/",
+          "name": "Kamppi Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Salomonkatu 21 B",
+            "addressLocality": "Helsinki",
+            "postalCode": "00100",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.168217",
+            "longitude": "24.926855"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Kampin_palvelukeskus_-_Vapaaehtoistoiminta_-_Helsinki_-_Helsingfors.png",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/400167/",
+          "creditText": "Lille Santanen / Kampin palvelukeskus",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T13:15:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/400167/",
+      "image_credit": "Lille Santanen / Kampin palvelukeskus",
+      "official_url": "https://www.hel.fi/kampin-palvelukeskus",
+      "source_updated_at": "2026-07-30T11:10:42.743059Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "e6cae868405fc3ad5bd7105ff87cfa8643ddb318a5eac92a67a45afbb285a1e5",
+        "original_sha256": "78186e3e909409805d313963583ce665b083f40ff47865fe9dbe12c966b0c20e",
+        "sha256": "2dcb382ff5a11b4fca699fbb459786a2a8362b92bfed0b84f1ead7facee45c6a",
+        "original_bytes": 749584,
+        "webp_bytes": 252644,
+        "width": 1618,
+        "height": 1081,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqfzpno6e/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqfzpno6e/",
+        "name": "Mielikuvamaalarit",
+        "description": "Actividad cultural publicada por Itäkeskuksen palvelukeskus en Itäkeskus Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Mielikuvamaalarit. Itäkeskus Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T13:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Itäkeskuksen palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:69071/",
+          "name": "Itäkeskus Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Voikukantie 6",
+            "addressLocality": "Helsinki",
+            "postalCode": "00930",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.208004",
+            "longitude": "25.087526"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Face_kuva_YJe1Lz9.png",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/406305/",
+          "creditText": "Johanna Raaste",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T14:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/406305/",
+      "image_credit": "Johanna Raaste",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqfzpno6e/",
+      "source_updated_at": "2026-09-01T11:32:10.113913Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "8b491b87778a772248e9191de0f8297525bbbe0f10129defe540f1aee5a0b3d8",
+        "original_sha256": "d4bd8eda5e74e4e4ea38b656e4b4e35d87a3409fe8e5f9c4db3d2f218f31eaa8",
+        "sha256": "90fa68f438591dc95477f01e14bcdd21fa1b8daac167426ce1d6f0c6e0478300",
+        "original_bytes": 1863741,
+        "webp_bytes": 265928,
+        "width": 2034,
+        "height": 1361,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp23jwmc4/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp23jwmc4/",
+        "name": "Karaoke",
+        "description": "Actividad cultural publicada por Kampin palvelukeskus en Kamppi Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Karaoke. Kamppi Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T13:30:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kampin palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:1923/",
+          "name": "Kamppi Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Salomonkatu 21 B",
+            "addressLocality": "Helsinki",
+            "postalCode": "00100",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.168217",
+            "longitude": "24.926855"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Kampin_palvelukeskus_-_Vapaaehtoistoiminta_-_Helsinki_-_Helsingfors.png",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/400167/",
+          "creditText": "Lille Santanen / Kampin palvelukeskus",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T17:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/400167/",
+      "image_credit": "Lille Santanen / Kampin palvelukeskus",
+      "official_url": "https://www.hel.fi/kampin-palvelukeskus",
+      "source_updated_at": "2026-07-30T11:09:11.627673Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "e6cae868405fc3ad5bd7105ff87cfa8643ddb318a5eac92a67a45afbb285a1e5",
+        "original_sha256": "78186e3e909409805d313963583ce665b083f40ff47865fe9dbe12c966b0c20e",
+        "sha256": "2dcb382ff5a11b4fca699fbb459786a2a8362b92bfed0b84f1ead7facee45c6a",
+        "original_bytes": 749584,
+        "webp_bytes": 252644,
+        "width": 1618,
+        "height": 1081,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp2gzzfie/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp2gzzfie/",
+        "name": "Luovan kirjoittamisen ryhmä",
+        "description": "Actividad cultural publicada por Kinaporin palvelukeskuksen vapaaehtoistoiminta en Kinapori Senior Centre / Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Luovan kirjoittamisen ryhmä. Kinapori Senior Centre / Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T14:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kinaporin palvelukeskuksen vapaaehtoistoiminta"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:48547/",
+          "name": "Kinapori Senior Centre / Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Kinaporinkatu 7-9 A",
+            "addressLocality": "Helsinki",
+            "postalCode": "00500",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.189010",
+            "longitude": "24.962286"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/kirjoittaminen_xJcNnoB.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/105442/",
+          "creditText": "unsplash",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T15:45:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/105442/",
+      "image_credit": "unsplash",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp2gzzfie/",
+      "source_updated_at": "2026-07-27T11:47:53.805593Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "f13af1cc7f50a30f1eeabbaa6136e3905a36465bcbf4364ae760876119f73ef6",
+        "original_sha256": "772c8e32222ec3c9404e4c58a4f93e6a82e73d00bc98aa4cbe6ff8bb47705935",
+        "sha256": "ce98d4d8369f34e2607b6a4189de9991d8a246b17ab4d2e85efee71d53b71c1a",
+        "original_bytes": 939325,
+        "webp_bytes": 529612,
+        "width": 2280,
+        "height": 1515,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agpx6srta4/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agpx6srta4/",
+        "name": "Sticka på svenska",
+        "description": "Actividad cultural publicada por Lauttasaaren kirjasto en Lauttasaari Library, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Sticka på svenska. Lauttasaari Library, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T15:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Lauttasaaren kirjasto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:8344/",
+          "name": "Lauttasaari Library",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Pajalahdentie 10 a",
+            "addressLocality": "Helsinki",
+            "postalCode": "00200",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.158620",
+            "longitude": "24.883380"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Villalangat.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/116940/",
+          "creditText": "Pixabay",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T17:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/116940/",
+      "image_credit": "Pixabay",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agpx6srta4/",
+      "source_updated_at": "2026-07-20T11:29:57.008616Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "2f2e56b1b3fd6085af3355c5b67197c6666e55afa5e7ddc4d1a6acb6d994a727",
+        "original_sha256": "2b84a63ff1827aba27757092fb12f4c8680ae0052b377067204581a2dd3abe73",
+        "sha256": "1453473d2eaf32c465de5071d1fa4a7a6f509b858b74cb26bace49ea2c8ab97a",
+        "original_bytes": 521110,
+        "webp_bytes": 536650,
+        "width": 1280,
+        "height": 851,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Literatura",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/espoo_le:agpmw5fm5i/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/espoo_le:agpmw5fm5i/",
+        "name": "Entresses book club (in Swedish)",
+        "description": "Actividad cultural publicada por Entresse Library en Entresse Library, Espoo, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Literatura: Entresses book club (in Swedish). Entresse Library, Espoo. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T15:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Entresse Library"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:15321/",
+          "name": "Entresse Library",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Siltakatu 11",
+            "addressLocality": "Espoo",
+            "postalCode": "02770",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.203636",
+            "longitude": "24.657864"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://tapahtumasyotto.espoo.fi/media/images/3b73ad3b-1fb0-4e3f-bd86-080dc1ba8794.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/391618/",
+          "creditText": "canva",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T16:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/391618/",
+      "image_credit": "canva",
+      "official_url": "https://helmet.finna.fi/?lng=en",
+      "source_updated_at": "2026-08-12T12:31:00.192498Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "cb944b4119ea0fada1b001c62aba85a1c778c34993802238aef97e2be1654715",
+        "original_sha256": "045f108bcf9e913ce1474db8a9376d5861cfdccf8dcdc4c4bd7c4ff61ef658c3",
+        "sha256": "29670e90f258260c225c4eb1dd1a21643663184b6c50092c369cec9b95436207",
+        "original_bytes": 1104296,
+        "webp_bytes": 189264,
+        "width": 1920,
+        "height": 1080,
+        "quality": 92,
+        "status": 200
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agpwvbrkjq/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agpwvbrkjq/",
+        "name": "Shakkikerho",
+        "description": "Actividad cultural publicada por Lauttasaaren kirjasto en Lauttasaari Library, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Shakkikerho. Lauttasaari Library, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T17:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Lauttasaaren kirjasto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:8344/",
+          "name": "Lauttasaari Library",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Pajalahdentie 10 a",
+            "addressLocality": "Helsinki",
+            "postalCode": "00200",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.158620",
+            "longitude": "24.883380"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/chess.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/116935/",
+          "creditText": "Pixabay",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T20:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/116935/",
+      "image_credit": "Pixabay",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agpwvbrkjq/",
+      "source_updated_at": "2026-07-16T10:43:25.400716Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "193336777896027a357ffe4cf398eeb4daced7b861488618b0d0853ff15d98ca",
+        "original_sha256": "5f148cb9f03dae29b81d56a0e3ae399df79ae025293bcd2d8e6fa81931c5b61e",
+        "sha256": "de211592a4007bb1e054e89894066e088c8dbb359e2c565e4f01764672d16ac2",
+        "original_bytes": 155231,
+        "webp_bytes": 111854,
+        "width": 1279,
+        "height": 853,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq2w4bqnm/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq2w4bqnm/",
+        "name": "Jouluista yhteislaulua",
+        "description": "Actividad cultural publicada por Kauniaisten kirjasto en Kauniainen library, Kauniainen, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Jouluista yhteislaulua. Kauniainen library, Kauniainen. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T18:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kauniaisten kirjasto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:14432/",
+          "name": "Kauniainen library",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Thurmaninaukio 6",
+            "addressLocality": "Kauniainen",
+            "postalCode": "02700",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.210830",
+            "longitude": "24.725943"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/flaviu-costin-zJbERq3g2T0-unsplash.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/414736/",
+          "creditText": "Unsplash",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T19:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/414736/",
+      "image_credit": "Unsplash",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq2w4bqnm/",
+      "source_updated_at": "2026-11-05T11:20:18.808652Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "519fa43cb90a2490e22b1a6cdac73782aa4cb50ff1a9ee966777040fa3d57b08",
+        "original_sha256": "eddc59aeabadb4bd27034c81fb1c3426a3565d7a7a8c4b84363a2f054f23b7f4",
+        "sha256": "8c94ea978d131471a61550a96b0dbf300e47149e6e621f2e0bc978da34593a48",
+        "original_bytes": 723357,
+        "webp_bytes": 282636,
+        "width": 2280,
+        "height": 1517,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Literatura",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqv3z23ei/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqv3z23ei/",
+        "name": "Lukukoira Totti",
+        "description": "Actividad cultural publicada por Arabianrannan kirjasto en Arabianranta Library, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Literatura: Lukukoira Totti. Arabianranta Library, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T18:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Arabianrannan kirjasto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:8254/",
+          "name": "Arabianranta Library",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Hämeentie 135 A",
+            "addressLocality": "Helsinki",
+            "postalCode": "00560",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.208977",
+            "longitude": "24.976784"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Totti2026.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/413949/",
+          "creditText": "Katri Sajalahti",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T19:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/413949/",
+      "image_credit": "Katri Sajalahti",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqv3z23ei/",
+      "source_updated_at": "2026-10-21T10:00:05.767150Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "d1051b447af89fb1d232a86eec48634731aaf07172cbce08738fb3b327ed7842",
+        "original_sha256": "b0d1c85eb8c82e6a6405672a588574f7bf2c372a7e2e9a6252b614bb7f4492d6",
+        "sha256": "61fc8fbadc3b28721ebe836c3e7bf0f081fcdebf4fcca0d1d472409d0aa19aae",
+        "original_bytes": 849126,
+        "webp_bytes": 426476,
+        "width": 2280,
+        "height": 1519,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/kursor:9858003/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/kursor:9858003/",
+        "name": "Taitaa olla pikkujouluaika!",
+        "description": "Actividad cultural publicada por Helsingin työväenopisto en Opistotalo main building, The Finnish Adult Education Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Taitaa olla pikkujouluaika!. Opistotalo main building, The Finnish Adult Education Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-07T18:30:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Helsingin työväenopisto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:7606/",
+          "name": "Opistotalo main building, The Finnish Adult Education Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Helsinginkatu 26, Kallio",
+            "addressLocality": "Helsinki",
+            "postalCode": "00530",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.186375",
+            "longitude": "24.949156"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://ilmonet.fi/static/public/image/imagebank/Musiikki/songs-6828077_1920.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/97873/",
+          "creditText": "Pixabay",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-07T19:30:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/97873/",
+      "image_credit": "Pixabay",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/kursor:9858003/",
+      "source_updated_at": "2026-11-24T04:53:34.583949Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "a2321442ecff416f109273bcd937416e79e1ccdd54fa4df86ba863c9d166e56d",
+        "original_sha256": "ce9486fe91d50d9fb6579a4ed2bbc95a6027f7475921ab1988a14808b02c54cf",
+        "sha256": "0a1f4029ec17e2e2c74377110e3bf86b8a00a25f89d660a28f4c4f2764ac3870",
+        "original_bytes": 407582,
+        "webp_bytes": 549254,
+        "width": 1920,
+        "height": 1240,
+        "quality": 92,
+        "status": 200
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqtukdu3q/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqtukdu3q/",
+        "name": "Suomalaisen klubin kuoro, Christmas Concert",
+        "description": "Actividad cultural publicada por Suomalaisen klubin kuoro en Lauttasaari Church, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Suomalaisen klubin kuoro, Christmas Concert. Lauttasaari Church, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-10T18:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Suomalaisen klubin kuoro"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:43148/",
+          "name": "Lauttasaari Church",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Myllykallionrinne 1",
+            "addressLocality": "Helsinki",
+            "postalCode": "00200",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.158802",
+            "longitude": "24.869060"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Joulun_odotuksessa_juliste_pe.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/413021/",
+          "creditText": "Suomalaisen klubin kuoro",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-10T20:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/413021/",
+      "image_credit": "Suomalaisen klubin kuoro",
+      "official_url": "https://www.klubinkuoro.fi",
+      "source_updated_at": "2026-10-15T09:57:07.836832Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "06b20c2b78027522e21e2f6ae87bcf8df42e513e740ca35f64668465c1f78f4a",
+        "original_sha256": "f2d452f2ac9d7e327842dcf3f4f55f9537ad1cf3ee9470ff0caa04194ea7ff11",
+        "sha256": "247074ae0b5d803944846b4c6ba021e9d68c4b94b7fc98890c4933a101990baf",
+        "original_bytes": 479252,
+        "webp_bytes": 347150,
+        "width": 2166,
+        "height": 1444,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq2fcilhy/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq2fcilhy/",
+        "name": "Christmas Concert of the Mikaelin Laulajat Choir",
+        "description": "Actividad cultural publicada por Helsinki St. Michael Parish en Mikaelinkirkko, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Christmas Concert of the Mikaelin Laulajat Choir. Mikaelinkirkko, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-10T19:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Helsinki St. Michael Parish"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:43156/",
+          "name": "Mikaelinkirkko",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Emännänpolku 1",
+            "addressLocality": "Helsinki",
+            "postalCode": "00940",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.235626",
+            "longitude": "25.087687"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Mikaelin_Laulajat_2026.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/414622/",
+          "creditText": "Mikaelin Laulajat",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-10T20:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/414622/",
+      "image_credit": "Mikaelin Laulajat",
+      "official_url": "https://www.helsinginseurakunnat.fi/en/index/mikaelinseurakunta.html.stx",
+      "source_updated_at": "2026-11-05T13:16:27.879566Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "e8686e25605617a0484006473e1b1248962df13966279b5adb968cecd81510d7",
+        "original_sha256": "33184bed389127369bbd11e54dc452287689e5d9b8ef3b7dd7209d249c8bba00",
+        "sha256": "29071c1e354a61469f30d73bc7d3934a9887addca444472f63ad4831c8fd5cc3",
+        "original_bytes": 426777,
+        "webp_bytes": 260860,
+        "width": 2161,
+        "height": 1444,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Artes visuales",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq2yf2d34/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq2yf2d34/",
+        "name": "Helsinki Art Walk",
+        "description": "Actividad cultural publicada por Helsinki Art Walk en MUU Helsinki Contemporary Art Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Artes visuales: Helsinki Art Walk. MUU Helsinki Contemporary Art Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-13T13:30:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Helsinki Art Walk"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:20602/",
+          "name": "MUU Helsinki Contemporary Art Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Tallberginkatu 1 C",
+            "addressLocality": "Helsinki",
+            "postalCode": "00180",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.162018",
+            "longitude": "24.903294"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/haw_kartta_final_large_3n1QYfU.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/412262/",
+          "creditText": "Helsinki Art Walk",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-13T15:30:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/412262/",
+      "image_credit": "Helsinki Art Walk",
+      "official_url": "https://www.facebook.com/helsinkiartwalk/",
+      "source_updated_at": "2026-11-06T08:16:28.762415Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "88e36b2c7733de19351205378c67c3c342f4705b742d2fee20bbf788d5f7ca62",
+        "original_sha256": "ef2c786d0a2f00f327e01833a44b0dbe85e8a8195d93b6a06f3aaa3ad975149d",
+        "sha256": "fb3d49712b6bf8e0dbd9491c0dac72fbc3e46733109de917c72b9d4a478106ce",
+        "original_bytes": 497094,
+        "webp_bytes": 354024,
+        "width": 2074,
+        "height": 1383,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agrboul43e/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agrboul43e/",
+        "name": "Kurdit ystävien silmin – Neljä näkökulmaa kurdien maailmaan",
+        "description": "Actividad cultural publicada por Itäkeskuksen kirjasto ja Diakurd en Itäkeskus Library, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Kurdit ystävien silmin – Neljä näkökulmaa kurdien maailmaan. Itäkeskus Library, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-13T14:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Itäkeskuksen kirjasto ja Diakurd"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:8184/",
+          "name": "Itäkeskus Library",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Turunlinnantie 1",
+            "addressLocality": "Helsinki",
+            "postalCode": "00900",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.211960",
+            "longitude": "25.080221"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Aram.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/415655/",
+          "creditText": "Kuvaajat oikealta vasemmalle, Juha Parikka, Rosamaria Sinervä, Lana Ahmed, Welat Nehri",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-13T17:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/415655/",
+      "image_credit": "Kuvaajat oikealta vasemmalle, Juha Parikka, Rosamaria Sinervä, Lana Ahmed, Welat Nehri",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agrboul43e/",
+      "source_updated_at": "2026-11-26T11:45:19.593059Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "39b60376d4613e27c41367dfb397f3fd795f18adb93320a8059c214fd809e487",
+        "original_sha256": "455b8a82a53900cc32eec0254d5c7e16cf917c8f1f264ff9e6fb53b0fd82565c",
+        "sha256": "4b0b010b72b34603d216aed6594466487cd1cf49491649608fa4ecf2601bd003",
+        "original_bytes": 440929,
+        "webp_bytes": 334046,
+        "width": 1889,
+        "height": 1257,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp227rcvm/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp227rcvm/",
+        "name": "Bridge-korttipeli",
+        "description": "Actividad cultural publicada por Kampin palvelukeskus en Kamppi Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Bridge-korttipeli. Kamppi Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-14T09:30:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kampin palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:1923/",
+          "name": "Kamppi Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Salomonkatu 21 B",
+            "addressLocality": "Helsinki",
+            "postalCode": "00100",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.168217",
+            "longitude": "24.926855"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Kampin_palvelukeskus_-_Vapaaehtoistoiminta_-_Helsinki_-_Helsingfors.png",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/400167/",
+          "creditText": "Lille Santanen / Kampin palvelukeskus",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-14T14:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/400167/",
+      "image_credit": "Lille Santanen / Kampin palvelukeskus",
+      "official_url": "https://www.hel.fi/kampin-palvelukeskus",
+      "source_updated_at": "2026-07-30T11:14:14.130938Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "e6cae868405fc3ad5bd7105ff87cfa8643ddb318a5eac92a67a45afbb285a1e5",
+        "original_sha256": "78186e3e909409805d313963583ce665b083f40ff47865fe9dbe12c966b0c20e",
+        "sha256": "2dcb382ff5a11b4fca699fbb459786a2a8362b92bfed0b84f1ead7facee45c6a",
+        "original_bytes": 749584,
+        "webp_bytes": 252644,
+        "width": 1618,
+        "height": 1081,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq62xzewi/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq62xzewi/",
+        "name": "Alettan & Jimin JOULUKONSERTTI",
+        "description": "Actividad cultural publicada por Kontulan seniorikeskus / palvelukeskus en Kontula Senior Centre/Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Alettan & Jimin JOULUKONSERTTI. Kontula Senior Centre/Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-14T13:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kontulan seniorikeskus / palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:48591/",
+          "name": "Kontula Senior Centre/Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Kontukuja 5",
+            "addressLocality": "Helsinki",
+            "postalCode": "00940",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.243496",
+            "longitude": "25.084753"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Joululahjapaketit_f7Ss5DO.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/415251/",
+          "creditText": "Helsingin kaupungin kuvapankki",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-14T13:45:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/415251/",
+      "image_credit": "Helsingin kaupungin kuvapankki",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq62xzewi/",
+      "source_updated_at": "2026-11-18T06:36:37.981466Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "98114b740548e8a12258a6e7cb6488b27e8db13225c02161dfbdf1495ef7781f",
+        "original_sha256": "da8458492af75f6649ebbb983f0e10ca45f81ea35773f20bb9a5d1abde3869c3",
+        "sha256": "60a9b21c70167ec92f0dd4e55b90f991ca4ae85ea90c8eacd8eaee320643412a",
+        "original_bytes": 191673,
+        "webp_bytes": 145170,
+        "width": 1099,
+        "height": 733,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqo2anaka/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqo2anaka/",
+        "name": "Juurilauluja-tarinat lauluiksi",
+        "description": "Actividad cultural publicada por Jakomäen palvelukeskus en Jakomäki Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Juurilauluja-tarinat lauluiksi. Jakomäki Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-15T10:30:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Jakomäen palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:80708/",
+          "name": "Jakomäki Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Jakomäenpolku 5",
+            "addressLocality": "Helsinki",
+            "postalCode": "00770",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.260480",
+            "longitude": "25.076712"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Juurilaulut-tiedotekuva1.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/411029/",
+          "creditText": "Musiikkiteatteri Kapsäkki/tiedote",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-15T11:30:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/411029/",
+      "image_credit": "Musiikkiteatteri Kapsäkki/tiedote",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqo2anaka/",
+      "source_updated_at": "2026-10-01T09:35:18.958796Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "97c026005fd0db3fd89d6ef45cc4135d03d36da590b5a83fcd2dad355ff57c73",
+        "original_sha256": "4bea5546f94186e62d5108de425e33a0f08134272244916fdb04dbeaf5c43284",
+        "sha256": "82016d004f00abc643840b312ad70f734b1c7c96063bb36bf7358abbe677a6ec",
+        "original_bytes": 342927,
+        "webp_bytes": 355940,
+        "width": 1153,
+        "height": 768,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/kursor:9537754/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/kursor:9537754/",
+        "name": "Lauttasaaren Laulajien joulukonsertit",
+        "description": "Actividad cultural publicada por Helsingin työväenopisto en Lauttasaari Church, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Lauttasaaren Laulajien joulukonsertit. Lauttasaari Church, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-15T19:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Helsingin työväenopisto"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:43148/",
+          "name": "Lauttasaari Church",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Myllykallionrinne 1",
+            "addressLocality": "Helsinki",
+            "postalCode": "00200",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.158802",
+            "longitude": "24.869060"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://ilmonet.fi/static/public/image/imagebank/Musiikki/songs-6828077_1920.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/97873/",
+          "creditText": "Pixabay",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-15T20:30:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/97873/",
+      "image_credit": "Pixabay",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/kursor:9537754/",
+      "source_updated_at": "2026-11-20T04:53:38.499515Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "a2321442ecff416f109273bcd937416e79e1ccdd54fa4df86ba863c9d166e56d",
+        "original_sha256": "ce9486fe91d50d9fb6579a4ed2bbc95a6027f7475921ab1988a14808b02c54cf",
+        "sha256": "0a1f4029ec17e2e2c74377110e3bf86b8a00a25f89d660a28f4c4f2764ac3870",
+        "original_bytes": 407582,
+        "webp_bytes": 549254,
+        "width": 1920,
+        "height": 1240,
+        "quality": 92,
+        "status": 200
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agrbteagna/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agrbteagna/",
+        "name": "Hämäläis-Osakunnan Laulajat Choir: Lullabies",
+        "description": "Actividad cultural publicada por Hämäläis-Osakunnan Laulajat en Oulunkylä church, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Hämäläis-Osakunnan Laulajat Choir: Lullabies. Oulunkylä church, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-15T19:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Hämäläis-Osakunnan Laulajat"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:43168/",
+          "name": "Oulunkylä church",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Teinintie 10",
+            "addressLocality": "Helsinki",
+            "postalCode": "00640",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.230938",
+            "longitude": "24.959303"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/2025-HOL-pyry-kantonen-007.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/415757/",
+          "creditText": "Pyry Kantonen",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-15T20:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/415757/",
+      "image_credit": "Pyry Kantonen",
+      "official_url": "https://www.instagram.com/p/DfmbkKutGdL/",
+      "source_updated_at": "2026-11-27T08:33:11.274124Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "b8691fbc89242342a5888c161a6a1e2b7c21d337ad124f0f203ded387920a13d",
+        "original_sha256": "37190107d694545d0416decdbb3403774349250786bf64ab76c26f628b684a9a",
+        "sha256": "40f80f252cee43524b15314b4aa238b87baf96220faeeac438c329ac45fbcd98",
+        "original_bytes": 1179487,
+        "webp_bytes": 751364,
+        "width": 2280,
+        "height": 1518,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agrbqcy2ee/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agrbqcy2ee/",
+        "name": "PK-Live: Duo Neljät kulkuset - Christmas special",
+        "description": "Actividad cultural publicada por Henry’s Music Bar en Henry's Music Bar, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: PK-Live: Duo Neljät kulkuset - Christmas special. Henry's Music Bar, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-19T17:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Henry’s Music Bar"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:76745/",
+          "name": "Henry's Music Bar",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Narinkkatori 2",
+            "addressLocality": "Helsinki",
+            "postalCode": "00100",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.169823",
+            "longitude": "24.935352"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/12-26-henrys-pk-klubi-duo_neljatkulkuset-1920x1080.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/415706/",
+          "creditText": "Grass",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-20T03:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/415706/",
+      "image_credit": "Grass",
+      "official_url": "https://www.kulttuurikasarminravintolat.fi/en/henrys-music-bar-en/",
+      "source_updated_at": "2026-11-27T06:08:31.649040Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "c205becffa551008a9f2ffdafeb19fda7266390311ed688003167be07448cc02",
+        "original_sha256": "e97d9e630d1e893f66650f252aafe2efb13f0c96ba9831ce1cebe7893d6a584c",
+        "sha256": "ae589d33f35374e9a141c91ef3e5e71c0d6870bdfe9490a6e8162e4284e2cf75",
+        "original_bytes": 1374704,
+        "webp_bytes": 753870,
+        "width": 2280,
+        "height": 1520,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq4wdw7se/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq4wdw7se/",
+        "name": "Design Christmas Market",
+        "description": "Actividad cultural publicada por Architecture & Design Museum Helsinki en Architecture & Design Museum Helsinki, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Design Christmas Market. Architecture & Design Museum Helsinki, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-20T11:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Architecture & Design Museum Helsinki"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:21319/",
+          "name": "Architecture & Design Museum Helsinki",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Korkeavuorenkatu 23",
+            "addressLocality": "Helsinki",
+            "postalCode": "00130",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.163124",
+            "longitude": "24.946604"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/xmas_market_su_26_1.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/415028/",
+          "creditText": "Arkkitehtuuri- ja designmuseo",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-20T17:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/415028/",
+      "image_credit": "Arkkitehtuuri- ja designmuseo",
+      "official_url": "https://admuseo.fi/en/christmas-design-market-at-the-architecture-and-design-museum-helsinki/",
+      "source_updated_at": "2026-11-12T08:36:33.931054Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "7239c18a047b18780ee930bb5aa8953dfad223df5de06fbe677f624151b9e515",
+        "original_sha256": "8b3fd2ad008dcef865d1c90c9118f88ad162f23484d85d420ed2ede1a14846c0",
+        "sha256": "067286af7ead4149067c1b5755b85d938198cb2a30c113c8c1f7b1c93a5fd425",
+        "original_bytes": 165980,
+        "webp_bytes": 62242,
+        "width": 2400,
+        "height": 1603,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Artes visuales",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq7rwhf54/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq7rwhf54/",
+        "name": "Winter Salon",
+        "description": "Actividad cultural publicada por Helsinki Contemporary en Helsinki Contemporary, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Artes visuales: Winter Salon. Helsinki Contemporary, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-20T12:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Helsinki Contemporary"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:21138/",
+          "name": "Helsinki Contemporary",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Bulevardi 10",
+            "addressLocality": "Helsinki",
+            "postalCode": "00120",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.165560",
+            "longitude": "24.941046"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/HC9097.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/415374/",
+          "creditText": "Jussi Tiainen",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-20T16:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/415374/",
+      "image_credit": "Jussi Tiainen",
+      "official_url": "https://helsinkicontemporary.com/exhibitions/winter-salon-2026",
+      "source_updated_at": "2026-11-23T06:46:29.364195Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "c0bd8bddb26ab828c012cecf1b740fe80854047159b741b8d872c57afecdc71a",
+        "original_sha256": "a5021b3624f6a2d7a402b0397379c5a13aa1b6264cc0b3eb2ae6f2cca80dc470",
+        "sha256": "4cbf94cec2e36c55a0efe22d425b8b390603e976628ca246b08f24a94e66b94c",
+        "original_bytes": 1456245,
+        "webp_bytes": 957354,
+        "width": 2280,
+        "height": 1520,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq63gvmvq/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq63gvmvq/",
+        "name": "JOULUHARTAUS JA -KUVAELMA",
+        "description": "Actividad cultural publicada por Kontulan seniorikeskus / palvelukeskus en Kontula Senior Centre/Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: JOULUHARTAUS JA -KUVAELMA. Kontula Senior Centre/Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-21T13:30:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kontulan seniorikeskus / palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:48591/",
+          "name": "Kontula Senior Centre/Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Kontukuja 5",
+            "addressLocality": "Helsinki",
+            "postalCode": "00940",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.243496",
+            "longitude": "25.084753"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Joulukuvaelma_crew_rajattu_8ndhiNn.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/415254/",
+          "creditText": "Kontulan sk",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-21T14:15:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/415254/",
+      "image_credit": "Kontulan sk",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agq63gvmvq/",
+      "source_updated_at": "2026-11-18T07:41:39.430616Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "b8af3690aec07c81a76313965db37dfa43654f96feebd09ea3c024e7d3fafda2",
+        "original_sha256": "cd7f27275a27abf80e0248c82d3bcff3045ddd3c28d43e64164f68b53d3d8e05",
+        "sha256": "f00e40782438bd8872668f662728817d0f5abc3474e71dabf53e8cba5f73e84a",
+        "original_bytes": 280371,
+        "webp_bytes": 209468,
+        "width": 1494,
+        "height": 995,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Talleres",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp23loawe/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp23loawe/",
+        "name": "Helpot tilkkutyöt",
+        "description": "Actividad cultural publicada por Kampin palvelukeskus en Kamppi Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Talleres: Helpot tilkkutyöt. Kamppi Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-22T09:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kampin palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:1923/",
+          "name": "Kamppi Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Salomonkatu 21 B",
+            "addressLocality": "Helsinki",
+            "postalCode": "00100",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.168217",
+            "longitude": "24.926855"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Kampin_palvelukeskus_-_Vapaaehtoistoiminta_-_Helsinki_-_Helsingfors.png",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/400167/",
+          "creditText": "Lille Santanen / Kampin palvelukeskus",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-22T13:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/400167/",
+      "image_credit": "Lille Santanen / Kampin palvelukeskus",
+      "official_url": "https://www.hel.fi/kampin-palvelukeskus",
+      "source_updated_at": "2026-07-30T11:05:51.400524Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "e6cae868405fc3ad5bd7105ff87cfa8643ddb318a5eac92a67a45afbb285a1e5",
+        "original_sha256": "78186e3e909409805d313963583ce665b083f40ff47865fe9dbe12c966b0c20e",
+        "sha256": "2dcb382ff5a11b4fca699fbb459786a2a8362b92bfed0b84f1ead7facee45c6a",
+        "original_bytes": 749584,
+        "webp_bytes": 252644,
+        "width": 1618,
+        "height": 1081,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Música",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqivafnva/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqivafnva/",
+        "name": "Ruohiksessa raikaa",
+        "description": "Actividad cultural publicada por Leikkipuisto Ruoholahti en Playground Ruoholahti, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Música: Ruohiksessa raikaa. Playground Ruoholahti, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-22T10:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Leikkipuisto Ruoholahti"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:85/",
+          "name": "Playground Ruoholahti",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Laivapojankatu 8",
+            "addressLocality": "Helsinki",
+            "postalCode": "00180",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.160854",
+            "longitude": "24.919030"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Musiikkituokio.jpg",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/140634/",
+          "creditText": "Events",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-22T10:30:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/140634/",
+      "image_credit": "Events",
+      "official_url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agqivafnva/",
+      "source_updated_at": "2026-09-10T09:40:57.197811Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "c451697d6829d9a8558e6991dc9e8fd51ff742e2bb04b55658e14f090829dbe2",
+        "original_sha256": "40d9e1b6b8e49ba181bf5fcde50b8cc0e33fa24d63929eb3d6ab51849503ff7a",
+        "sha256": "733100bed3748428370ea61ddc7dafb9e82492cb9051d26408eb99fe07fcc6ad",
+        "original_bytes": 435709,
+        "webp_bytes": 294620,
+        "width": 2159,
+        "height": 1439,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    },
+    {
+      "source": "fi",
+      "country": "FI",
+      "category": "Artes visuales",
+      "node": {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "@id": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp3frxer4/",
+        "url": "https://api.hel.fi/linkedevents/v1/event/helsinki:agp3frxer4/",
+        "name": "Akvarelliryhmä",
+        "description": "Actividad cultural publicada por Kampin palvelukeskus en Kamppi Service Centre, Helsinki, Finlandia. Entrada gratuita según la fuente; consulta requisitos de inscripción, edad y disponibilidad en el anuncio original. Resumen factual original de Radar a partir de Linked Events; la fotografía y su crédito proceden del mismo evento.",
+        "abstract": "Artes visuales: Akvarelliryhmä. Kamppi Service Centre, Helsinki. Entrada gratuita según la fuente.",
+        "startDate": "2026-12-22T11:00:00+02:00",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "isAccessibleForFree": true,
+        "organizer": {
+          "@type": "Organization",
+          "name": "Kampin palvelukeskus"
+        },
+        "location": {
+          "@type": "Place",
+          "@id": "https://api.hel.fi/linkedevents/v1/place/tprek:1923/",
+          "name": "Kamppi Service Centre",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Salomonkatu 21 B",
+            "addressLocality": "Helsinki",
+            "postalCode": "00100",
+            "addressCountry": "FI"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "60.168217",
+            "longitude": "24.926855"
+          }
+        },
+        "image": {
+          "@type": "ImageObject",
+          "contentUrl": "https://api.hel.fi/linkedevents/media/images/Kampin_palvelukeskus_-_Vapaaehtoistoimintaa_-_Helsinki_-_Helsingfors_alBfjFZ.png",
+          "acquireLicensePage": "https://api.hel.fi/linkedevents/v1/image/402066/",
+          "creditText": "Lille Santanen / Kampin palvelukeskus",
+          "license": "https://creativecommons.org/licenses/by/4.0/"
+        },
+        "endDate": "2026-12-22T15:00:00+02:00"
+      },
+      "image_license": "CC-BY-4.0",
+      "image_evidence": "https://api.hel.fi/linkedevents/v1/image/402066/",
+      "image_credit": "Lille Santanen / Kampin palvelukeskus",
+      "official_url": "https://www.hel.fi/kampin-palvelukeskus",
+      "source_updated_at": "2026-07-30T11:26:46.941212Z",
+      "review_notes": [
+        "Original image license cc_by and photographer explicitly present.",
+        "UTC instant converted to the Finland IANA zone, not shifted."
+      ],
+      "image_asset": {
+        "ok": true,
+        "key": "f5500d2fcf5168c138cbb65a152ed321fa46c7f6744161e53b98302e5fb77a27",
+        "original_sha256": "60090f321d0b8d91f6c8acefc7e460d28fba040e88dbcd103449e1062c448cfe",
+        "sha256": "d5dbb7a48cac4d0ec3fd91c635aa5b9907523542ccf325da0f840c8f3f5dcfcc",
+        "original_bytes": 706026,
+        "webp_bytes": 243952,
+        "width": 1618,
+        "height": 1080,
+        "quality": 92,
+        "status": 200,
+        "cached": true
+      }
+    }
+  ]
+}
