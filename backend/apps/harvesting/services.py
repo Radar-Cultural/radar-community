@@ -15,6 +15,7 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
+from apps.accounts.models import OrganizationProfile
 from apps.catalog.models import Place
 from apps.events.models import (
     Event,
@@ -66,6 +67,7 @@ def configure_source(
     time_zone='',
     active=True,
     apply=False,
+    publisher=None,
 ):
     actor = authorize(actor, 'harvesting.configure_source')
     validate_slug(slug)
@@ -96,6 +98,14 @@ def configure_source(
         raise ValidationError('active debe ser booleano.')
     lock_event_writes()
     actor = authorize(actor, 'harvesting.configure_source')
+    if publisher is not None:
+        publisher = OrganizationProfile.objects.select_for_update().get(pk=publisher.pk)
+    if publisher is not None and (
+        not publisher.is_verified or not actor.has_perm('accounts.verify_organization')
+    ):
+        raise PermissionDenied(
+            'La publicadora requiere organización verificada y permiso editorial.'
+        )
     source = Source.objects.select_for_update().filter(slug=slug).first()
     if source and source.base_url != base_url and source.records.exists():
         raise HarvestConflict('No cambies el origen de una fuente que ya tiene registros.')
@@ -106,6 +116,8 @@ def configure_source(
     source.name, source.base_url, source.allowed_formats = name, base_url, formats
     source.rights, source.authorization, source.time_zone = rights, authorization, time_zone
     source.is_active, source.configured_by = active, actor
+    if publisher is not None:
+        source.publisher = publisher
     source.full_clean()
     if apply:
         source.save()
@@ -127,10 +139,14 @@ def event_snapshot(event):
 
 
 def _prepare_model(payload, actor, *, canonical_id=None):
+    from apps.events.services.image_cache import prepared_url
+
     event = Event(created_by=actor, contribution_role=Event.CONTRIBUTION_PUBLIC_SOURCE)
     if canonical_id:
         event.pk = canonical_id
     data = copy.deepcopy(payload['event'])
+    if data.get('include_image_in_open_data') and data.get('image_url'):
+        data['image_url'] = prepared_url(data['image_url'])
     for field, value in data.items():
         if field in {'starts_at', 'ends_at'}:
             value = parse_datetime(value) if value else None
@@ -482,6 +498,16 @@ def review(*, actor, revision_id, accept, reason):
                 _transition(event, Event.PUBLICATION_ARCHIVED, actor)
         else:
             prepared = _prepare_model(proposal.payload, actor)
+            if (
+                prepared.include_image_in_open_data
+                and prepared.image_url == proposal.payload['event'].get('image_url')
+                and not prepared.image_url.startswith(
+                    settings.FRONTEND_ORIGIN.rstrip('/') + '/backend/media/events/'
+                )
+            ):
+                raise ValidationError(
+                    'Prepara la imagen autorizada en WebP antes de aprobar esta revisión.'
+                )
             if event:
                 if event.publication_status == Event.PUBLICATION_ARCHIVED:
                     raise HarvestConflict(
@@ -493,6 +519,10 @@ def review(*, actor, revision_id, accept, reason):
                 event = Event(id=record.canonical_id, created_by=actor)
             for field in proposal.payload['event']:
                 setattr(event, field, getattr(prepared, field))
+            if source.publisher_id:
+                if not source.publisher.is_verified:
+                    raise PermissionDenied('La organización publicadora ya no está verificada.')
+                event.publisher_id = source.publisher_id
             event.contribution_role = Event.CONTRIBUTION_PUBLIC_SOURCE
             # Remove an earlier imported image when the new source no longer authorizes it.
             if not proposal.payload['event'].get('include_image_in_open_data'):

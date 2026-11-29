@@ -152,3 +152,47 @@ La migración sólo añade tablas e índices. No modifica eventos existentes. La
 cubren los tres métodos, derechos, duplicación, cambios, retirada, permisos, límites, fuentes,
 conflictos y flujo hasta las representaciones públicas. El test local no demuestra despliegue,
 conexión con un sitio de terceros ni licencia real de una fuente.
+
+## Conexión acotada de Luna y publicadora
+
+`Source.publisher` es opcional y sólo admite una organización verificada, asignada por
+personal con permiso de verificación. La revisión vuelve a comprobar su vigencia.
+La publicadora se distingue del organizador real: Luna no se convierte en organizadora
+de un evento de BUAP por difundirlo. La migración añade una FK nullable con PROTECT.
+
+`sync_luna_export --actor <editor> [--apply]` sólo funciona para la instancia TEST y su
+PostgreSQL local 55433. Lee los dos endpoints públicos fijos de Luna, sin redirects,
+con límites de bytes, páginas y tiempo. Comprueba la revisión global de la instantánea
+antes de escribir y prepara revisiones privadas; nunca publica automáticamente.
+Requiere la fuente existente `luna-reviewed-puebla` con formato `luna-v1` autorizado.
+No usa cuentas, cookies ni secretos de Luna. El par fuente+UUID normaliza `urn:uuid:` y
+UUID simple a la misma identidad; revisiones repetidas no crean otro evento. Un listado
+vacío no retira fichas. Sólo un recibo explícito permite proponer una retirada revisada.
+
+El widget es una vista de lectura, no una entrada a la BD. La nueva sección `/radar/`
+de Luna ofrece el widget de Radar y sus exportaciones; `/oleexport/widget/` ofrece
+sólo registros de Luna aprobados para exportar. El despliegue de Luna y la aprobación
+de sus registros son pasos distintos de instalar el consumidor de Radar.
+
+### Preparación de imágenes abiertas
+
+La cola conserva URL original, licencia y crédito de cada imagen representable.
+`prepare_event_images --actor <editor> [--apply]` prepara fuera de la transacción
+las imágenes autorizadas pendientes y las existentes en TEST. La conexión automática
+de Luna prepara las imágenes antes de recopilar el lote. La revisión exige WebP
+preparado, sin modificar los recibos originales ni sus hashes. Se conserva la fuente
+y el crédito; la URL pública apunta a la copia optimizada.
+
+Descargas HTTPS limitadas a hosts explícitos (`REVIEWED_IMAGE_SOURCE_HOSTS`, por
+defecto sólo Luna), resolución DNS exclusivamente pública con IP fijada y TLS SNI
+verificado, sin redirects. Límites: 12 MiB, 24 megapíxeles, una sola imagen, máximo
+2560 px, calidad WebP 92 y eliminación de EXIF. Escritura atómica, reutilización por
+URL y ninguna descarga en una transacción de revisión. La caché privada está fuera
+del release (`REVIEWED_IMAGE_CACHE_ROOT`). Una imagen en cola nunca se sirve: el
+endpoint exige una ficha todavía pública que la autorice y responde no-store.
+
+Una URL de Artsdata sin licencia de imagen no hereda CC0 del dataset de hechos.
+No se agrega una foto sustituta ni se eliminan eventos existentes sin foto. El
+resultado de las seis imágenes de Luna y la revisión de los lotes Artsdata se
+registran por separado; datos de imágenes desconocidos requieren evidencia antes
+de su publicación.

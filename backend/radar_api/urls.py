@@ -8,10 +8,12 @@ from apps.api.portal import contract_file, portal_page, schema_page
 from apps.api.widget_views import widget_studio
 from apps.events.services.social import event_image, section_image
 from apps.events.views import public_event_page
+from apps.events.image_views import reviewed_event_image
 from radar_api.sitemaps import sitemaps
 
 core_patterns = [
     path('', portal_page, name='backend-home'),
+    path('media/events/<str:key>.webp', reviewed_event_image, name='reviewed-event-image'),
     path('og/events/<slug:slug>.png', event_image, name='event-social-image'),
     path('og/<slug:section>.png', section_image, name='section-social-image'),
     path('widgets/', widget_studio, name='widget-studio'),

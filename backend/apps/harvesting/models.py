@@ -13,6 +13,14 @@ class Source(models.Model):
     rights = models.JSONField(default=dict, blank=True)
     authorization = models.TextField(max_length=2000)
     time_zone = models.CharField(max_length=64, blank=True)
+    publisher = models.ForeignKey(
+        'accounts.OrganizationProfile',
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name='harvest_sources',
+        help_text='Organización publicadora verificada; no reemplaza al organizador real.',
+    )
     is_active = models.BooleanField(default=True)
     configuration_version = models.PositiveIntegerField(default=1, editable=False)
     configured_by = models.ForeignKey(
