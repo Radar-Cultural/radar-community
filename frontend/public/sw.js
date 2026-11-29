@@ -1,8 +1,11 @@
 /* Only the offline notice is cached. Never cache catalog, private HTML, API or map tiles. */
-const cacheName = 'radar-offline-v1'
+const cacheName = 'radar-offline-v2'
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(cacheName).then((cache) => cache.addAll(['/offline.html', '/icons/icon-192.png'])),
+    caches
+      .open(cacheName)
+      .then((cache) => cache.addAll(['/offline.html', '/icons/icon-192.png']))
+      .then(() => self.skipWaiting()),
   )
 })
 self.addEventListener('activate', (event) => {
@@ -15,7 +18,8 @@ self.addEventListener('activate', (event) => {
             .filter((key) => key.startsWith('radar-offline-') && key !== cacheName)
             .map((key) => caches.delete(key)),
         ),
-      ),
+      )
+      .then(() => self.clients.claim()),
   )
 })
 self.addEventListener('fetch', (event) => {
