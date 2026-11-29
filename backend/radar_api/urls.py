@@ -7,8 +7,8 @@ from django.urls import include, path
 from apps.api.portal import contract_file, portal_page, schema_page
 from apps.api.widget_views import widget_studio
 from apps.events.services.social import event_image, section_image
-from apps.events.views import public_event_page
 from apps.events.image_views import reviewed_event_image
+from apps.events.views import public_event_page
 from radar_api.sitemaps import sitemaps
 
 core_patterns = [
