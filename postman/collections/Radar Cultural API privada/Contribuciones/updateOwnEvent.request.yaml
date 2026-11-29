@@ -1,0 +1,19 @@
+$kind: http-request
+description: 'Editar sólo un borrador propio
+
+  OperationId: updateOwnEvent'
+method: PATCH
+url: '{{baseUrl}}/me/events/{{eventId}}/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 12500
+body:
+  type: json
+  content: "{\n  \"summary\": \"Prueba local corregida\"\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

@@ -1,0 +1,10 @@
+$kind: http-request
+description: 'Widget HTML público de sólo lectura, sin sesión, scripts ni datos personales
+
+  OperationId: previewPublicWidget'
+method: GET
+url: '{{baseUrl}}/widgets/preview/'
+headers:
+  Accept: text/html
+settings: {}
+order: 10100

@@ -1,0 +1,31 @@
+$kind: http-request
+description: 'Recibir propuesta idempotente; nunca publica directamente
+
+
+  OperationId: proposeSiteEvent
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: POST
+url: '{{baseUrl}}/integrations/events/'
+headers:
+  Accept: application/json
+  Authorization: Bearer {{siteToken}}
+  Content-Type: application/json
+settings: {}
+order: 26200
+body:
+  type: json
+  content: "{\n  \"origin_id\": \"{{originId}}\",\n  \"revision\": 1,\n  \"base_radar_revision\"\
+    : 0,\n  \"action\": \"upsert\",\n  \"confirms_accuracy\": true,\n  \"confirms_rights\"\
+    : true,\n  \"event\": {\n    \"title\": \"DEMO · Evento de conexión local\",\n\
+    \    \"summary\": \"Prueba ficticia aislada\",\n    \"description\": \"Contenido\
+    \ ficticio de prueba, no programación real.\",\n    \"starts_at\": \"{{eventStartsAt}}\"\
+    ,\n    \"time_zone\": \"Europe/Paris\",\n    \"attendance_mode\": \"OnlineEventAttendanceMode\"\
+    ,\n    \"online_url\": \"https://events.example.org/visita\",\n    \"external_organizer_name\"\
+    : \"Equipo ficticio\",\n    \"source_url\": \"https://events.example.org/evento\"\
+    ,\n    \"admission_type\": \"free\",\n    \"description_license\": \"CC0-1.0\"\
+    ,\n    \"category_ids\": [\n      \"{{categoryId}}\"\n    ]\n  }\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([201, 200]).to.include(pm.response.code));

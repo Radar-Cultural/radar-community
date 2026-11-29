@@ -1,0 +1,14 @@
+$kind: http-request
+description: 'Listar sólo borradores y contribuciones propias
+
+  OperationId: listOwnEvents'
+method: GET
+url: '{{baseUrl}}/me/events/'
+headers:
+  Accept: application/json
+settings: {}
+order: 12200
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

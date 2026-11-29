@@ -1,0 +1,14 @@
+$kind: http-request
+description: 'Consultar una organización verificada
+
+  OperationId: retrieveOrganization'
+method: GET
+url: '{{baseUrl}}/organizations/{{organizationSlug}}/'
+headers:
+  Accept: application/json
+settings: {}
+order: 14000
+scripts:
+- type: beforeRequest
+  language: text/javascript
+  code: if (!pm.variables.get('organizationSlug')) pm.execution.skipRequest();

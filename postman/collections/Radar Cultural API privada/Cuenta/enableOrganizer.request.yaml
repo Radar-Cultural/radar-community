@@ -1,0 +1,15 @@
+$kind: http-request
+description: 'Activar voluntariamente el perfil difusor de una persona
+
+  OperationId: enableOrganizer'
+method: POST
+url: '{{baseUrl}}/auth/organizer/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+settings: {}
+order: 12100
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

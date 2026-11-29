@@ -1,0 +1,14 @@
+$kind: http-request
+description: 'Obtener identidad y permisos de la sesión
+
+  OperationId: getCurrentUser'
+method: GET
+url: '{{baseUrl}}/auth/me/'
+headers:
+  Accept: application/json
+settings: {}
+order: 12000
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

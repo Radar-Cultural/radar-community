@@ -1,0 +1,19 @@
+$kind: http-request
+description: 'Crear invitación de siete días; el enlace se entrega manualmente, sin correo automático
+
+  OperationId: inviteOrganizationMember'
+method: POST
+url: '{{baseUrl}}/organizations/{{organizationSlug}}/invitations/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 10600
+body:
+  type: json
+  content: "{\n  \"email\": \"{{inviteEmail}}\",\n  \"role\": \"editor\"\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(201));

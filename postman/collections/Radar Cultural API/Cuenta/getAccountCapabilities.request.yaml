@@ -1,0 +1,10 @@
+$kind: http-request
+description: 'Indicar si registro y contribuciones están habilitados
+
+  OperationId: getAccountCapabilities'
+method: GET
+url: '{{baseUrl}}/auth/capabilities/'
+headers:
+  Accept: application/json
+settings: {}
+order: 11500

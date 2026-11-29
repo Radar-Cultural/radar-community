@@ -1,0 +1,23 @@
+$kind: http-request
+description: Lista paginada de organizaciones con identidad pública verificada.
+url: '{{baseUrl}}/organizations/?page=1&page_size=20'
+method: GET
+headers:
+- key: Accept
+  value: application/json
+queryParams:
+- key: page
+  value: '1'
+- key: page_size
+  value: '20'
+order: 1000
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: "pm.test('no filtra datos de contacto internos', () => {\n  const body = pm.response.json();\n\
+    \  pm.expect(body.results).to.be.an('array');\n  body.results.forEach((organization) => {\n    pm.expect(organization.verified).to.eql(true);\n\
+    \    pm.expect(organization).not.to.have.property('contact_email');\n  });\n});"
+- type: afterResponse
+  language: text/javascript
+  code: const rows=pm.response.json().results; if(rows.length) pm.collectionVariables.set('organizationSlug',
+    rows[0].slug);

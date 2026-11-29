@@ -1,0 +1,464 @@
+[
+  {
+    "operationId": "validateWidgetConfiguration",
+    "method": "GET",
+    "path": "/widgets/config/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/validateWidgetConfiguration.request.yaml"
+  },
+  {
+    "operationId": "previewPublicWidget",
+    "method": "GET",
+    "path": "/widgets/preview/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/previewPublicWidget.request.yaml"
+  },
+  {
+    "operationId": "listOwnOrganizationMemberships",
+    "method": "GET",
+    "path": "/me/organizations/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Organizaciones/listOwnOrganizationMemberships.request.yaml"
+  },
+  {
+    "operationId": "listOrganizationMembers",
+    "method": "GET",
+    "path": "/organizations/{slug}/members/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Organizaciones/listOrganizationMembers.request.yaml"
+  },
+  {
+    "operationId": "changeOrganizationMember",
+    "method": "PATCH",
+    "path": "/organizations/{slug}/members/{member_id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Organizaciones/changeOrganizationMember.request.yaml"
+  },
+  {
+    "operationId": "leaveOrganization",
+    "method": "POST",
+    "path": "/organizations/{slug}/leave/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Organizaciones/leaveOrganization.request.yaml"
+  },
+  {
+    "operationId": "inviteOrganizationMember",
+    "method": "POST",
+    "path": "/organizations/{slug}/invitations/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Organizaciones/inviteOrganizationMember.request.yaml"
+  },
+  {
+    "operationId": "revokeOrganizationInvitation",
+    "method": "DELETE",
+    "path": "/organizations/{slug}/invitations/{invitation_id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Organizaciones/revokeOrganizationInvitation.request.yaml"
+  },
+  {
+    "operationId": "acceptOrganizationInvitation",
+    "method": "POST",
+    "path": "/organization-invitations/accept/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Organizaciones/acceptOrganizationInvitation.request.yaml"
+  },
+  {
+    "operationId": "exportOwnPreferences",
+    "method": "GET",
+    "path": "/me/preferences/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Cuenta/exportOwnPreferences.request.yaml"
+  },
+  {
+    "operationId": "updateOwnPreferences",
+    "method": "PATCH",
+    "path": "/me/preferences/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Cuenta/updateOwnPreferences.request.yaml"
+  },
+  {
+    "operationId": "deleteOwnPreferences",
+    "method": "DELETE",
+    "path": "/me/preferences/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Cuenta/deleteOwnPreferences.request.yaml"
+  },
+  {
+    "operationId": "discoverEvents",
+    "method": "GET",
+    "path": "/events/discover/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/discoverEvents.request.yaml"
+  },
+  {
+    "operationId": "searchWikidataCandidates",
+    "method": "GET",
+    "path": "/editorial/wikidata/search/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Catálogos/searchWikidataCandidates.request.yaml"
+  },
+  {
+    "operationId": "listEventOccurrences",
+    "method": "GET",
+    "path": "/events/{slug}/occurrences/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/listEventOccurrences.request.yaml"
+  },
+  {
+    "operationId": "getAccountCapabilities",
+    "method": "GET",
+    "path": "/auth/capabilities/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Cuenta/getAccountCapabilities.request.yaml"
+  },
+  {
+    "operationId": "getCsrfToken",
+    "method": "GET",
+    "path": "/auth/csrf/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Cuenta/getCsrfToken.request.yaml"
+  },
+  {
+    "operationId": "registerPerson",
+    "method": "POST",
+    "path": "/auth/register/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Cuenta/registerPerson.request.yaml"
+  },
+  {
+    "operationId": "loginPerson",
+    "method": "POST",
+    "path": "/auth/login/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Cuenta/loginPerson.request.yaml"
+  },
+  {
+    "operationId": "logoutPerson",
+    "method": "POST",
+    "path": "/auth/logout/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Cuenta/logoutPerson.request.yaml"
+  },
+  {
+    "operationId": "getCurrentUser",
+    "method": "GET",
+    "path": "/auth/me/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Cuenta/getCurrentUser.request.yaml"
+  },
+  {
+    "operationId": "enableOrganizer",
+    "method": "POST",
+    "path": "/auth/organizer/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Cuenta/enableOrganizer.request.yaml"
+  },
+  {
+    "operationId": "listOwnEvents",
+    "method": "GET",
+    "path": "/me/events/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Contribuciones/listOwnEvents.request.yaml"
+  },
+  {
+    "operationId": "createOwnEvent",
+    "method": "POST",
+    "path": "/me/events/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Contribuciones/createOwnEvent.request.yaml"
+  },
+  {
+    "operationId": "getOwnEvent",
+    "method": "GET",
+    "path": "/me/events/{id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Contribuciones/getOwnEvent.request.yaml"
+  },
+  {
+    "operationId": "updateOwnEvent",
+    "method": "PATCH",
+    "path": "/me/events/{id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Contribuciones/updateOwnEvent.request.yaml"
+  },
+  {
+    "operationId": "discardOwnDraft",
+    "method": "DELETE",
+    "path": "/me/events/{id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Contribuciones/discardOwnDraft.request.yaml"
+  },
+  {
+    "operationId": "submitOwnEvent",
+    "method": "POST",
+    "path": "/me/events/{id}/submit/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Contribuciones/submitOwnEvent.request.yaml"
+  },
+  {
+    "operationId": "listNearbyEvents",
+    "method": "GET",
+    "path": "/events/nearby/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/listNearbyEvents.request.yaml"
+  },
+  {
+    "operationId": "getApiStatus",
+    "method": "GET",
+    "path": "/status/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Sistema/Comprobar disponibilidad de la API.request.yaml"
+  },
+  {
+    "operationId": "listEvents",
+    "method": "GET",
+    "path": "/events/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/Listar eventos publicados.request.yaml"
+  },
+  {
+    "operationId": "retrieveEvent",
+    "method": "GET",
+    "path": "/events/{slug}/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/Consultar un evento publicado.request.yaml"
+  },
+  {
+    "operationId": "retrieveEventSchema",
+    "method": "GET",
+    "path": "/events/{slug}/schema/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/Obtener Schema.org JSON-LD.request.yaml"
+  },
+  {
+    "operationId": "retrieveEventRdf",
+    "method": "GET",
+    "path": "/events/{slug}/schema.rdf",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/Obtener Schema.org RDF XML.request.yaml"
+  },
+  {
+    "operationId": "retrieveEventCalendar",
+    "method": "GET",
+    "path": "/events/{slug}/calendar.ics",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/Descargar evento iCalendar.request.yaml"
+  },
+  {
+    "operationId": "listCategories",
+    "method": "GET",
+    "path": "/categories/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Catálogos/Listar categorías activas.request.yaml"
+  },
+  {
+    "operationId": "listAudiences",
+    "method": "GET",
+    "path": "/audiences/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Catálogos/Listar públicos objetivo activos.request.yaml"
+  },
+  {
+    "operationId": "listPlaces",
+    "method": "GET",
+    "path": "/places/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Catálogos/Listar lugares activos.request.yaml"
+  },
+  {
+    "operationId": "retrievePlace",
+    "method": "GET",
+    "path": "/places/{id}/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Catálogos/retrievePlace.request.yaml"
+  },
+  {
+    "operationId": "listOrganizations",
+    "method": "GET",
+    "path": "/organizations/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Organizaciones/Listar organizaciones verificadas.request.yaml"
+  },
+  {
+    "operationId": "retrieveOrganization",
+    "method": "GET",
+    "path": "/organizations/{slug}/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Organizaciones/retrieveOrganization.request.yaml"
+  },
+  {
+    "operationId": "listPublicProposals",
+    "method": "GET",
+    "path": "/proposals/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Propuestas/listPublicProposals.request.yaml"
+  },
+  {
+    "operationId": "retrievePublicProposal",
+    "method": "GET",
+    "path": "/proposals/{id}/",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Propuestas/retrievePublicProposal.request.yaml"
+  },
+  {
+    "operationId": "listOwnProposals",
+    "method": "GET",
+    "path": "/me/proposals/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/listOwnProposals.request.yaml"
+  },
+  {
+    "operationId": "createOwnProposal",
+    "method": "POST",
+    "path": "/me/proposals/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/createOwnProposal.request.yaml"
+  },
+  {
+    "operationId": "retrieveOwnProposal",
+    "method": "GET",
+    "path": "/me/proposals/{id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/retrieveOwnProposal.request.yaml"
+  },
+  {
+    "operationId": "editOwnProposal",
+    "method": "PATCH",
+    "path": "/me/proposals/{id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/editOwnProposal.request.yaml"
+  },
+  {
+    "operationId": "discardOwnProposal",
+    "method": "DELETE",
+    "path": "/me/proposals/{id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/discardOwnProposal.request.yaml"
+  },
+  {
+    "operationId": "submitOwnProposal",
+    "method": "POST",
+    "path": "/me/proposals/{id}/submit/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/submitOwnProposal.request.yaml"
+  },
+  {
+    "operationId": "withdrawOwnProposal",
+    "method": "POST",
+    "path": "/me/proposals/{id}/withdraw/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/withdrawOwnProposal.request.yaml"
+  },
+  {
+    "operationId": "listEditorialProposals",
+    "method": "GET",
+    "path": "/editorial/proposals/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/listEditorialProposals.request.yaml"
+  },
+  {
+    "operationId": "retrieveEditorialProposal",
+    "method": "GET",
+    "path": "/editorial/proposals/{id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/retrieveEditorialProposal.request.yaml"
+  },
+  {
+    "operationId": "moderateProposal",
+    "method": "POST",
+    "path": "/editorial/proposals/{id}/decision/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Propuestas/moderateProposal.request.yaml"
+  },
+  {
+    "operationId": "listSiteIntegrations",
+    "method": "GET",
+    "path": "/me/organizations/{slug}/integrations/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/listSiteIntegrations.request.yaml"
+  },
+  {
+    "operationId": "createSiteIntegration",
+    "method": "POST",
+    "path": "/me/organizations/{slug}/integrations/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/createSiteIntegration.request.yaml"
+  },
+  {
+    "operationId": "retrieveSiteIntegration",
+    "method": "GET",
+    "path": "/me/organizations/{slug}/integrations/{integration_id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/retrieveSiteIntegration.request.yaml"
+  },
+  {
+    "operationId": "revokeSiteIntegration",
+    "method": "DELETE",
+    "path": "/me/organizations/{slug}/integrations/{integration_id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/revokeSiteIntegration.request.yaml"
+  },
+  {
+    "operationId": "verifySiteIntegration",
+    "method": "POST",
+    "path": "/me/organizations/{slug}/integrations/{integration_id}/verify/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/verifySiteIntegration.request.yaml"
+  },
+  {
+    "operationId": "issueSiteCredential",
+    "method": "POST",
+    "path": "/me/organizations/{slug}/integrations/{integration_id}/credentials/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/issueSiteCredential.request.yaml"
+  },
+  {
+    "operationId": "revokeSiteCredential",
+    "method": "DELETE",
+    "path": "/me/organizations/{slug}/integrations/{integration_id}/credentials/{credential_id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/revokeSiteCredential.request.yaml"
+  },
+  {
+    "operationId": "rotateSiteCredential",
+    "method": "POST",
+    "path": "/me/organizations/{slug}/integrations/{integration_id}/credentials/{credential_id}/rotate/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/rotateSiteCredential.request.yaml"
+  },
+  {
+    "operationId": "listSiteExchanges",
+    "method": "GET",
+    "path": "/me/organizations/{slug}/integrations/{integration_id}/activity/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/listSiteExchanges.request.yaml"
+  },
+  {
+    "operationId": "proposeSiteEvent",
+    "method": "POST",
+    "path": "/integrations/events/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/proposeSiteEvent.request.yaml"
+  },
+  {
+    "operationId": "retrieveSiteEvent",
+    "method": "GET",
+    "path": "/integrations/events/{origin_id}/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/retrieveSiteEvent.request.yaml"
+  },
+  {
+    "operationId": "listSiteChanges",
+    "method": "GET",
+    "path": "/integrations/changes/",
+    "collection": "private",
+    "file": "collections/Radar Cultural API privada/Integraciones/listSiteChanges.request.yaml"
+  },
+  {
+    "operationId": "downloadPublicEventPage",
+    "method": "GET",
+    "path": "/exports/events.jsonld",
+    "collection": "public",
+    "file": "collections/Radar Cultural API/Eventos/downloadPublicEventPage.request.yaml"
+  }
+]

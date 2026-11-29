@@ -1,0 +1,24 @@
+$kind: http-request
+description: 'Crear borrador privado propio
+
+
+  OperationId: createOwnProposal
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: POST
+url: '{{baseUrl}}/me/proposals/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 24400
+body:
+  type: json
+  content: "{\n  \"kind\": \"suggestion\",\n  \"title\": \"DEMO · Propuesta local\"\
+    ,\n  \"body\": \"Propuesta ficticia para una instancia local aislada.\",\n  \"\
+    links\": []\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([201]).to.include(pm.response.code));

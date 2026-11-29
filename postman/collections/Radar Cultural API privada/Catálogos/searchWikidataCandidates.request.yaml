@@ -1,0 +1,14 @@
+$kind: http-request
+description: 'Buscar hasta cinco candidatos, sin publicar referencias automáticamente
+
+  OperationId: searchWikidataCandidates'
+method: GET
+url: '{{baseUrl}}/editorial/wikidata/search/'
+headers:
+  Accept: application/json
+settings: {}
+order: 11300
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

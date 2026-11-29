@@ -1,0 +1,18 @@
+$kind: http-request
+description: 'Estado de una función propia del cliente
+
+
+  OperationId: retrieveSiteEvent
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: GET
+url: '{{baseUrl}}/integrations/events/{{originId}}/'
+headers:
+  Accept: application/json
+  Authorization: Bearer {{siteToken}}
+settings: {}
+order: 26300
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([200]).to.include(pm.response.code));

@@ -1,0 +1,15 @@
+$kind: http-request
+description: 'Cerrar sesión actual
+
+  OperationId: logoutPerson'
+method: POST
+url: '{{baseUrl}}/auth/logout/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+settings: {}
+order: 11900
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(204));

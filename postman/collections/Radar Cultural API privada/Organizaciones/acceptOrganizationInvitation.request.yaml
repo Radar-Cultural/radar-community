@@ -1,0 +1,19 @@
+$kind: http-request
+description: 'Aceptar con cuenta personal cuyo correo coincide; no concede rol editorial
+
+  OperationId: acceptOrganizationInvitation'
+method: POST
+url: '{{baseUrl}}/organization-invitations/accept/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 10800
+body:
+  type: json
+  content: "{\n  \"token\": \"{{invitationToken}}\"\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

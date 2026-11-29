@@ -1,0 +1,22 @@
+$kind: http-request
+description: 'Enviar a revisión tras consentimiento
+
+
+  OperationId: submitOwnProposal
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: POST
+url: '{{baseUrl}}/me/proposals/{{proposalId}}/submit/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 24800
+body:
+  type: json
+  content: "{\n  \"confirms_publication\": true,\n  \"confirms_conduct\": true\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([200]).to.include(pm.response.code));

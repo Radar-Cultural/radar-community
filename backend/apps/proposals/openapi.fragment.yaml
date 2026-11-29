@@ -1,0 +1,708 @@
+tags:
+- name: Propuestas
+paths:
+  /proposals/:
+    get:
+      tags:
+      - Propuestas
+      operationId: listPublicProposals
+      summary: Propuestas moderadas públicas
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Propuestas moderadas públicas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPublicProposals'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      parameters:
+      - &id001
+        name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - &id002
+        name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: kind
+        in: query
+        schema: &id003
+          type: string
+          enum:
+          - suggestion
+          - proposal
+  /proposals/{id}/:
+    get:
+      tags:
+      - Propuestas
+      operationId: retrievePublicProposal
+      summary: Detalle sólo de una propuesta pública
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Detalle sólo de una propuesta pública
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      parameters:
+      - &id004
+        name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /me/proposals/:
+    get:
+      tags:
+      - Propuestas
+      operationId: listOwnProposals
+      summary: Borradores y propuestas propios
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Borradores y propuestas propios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOwnProposals'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - *id001
+      - *id002
+      - name: kind
+        in: query
+        schema: *id003
+      - name: state
+        in: query
+        schema: &id006
+          type: string
+          enum:
+          - draft
+          - submitted
+          - public
+          - withdrawn
+    post:
+      tags:
+      - Propuestas
+      operationId: createOwnProposal
+      summary: Crear borrador privado propio
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '201':
+          description: Crear borrador privado propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - &id005
+        $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalInput'
+  /me/proposals/{id}/:
+    get:
+      tags:
+      - Propuestas
+      operationId: retrieveOwnProposal
+      summary: Detalle privado propio
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Detalle privado propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - *id004
+    patch:
+      tags:
+      - Propuestas
+      operationId: editOwnProposal
+      summary: Editar sólo borrador propio
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Editar sólo borrador propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - *id004
+      - *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalPatch'
+    delete:
+      tags:
+      - Propuestas
+      operationId: discardOwnProposal
+      summary: Descartar lógicamente borrador propio
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '204':
+          description: Descartar lógicamente borrador propio
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - *id004
+      - *id005
+  /me/proposals/{id}/submit/:
+    post:
+      tags:
+      - Propuestas
+      operationId: submitOwnProposal
+      summary: Enviar a revisión tras consentimiento
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Enviar a revisión tras consentimiento
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - *id004
+      - *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalConsent'
+  /me/proposals/{id}/withdraw/:
+    post:
+      tags:
+      - Propuestas
+      operationId: withdrawOwnProposal
+      summary: Retirar envío o publicación propios
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Retirar envío o publicación propios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - *id004
+      - *id005
+  /editorial/proposals/:
+    get:
+      tags:
+      - Propuestas
+      operationId: listEditorialProposals
+      summary: Lista privada para permiso proposals.moderate_proposal
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Lista privada para permiso proposals.moderate_proposal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOwnProposals'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - *id001
+      - *id002
+      - name: kind
+        in: query
+        schema: *id003
+      - name: state
+        in: query
+        schema: *id006
+  /editorial/proposals/{id}/:
+    get:
+      tags:
+      - Propuestas
+      operationId: retrieveEditorialProposal
+      summary: Detalle editorial y últimas 50 transiciones
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Detalle editorial y últimas 50 transiciones
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditorialProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - *id004
+  /editorial/proposals/{id}/decision/:
+    post:
+      tags:
+      - Propuestas
+      operationId: moderateProposal
+      summary: Decisión editorial auditada con razón privada
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin
+        sincronización automática. Texto plano, no HTML. Canal de vulnerabilidades:
+        SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Decisión editorial auditada con razón privada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - *id004
+      - *id005
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalDecision'
+components:
+  schemas:
+    ProposalInput:
+      type: object
+      additionalProperties: false
+      required:
+      - kind
+      - title
+      - body
+      properties:
+        kind: *id003
+        title: &id007
+          type: string
+          minLength: 1
+          maxLength: 180
+        body: &id008
+          type: string
+          minLength: 1
+          maxLength: 6000
+        links: &id009
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            format: uri
+            maxLength: 500
+    ProposalPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        kind: *id003
+        title: *id007
+        body: *id008
+        links: *id009
+    PublicProposal:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - kind
+      - title
+      - body
+      - links
+      - state
+      - github_issue_url
+      - published_at
+      - updated_at
+      properties:
+        id: &id010
+          type: string
+          format: uuid
+        kind: *id003
+        title: *id007
+        body: *id008
+        links: *id009
+        state:
+          type: string
+          enum:
+          - public
+        github_issue_url: &id011
+          type:
+          - string
+          - 'null'
+          format: uri
+        published_at: &id012
+          type:
+          - string
+          - 'null'
+          format: date-time
+        updated_at: &id013
+          type: string
+          format: date-time
+    OwnProposal:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - kind
+      - title
+      - body
+      - links
+      - state
+      - github_issue_url
+      - published_at
+      - updated_at
+      - created_at
+      - submitted_at
+      - withdrawn_at
+      properties:
+        id: *id010
+        kind: *id003
+        title: *id007
+        body: *id008
+        links: *id009
+        state: *id006
+        github_issue_url: *id011
+        published_at: *id012
+        updated_at: *id013
+        created_at: &id014
+          type: string
+          format: date-time
+        submitted_at: *id012
+        withdrawn_at: *id012
+    ProposalConsent:
+      type: object
+      additionalProperties: false
+      required:
+      - confirms_publication
+      - confirms_conduct
+      properties:
+        confirms_publication:
+          const: true
+        confirms_conduct:
+          const: true
+    ProposalDecision:
+      type: object
+      additionalProperties: false
+      required:
+      - action
+      - reason
+      properties:
+        action:
+          type: string
+          enum:
+          - publish
+          - return_to_draft
+          - withdraw
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        github_issue_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+          maxLength: 500
+    ProposalTransition:
+      type: object
+      additionalProperties: false
+      required:
+      - action
+      - previous_state
+      - new_state
+      - reason
+      - created_at
+      properties:
+        action:
+          type: string
+          enum:
+          - submit
+          - publish
+          - return_to_draft
+          - withdraw
+          - discard
+        previous_state:
+          type: string
+        new_state:
+          type: string
+        reason:
+          type: string
+          maxLength: 2000
+        created_at:
+          type: string
+          format: date-time
+    EditorialProposal:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - kind
+      - title
+      - body
+      - links
+      - state
+      - github_issue_url
+      - published_at
+      - updated_at
+      - created_at
+      - submitted_at
+      - withdrawn_at
+      - transition_history
+      properties:
+        id: *id010
+        kind: *id003
+        title: *id007
+        body: *id008
+        links: *id009
+        state: *id006
+        github_issue_url: *id011
+        published_at: *id012
+        updated_at: *id013
+        created_at: *id014
+        submitted_at: *id012
+        withdrawn_at: *id012
+        transition_history:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/ProposalTransition'
+    PaginatedPublicProposals:
+      type: object
+      additionalProperties: false
+      required:
+      - count
+      - next
+      - previous
+      - results
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/PublicProposal'
+    PaginatedOwnProposals:
+      type: object
+      additionalProperties: false
+      required:
+      - count
+      - next
+      - previous
+      - results
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/OwnProposal'

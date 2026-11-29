@@ -1,0 +1,14 @@
+$kind: http-request
+description: 'Administradores de la organización consultan su equipo
+
+  OperationId: listOrganizationMembers'
+method: GET
+url: '{{baseUrl}}/organizations/{{organizationSlug}}/members/'
+headers:
+  Accept: application/json
+settings: {}
+order: 10300
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

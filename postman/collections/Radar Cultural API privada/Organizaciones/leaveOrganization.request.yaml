@@ -1,0 +1,15 @@
+$kind: http-request
+description: 'Salir de una organización; transferir responsabilidad antes si es el último administrador
+
+  OperationId: leaveOrganization'
+method: POST
+url: '{{baseUrl}}/organizations/{{organizationSlug}}/leave/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+settings: {}
+order: 10500
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(204));

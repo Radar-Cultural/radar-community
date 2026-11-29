@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="es-mx" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="description" content="Luna centraliza los eventos culturales, artísticos y académicos de la BUAP: descubre lo que organizan estudiantes y profesores de todas las facultades.">
+    <meta name="keywords" content="eventos universitarios, BUAP, agenda cultural, vida estudiantil, eventos académicos, arte">
+    <meta name="author" content="Luna">
+    <meta name="theme-color" content="#171820">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Luna">
+    <link rel="canonical" href="https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac/">
+
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="Luna">
+    <meta property="og:title" content="Luna — Eventos universitarios BUAP">
+    <meta property="og:description" content="Descubre eventos culturales, artísticos y académicos organizados por la comunidad universitaria de la BUAP.">
+    <meta property="og:image" content="https://luna.alf4.org/static/images/og.png">
+    <meta property="og:image:alt" content="Luna, agenda abierta de eventos universitarios BUAP">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac/">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Luna — Eventos universitarios BUAP">
+    <meta name="twitter:description" content="Descubre eventos culturales, artísticos y académicos organizados por la comunidad universitaria de la BUAP.">
+    <meta name="twitter:image" content="https://luna.alf4.org/static/images/og.png">
+    <meta name="twitter:image:alt" content="Luna, agenda abierta de eventos universitarios BUAP">
+
+    <link rel="icon" href="/static/images/favicon.ico" type="image/x-icon">
+    <link rel="manifest" href="/static/pwa/manifest.webmanifest?v=1.1.0">
+    <link rel="apple-touch-icon" href="/static/pwa/icon-192.png">
+    <title>DEMO SINTÉTICO — sólo prueba productor consumidor — Exportación autorizada de Luna</title>
+
+    <script>
+        (function () {
+            try {
+                const saved = localStorage.getItem('luna-theme');
+                const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                const theme = saved === 'dark' || saved === 'light' ? saved : system;
+                document.documentElement.dataset.theme = theme;
+                document.documentElement.style.colorScheme = theme;
+            } catch (error) {
+                document.documentElement.dataset.theme = 'light';
+            }
+            try {
+                const arrival = sessionStorage.getItem('luna-route-arrival');
+                if (arrival) {
+                    const point = JSON.parse(arrival);
+                    document.documentElement.style.setProperty('--route-x', point.x + 'px');
+                    document.documentElement.style.setProperty('--route-y', point.y + 'px');
+                    document.documentElement.classList.add('route-arriving');
+                    sessionStorage.removeItem('luna-route-arrival');
+                }
+            } catch (error) {}
+        })();
+    </script>
+
+    <link rel="stylesheet" href="/static/css/luna.min.css?v=9.4.0">
+    <link rel="alternate" type="application/json" href="https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac.json">
+</head>
+<body class="" data-show-install="false">
+    <div class="luna-route-veil" id="luna-route-veil" aria-hidden="true">
+        <span class="route-eclipse-glow"></span>
+        <span class="route-eclipse-disc"><i></i><i></i><i></i></span>
+        <span class="route-wordmark">LUNA</span>
+    </div>
+
+    <div class="luna-atmosphere" aria-hidden="true">
+        <span class="terrain-crater terrain-crater-left"></span>
+        <span class="terrain-crater terrain-crater-right"></span>
+        <span class="terrain-crater terrain-crater-lower"></span>
+    </div>
+
+    <header class="luna-nav" id="luna-nav">
+        <div class="container-wide luna-nav-inner">
+            <a href="/" class="luna-nav-logo" aria-label="Luna, ir a descubrir">
+                <img class="luna-brand-mark" src="/static/images/alfa-logo.webp" width="30" height="30" alt="" aria-hidden="true">
+                <span>LUNA</span>
+            </a>
+
+            <nav class="luna-nav-links" aria-label="Navegación principal">
+                <a href="/" >Descubrir</a>
+                
+                
+                
+                    <span class="luna-nav-divider" aria-hidden="true"></span>
+                    <a href="/accounts/login/" >Entrar</a>
+                    <a href="/accounts/register/" class="luna-nav-cta">Registrarse</a>
+                
+            </nav>
+
+            <div class="luna-nav-controls">
+                
+                <button class="luna-theme-toggle" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Activar tema oscuro">
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+                    <span class="luna-theme-track" aria-hidden="true"><span></span></span>
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8a8.5 8.5 0 1 0 11.7 11.7Z"/></svg>
+                </button>
+                <button class="luna-hamburger" id="luna-hamburger" type="button" aria-label="Abrir menú" aria-controls="luna-mobile-overlay" aria-expanded="false">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="luna-mobile-overlay" id="luna-mobile-overlay" aria-hidden="true">
+        <nav aria-label="Navegación móvil">
+            <a href="/">Descubrir</a>
+            
+            
+            
+                <a href="/accounts/login/">Entrar</a>
+                <a href="/accounts/register/">Registrarse</a>
+            
+        </nav>
+        <div class="luna-mobile-theme-control">
+            <span>Apariencia</span>
+            <button class="luna-theme-toggle" type="button" data-theme-toggle role="switch" aria-checked="false" aria-label="Activar tema oscuro">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+                <span class="luna-theme-track" aria-hidden="true"><span></span></span>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8a8.5 8.5 0 1 0 11.7 11.7Z"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <main id="page-stage">
+        <div id="toast-container" class="luna-toast-container" aria-live="polite"></div>
+        
+        
+<main class="luna-page"><div class="container-reading">
+  <article itemscope itemtype="https://schema.org/Event" itemid="https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac/#event">
+    <h1 itemprop="name">DEMO SINTÉTICO — sólo prueba productor consumidor</h1>
+    <p><a itemprop="url" href="https://luna.alf4.org/e/demo-sintetico-solo-prueba-productor-consumidor/">Consultar ficha original de Luna</a></p>
+    <p>Inicio: <time itemprop="startDate" datetime="2026-12-09T05:22:32.445468-06:00">2026-12-09T05:22:32.445468-06:00</time></p>
+    <p>Fin: <time itemprop="endDate" datetime="2026-12-10T07:22:32.445468-06:00">2026-12-10T07:22:32.445468-06:00</time></p>
+    <link itemprop="eventStatus" href="https://schema.org/EventScheduled">
+    <link itemprop="eventAttendanceMode" href="https://schema.org/OfflineEventAttendanceMode">
+    <p>Zona horaria confirmada: America/Mexico_City</p>
+    <section itemprop="location" itemscope itemtype="https://schema.org/Place"><h2 itemprop="name">Recinto DEMO sintético para prueba</h2><div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress"><p itemprop="streetAddress">Dirección DEMO revisada para prueba</p><span itemprop="addressLocality">Localidad DEMO sintética</span> · <span itemprop="addressCountry">MX</span></div></section>
+    <p itemprop="organizer" itemscope itemtype="https://schema.org/Person">Organiza: <span itemprop="name">synthetic-test-editor</span></p>
+    <p itemprop="description">Descripción sintética de prueba; este evento no existe ni se publica en producción.</p>
+    <meta itemprop="isAccessibleForFree" content="true">
+    <section><h2>Acceso</h2><div itemprop="offers" itemscope itemtype="https://schema.org/Offer"> <span itemprop="price">0</span> <span itemprop="priceCurrency">MXN</span> · <a itemprop="url" href="https://luna.alf4.org/e/demo-sintetico-solo-prueba-productor-consumidor/">Consultar acceso en la ficha original</a></div></section>
+    
+    
+    
+    <section itemprop="subEvent" itemscope itemtype="https://schema.org/Event"><h2 itemprop="name">DEMO Actividad sintética uno</h2><time itemprop="startDate" datetime="2026-12-09T05:22:32.445468-06:00">2026-12-09T05:22:32.445468-06:00</time><time itemprop="endDate" datetime="2026-12-09T06:22:32.445468-06:00">2026-12-09T06:22:32.445468-06:00</time></section><section itemprop="subEvent" itemscope itemtype="https://schema.org/Event"><h2 itemprop="name">DEMO Actividad sintética dos</h2><time itemprop="startDate" datetime="2026-12-10T05:22:32.445468-06:00">2026-12-10T05:22:32.445468-06:00</time><time itemprop="endDate" datetime="2026-12-10T07:22:32.445468-06:00">2026-12-10T07:22:32.445468-06:00</time></section>
+  </article>
+  <h2>Procedencia y derechos</h2>
+  <p><a href="https://luna.alf4.org/oleexport/synthetic-test-only" rel="noopener">Fuente revisada</a> · <a href="https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac.json">Registro, licencias por campo y hash de integridad</a></p>
+  <p>Datos factuales: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0-1.0</a>. Descripción: <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0-1.0</a>.</p>
+  <p><a href="/oleexport/">Volver a exportación cultural</a></p>
+</div></main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","@id":"https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac/#event","url":"https://luna.alf4.org/e/demo-sintetico-solo-prueba-productor-consumidor/","name":"DEMO SINTÉTICO — sólo prueba productor consumidor","startDate":"2026-12-09T05:22:32.445468-06:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Recinto DEMO sintético para prueba","url":"https://luna.alf4.org/lugares/8b0ecfc1-0473-4f57-ad2b-1b3eb60b3971/","address":{"@type":"PostalAddress","addressCountry":"MX","streetAddress":"Dirección DEMO revisada para prueba","addressLocality":"Localidad DEMO sintética"}},"organizer":{"@type":"Person","name":"synthetic-test-editor"},"subjectOf":{"@type":"WebPage","url":"https://luna.alf4.org/oleexport/synthetic-test-only"},"isAccessibleForFree":true,"endDate":"2026-12-10T07:22:32.445468-06:00","subEvent":[{"@type":"Event","@id":"https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac/#schedule-1","name":"DEMO Actividad sintética uno","startDate":"2026-12-09T05:22:32.445468-06:00","endDate":"2026-12-09T06:22:32.445468-06:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Recinto DEMO sintético para prueba","url":"https://luna.alf4.org/lugares/8b0ecfc1-0473-4f57-ad2b-1b3eb60b3971/","address":{"@type":"PostalAddress","addressCountry":"MX","streetAddress":"Dirección DEMO revisada para prueba","addressLocality":"Localidad DEMO sintética"}}},{"@type":"Event","@id":"https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac/#schedule-2","name":"DEMO Actividad sintética dos","startDate":"2026-12-10T05:22:32.445468-06:00","endDate":"2026-12-10T07:22:32.445468-06:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Recinto DEMO sintético para prueba","url":"https://luna.alf4.org/lugares/8b0ecfc1-0473-4f57-ad2b-1b3eb60b3971/","address":{"@type":"PostalAddress","addressCountry":"MX","streetAddress":"Dirección DEMO revisada para prueba","addressLocality":"Localidad DEMO sintética"}}}],"offers":[{"@type":"Offer","price":"0","priceCurrency":"MXN","url":"https://luna.alf4.org/e/demo-sintetico-solo-prueba-productor-consumidor/"}],"description":"Descripción sintética de prueba; este evento no existe ni se publica en producción."}</script>
+<script type="application/json" id="luna-cultural-export">{"version":1,"source":{"id":"luna","url":"https://luna.alf4.org/","name":"Luna"},"snapshot_revision":1,"items":[{"source_id":"49fa98e6-86d6-4182-bf9c-007de75618ac","source_revision":1,"status":"published","updated_at":"2026-11-29T11:22:32.529170+00:00","content_sha256":"2474fe2a6bf8dc9f1e6c630bf7d69a50440e6c430f8d05317fcfd2743e6cca07","event":{"@context":"https://schema.org","@type":"Event","@id":"https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac/#event","url":"https://luna.alf4.org/e/demo-sintetico-solo-prueba-productor-consumidor/","name":"DEMO SINTÉTICO — sólo prueba productor consumidor","startDate":"2026-12-09T05:22:32.445468-06:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Recinto DEMO sintético para prueba","url":"https://luna.alf4.org/lugares/8b0ecfc1-0473-4f57-ad2b-1b3eb60b3971/","address":{"@type":"PostalAddress","addressCountry":"MX","streetAddress":"Dirección DEMO revisada para prueba","addressLocality":"Localidad DEMO sintética"}},"organizer":{"@type":"Person","name":"synthetic-test-editor"},"subjectOf":{"@type":"WebPage","url":"https://luna.alf4.org/oleexport/synthetic-test-only"},"isAccessibleForFree":true,"endDate":"2026-12-10T07:22:32.445468-06:00","subEvent":[{"@type":"Event","@id":"https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac/#schedule-1","name":"DEMO Actividad sintética uno","startDate":"2026-12-09T05:22:32.445468-06:00","endDate":"2026-12-09T06:22:32.445468-06:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Recinto DEMO sintético para prueba","url":"https://luna.alf4.org/lugares/8b0ecfc1-0473-4f57-ad2b-1b3eb60b3971/","address":{"@type":"PostalAddress","addressCountry":"MX","streetAddress":"Dirección DEMO revisada para prueba","addressLocality":"Localidad DEMO sintética"}}},{"@type":"Event","@id":"https://luna.alf4.org/oleexport/v1/events/49fa98e6-86d6-4182-bf9c-007de75618ac/#schedule-2","name":"DEMO Actividad sintética dos","startDate":"2026-12-10T05:22:32.445468-06:00","endDate":"2026-12-10T07:22:32.445468-06:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Recinto DEMO sintético para prueba","url":"https://luna.alf4.org/lugares/8b0ecfc1-0473-4f57-ad2b-1b3eb60b3971/","address":{"@type":"PostalAddress","addressCountry":"MX","streetAddress":"Dirección DEMO revisada para prueba","addressLocality":"Localidad DEMO sintética"}}}],"offers":[{"@type":"Offer","price":"0","priceCurrency":"MXN","url":"https://luna.alf4.org/e/demo-sintetico-solo-prueba-productor-consumidor/"}],"description":"Descripción sintética de prueba; este evento no existe ni se publica en producción."},"licenses":{"facts":{"id":"CC0-1.0","url":"https://creativecommons.org/publicdomain/zero/1.0/"},"description":{"id":"CC0-1.0","url":"https://creativecommons.org/publicdomain/zero/1.0/"},"image":null},"omitted_fields":["image"],"source_url":"https://luna.alf4.org/e/demo-sintetico-solo-prueba-productor-consumidor/","verification_url":"https://luna.alf4.org/oleexport/synthetic-test-only","time_zone":"America/Mexico_City"}],"next":null}</script>
+
+    </main>
+
+    <div class="luna-install-dialog" id="luna-install-dialog" role="dialog" aria-modal="true" aria-labelledby="install-dialog-title" hidden>
+        <button class="install-dialog-backdrop" type="button" data-close-install aria-label="Cerrar"></button>
+        <section class="install-dialog-card">
+            <button class="install-dialog-close" type="button" data-close-install aria-label="Cerrar">×</button>
+            <span class="install-orbit" aria-hidden="true"><i></i></span>
+            <p class="luna-eyebrow">Luna en tu dispositivo</p>
+            <h2 id="install-dialog-title">Lleva tus eventos contigo</h2>
+            <p>Puedes instalar Luna para abrirla más rápido o activar notificaciones desde un navegador compatible.</p>
+            <ol>
+                <li><span>1</span><div><strong>Instala la app <em>opcional</em></strong><small>En iPhone: Compartir → Agregar a inicio.</small></div></li>
+                <li><span>2</span><div><strong>Activa notificaciones</strong><small>Luna sólo enviará avisos importantes de tu cuenta.</small></div></li>
+                <li><span>3</span><div><strong>Conecta Google Calendar</strong><small>Agenda únicamente los eventos que elijas.</small></div></li>
+            </ol>
+            <p class="install-status" id="install-status" aria-live="polite"></p>
+            <div class="install-dialog-actions">
+                <button class="btn-primary" type="button" data-install-app>Instalar Luna</button>
+                <button class="btn-outline" type="button" data-enable-push>Activar notificaciones</button>
+            </div>
+        </section>
+    </div>
+
+    <footer class="luna-footer">
+        <div class="container-wide luna-footer-inner">
+            <div class="luna-footer-intro">
+                <a href="/" class="luna-footer-brand">LUNA</a>
+                <p>Una agenda abierta para descubrir la vida cultural, artística y académica de la BUAP.</p>
+            </div>
+            <div class="luna-footer-link-groups">
+                <nav class="luna-footer-links" aria-label="Explorar">
+                    <span>Explorar</span>
+                    <a href="/archivo/">Archivo abierto</a>
+                    <a href="/guia/">Guía para usar Luna</a>
+                    
+                    
+                    <a href="/feedback/">Comentarios</a>
+                </nav>
+                <nav class="luna-footer-links" aria-label="Información legal">
+                    <span>Información</span>
+                    <a href="/terms/">Términos</a>
+                    <a href="/privacidad/">Privacidad</a>
+                    <a href="/codigo-de-conducta/">Código de conducta</a>
+                    <a href="/licencias-y-datos/">Licencias y datos</a>
+                    <a href="/aviso-legal/">Aviso legal</a>
+                </nav>
+            </div>
+            <div class="luna-footer-powered" aria-label="Tecnología de Radar Cultural">
+                <span class="luna-footer-orbit" aria-hidden="true"><i></i></span>
+                <div>
+                    <small>Motor de la agenda</small>
+                    <strong>Powered by Radar Cultural</strong>
+                    <p>Una infraestructura para conectar comunidades, encuentros y memoria abierta.</p>
+                </div>
+            </div>
+            <div class="luna-footer-bottom">
+                <span>L U N A - 2026</span>
+                <a href="https://alf4.org" target="_blank" rel="noopener noreferrer" aria-label="Conoce Alfa, iniciativa vinculada (abre en otra pestaña)">De la mano con Alfa <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    (function () {
+        const root = document.documentElement;
+        const body = document.body;
+        const nav = document.getElementById('luna-nav');
+        const menuButton = document.getElementById('luna-hamburger');
+        const mobileMenu = document.getElementById('luna-mobile-overlay');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        requestAnimationFrame(function () {
+            body.classList.add('is-ready');
+            window.setTimeout(function () { root.classList.remove('route-arriving'); }, 820);
+        });
+        window.addEventListener('pageshow', function () { body.classList.remove('is-navigating'); });
+
+        function syncThemeControls() {
+            const isDark = root.dataset.theme === 'dark';
+            document.querySelectorAll('[data-theme-toggle]').forEach(function (control) {
+                control.setAttribute('aria-checked', String(isDark));
+                control.setAttribute('aria-label', isDark ? 'Activar tema claro' : 'Activar tema oscuro');
+                control.title = isDark ? 'Usar tema claro' : 'Usar tema oscuro';
+            });
+        }
+
+        function setLunaTheme(theme) {
+            root.classList.add('theme-changing');
+            root.dataset.theme = theme;
+            root.style.colorScheme = theme;
+            try { localStorage.setItem('luna-theme', theme); } catch (error) {}
+            syncThemeControls();
+            window.dispatchEvent(new CustomEvent('luna:themechange', { detail: { theme: theme } }));
+            window.setTimeout(function () { root.classList.remove('theme-changing'); }, 460);
+        }
+
+        document.querySelectorAll('[data-theme-toggle]').forEach(function (control) {
+            control.addEventListener('pointerdown', function () { control.classList.add('is-pressed'); });
+            ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (name) {
+                control.addEventListener(name, function () { control.classList.remove('is-pressed'); });
+            });
+            control.addEventListener('click', function () {
+                setLunaTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+            });
+        });
+        syncThemeControls();
+
+        function closeMobileMenu() {
+            menuButton.classList.remove('open');
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.setAttribute('aria-label', 'Abrir menú');
+            mobileMenu.classList.remove('open');
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            body.classList.remove('menu-open');
+        }
+
+        menuButton.addEventListener('click', function () {
+            const open = !mobileMenu.classList.contains('open');
+            menuButton.classList.toggle('open', open);
+            menuButton.setAttribute('aria-expanded', String(open));
+            menuButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+            mobileMenu.classList.toggle('open', open);
+            mobileMenu.setAttribute('aria-hidden', String(!open));
+            body.classList.toggle('menu-open', open);
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', closeMobileMenu); });
+        document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeMobileMenu(); });
+
+        function updateNav() { nav.classList.toggle('scrolled', window.scrollY > 20); }
+        window.addEventListener('scroll', updateNav, { passive: true });
+        updateNav();
+
+        const reveals = document.querySelectorAll('.reveal-up');
+        if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -30px' });
+            reveals.forEach(function (element) { observer.observe(element); });
+        } else {
+            reveals.forEach(function (element) { element.classList.add('visible'); });
+        }
+
+        document.addEventListener('click', function (event) {
+            const link = event.target.closest('a');
+            if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('javascript:') || link.target === '_blank' || link.hasAttribute('download')) return;
+            let destination;
+            try { destination = new URL(link.href, window.location.href); } catch (error) { return; }
+            if (destination.origin !== window.location.origin || destination.href === window.location.href) return;
+            if (reduceMotion.matches) return;
+            event.preventDefault();
+            const bounds = link.getBoundingClientRect();
+            const point = {
+                x: Math.round(bounds.left + bounds.width / 2),
+                y: Math.round(bounds.top + bounds.height / 2)
+            };
+            root.style.setProperty('--route-x', point.x + 'px');
+            root.style.setProperty('--route-y', point.y + 'px');
+            try { sessionStorage.setItem('luna-route-arrival', JSON.stringify(point)); } catch (error) {}
+            body.classList.add('is-navigating');
+            window.setTimeout(function () { window.location.href = destination.href; }, 520);
+        });
+
+        document.addEventListener('submit', function (event) {
+            if (event.defaultPrevented) return;
+            const form = event.target;
+            if (form.id === 'event-form') {
+                const file = form.querySelector('input[type="file"]');
+                if (file && file.files.length) return;
+            }
+            const button = form.querySelector('button[type="submit"]');
+            if (button && !button.classList.contains('btn-loading')) {
+                window.setTimeout(function () {
+                    if (event.defaultPrevented || !button.isConnected) return;
+                    button.classList.add('btn-loading');
+                    button.disabled = true;
+                }, 50);
+            }
+        });
+    })();
+
+    function showToast(message, type, duration) {
+        type = type || 'info';
+        duration = duration || (type === 'feedback' ? 8000 : 4200);
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const toast = document.createElement('div');
+        toast.className = 'luna-toast toast-' + type;
+        const titles = { success: 'Listo', error: 'No se pudo completar', feedback: 'Tu opinión importa' };
+        toast.innerHTML = '<span class="luna-toast-signal" aria-hidden="true"></span>' +
+            '<div class="luna-toast-content">' + (titles[type] ? '<strong>' + titles[type] + '</strong>' : '') +
+            '<span>' + String(message) + '</span>' +
+            (type === 'feedback' ? '<a href="/feedback/">Compartir comentarios</a>' : '') + '</div>' +
+            '<button class="luna-toast-close" type="button" aria-label="Cerrar">×</button>';
+        toast.querySelector('.luna-toast-close').addEventListener('click', function () { toast.remove(); });
+        container.appendChild(toast);
+        window.setTimeout(function () {
+            toast.classList.add('hiding');
+            window.setTimeout(function () { toast.remove(); }, 260);
+        }, duration);
+    }
+    </script>
+    <script
+        src="/static/js/pwa.js?v=1.1.0"
+        data-service-worker="/service-worker.js"
+        data-push-url=""
+        data-vapid-key=""
+        defer></script>
+    
+</body>
+</html>

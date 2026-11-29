@@ -1,0 +1,23 @@
+$kind: http-request
+description: 'Decisión editorial auditada con razón privada
+
+
+  OperationId: moderateProposal
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: POST
+url: '{{baseUrl}}/editorial/proposals/{{proposalId}}/decision/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 25200
+body:
+  type: json
+  content: "{\n  \"action\": \"return_to_draft\",\n  \"reason\": \"Revisión editorial\
+    \ ficticia en entorno local.\"\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([200]).to.include(pm.response.code));

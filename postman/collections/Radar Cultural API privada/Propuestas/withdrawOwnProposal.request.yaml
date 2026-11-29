@@ -1,0 +1,18 @@
+$kind: http-request
+description: 'Retirar envío o publicación propios
+
+
+  OperationId: withdrawOwnProposal
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: POST
+url: '{{baseUrl}}/me/proposals/{{proposalId}}/withdraw/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+settings: {}
+order: 24900
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([200]).to.include(pm.response.code));

@@ -1,0 +1,15 @@
+$kind: http-request
+description: 'Descartar un borrador autorizado conservando historial editorial
+
+  OperationId: discardOwnDraft'
+method: DELETE
+url: '{{baseUrl}}/me/events/{{eventId}}/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+settings: {}
+order: 12600
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(204));

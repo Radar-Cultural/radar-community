@@ -1,0 +1,24 @@
+$kind: http-request
+description: Sólo devuelve eventos con publicación y visibilidad públicas.
+url: '{{baseUrl}}/events/?page=1&page_size=20'
+method: GET
+headers:
+  Accept: application/json
+settings: {}
+examples: ./.resources/Listar eventos publicados.resources/examples
+order: 1000
+queryParams:
+- key: page
+  value: '1'
+- key: page_size
+  value: '20'
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: "pm.test('mantiene la envoltura paginada', () => {\n  const body = pm.response.json();\n  pm.expect(body).to.have.all.keys('count',\
+    \ 'next', 'previous', 'results');\n  pm.expect(body.results).to.be.an('array');\n});\npm.test('no\
+    \ conserva publicaciones retiradas en caché', () => {\n  pm.expect(pm.response.headers.get('Cache-Control')).to.eql('no-store');\n\
+    });"
+- type: afterResponse
+  language: text/javascript
+  code: const rows=pm.response.json().results; if(rows.length) pm.collectionVariables.set('eventId', rows[0].id);

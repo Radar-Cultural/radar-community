@@ -1,0 +1,18 @@
+$kind: http-request
+description: 'Revocar conexión y todas sus credenciales
+
+
+  OperationId: revokeSiteIntegration
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: DELETE
+url: '{{baseUrl}}/me/organizations/{{organizationSlug}}/integrations/{{integrationId}}/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+settings: {}
+order: 25600
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([204]).to.include(pm.response.code));

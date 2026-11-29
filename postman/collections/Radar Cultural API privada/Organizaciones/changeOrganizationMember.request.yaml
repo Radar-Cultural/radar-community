@@ -1,0 +1,19 @@
+$kind: http-request
+description: 'Promover, degradar o revocar miembros; conservar un administrador activo
+
+  OperationId: changeOrganizationMember'
+method: PATCH
+url: '{{baseUrl}}/organizations/{{organizationSlug}}/members/{{memberId}}/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 10400
+body:
+  type: json
+  content: "{\n  \"action\": \"demote\"\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

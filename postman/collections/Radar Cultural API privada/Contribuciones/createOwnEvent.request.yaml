@@ -1,0 +1,23 @@
+$kind: http-request
+description: 'Crear un borrador propio
+
+  OperationId: createOwnEvent'
+method: POST
+url: '{{baseUrl}}/me/events/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 12300
+body:
+  type: json
+  content: "{\n  \"title\": \"DEMO · Aportación privada de prueba\",\n  \"summary\": \"Prueba local aislada\"\
+    ,\n  \"description\": \"Fixture local de prueba; no es programación real.\",\n  \"starts_at\": \"\
+    {{eventStartsAt}}\",\n  \"time_zone\": \"Europe/Paris\",\n  \"attendance_mode\": \"OnlineEventAttendanceMode\"\
+    ,\n  \"online_url\": \"https://example.test/live\",\n  \"source_url\": \"https://example.test/source\"\
+    \n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(201));

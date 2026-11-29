@@ -1,0 +1,15 @@
+$kind: http-request
+description: 'Borrar gustos y recorridos personalizados temporales propios
+
+  OperationId: deleteOwnPreferences'
+method: DELETE
+url: '{{baseUrl}}/me/preferences/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+settings: {}
+order: 11100
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(204));

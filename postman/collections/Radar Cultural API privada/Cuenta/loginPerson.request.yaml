@@ -1,0 +1,19 @@
+$kind: http-request
+description: 'Iniciar sesión con correo y contraseña
+
+  OperationId: loginPerson'
+method: POST
+url: '{{baseUrl}}/auth/login/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 11800
+body:
+  type: json
+  content: "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{testPassword}}\"\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

@@ -1,0 +1,17 @@
+$kind: http-request
+description: 'Detalle privado propio
+
+
+  OperationId: retrieveOwnProposal
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: GET
+url: '{{baseUrl}}/me/proposals/{{proposalId}}/'
+headers:
+  Accept: application/json
+settings: {}
+order: 24500
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([200]).to.include(pm.response.code));

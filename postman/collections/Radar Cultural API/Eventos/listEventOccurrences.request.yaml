@@ -1,0 +1,10 @@
+$kind: http-request
+description: 'Funciones públicas descendientes de una serie, paginadas
+
+  OperationId: listEventOccurrences'
+method: GET
+url: '{{baseUrl}}/events/{{eventSlug}}/occurrences/'
+headers:
+  Accept: application/json
+settings: {}
+order: 11400
