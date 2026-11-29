@@ -1,0 +1,110 @@
+{
+  "@context": "https://schema.org",
+  "@type": "EventSeries",
+  "@id": "urn:uuid:11111111-1111-4111-8111-111111111111",
+  "name": "DEMO · Serie ficticia para documentación",
+  "description": "Ejemplo ficticio de prueba; no es programación real.",
+  "url": "https://example.test/radar/serie/",
+  "startDate": "2027-04-10T19:00:00+02:00",
+  "endDate": "2027-04-12T21:00:00+09:00",
+  "subEvent": [
+    {
+      "@type": "Event",
+      "@id": "urn:uuid:22222222-2222-4222-8222-222222222222",
+      "name": "DEMO · Función ficticia en París",
+      "description": "Fixture ficticia de documentación, sin actividad real anunciada.",
+      "url": "https://example.test/radar/funcion-2/",
+      "startDate": "2027-04-10T19:00:00+02:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Sala ficticia de prueba",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "París",
+          "addressCountry": "FR"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "DEMO · Organizador ficticio"
+      },
+      "superEvent": {
+        "@type": "EventSeries",
+        "@id": "urn:uuid:11111111-1111-4111-8111-111111111111"
+      },
+      "workPerformed": {
+        "@type": "CreativeWork",
+        "name": "DEMO · Obra ficticia de prueba"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "General de prueba",
+          "price": "20.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/InStock",
+          "url": "https://example.test/entradas/2/"
+        },
+        {
+          "@type": "Offer",
+          "name": "Estudiantes de prueba",
+          "price": "10.00",
+          "priceCurrency": "EUR",
+          "availability": "https://schema.org/SoldOut",
+          "url": "https://example.test/entradas/estudiantes/"
+        }
+      ],
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://example.test/fuente/2/"
+      }
+    },
+    {
+      "@type": "Event",
+      "@id": "urn:uuid:33333333-2222-4222-8222-222222222222",
+      "name": "DEMO · Función ficticia en Tokio",
+      "description": "Fixture ficticia de documentación, sin actividad real anunciada.",
+      "url": "https://example.test/radar/funcion-3/",
+      "startDate": "2027-04-12T19:00:00+09:00",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Place",
+        "name": "Sala ficticia de prueba",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Tokio",
+          "addressCountry": "JP"
+        }
+      },
+      "organizer": {
+        "@type": "Organization",
+        "name": "DEMO · Organizador ficticio"
+      },
+      "superEvent": {
+        "@type": "EventSeries",
+        "@id": "urn:uuid:11111111-1111-4111-8111-111111111111"
+      },
+      "workPerformed": {
+        "@type": "CreativeWork",
+        "name": "DEMO · Obra ficticia de prueba"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "General de prueba",
+          "price": "2000",
+          "priceCurrency": "JPY",
+          "availability": "https://schema.org/InStock",
+          "url": "https://example.test/entradas/3/"
+        }
+      ],
+      "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://example.test/fuente/3/"
+      }
+    }
+  ]
+}

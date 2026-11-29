@@ -126,12 +126,52 @@ En 1440×900, 768×1024 y 390×844, claro y oscuro:
 6. Activar movimiento reducido, zoom al 200% y comprobar lectura y controles sin ocultaciones.
 7. Revisar con lector de pantalla real; aquí se comprobaron semántica/foco, no una sesión humana de NVDA/VoiceOver.
 
-## Producción
+## Despliegue y verificación pública de test
 
-Pendiente de la validación y activación del chat de backend. No se declara este estado como desplegado.
-La prueba pública final se registrará después de observar la versión activada en ambos dominios.
-Preflight anterior a la activación: ambos frontends/API respondieron 200; catálogo principal vacío,
-test con 103 eventos existentes. `/embed/` permite inserción mediante `frame-ancestors *` y no envía
-X-Frame-Options; las respuestas API conservan DENY y no-store. No demuestra aún la versión nueva.
-El chat de backend corrigió además el contexto del enlace de licencia: `description_license_url`
-proviene del helper semántico; no se presupone un campo inexistente en Event.
+**29 de noviembre de 2026:** el chat de backend confirmó la activación del artefacto
+`20261129-coafina-test-final` exclusivamente en **https://test.radarcultural.mx**. Según ese
+operador, las migraciones y la conservación de filas pasaron; producción quedó intacta por el
+último alcance coordinado. Este chat no ejecutó cambios de servidor, commit ni push.
+La activación en el dominio principal no se declara realizada.
+
+Se verificó la interfaz pública después de la activación, sin interceptar ni sustituir la API:
+
+| Viewport | Temas | Agenda, mapa, ficha y widgets | Desborde / errores JS |
+| --- | --- | --- | --- |
+| 1440×900 | Claro y oscuro | OK | Ninguno |
+| 768×1024 | Claro y oscuro | OK | Ninguno |
+| 390×844 | Claro y oscuro | OK | Ninguno |
+
+- Catálogo público: HTTP 200, **110 eventos** al comprobarlo. Backend informó de siete eventos
+  reales importados de Luna y la conservación de los 103 anteriores; no se usaron DEMO locales.
+- Mapa general móvil: 12 entradas y pines; Enter abre el modal, Escape lo cierra y devuelve el
+  foco. Consulta pública `nearby` por coordenadas: 200. Sin desborde horizontal.
+- Widget: el SVG del encabezado ya no contiene el rectángulo blanco; tema explícito correcto
+  dentro del iframe en las seis combinaciones. Vista previa y código coinciden. Widget de mapa:
+  cinco pines con la configuración probada, carga correcta. Ningún fallo HTTP inesperado ni
+  de teselas en esta auditoría pública (el 403 de sesión anónima es esperado y se maneja).
+- Ficha real `acercandose-al-mundo-laboral`: información práctica legible y antes del relato
+  en móvil; fuente, entrada y acciones separadas. Con visitante simulado en `Europe/Paris`,
+  el reloj coincide con el instante del API y conserva la indicación de origen
+  `America/Mexico_City`. No se modificó el horario del evento.
+- JSON-LD, RDF e iCalendar: HTTP 200 y Content-Type correcto. «Condiciones de reutilización»
+  enlaza a la URL real de CC0. El contexto `description_license_url` procede del helper
+  semántico; no se presupone un campo inexistente en Event.
+- Mapa de ficha: pin visible y distancia local calculada con geolocalización simulada de prueba;
+  se identifica como línea recta. Sin error JS. Esa posición no representa una ubicación personal.
+
+Se inspeccionaron capturas superiores de ficha/generador y de la vista previa, además de las
+capturas del recorrido. Evidencia local: `public-ui-followup.json`, `public-visual-top.json`,
+`public-detail-interaction.json`, `public-map-interaction.json` y `public-*.png`, bajo
+`/tmp/radar-ui-evidence/`. Las hojas `public-detail-top-sheet.jpg`, `public-widget-top-sheet.jpg`
+y `public-widget-preview-sheet.jpg` reúnen los seis tamaños/temas revisados.
+
+Observación editorial sin ampliar esta entrega: algunos resúmenes importados incluyen instantes
+ISO y texto de registro de la fuente. Se preservaron como datos originales; el bloque práctico
+sí presenta fecha y hora legibles. Las agrupaciones pueden conservar una fecha de inicio pasada
+cuando tienen sesiones futuras, conforme al contrato; no se inventó otra fecha para sus tarjetas.
+
+No se comprobó una sesión humana de lector de pantalla, zoom real al 200% ni todos los dispositivos
+físicos. No se afirma una nueva versión pública en radarcultural.mx ni cumplimiento AA global.
+La licencia y la integración posterior de commits/PRs se gestionan desde el chat de backend con
+la nueva autorización humana verificada; no se deben confundir con la restricción inicial.

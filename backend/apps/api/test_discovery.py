@@ -1,8 +1,9 @@
 from datetime import timedelta
 from unittest.mock import patch
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from uuid import UUID
 
+from django.core import signing
 from django.core.cache import cache
 from django.core.management import call_command
 from django.db import connection
@@ -12,6 +13,7 @@ from django.utils import timezone
 from rest_framework.test import APIClient
 
 from apps.accounts.models import DiscoveryPreferences, DiscoverySnapshot, User
+from apps.api.discovery import SALT, TTL
 from apps.catalog.models import Category, Place
 from apps.events.models import Event, EventScheduleItem
 
@@ -58,9 +60,16 @@ class DiscoveryTests(TestCase):
         self.assertEqual(first['Cache-Control'], 'no-store')
         seen = [event['id'] for event in body['results']]
         next_url = body['next']
+        repeated_pages = [self.next_page(self.client, next_url) for _ in range(2)]
+        self.assertTrue(all(response.status_code == 200 for response in repeated_pages))
+        left, right = [response.json() for response in repeated_pages]
+        # Timestamped signatures may change across seconds; compare their verified meaning.
+        left_next, right_next = [urlsplit(page.pop('next')) for page in (left, right)]
+        self.assertEqual(left, right)
+        self.assertEqual(left_next._replace(query=''), right_next._replace(query=''))
         self.assertEqual(
-            self.next_page(self.client, next_url).json(),
-            self.next_page(self.client, next_url).json(),
+            signing.loads(parse_qs(left_next.query)['cursor'][0], salt=SALT, max_age=TTL),
+            signing.loads(parse_qs(right_next.query)['cursor'][0], salt=SALT, max_age=TTL),
         )
         while next_url:
             body = self.next_page(self.client, next_url).json()

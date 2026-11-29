@@ -1,0 +1,10 @@
+[Unit]
+Description=Send Radar Cultural heartbeat every three minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=3min
+RandomizedDelaySec=10
+
+[Install]
+WantedBy=timers.target

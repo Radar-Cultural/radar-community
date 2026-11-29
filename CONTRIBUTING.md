@@ -2,6 +2,17 @@
 
 Gracias por colaborar con Radar Cultural. Antes de escribir código, revisa el alcance, las issues abiertas y la política de seguridad.
 
+El código y la documentación propios de Radar Community se publican bajo
+**Creative Commons Atribución 4.0 Internacional (CC BY 4.0)**; consulta el texto legal completo
+en [LICENSE](LICENSE). Puedes proponer código, documentación, pruebas y fuentes de datos mediante
+issues y pull requests, siguiendo la revisión técnica y editorial del proyecto.
+
+Al enviar código o documentación propios para su incorporación, aceptas publicarlos bajo esa
+licencia y confirmas que puedes conceder los permisos correspondientes. Identifica la autoría,
+fuente, licencia y atribución de cualquier componente o material de terceros: sus condiciones
+se conservan. Los datos de eventos, descripciones e imágenes requieren derechos por componente;
+la licencia del repositorio no los autoriza automáticamente.
+
 ## Antes de comenzar
 
 1. Busca una issue existente. Para cambios funcionales, abre o solicita una antes del PR.
@@ -51,4 +62,5 @@ Cambios de API modifican primero `backend/openapi.yaml`. Cambios de modelos incl
 
 Lee `AGENTS.md` antes de usar una herramienta de IA. En el PR indica qué partes se generaron o revisaron con asistencia, qué verificaste manualmente y qué permanece sin validar. La persona autora sigue siendo responsable del cambio.
 
-Al contribuir aceptas el [Código de Conducta](CODE_OF_CONDUCT.md). La aceptación de una contribución no modifica el estado provisional de la licencia.
+Al contribuir aceptas el [Código de Conducta](CODE_OF_CONDUCT.md). Conserva los avisos de autoría
+y licencia y documenta los cambios y las verificaciones de tu aportación.

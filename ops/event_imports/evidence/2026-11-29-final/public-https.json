@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://test.radarcultural.mx/",
+    "status": 200,
+    "seconds": 1.809,
+    "cache": "DYNAMIC",
+    "type": "text/html; charset=utf-8"
+  },
+  {
+    "url": "https://test.radarcultural.mx/backend/api/v1/events/?page_size=1",
+    "status": 200,
+    "seconds": 1.147,
+    "cache": "DYNAMIC",
+    "type": "application/json",
+    "count": 110
+  },
+  {
+    "url": "https://test.radarcultural.mx/backend/api/v1/exports/events.jsonld?page_size=1",
+    "status": 200,
+    "seconds": 1.788,
+    "cache": "DYNAMIC",
+    "type": "application/ld+json"
+  },
+  {
+    "url": "https://test.radarcultural.mx/backend/api/v1/events/temporada-de-musica-de-camara-2026/schema/",
+    "status": 200,
+    "seconds": 1.246,
+    "cache": "DYNAMIC",
+    "type": "application/ld+json",
+    "sessions": 4
+  },
+  {
+    "url": "https://test.radarcultural.mx/backend/api/v1/events/temporada-de-musica-de-camara-2026/schema.rdf",
+    "status": 200,
+    "seconds": 1.026,
+    "cache": "DYNAMIC",
+    "type": "application/rdf+xml",
+    "xml_valid": true
+  },
+  {
+    "url": "https://test.radarcultural.mx/backend/eventos/temporada-de-musica-de-camara-2026/",
+    "status": 200,
+    "seconds": 1.991,
+    "cache": "DYNAMIC",
+    "type": "text/html; charset=utf-8"
+  }
+]

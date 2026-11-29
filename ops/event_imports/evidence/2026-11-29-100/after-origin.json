@@ -1,0 +1,479 @@
+{
+  "origin": "http://127.0.0.1:8211",
+  "requests": 40,
+  "max_concurrency": 4,
+  "rate_ceiling_per_second": 4,
+  "seconds": 9.834,
+  "errors": 0,
+  "statuses": {
+    "200": 40
+  },
+  "routes": {
+    "/backend/api/v1/events/?page_size=20": {
+      "requests": 10,
+      "p50_ms": 81.08,
+      "p95_ms": 103.599,
+      "max_ms": 103.599
+    },
+    "/backend/api/v1/events/?page_size=5": {
+      "requests": 10,
+      "p50_ms": 70.25,
+      "p95_ms": 97.733,
+      "max_ms": 97.733
+    },
+    "/backend/api/v1/events/discover/?page_size=12": {
+      "requests": 10,
+      "p50_ms": 94.55,
+      "p95_ms": 210.192,
+      "max_ms": 210.192
+    },
+    "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20": {
+      "requests": 10,
+      "p50_ms": 84.62,
+      "p95_ms": 90.161,
+      "max_ms": 90.161
+    }
+  },
+  "samples": [
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 103.572
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 70.736
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 35804,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 95.383
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 90.161
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 79.716
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 67.168
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 35675,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 98.682
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 85.665
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 81.655
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 71.422
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 34777,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 97.186
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 81.878
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 80.794
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 76.952
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 35827,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 92.773
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 82.142
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 79.59
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 68.18
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 36292,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 93.718
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 89.808
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 103.599
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 97.733
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 35578,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 93.087
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 81.76
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 81.373
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 68.17
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 36527,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 210.192
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 88.794
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 80.627
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 68.206
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 35616,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 92.618
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 89.008
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 81.754
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 74.657
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 36015,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 92.338
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 83.572
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 56277,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 79.366
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 14562,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 69.755
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 103,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 36097,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 100.017
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": null,
+      "cache": null,
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 83.47
+    }
+  ]
+}

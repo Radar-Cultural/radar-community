@@ -1,0 +1,14 @@
+[Unit]
+Description=Send Radar-only health heartbeat to its Cloudflare monitor
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/radar-community-external-backup heartbeat
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+TimeoutStartSec=40
+MemoryMax=96M

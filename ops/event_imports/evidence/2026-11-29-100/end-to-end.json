@@ -1,0 +1,78 @@
+{
+  "pages": [
+    {
+      "status": 200,
+      "count": 103,
+      "results": 20,
+      "cf_ray": true
+    },
+    {
+      "status": 200,
+      "count": 103,
+      "results": 20,
+      "cf_ray": true
+    },
+    {
+      "status": 200,
+      "count": 103,
+      "results": 20,
+      "cf_ray": true
+    },
+    {
+      "status": 200,
+      "count": 103,
+      "results": 20,
+      "cf_ray": true
+    },
+    {
+      "status": 200,
+      "count": 103,
+      "results": 20,
+      "cf_ray": true
+    },
+    {
+      "status": 200,
+      "count": 103,
+      "results": 3,
+      "cf_ray": true
+    }
+  ],
+  "unique_events": 103,
+  "formats": [
+    {
+      "suffix": "schema/",
+      "status": 200,
+      "content_type": "application/ld+json",
+      "bytes": 2322,
+      "cf_ray": true
+    },
+    {
+      "suffix": "schema.rdf",
+      "status": 200,
+      "content_type": "application/rdf+xml",
+      "bytes": 3335,
+      "cf_ray": true
+    },
+    {
+      "suffix": "calendar.ics",
+      "status": 200,
+      "content_type": "text/calendar; charset=utf-8",
+      "bytes": 725,
+      "cf_ray": true
+    }
+  ],
+  "static": [
+    {
+      "status": 200,
+      "cache": "HIT",
+      "cf_ray": true,
+      "bytes": 58765
+    },
+    {
+      "status": 200,
+      "cache": "HIT",
+      "cf_ray": true,
+      "bytes": 58765
+    }
+  ]
+}

@@ -39,6 +39,13 @@ la música DEMO usa `Asia/Tokyo` para comprobar las zonas horarias internacional
 Si `8002` está ocupado en otra máquina, elige otro puerto libre y usa el mismo en
 `API_PROXY_TARGET`.
 
+Abre también `/mapa/`, `/cuenta/`, `/publicar/` y `/widgets/`. Con `DEBUG=True` se pueden probar
+registro, sesión, perfil difusor y borradores; ninguna aportación se hace pública antes de la
+revisión editorial en Django Admin. Los eventos DEMO son locales y ficticios. El mapa usa teselas
+de OpenStreetMap en desarrollo; para producción configura `VITE_MAP_TILE_URL` con un proveedor
+aprobado y conserva la atribución visible. La geolocalización del navegador requiere contexto
+seguro (HTTPS o `localhost`).
+
 ## Backend
 
 ```bash
@@ -84,3 +91,28 @@ postman collection lint "postman/collections/Radar Cultural API"
 ```
 
 La ejecución conductual de la colección requiere un backend local y una base desechable preparada; consulta `docs/api.md`.
+
+
+## Mapa interactivo en fichas Django
+
+La ficha conserva su HTML indexable y monta `frontend/src/detailMap.ts` sólo al pulsar
+«Mostrar mapa interactivo». En desarrollo, `FRONTEND_ORIGIN` apunta a Vite; si se abre la
+ficha a través del proxy de Vite, Django usa el Host validado del frontend para resolver el
+módulo. No requiere iframe ni relaja la protección contra inclusión en marcos.
+
+El build genera `frontend/dist/.vite/manifest.json`. Django resuelve el módulo y sus CSS
+desde ese manifest; los assets deben servirse desde `/assets/` en el mismo origen público
+que la ficha. Si el build no está disponible, siguen visibles la dirección y el enlace a
+`/mapa/`. Esta tarea no configura Nginx ni despliega esos archivos.
+
+MapLibre y su worker se empaquetan localmente; el único recurso cartográfico externo
+por defecto son las teselas de OpenStreetMap con atribución visible. No se precargan
+mapas sin pulsar el botón de la ficha, ni se almacenan teselas para uso sin conexión.
+`VITE_MAP_TILE_URL` permite configurar otro proveedor compatible respetando su licencia,
+atribución y política de uso. La ubicación se usa a petición y no se guarda en la cuenta.
+
+La licencia de datos OSM es ODbL y exige atribución; las teselas públicas tienen capacidad
+limitada y no ofrecen SLA. Consulta su [política de uso](https://operations.osmfoundation.org/policies/tiles/)
+y [licencia](https://www.openstreetmap.org/copyright) al elegir proveedor para producción.
+El mapa mantiene atribución visible, Referer del navegador y caché HTTP ordinaria; no hace
+descarga masiva ni ofrece mapas offline. No se afirma una licencia de uso sin condiciones.
