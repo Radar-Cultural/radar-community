@@ -4,6 +4,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ObjectDoesNotExist, PermissionDenied, ValidationError
 from django.core.management.base import BaseCommand, CommandError
 
+from apps.accounts.models import OrganizationProfile
 from apps.harvesting.documents import bounded_json, read_local_file
 from apps.harvesting.services import configure_source
 
@@ -22,6 +23,7 @@ class Command(BaseCommand):
         parser.add_argument('--time-zone', default='')
         parser.add_argument('--disable', action='store_true')
         parser.add_argument('--apply', action='store_true')
+        parser.add_argument('--publisher', help='Slug de la organización publicadora verificada.')
 
     def handle(self, *args, **options):
         try:
@@ -38,6 +40,9 @@ class Command(BaseCommand):
                 time_zone=options['time_zone'],
                 active=not options['disable'],
                 apply=options['apply'],
+                publisher=OrganizationProfile.objects.get(slug=options['publisher'])
+                if options['publisher']
+                else None,
             )
         except (ObjectDoesNotExist, PermissionDenied, ValidationError) as error:
             raise CommandError(str(error)) from error

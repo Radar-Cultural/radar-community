@@ -172,6 +172,51 @@ class HarvestingTests(TestCase):
         self.assertTrue(schema['previousStartDate'])
         self.assertEqual(Event.objects.count(), 1)
 
+    def test_verified_source_publisher_preserves_real_organizer(self):
+        from apps.accounts.models import OrganizationProfile
+
+        publisher = OrganizationProfile.objects.create(
+            official_name='DEMO publicadora de prueba',
+            contact_email='publisher@example.test',
+            website=self.source.base_url,
+            is_verified=True,
+        )
+        self.source = configure_source(
+            actor=self.editor,
+            slug=self.source.slug,
+            name=self.source.name,
+            base_url=self.source.base_url,
+            formats=self.source.allowed_formats,
+            rights=self.rights,
+            authorization=self.source.authorization,
+            time_zone=self.source.time_zone,
+            publisher=publisher,
+            apply=True,
+        )
+        self.accept(self.revision())
+        event = Event.objects.public().get()
+        self.assertEqual(event.publisher_id, publisher.pk)
+        self.assertEqual(event.external_organizer_name, 'Organizador ficticio de prueba')
+        self.assertIsNone(event.organizer_id)
+        publisher.is_verified = False
+        publisher.save()
+        proposal = self.revision(self.event(name='DEMO nueva revisión'))
+        with self.assertRaises(PermissionDenied):
+            self.accept(proposal)
+
+    def test_urn_and_luna_receipt_reuse_the_same_canonical_event(self):
+        identifier = str(uuid4())
+        node = self.event(**{'@id': 'urn:uuid:' + identifier})
+        original = self.revision(node)
+        self.accept(original)
+        canonical = original.record.canonical_id
+        receipt = self.luna(node, identifier=identifier)
+        self.accept(self.revision(receipt, format='luna-v1'))
+        self.assertEqual(Record.objects.count(), 1)
+        self.assertEqual(Event.objects.count(), 1)
+        self.assertEqual(Event.objects.get().pk, canonical)
+        self.assertEqual(self.collect(receipt, format='luna-v1')['unchanged'], 1)
+
     def test_luna_revision_checksum_retry_and_explicit_withdrawal(self):
         identifier = str(uuid4())
         document = self.luna(identifier=identifier)

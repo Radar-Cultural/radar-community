@@ -234,3 +234,9 @@ REST_FRAMEWORK['DEFAULT_THROTTLE_RATES']['organization'] = env(
 )
 PUBLICATION_TERMS_VERSION = env('PUBLICATION_TERMS_VERSION', default='development-only')
 PUBLICATION_CONDUCT_VERSION = env('PUBLICATION_CONDUCT_VERSION', default='development-only')
+
+# Private cache, never part of the source/build snapshot. Download hosts are explicit.
+REVIEWED_IMAGE_CACHE_ROOT = env(
+    'REVIEWED_IMAGE_CACHE_ROOT', default=str(BASE_DIR / 'media' / 'reviewed-images')
+)
+REVIEWED_IMAGE_SOURCE_HOSTS = env.list('REVIEWED_IMAGE_SOURCE_HOSTS', default=['luna.alf4.org'])
