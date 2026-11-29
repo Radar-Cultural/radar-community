@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
 import type { CulturalEvent } from '../api/radar'
 import EventTile from './EventTile.vue'
@@ -11,7 +12,7 @@ const viewport = ref<HTMLElement | null>(null),
 const copies = ref(1),
   focused = ref(false)
 const media = matchMedia('(prefers-reduced-motion: reduce)'),
-  reduced = ref(media.matches)
+  reduced = ref(media.matches || document.documentElement.hasAttribute('data-reduce-motion'))
 const cards = computed(() => props.events.slice(0, 8))
 let width = 0,
   offset = 0,
@@ -42,7 +43,7 @@ function resume() {
     frame = requestAnimationFrame(draw)
 }
 function motionChange() {
-  reduced.value = media.matches
+  reduced.value = media.matches || document.documentElement.hasAttribute('data-reduce-motion')
   cancelAnimationFrame(frame)
   frame = 0
   previous = 0
@@ -93,6 +94,7 @@ onMounted(() => {
   })
   if (viewport.value) observer.observe(viewport.value)
   media.addEventListener('change', motionChange)
+  window.addEventListener('radar-accessibility-change', motionChange)
   document.addEventListener('visibilitychange', visibility)
   measure()
 })
@@ -101,6 +103,7 @@ onUnmounted(() => {
   resize?.disconnect()
   observer?.disconnect()
   media.removeEventListener('change', motionChange)
+  window.removeEventListener('radar-accessibility-change', motionChange)
   document.removeEventListener('visibilitychange', visibility)
 })
 </script>
@@ -109,36 +112,45 @@ onUnmounted(() => {
   <section class="culture-hero" aria-labelledby="home-title">
     <div class="page-width culture-hero__intro">
       <span class="culture-hero__shape" aria-hidden="true"><i></i><i></i><i></i></span>
-      <h1 id="home-title">La cultura está<br /><span>en todas partes</span></h1>
+      <h1 id="home-title">
+        {{ t('La cultura está') }}<br /><span>{{ t('en todas partes') }}</span>
+      </h1>
       <p>
-        Encuentra un concierto, una exposición o una nueva forma de mirar. Eventos públicos, fuentes
-        verificables y un mundo por descubrir.
+        {{
+          t(
+            'Encuentra un concierto, una exposición o una nueva forma de mirar. Eventos públicos, fuentes verificables y un mundo por descubrir.',
+          )
+        }}
       </p>
       <div class="culture-hero__actions">
         <a class="home-action home-action--solid" href="/agenda/"
-          >Encuentra tu próximo plan <span aria-hidden="true">↗</span></a
+          >{{ t('Encuentra tu próximo plan') }}<span aria-hidden="true">↗</span></a
         ><a class="culture-hero__map" href="/mapa/"
-          >Explorar el mapa <span aria-hidden="true">⌖</span></a
+          >{{ t('Explorar el mapa') }}<span aria-hidden="true">⌖</span></a
         >
       </div>
     </div>
     <div class="culture-hero__showcase">
       <div class="page-width culture-hero__head">
-        <h2>En el radar</h2>
-        <span>Eventos del catálogo público</span>
+        <h2>{{ t('En el radar') }}</h2>
+        <span>{{ t('Eventos del catálogo público') }}</span>
       </div>
       <div v-if="state === 'loading'" class="page-width culture-hero__state">
         <RequestLoader text="Abriendo la cartelera…" />
       </div>
       <div v-else-if="state === 'error'" class="page-width culture-hero__state" role="alert">
-        <p>No pudimos abrir la cartelera</p>
-        <button type="button" @click="$emit('retry')">Volver a intentar</button>
+        <p>{{ t('No pudimos abrir la cartelera') }}</p>
+        <button type="button" @click="$emit('retry')">{{ t('Volver a intentar') }}</button>
       </div>
       <div v-else-if="!cards.length" class="page-width culture-hero__state">
         <p>
-          El próximo encuentro está por llegar. Los eventos aparecerán cuando estén verificados.
+          {{
+            t(
+              'El próximo encuentro está por llegar. Los eventos aparecerán cuando estén verificados.',
+            )
+          }}
         </p>
-        <a href="/publicar/">Compartir un evento ↗</a>
+        <a href="/publicar/">{{ t('Compartir un evento ↗') }}</a>
       </div>
       <div
         ref="viewport"
@@ -153,9 +165,11 @@ onUnmounted(() => {
             ref="group"
             class="culture-hero__rail"
             role="list"
-            aria-label="Eventos públicos para descubrir"
+            :aria-label="t('Eventos públicos para descubrir')"
           >
-            <li v-for="event in cards" :key="event.id"><EventTile :event="event" /></li>
+            <li v-for="(event, index) in cards" :key="event.id">
+              <EventTile :event="event" :priority="index === 0" />
+            </li>
           </ul>
           <template v-if="!reduced">
             <ul
@@ -179,7 +193,7 @@ onUnmounted(() => {
         </div>
       </div>
       <div v-if="cards.length" class="page-width culture-hero__agenda">
-        <a href="/agenda/">Toda la agenda ↗</a>
+        <a href="/agenda/">{{ t('Toda la agenda ↗') }}</a>
       </div>
     </div>
   </section>

@@ -47,3 +47,10 @@ def platform_metadata():
             'application/json', 'application/ld+json'
         )
     )
+
+
+@register.filter
+def translate_ui(value):
+    from django.utils.translation import gettext
+
+    return gettext(str(value))

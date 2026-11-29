@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { onMounted, onUnmounted, ref } from 'vue'
 import AudienceSymbol from './AudienceSymbol.vue'
 
@@ -67,11 +68,16 @@ onUnmounted(() => observer?.disconnect())
   >
     <div class="page-width">
       <div class="audiences__intro">
-        <p class="flow-kicker">La cultura se encuentra entre personas</p>
-        <h2 id="audiences-title">Un lugar para quienes<br /><span>viven la cultura</span></h2>
+        <p class="flow-kicker">{{ t('La cultura se encuentra entre personas') }}</p>
+        <h2 id="audiences-title">
+          {{ t('Un lugar para quienes') }} <br /><span>{{ t('viven la cultura') }} </span>
+        </h2>
         <p>
-          Para encontrar un plan, compartir lo que sucede y conectar nuevas miradas. Hay una forma
-          de participar para ti.
+          {{
+            t(
+              'Para encontrar un plan, compartir lo que sucede y conectar nuevas miradas. Hay una forma de participar para ti.',
+            )
+          }}
         </p>
       </div>
       <ul class="audiences__list" role="list">
@@ -84,15 +90,18 @@ onUnmounted(() => observer?.disconnect())
             ><span class="audiences__shape" aria-hidden="true"
               ><AudienceSymbol :kind="audience.kind" /></span
             ><span
-              ><strong>{{ audience.name }}</strong
-              ><small>{{ audience.detail }}</small></span
+              ><strong>{{ t(audience.name) }}</strong
+              ><small>{{ t(audience.detail) }}</small></span
             ><span class="audiences__arrow" aria-hidden="true">↗</span></a
           >
         </li>
       </ul>
       <p class="audiences__note">
-        Explorar es libre y no requiere una cuenta. Las aportaciones pasan por revisión antes de
-        publicarse.
+        {{
+          t(
+            'Explorar es libre y no requiere una cuenta. Las aportaciones pasan por revisión antes de publicarse.',
+          )
+        }}
       </p>
     </div>
   </section>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import type { CulturalEvent } from '../api/radar'
 import { formatEventDate } from '../api/formatDate'
@@ -44,16 +45,22 @@ onUnmounted(() => observer?.disconnect())
     <section id="proyecto" class="home-section value-context" aria-labelledby="value-context-title">
       <div class="page-width value-context__grid">
         <div class="value-copy">
-          <p class="flow-kicker">Para elegir tu próximo encuentro</p>
+          <p class="flow-kicker">{{ t('Para elegir tu próximo encuentro') }}</p>
           <h2 id="value-context-title">
-            El plan empieza<br />con
-            <mark class="home-annotation home-annotation--coral">buen contexto</mark>
+            {{ t('El plan empieza') }} <br />{{ t('con') }}
+            <mark class="home-annotation home-annotation--coral">{{ t('buen contexto') }} </mark>
           </h2>
           <p>
-            Una hora que puedes entender desde donde estás. Un lugar que puedes ubicar. Una fuente
-            que puedes consultar. La ficha reúne lo necesario para decidir.
+            {{
+              t(
+                'Una hora que puedes entender desde donde estás. Un lugar que puedes ubicar. Una fuente que puedes consultar. La ficha reúne lo necesario para decidir.',
+              )
+            }}
           </p>
-          <div class="value-context__choices" aria-label="Explorar la información de una ficha">
+          <div
+            class="value-context__choices"
+            :aria-label="t('Explorar la información de una ficha')"
+          >
             <button
               v-for="fact in facts"
               :key="fact.key"
@@ -61,30 +68,32 @@ onUnmounted(() => observer?.disconnect())
               :aria-pressed="selected === fact.key"
               @click="selected = fact.key"
             >
-              {{ fact.name }} <span aria-hidden="true">↗</span>
+              {{ t(fact.name) }} <span aria-hidden="true">↗</span>
             </button>
           </div>
           <p class="value-context__hint">
-            Selecciona un dato para ver cómo aparece en una publicación real del catálogo.
+            {{
+              t('Selecciona un dato para ver cómo aparece en una publicación real del catálogo.')
+            }}
           </p>
         </div>
         <div class="event-passport" :data-fact="selected">
           <div class="event-passport__edge" aria-hidden="true"><i></i><i></i><i></i></div>
           <RequestLoader v-if="state === 'loading'" text="Abriendo una ficha…" />
           <div v-else-if="state === 'error'" class="value-state" role="alert">
-            <p>No se pudo abrir la ficha</p>
-            <button type="button" @click="$emit('retry')">Volver a intentar</button>
+            <p>{{ t('No se pudo abrir la ficha') }}</p>
+            <button type="button" @click="$emit('retry')">{{ t('Volver a intentar') }}</button>
           </div>
           <template v-else-if="event">
             <p class="event-passport__category">
               {{ event.categories[0]?.name || 'Evento cultural'
-              }}<span v-if="event.title.startsWith('DEMO')">DEMO</span>
+              }}<span v-if="event.title.startsWith('DEMO')">{{ t('DEMO') }} </span>
             </p>
             <h3>{{ event.title }}</h3>
             <div :key="selected" class="event-passport__fact" aria-live="polite" aria-atomic="true">
               <template v-if="selected === 'date'">
                 <span class="event-passport__symbol" aria-hidden="true">◷</span
-                ><span>En tu zona horaria</span
+                ><span>{{ t('En tu zona horaria') }} </span
                 ><strong>{{
                   formatEventDate(event.starts_at, event.time_zone, 'long')
                 }}</strong> </template
@@ -106,24 +115,25 @@ onUnmounted(() => observer?.disconnect())
                 }}</strong> </template
               ><template v-else>
                 <span class="event-passport__symbol" aria-hidden="true">↗</span
-                ><span>Procedencia de la publicación</span><strong>Información con fuente</strong
+                ><span>{{ t('Procedencia de la publicación') }} </span
+                ><strong>{{ t('Información con fuente') }} </strong
                 ><a
                   v-if="event.source_url"
                   :href="event.source_url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  >Consultar fuente original ↗</a
-                >
-                <p v-else>La ficha no incluye un enlace de fuente.</p>
+                  >{{ t('Consultar fuente original ↗') }}
+                </a>
+                <p v-else>{{ t('La ficha no incluye un enlace de fuente.') }}</p>
               </template>
             </div>
             <a class="event-passport__detail" :href="detailUrl"
-              >Abrir ficha completa <span aria-hidden="true">↗</span></a
+              >{{ t('Abrir ficha completa') }} <span aria-hidden="true">↗</span></a
             >
           </template>
           <div v-else class="value-state">
-            <p>Las fichas aparecerán cuando haya eventos publicados</p>
-            <a href="/publicar/">Compartir un evento ↗</a>
+            <p>{{ t('Las fichas aparecerán cuando haya eventos publicados') }}</p>
+            <a href="/publicar/">{{ t('Compartir un evento ↗') }} </a>
           </div>
         </div>
       </div>
@@ -132,20 +142,23 @@ onUnmounted(() => observer?.disconnect())
       <div class="page-width">
         <div class="value-network__heading">
           <div>
-            <p class="flow-kicker">La información conecta</p>
+            <p class="flow-kicker">{{ t('La información conecta') }}</p>
             <h2 id="value-network-title">
-              Un evento<br /><span>muchas formas de encontrarlo</span>
+              {{ t('Un evento') }} <br /><span>{{ t('muchas formas de encontrarlo') }} </span>
             </h2>
           </div>
           <p>
-            La misma publicación aprobada puede estar en la agenda, en un mapa o en tu web. Cada
-            vista conserva su origen y consulta los cambios al cargar.
+            {{
+              t(
+                'La misma publicación aprobada puede estar en la agenda, en un mapa o en tu web. Cada vista conserva su origen y consulta los cambios al cargar.',
+              )
+            }}
           </p>
         </div>
         <div class="value-network__stage">
           <div class="value-network__source">
-            <span aria-hidden="true">↗</span><strong>Una ficha en Radar</strong>
-            <p>Con identidad y procedencia</p>
+            <span aria-hidden="true">↗</span><strong>{{ t('Una ficha en Radar') }} </strong>
+            <p>{{ t('Con identidad y procedencia') }}</p>
           </div>
           <div class="value-network__path" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="value-network__outputs">
@@ -156,43 +169,55 @@ onUnmounted(() => observer?.disconnect())
               :aria-pressed="destination === output.key"
               @click="destination = output.key"
             >
-              {{ output.name }}<span aria-hidden="true">↗</span>
+              {{ t(output.name) }}<span aria-hidden="true">↗</span>
             </button>
           </div>
           <div :key="destination" class="value-network__preview" aria-live="polite">
             <template v-if="destination === 'agenda'">
-              <small>Descubrir</small>
-              <h3>Entre otros encuentros culturales</h3>
+              <small>{{ t('Descubrir') }} </small>
+              <h3>{{ t('Entre otros encuentros culturales') }}</h3>
               <p>
-                Busca por disciplina, fechas o lugar. Con una cuenta, puedes orientar el
-                descubrimiento con tus gustos.
+                {{
+                  t(
+                    'Busca por disciplina, fechas o lugar. Con una cuenta, puedes orientar el descubrimiento con tus gustos.',
+                  )
+                }}
               </p>
-              <a href="/agenda/">Explorar la agenda ↗</a> </template
+              <a href="/agenda/">{{ t('Explorar la agenda ↗') }} </a> </template
             ><template v-else-if="destination === 'map'">
-              <small>Ubicar</small>
-              <h3>Desde el punto que elijas</h3>
+              <small>{{ t('Ubicar') }} </small>
+              <h3>{{ t('Desde el punto que elijas') }}</h3>
               <p>
-                Concede ubicación o coloca un punto. Tiempo y distancia se filtran por separado; los
-                eventos en línea también tienen su lugar en la agenda.
+                {{
+                  t(
+                    'Concede ubicación o coloca un punto. Tiempo y distancia se filtran por separado; los eventos en línea también tienen su lugar en la agenda.',
+                  )
+                }}
               </p>
-              <a href="/mapa/">Abrir el mapa ↗</a> </template
+              <a href="/mapa/">{{ t('Abrir el mapa ↗') }} </a> </template
             ><template v-else>
-              <small>Compartir</small>
-              <h3>Una agenda dentro de tu web</h3>
+              <small>{{ t('Compartir') }} </small>
+              <h3>{{ t('Una agenda dentro de tu web') }}</h3>
               <p>
-                Elige eventos, filtros y aspecto. Copia el widget y conserva el acceso a las fuentes
-                y a cada ficha completa.
+                {{
+                  t(
+                    'Elige eventos, filtros y aspecto. Copia el widget y conserva el acceso a las fuentes y a cada ficha completa.',
+                  )
+                }}
               </p>
-              <a href="/widgets/">Configurar un widget ↗</a>
+              <a href="/widgets/">{{ t('Configurar un widget ↗') }} </a>
             </template>
           </div>
         </div>
         <div class="value-network__footer">
           <p>
-            Para desarrolladores: JSON, JSON-LD, RDF e iCalendar. Revalida las fichas y respeta sus
-            licencias y retiradas.
+            {{
+              t(
+                'Para desarrolladores: JSON, JSON-LD, RDF e iCalendar. Revalida las fichas y respeta sus licencias y retiradas.',
+              )
+            }}
           </p>
-          <a :href="backendPortal">Conocer la API ↗</a>
+          <a :href="backendPortal">{{ t('Conocer la API ↗') }} </a>
         </div>
       </div>
     </section>

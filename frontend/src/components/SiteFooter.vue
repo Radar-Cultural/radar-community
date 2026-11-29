@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import BrandMark from './BrandMark.vue'
 import InstallApp from './InstallApp.vue'
 import CulturalMorph from './CulturalMorph.vue'
@@ -8,35 +9,47 @@ import { backendPortal } from '../api/links'
   <footer class="site-footer">
     <div class="page-width site-footer__invitation">
       <div>
-        <p>Radar Cultural · Descubrir y conectar</p>
-        <h2>Que nadie<br /><span>se la pierda</span></h2>
-        <a href="/agenda/">Explorar la agenda <span aria-hidden="true">↗</span></a>
+        <p>{{ t('Radar Cultural · Descubrir y conectar') }}</p>
+        <h2>
+          {{ t('Que nadie') }}<br /><span>{{ t('se la pierda') }}</span>
+        </h2>
+        <a href="/agenda/">{{ t('Explorar la agenda') }}<span aria-hidden="true">↗</span></a>
       </div>
       <CulturalMorph />
     </div>
     <div class="site-footer__inner page-width">
       <div class="site-footer__brand">
         <BrandMark />
-        <p>Eventos, experiencias y espacios culturales. Difusión gratuita y datos abiertos.</p>
+        <p>
+          {{
+            t('Eventos, experiencias y espacios culturales. Difusión gratuita y datos abiertos.')
+          }}
+        </p>
       </div>
-      <nav aria-label="Explorar">
-        <strong>Explora</strong><a href="/agenda/">Agenda</a><a href="/mapa/">Mapa</a
-        ><a href="/publicar/">Compartir un evento</a><a href="/widgets/">Widgets</a>
+      <nav :aria-label="t('Explorar')">
+        <strong>{{ t('Explora') }}</strong
+        ><a href="/agenda/">{{ t('Agenda') }}</a
+        ><a href="/mapa/">{{ t('Mapa') }}</a
+        ><a href="/publicar/">{{ t('Compartir un evento') }}</a
+        ><a href="/widgets/">{{ t('Widgets') }}</a>
       </nav>
-      <nav aria-label="Proyecto">
-        <strong>Conecta</strong><a href="/colaborar/">Colaborar</a
-        ><a href="/colaborar/#coafina-2026">CoAfina 2026</a
-        ><a :href="backendPortal">API y documentación</a
-        ><a href="https://github.com/Radar-Cultural/radar-community">Repositorio ↗</a
-        ><a href="/cuenta/">Mi cuenta</a>
+      <nav :aria-label="t('Proyecto')">
+        <strong>{{ t('Conecta') }}</strong
+        ><a href="/colaborar/">{{ t('Colaborar') }}</a
+        ><a href="/colaborar/#coafina-2026">{{ t('CoAfina 2026') }}</a
+        ><a :href="backendPortal">{{ t('API y documentación') }}</a
+        ><a href="https://github.com/Radar-Cultural/radar-community">{{ t('Repositorio ↗') }}</a
+        ><a href="/cuenta/">{{ t('Mi cuenta') }}</a>
       </nav>
-      <nav aria-label="Información">
-        <strong>Información</strong><a href="/privacidad/">Privacidad</a
-        ><a href="/terminos/">Términos</a><a href="/codigo-de-conducta/">Código de conducta</a>
+      <nav :aria-label="t('Información')">
+        <strong>{{ t('Información') }}</strong
+        ><a href="/privacidad/">{{ t('Privacidad') }}</a
+        ><a href="/terminos/">{{ t('Términos') }}</a
+        ><a href="/codigo-de-conducta/">{{ t('Código de conducta') }}</a>
       </nav>
     </div>
     <div class="site-footer__bottom page-width">
-      <InstallApp /><a href="#contenido">Volver arriba ↑</a>
+      <InstallApp /><a href="#contenido">{{ t('Volver arriba ↑') }}</a>
     </div>
   </footer>
 </template>

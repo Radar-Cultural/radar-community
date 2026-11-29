@@ -1,8 +1,8 @@
-{% extends 'rest_framework/base.html' %}{% load static %}
-{% block title %}{{ name }} · API Radar Cultural{% endblock %}
+{% extends 'rest_framework/base.html' %}{% load i18n %}{% load static %}
+{% block title %}{{ name }} {% translate "· API Radar Cultural" %} {% endblock %}
 {% block style %}{{ block.super }}<script>try{document.documentElement.dataset.theme=localStorage.getItem('radar-theme')==='dark'?'dark':'light'}catch{}</script><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="{% static 'api/browse.css' %}">{% endblock %}
-{% block branding %}<a class="navbar-brand" href="{% url 'backend-home' %}">Radar Cultural · API</a>{% endblock %}
-{% block userlinks %}<li><button type="button" id="theme-toggle" aria-label="Cambiar tema">Oscuro</button></li><li><a href="{% url 'event-data-schema' %}">Esquema de eventos</a></li><li><a href="{% url 'api-contract' %}">OpenAPI</a></li>{% endblock %}
-{% block description %}<p class="radar-caption">Consulta la respuesta real del servicio. Para consumir JSON usa <code>Accept: application/json</code> o <code>?format=json</code>.</p>{{ block.super }}{% endblock %}
+{% block branding %}<a class="navbar-brand" href="{% url 'backend-home' %}"> {% translate "Radar Cultural · API" %} </a>{% endblock %}
+{% block userlinks %}<li><button type="button" id="theme-toggle" aria-label="Cambiar tema"> {% translate "Oscuro" %} </button></li><li><a href="{% url 'event-data-schema' %}"> {% translate "Esquema de eventos" %} </a></li><li><a href="{% url 'api-contract' %}"> {% translate "OpenAPI" %} </a></li>{% endblock %}
+{% block description %}<p class="radar-caption"> {% translate "Consulta la respuesta real del servicio. Para consumir JSON usa" %} <code>Accept: application/json</code> {% translate "o" %} <code>?format=json</code>.</p>{{ block.super }}{% endblock %}
 
 {% block script %}{{ block.super }}<script src="{% static 'api/portal.js' %}" defer></script>{% endblock %}

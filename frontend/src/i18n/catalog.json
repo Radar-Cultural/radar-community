@@ -1,0 +1,2727 @@
+{
+  "Agenda": {
+    "en": "Events",
+    "fr": "Agenda",
+    "pt": "Agenda"
+  },
+  "Mapa": {
+    "en": "Map",
+    "fr": "Carte",
+    "pt": "Mapa"
+  },
+  "Publicar": {
+    "en": "Publish",
+    "fr": "Publier",
+    "pt": "Publicar"
+  },
+  "Colaborar": {
+    "en": "Contribute",
+    "fr": "Contribuer",
+    "pt": "Colaborar"
+  },
+  "Widgets": {
+    "en": "Widgets",
+    "fr": "Widgets",
+    "pt": "Widgets"
+  },
+  "Principal": {
+    "en": "Main",
+    "fr": "Principal",
+    "pt": "Principal"
+  },
+  "Mi cuenta": {
+    "en": "My account",
+    "fr": "Mon compte",
+    "pt": "Minha conta"
+  },
+  "Idioma y accesibilidad": {
+    "en": "Language and accessibility",
+    "fr": "Langue et accessibilité",
+    "pt": "Idioma e acessibilidade"
+  },
+  "Idioma de la interfaz": {
+    "en": "Interface language",
+    "fr": "Langue de l’interface",
+    "pt": "Idioma da interface"
+  },
+  "Abrir mi cuenta": {
+    "en": "Open my account",
+    "fr": "Ouvrir mon compte",
+    "pt": "Abrir minha conta"
+  },
+  "Tamaño del texto": {
+    "en": "Text size",
+    "fr": "Taille du texte",
+    "pt": "Tamanho do texto"
+  },
+  "Normal": {
+    "en": "Normal",
+    "fr": "Normal",
+    "pt": "Normal"
+  },
+  "Grande": {
+    "en": "Large",
+    "fr": "Grand",
+    "pt": "Grande"
+  },
+  "Muy grande": {
+    "en": "Extra large",
+    "fr": "Très grand",
+    "pt": "Muito grande"
+  },
+  "Contraste reforzado": {
+    "en": "Higher contrast",
+    "fr": "Contraste renforcé",
+    "pt": "Contraste reforçado"
+  },
+  "Reducir movimiento": {
+    "en": "Reduce motion",
+    "fr": "Réduire les animations",
+    "pt": "Reduzir movimento"
+  },
+  "Subrayar enlaces": {
+    "en": "Underline links",
+    "fr": "Souligner les liens",
+    "pt": "Sublinhar links"
+  },
+  "Restablecer accesibilidad": {
+    "en": "Reset accessibility",
+    "fr": "Réinitialiser l’accessibilité",
+    "pt": "Redefinir acessibilidade"
+  },
+  "Cerrar": {
+    "en": "Close",
+    "fr": "Fermer",
+    "pt": "Fechar"
+  },
+  "Estas preferencias se guardan sólo en este navegador. Los títulos y textos de los eventos conservan su idioma original.": {
+    "en": "These preferences are saved only in this browser. Event titles and descriptions keep their original language.",
+    "fr": "Ces préférences sont enregistrées uniquement dans ce navigateur. Les titres et descriptions des événements restent dans leur langue d’origine.",
+    "pt": "Estas preferências são salvas apenas neste navegador. Os títulos e textos dos eventos mantêm seu idioma original."
+  },
+  "La cultura está": {
+    "en": "Culture is",
+    "fr": "La culture est",
+    "pt": "A cultura está"
+  },
+  "en todas partes": {
+    "en": "everywhere",
+    "fr": "partout",
+    "pt": "em toda parte"
+  },
+  "Encuentra un concierto, una exposición o una nueva forma de mirar. Eventos públicos, fuentes verificables y un mundo por descubrir.": {
+    "en": "Find a concert, an exhibition or a new perspective. Public events, verifiable sources and a world to discover.",
+    "fr": "Découvrez un concert, une exposition ou un nouveau regard. Des événements publics, des sources vérifiables et un monde à découvrir.",
+    "pt": "Encontre um concerto, uma exposição ou uma nova perspectiva. Eventos públicos, fontes verificáveis e um mundo para descobrir."
+  },
+  "Encuentra tu próximo plan": {
+    "en": "Find your next outing",
+    "fr": "Trouvez votre prochaine sortie",
+    "pt": "Encontre seu próximo programa"
+  },
+  "Explorar el mapa": {
+    "en": "Explore the map",
+    "fr": "Explorer la carte",
+    "pt": "Explorar o mapa"
+  },
+  "En el radar": {
+    "en": "On the radar",
+    "fr": "Sur le radar",
+    "pt": "No radar"
+  },
+  "Eventos del catálogo público": {
+    "en": "Events from the public catalog",
+    "fr": "Événements du catalogue public",
+    "pt": "Eventos do catálogo público"
+  },
+  "No pudimos abrir la cartelera": {
+    "en": "We couldn’t load the events",
+    "fr": "Impossible de charger les événements",
+    "pt": "Não foi possível carregar os eventos"
+  },
+  "Volver a intentar": {
+    "en": "Try again",
+    "fr": "Réessayer",
+    "pt": "Tentar novamente"
+  },
+  "El próximo encuentro está por llegar. Los eventos aparecerán cuando estén verificados.": {
+    "en": "Your next encounter is on its way. Events will appear once verified.",
+    "fr": "Votre prochaine rencontre arrive. Les événements apparaîtront après vérification.",
+    "pt": "Seu próximo encontro está chegando. Os eventos aparecerão após a verificação."
+  },
+  "Compartir un evento ↗": {
+    "en": "Share an event ↗",
+    "fr": "Partager un événement ↗",
+    "pt": "Compartilhar um evento ↗"
+  },
+  "Eventos públicos para descubrir": {
+    "en": "Public events to discover",
+    "fr": "Des événements publics à découvrir",
+    "pt": "Eventos públicos para descobrir"
+  },
+  "Toda la agenda ↗": {
+    "en": "All events ↗",
+    "fr": "Tout l’agenda ↗",
+    "pt": "Toda a agenda ↗"
+  },
+  "Que nadie": {
+    "en": "Let nobody",
+    "fr": "Que personne",
+    "pt": "Que ninguém"
+  },
+  "se la pierda": {
+    "en": "miss out",
+    "fr": "ne la manque",
+    "pt": "fique de fora"
+  },
+  "Explorar la agenda": {
+    "en": "Explore events",
+    "fr": "Explorer l’agenda",
+    "pt": "Explorar a agenda"
+  },
+  "Eventos, experiencias y espacios culturales. Difusión gratuita y datos abiertos.": {
+    "en": "Cultural events, experiences and spaces. Free promotion and open data.",
+    "fr": "Événements, expériences et lieux culturels. Diffusion gratuite et données ouvertes.",
+    "pt": "Eventos, experiências e espaços culturais. Divulgação gratuita e dados abertos."
+  },
+  "Explorar": {
+    "en": "Explore",
+    "fr": "Explorer",
+    "pt": "Explorar"
+  },
+  "Explora": {
+    "en": "Explore",
+    "fr": "Explorez",
+    "pt": "Explore"
+  },
+  "Compartir un evento": {
+    "en": "Share an event",
+    "fr": "Partager un événement",
+    "pt": "Compartilhar um evento"
+  },
+  "Proyecto": {
+    "en": "Project",
+    "fr": "Projet",
+    "pt": "Projeto"
+  },
+  "Conecta": {
+    "en": "Connect",
+    "fr": "Connectez",
+    "pt": "Conecte"
+  },
+  "API y documentación": {
+    "en": "API and documentation",
+    "fr": "API et documentation",
+    "pt": "API e documentação"
+  },
+  "Repositorio ↗": {
+    "en": "Repository ↗",
+    "fr": "Dépôt ↗",
+    "pt": "Repositório ↗"
+  },
+  "Información": {
+    "en": "Information",
+    "fr": "Informations",
+    "pt": "Informações"
+  },
+  "Privacidad": {
+    "en": "Privacy",
+    "fr": "Confidentialité",
+    "pt": "Privacidade"
+  },
+  "Términos": {
+    "en": "Terms",
+    "fr": "Conditions",
+    "pt": "Termos"
+  },
+  "Código de conducta": {
+    "en": "Code of conduct",
+    "fr": "Code de conduite",
+    "pt": "Código de conduta"
+  },
+  "Volver arriba ↑": {
+    "en": "Back to top ↑",
+    "fr": "Retour en haut ↑",
+    "pt": "Voltar ao topo ↑"
+  },
+  "La cultura se encuentra entre personas": {
+    "en": "Culture brings people together",
+    "fr": "La culture rassemble les personnes",
+    "pt": "A cultura une as pessoas"
+  },
+  "Un lugar para quienes": {
+    "en": "A place for those who",
+    "fr": "Un lieu pour celles et ceux qui",
+    "pt": "Um lugar para quem"
+  },
+  "viven la cultura": {
+    "en": "live culture",
+    "fr": "vivent la culture",
+    "pt": "vive a cultura"
+  },
+  "Para encontrar un plan, compartir lo que sucede y conectar nuevas miradas. Hay una forma de participar para ti.": {
+    "en": "Find an outing, share what’s happening and connect new perspectives. There’s a way for you to take part.",
+    "fr": "Trouvez une sortie, partagez l’actualité et croisez les regards. Il existe une façon de participer pour vous.",
+    "pt": "Encontre um programa, compartilhe o que acontece e conecte novas perspectivas. Há uma forma de participar para você."
+  },
+  "Explorar es libre y no requiere una cuenta. Las aportaciones pasan por revisión antes de publicarse.": {
+    "en": "Exploring is free and requires no account. Contributions are reviewed before publication.",
+    "fr": "L’exploration est libre et sans compte. Les contributions sont examinées avant publication.",
+    "pt": "Explorar é livre e não exige conta. As contribuições são revisadas antes da publicação."
+  },
+  "Personas curiosas": {
+    "en": "Curious people",
+    "fr": "Personnes curieuses",
+    "pt": "Pessoas curiosas"
+  },
+  "Descubre un plan y mira tu ciudad de otra manera": {
+    "en": "Find an outing and see your city differently",
+    "fr": "Trouvez une sortie et voyez votre ville autrement",
+    "pt": "Encontre um programa e veja sua cidade de outra forma"
+  },
+  "Artistas y creadores": {
+    "en": "Artists and creators",
+    "fr": "Artistes et créateurs",
+    "pt": "Artistas e criadores"
+  },
+  "Acerca tu trabajo a nuevos públicos": {
+    "en": "Bring your work to new audiences",
+    "fr": "Faites découvrir votre travail à de nouveaux publics",
+    "pt": "Leve seu trabalho a novos públicos"
+  },
+  "Espacios culturales": {
+    "en": "Cultural venues",
+    "fr": "Lieux culturels",
+    "pt": "Espaços culturais"
+  },
+  "Da visibilidad a lo que sucede en tu espacio": {
+    "en": "Show what’s happening in your venue",
+    "fr": "Rendez visible l’activité de votre lieu",
+    "pt": "Dê visibilidade ao que acontece no seu espaço"
+  },
+  "Colectivos": {
+    "en": "Collectives",
+    "fr": "Collectifs",
+    "pt": "Coletivos"
+  },
+  "Comparte los encuentros que construyen comunidad": {
+    "en": "Share encounters that build community",
+    "fr": "Partagez les rencontres qui créent du lien",
+    "pt": "Compartilhe encontros que constroem comunidade"
+  },
+  "Difusores": {
+    "en": "Event promoters",
+    "fr": "Diffuseurs",
+    "pt": "Divulgadores"
+  },
+  "Ayuda a que un evento encuentre a su público": {
+    "en": "Help an event find its audience",
+    "fr": "Aidez un événement à trouver son public",
+    "pt": "Ajude um evento a encontrar seu público"
+  },
+  "Desarrolladores": {
+    "en": "Developers",
+    "fr": "Développeurs",
+    "pt": "Desenvolvedores"
+  },
+  "Conecta una agenda con datos culturales abiertos": {
+    "en": "Connect an agenda with open cultural data",
+    "fr": "Connectez un agenda aux données culturelles ouvertes",
+    "pt": "Conecte uma agenda com dados culturais abertos"
+  },
+  "Para elegir tu próximo encuentro": {
+    "en": "To choose your next encounter",
+    "fr": "Pour choisir votre prochaine rencontre",
+    "pt": "Para escolher seu próximo encontro"
+  },
+  "El plan empieza": {
+    "en": "Your outing starts",
+    "fr": "Votre sortie commence",
+    "pt": "O programa começa"
+  },
+  "con": {
+    "en": "with",
+    "fr": "avec",
+    "pt": "com"
+  },
+  "buen contexto": {
+    "en": "the right context",
+    "fr": "le bon contexte",
+    "pt": "um bom contexto"
+  },
+  "Una hora que puedes entender desde donde estás. Un lugar que puedes ubicar. Una fuente que puedes consultar. La ficha reúne lo necesario para decidir.": {
+    "en": "A time you can understand wherever you are. A place you can locate. A source you can check. The event page brings together what you need to decide.",
+    "fr": "Un horaire compréhensible où que vous soyez. Un lieu à situer. Une source à consulter. La fiche réunit l’essentiel pour décider.",
+    "pt": "Um horário que você entende de onde estiver. Um lugar que pode localizar. Uma fonte que pode consultar. A ficha reúne o necessário para decidir."
+  },
+  "Explorar la información de una ficha": {
+    "en": "Explore an event’s information",
+    "fr": "Explorer les informations d’une fiche",
+    "pt": "Explorar as informações de uma ficha"
+  },
+  "Selecciona un dato para ver cómo aparece en una publicación real del catálogo.": {
+    "en": "Select a detail to see it in a real catalog entry.",
+    "fr": "Choisissez une information pour la voir dans une publication réelle du catalogue.",
+    "pt": "Selecione um dado para vê-lo em uma publicação real do catálogo."
+  },
+  "No se pudo abrir la ficha": {
+    "en": "Couldn’t open the event",
+    "fr": "Impossible d’ouvrir la fiche",
+    "pt": "Não foi possível abrir a ficha"
+  },
+  "En tu zona horaria": {
+    "en": "In your time zone",
+    "fr": "Dans votre fuseau horaire",
+    "pt": "No seu fuso horário"
+  },
+  "Procedencia de la publicación": {
+    "en": "Publication provenance",
+    "fr": "Provenance de la publication",
+    "pt": "Procedência da publicação"
+  },
+  "Información con fuente": {
+    "en": "Information with a source",
+    "fr": "Informations sourcées",
+    "pt": "Informação com fonte"
+  },
+  "Consultar fuente original ↗": {
+    "en": "Check original source ↗",
+    "fr": "Consulter la source originale ↗",
+    "pt": "Consultar fonte original ↗"
+  },
+  "La ficha no incluye un enlace de fuente.": {
+    "en": "This entry has no source link.",
+    "fr": "Cette fiche ne contient pas de lien source.",
+    "pt": "Esta ficha não inclui um link de fonte."
+  },
+  "Abrir ficha completa": {
+    "en": "Open full event page",
+    "fr": "Ouvrir la fiche complète",
+    "pt": "Abrir ficha completa"
+  },
+  "Las fichas aparecerán cuando haya eventos publicados": {
+    "en": "Entries will appear once events are published",
+    "fr": "Les fiches apparaîtront lorsque des événements seront publiés",
+    "pt": "As fichas aparecerão quando houver eventos publicados"
+  },
+  "La información conecta": {
+    "en": "Information connects",
+    "fr": "L’information relie",
+    "pt": "A informação conecta"
+  },
+  "Un evento": {
+    "en": "One event",
+    "fr": "Un événement",
+    "pt": "Um evento"
+  },
+  "muchas formas de encontrarlo": {
+    "en": "many ways to find it",
+    "fr": "plusieurs façons de le découvrir",
+    "pt": "muitas formas de encontrá-lo"
+  },
+  "La misma publicación aprobada puede estar en la agenda, en un mapa o en tu web. Cada vista conserva su origen y consulta los cambios al cargar.": {
+    "en": "The same approved event can appear in the agenda, on a map or on your website. Each view preserves its source and checks for changes when loaded.",
+    "fr": "La même publication approuvée peut figurer dans l’agenda, sur une carte ou sur votre site. Chaque vue conserve sa source et consulte les changements au chargement.",
+    "pt": "A mesma publicação aprovada pode estar na agenda, no mapa ou no seu site. Cada visualização preserva sua origem e consulta alterações ao carregar."
+  },
+  "Una ficha en Radar": {
+    "en": "An event page in Radar",
+    "fr": "Une fiche dans Radar",
+    "pt": "Uma ficha no Radar"
+  },
+  "Con identidad y procedencia": {
+    "en": "With identity and provenance",
+    "fr": "Avec identité et provenance",
+    "pt": "Com identidade e procedência"
+  },
+  "Descubrir": {
+    "en": "Discover",
+    "fr": "Découvrir",
+    "pt": "Descobrir"
+  },
+  "Entre otros encuentros culturales": {
+    "en": "Among other cultural encounters",
+    "fr": "Parmi d’autres rencontres culturelles",
+    "pt": "Entre outros encontros culturais"
+  },
+  "Busca por disciplina, fechas o lugar. Con una cuenta, puedes orientar el descubrimiento con tus gustos.": {
+    "en": "Search by discipline, dates or place. With an account, you can shape discovery around your interests.",
+    "fr": "Cherchez par discipline, dates ou lieu. Avec un compte, orientez vos découvertes selon vos goûts.",
+    "pt": "Busque por área, datas ou lugar. Com uma conta, você pode orientar a descoberta pelos seus gostos."
+  },
+  "Explorar la agenda ↗": {
+    "en": "Explore events ↗",
+    "fr": "Explorer l’agenda ↗",
+    "pt": "Explorar a agenda ↗"
+  },
+  "Ubicar": {
+    "en": "Locate",
+    "fr": "Situer",
+    "pt": "Localizar"
+  },
+  "Desde el punto que elijas": {
+    "en": "From a point you choose",
+    "fr": "Depuis le point de votre choix",
+    "pt": "Do ponto que você escolher"
+  },
+  "Concede ubicación o coloca un punto. Tiempo y distancia se filtran por separado; los eventos en línea también tienen su lugar en la agenda.": {
+    "en": "Allow location access or place a point. Time and distance are filtered separately; online events also belong in the agenda.",
+    "fr": "Autorisez la localisation ou placez un point. Le temps et la distance se filtrent séparément ; les événements en ligne ont aussi leur place.",
+    "pt": "Permita a localização ou coloque um ponto. Tempo e distância são filtrados separadamente; os eventos online também têm lugar na agenda."
+  },
+  "Abrir el mapa ↗": {
+    "en": "Open map ↗",
+    "fr": "Ouvrir la carte ↗",
+    "pt": "Abrir o mapa ↗"
+  },
+  "Compartir": {
+    "en": "Share",
+    "fr": "Partager",
+    "pt": "Compartilhar"
+  },
+  "Una agenda dentro de tu web": {
+    "en": "An agenda on your website",
+    "fr": "Un agenda sur votre site",
+    "pt": "Uma agenda no seu site"
+  },
+  "Elige eventos, filtros y aspecto. Copia el widget y conserva el acceso a las fuentes y a cada ficha completa.": {
+    "en": "Choose events, filters and appearance. Copy the widget while keeping access to sources and full event pages.",
+    "fr": "Choisissez les événements, les filtres et l’apparence. Copiez le widget en conservant l’accès aux sources et aux fiches complètes.",
+    "pt": "Escolha eventos, filtros e aparência. Copie o widget mantendo o acesso às fontes e a cada ficha completa."
+  },
+  "Configurar un widget ↗": {
+    "en": "Configure a widget ↗",
+    "fr": "Configurer un widget ↗",
+    "pt": "Configurar um widget ↗"
+  },
+  "Para desarrolladores: JSON, JSON-LD, RDF e iCalendar. Revalida las fichas y respeta sus licencias y retiradas.": {
+    "en": "For developers: JSON, JSON-LD, RDF and iCalendar. Revalidate entries and respect their licenses and withdrawals.",
+    "fr": "Pour les développeurs : JSON, JSON-LD, RDF et iCalendar. Revalidez les fiches et respectez leurs licences et retraits.",
+    "pt": "Para desenvolvedores: JSON, JSON-LD, RDF e iCalendar. Revalide as fichas e respeite suas licenças e retiradas."
+  },
+  "Conocer la API ↗": {
+    "en": "Explore the API ↗",
+    "fr": "Découvrir l’API ↗",
+    "pt": "Conhecer a API ↗"
+  },
+  "Lugar": {
+    "en": "Place",
+    "fr": "Lieu",
+    "pt": "Lugar"
+  },
+  "Horario": {
+    "en": "Time",
+    "fr": "Horaire",
+    "pt": "Horário"
+  },
+  "Fuente": {
+    "en": "Source",
+    "fr": "Source",
+    "pt": "Fonte"
+  },
+  "En la agenda": {
+    "en": "In the agenda",
+    "fr": "Dans l’agenda",
+    "pt": "Na agenda"
+  },
+  "En el mapa": {
+    "en": "On the map",
+    "fr": "Sur la carte",
+    "pt": "No mapa"
+  },
+  "En tu sitio": {
+    "en": "On your website",
+    "fr": "Sur votre site",
+    "pt": "No seu site"
+  },
+  "Evento cultural": {
+    "en": "Cultural event",
+    "fr": "Événement culturel",
+    "pt": "Evento cultural"
+  },
+  "Abriendo una ficha…": {
+    "en": "Opening an event…",
+    "fr": "Ouverture d’une fiche…",
+    "pt": "Abrindo uma ficha…"
+  },
+  "Ruta · De compartir a encontrarse": {
+    "en": "Journey · From sharing to meeting",
+    "fr": "Parcours · Du partage à la rencontre",
+    "pt": "Percurso · De compartilhar a se encontrar"
+  },
+  "Cada lugar": {
+    "en": "Every place",
+    "fr": "Chaque lieu",
+    "pt": "Cada lugar"
+  },
+  "abre una ruta": {
+    "en": "opens a path",
+    "fr": "ouvre une voie",
+    "pt": "abre um caminho"
+  },
+  "De un borrador a un encuentro. Sigue el viaje de la información y descubre qué hace posible cada paso.": {
+    "en": "From draft to encounter. Follow the information’s journey and discover what makes each step possible.",
+    "fr": "Du brouillon à la rencontre. Suivez le parcours de l’information et découvrez ce qui rend chaque étape possible.",
+    "pt": "Do rascunho ao encontro. Siga o percurso da informação e descubra o que torna cada etapa possível."
+  },
+  "Continuar sin el recorrido ↓": {
+    "en": "Skip the journey ↓",
+    "fr": "Passer le parcours ↓",
+    "pt": "Pular o percurso ↓"
+  },
+  "Recorrido ilustrativo · No publica datos ni calcula rutas reales": {
+    "en": "Illustrative journey · Does not publish data or calculate actual routes",
+    "fr": "Parcours illustratif · Ne publie pas de données et ne calcule pas d’itinéraires réels",
+    "pt": "Percurso ilustrativo · Não publica dados nem calcula rotas reais"
+  },
+  "Un nuevo encuentro": {
+    "en": "A new encounter",
+    "fr": "Une nouvelle rencontre",
+    "pt": "Um novo encontro"
+  },
+  "Enviar borrador a revisión": {
+    "en": "Submit draft for review",
+    "fr": "Envoyer le brouillon en révision",
+    "pt": "Enviar rascunho para revisão"
+  },
+  "Guardar un borrador aún no lo publica": {
+    "en": "Saving a draft does not publish it",
+    "fr": "Enregistrer un brouillon ne le publie pas",
+    "pt": "Salvar um rascunho não o publica"
+  },
+  "Borrador recibido": {
+    "en": "Draft received",
+    "fr": "Brouillon reçu",
+    "pt": "Rascunho recebido"
+  },
+  "Información para revisar": {
+    "en": "Information to review",
+    "fr": "Informations à examiner",
+    "pt": "Informações para revisar"
+  },
+  "Revisión editorial": {
+    "en": "Editorial review",
+    "fr": "Révision éditoriale",
+    "pt": "Revisão editorial"
+  },
+  "Antes de compartir": {
+    "en": "Before sharing",
+    "fr": "Avant de partager",
+    "pt": "Antes de compartilhar"
+  },
+  "Fuente verificable": {
+    "en": "Verifiable source",
+    "fr": "Source vérifiable",
+    "pt": "Fonte verificável"
+  },
+  "Lugar y horario": {
+    "en": "Place and time",
+    "fr": "Lieu et horaire",
+    "pt": "Lugar e horário"
+  },
+  "Acceso público": {
+    "en": "Public access",
+    "fr": "Accès public",
+    "pt": "Acesso público"
+  },
+  "Revisado → agenda pública": {
+    "en": "Reviewed → public agenda",
+    "fr": "Révisé → agenda public",
+    "pt": "Revisado → agenda pública"
+  },
+  "Continuar después del recorrido": {
+    "en": "Continue after the journey",
+    "fr": "Continuer après le parcours",
+    "pt": "Continuar após o percurso"
+  },
+  "Continuar ↓": {
+    "en": "Continue ↓",
+    "fr": "Continuer ↓",
+    "pt": "Continuar ↓"
+  },
+  "Pasos del recorrido": {
+    "en": "Journey steps",
+    "fr": "Étapes du parcours",
+    "pt": "Etapas do percurso"
+  },
+  "Desplázate para seguir": {
+    "en": "Scroll to continue",
+    "fr": "Faites défiler pour continuer",
+    "pt": "Role para continuar"
+  },
+  "Una agenda": {
+    "en": "One agenda",
+    "fr": "Un agenda",
+    "pt": "Uma agenda"
+  },
+  "muchas manos": {
+    "en": "many hands",
+    "fr": "plusieurs mains",
+    "pt": "muitas mãos"
+  },
+  "El reto explora cómo publicar y compartir datos culturales entre agendas independientes. Colaboradores pueden trabajar en publicación, intercambio de datos y experiencias de descubrimiento.": {
+    "en": "The challenge explores how to publish and share cultural data between independent agendas. Contributors can work on publishing, data exchange and discovery experiences.",
+    "fr": "Le défi explore la publication et le partage de données culturelles entre agendas indépendants. Les contributeurs peuvent travailler sur la publication, l’échange et la découverte.",
+    "pt": "O desafio explora como publicar e compartilhar dados culturais entre agendas independentes. Colaboradores podem trabalhar na publicação, troca de dados e experiências de descoberta."
+  },
+  "Líneas de trabajo": {
+    "en": "Work areas",
+    "fr": "Axes de travail",
+    "pt": "Áreas de trabalho"
+  },
+  "Publicar eventos con información verificable.": {
+    "en": "Publish events with verifiable information.",
+    "fr": "Publier des événements avec des informations vérifiables.",
+    "pt": "Publicar eventos com informações verificáveis."
+  },
+  "Probar widgets y formatos abiertos.": {
+    "en": "Test widgets and open formats.",
+    "fr": "Tester les widgets et les formats ouverts.",
+    "pt": "Testar widgets e formatos abertos."
+  },
+  "Explorar festivales, giras y recorridos culturales.": {
+    "en": "Explore festivals, tours and cultural routes.",
+    "fr": "Explorer les festivals, tournées et parcours culturels.",
+    "pt": "Explorar festivais, turnês e percursos culturais."
+  },
+  "Colaborar en el proyecto": {
+    "en": "Contribute to the project",
+    "fr": "Contribuer au projet",
+    "pt": "Colaborar no projeto"
+  },
+  "Equipo documentado": {
+    "en": "Documented team",
+    "fr": "Équipe documentée",
+    "pt": "Equipe documentada"
+  },
+  "Roles documentados en la coordinación; la asesoría de mercadotecnia figura como provisional.": {
+    "en": "Roles documented by coordination; marketing advice is listed as provisional.",
+    "fr": "Rôles documentés par la coordination ; le conseil en marketing est provisoire.",
+    "pt": "Funções documentadas pela coordenação; a consultoria de marketing é provisória."
+  },
+  "La cultura está sucediendo": {
+    "en": "Culture is happening",
+    "fr": "La culture est en mouvement",
+    "pt": "A cultura está acontecendo"
+  },
+  "Encuentra tu próximo evento": {
+    "en": "Find your next event",
+    "fr": "Trouvez votre prochain événement",
+    "pt": "Encontre seu próximo evento"
+  },
+  "Producto": {
+    "en": "Product",
+    "fr": "Produit",
+    "pt": "Produto"
+  },
+  "Desarrollo técnico": {
+    "en": "Technical development",
+    "fr": "Développement technique",
+    "pt": "Desenvolvimento técnico"
+  },
+  "Enlace con BUAP y Hackatón ARPA": {
+    "en": "BUAP and ARPA Hackathon liaison",
+    "fr": "Liaison BUAP et hackathon ARPA",
+    "pt": "Articulação com BUAP e Hackathon ARPA"
+  },
+  "Asesoría de mercadotecnia, provisional": {
+    "en": "Marketing advice, provisional",
+    "fr": "Conseil en marketing, provisoire",
+    "pt": "Consultoria de marketing, provisória"
+  },
+  "Instalar Radar Cultural": {
+    "en": "Install Radar Cultural",
+    "fr": "Installer Radar Cultural",
+    "pt": "Instalar Radar Cultural"
+  },
+  "Añadir Radar a tu pantalla": {
+    "en": "Add Radar to your home screen",
+    "fr": "Ajouter Radar à votre écran d’accueil",
+    "pt": "Adicionar Radar à tela inicial"
+  },
+  "En iPhone o iPad, abre Compartir en Safari y elige «Añadir a pantalla de inicio». En otros navegadores, busca «Instalar» o «Añadir a pantalla de inicio» en su menú. La agenda necesita conexión para mostrar datos actuales.": {
+    "en": "On iPhone or iPad, open Share in Safari and choose “Add to Home Screen”. In other browsers, look for “Install” or “Add to Home Screen” in the menu. The agenda needs a connection for current data.",
+    "fr": "Sur iPhone ou iPad, ouvrez Partager dans Safari puis « Sur l’écran d’accueil ». Dans les autres navigateurs, cherchez « Installer » ou « Ajouter à l’écran d’accueil ». L’agenda a besoin d’une connexion pour des données à jour.",
+    "pt": "No iPhone ou iPad, abra Compartilhar no Safari e escolha “Adicionar à Tela de Início”. Em outros navegadores, procure “Instalar” ou “Adicionar à tela inicial” no menu. A agenda precisa de conexão para dados atuais."
+  },
+  "No se pudo abrir esta vista": {
+    "en": "Couldn’t open this view",
+    "fr": "Impossible d’ouvrir cette vue",
+    "pt": "Não foi possível abrir esta tela"
+  },
+  "Vuelve a cargar la página": {
+    "en": "Reload the page",
+    "fr": "Rechargez la page",
+    "pt": "Recarregue a página"
+  },
+  "Comprueba tu conexión. Si estabas guardando algo, revisa su estado antes de volver a enviarlo.": {
+    "en": "Check your connection. If you were saving something, check its status before submitting again.",
+    "fr": "Vérifiez votre connexion. Si vous enregistriez quelque chose, vérifiez son état avant de renvoyer.",
+    "pt": "Verifique sua conexão. Se estava salvando algo, confira o estado antes de enviar novamente."
+  },
+  "Volver a cargar": {
+    "en": "Reload",
+    "fr": "Recharger",
+    "pt": "Recarregar"
+  },
+  "Ir al inicio": {
+    "en": "Go home",
+    "fr": "Aller à l’accueil",
+    "pt": "Ir para o início"
+  },
+  "Saltar al contenido": {
+    "en": "Skip to content",
+    "fr": "Aller au contenu",
+    "pt": "Pular para o conteúdo"
+  },
+  "Tu espacio cultural": {
+    "en": "Your cultural space",
+    "fr": "Votre espace culturel",
+    "pt": "Seu espaço cultural"
+  },
+  "Hola,": {
+    "en": "Hello,",
+    "fr": "Bonjour,",
+    "pt": "Olá,"
+  },
+  "Descubre a tu manera y comparte lo que sucede.": {
+    "en": "Discover your way and share what’s happening.",
+    "fr": "Découvrez à votre façon et partagez l’actualité.",
+    "pt": "Descubra do seu jeito e compartilhe o que acontece."
+  },
+  "Secciones de mi cuenta": {
+    "en": "Account sections",
+    "fr": "Rubriques du compte",
+    "pt": "Seções da minha conta"
+  },
+  "Mi perfil": {
+    "en": "My profile",
+    "fr": "Mon profil",
+    "pt": "Meu perfil"
+  },
+  "Qué me mueve": {
+    "en": "My interests",
+    "fr": "Mes centres d’intérêt",
+    "pt": "Meus interesses"
+  },
+  "Equipos": {
+    "en": "Teams",
+    "fr": "Équipes",
+    "pt": "Equipes"
+  },
+  "Mi sitio y Radar": {
+    "en": "My website and Radar",
+    "fr": "Mon site et Radar",
+    "pt": "Meu site e Radar"
+  },
+  "Sesión privada": {
+    "en": "Private session",
+    "fr": "Session privée",
+    "pt": "Sessão privada"
+  },
+  "Nombre de usuario": {
+    "en": "Username",
+    "fr": "Nom d’utilisateur",
+    "pt": "Nome de usuário"
+  },
+  "Correo de la cuenta": {
+    "en": "Account email",
+    "fr": "E-mail du compte",
+    "pt": "E-mail da conta"
+  },
+  "Participación": {
+    "en": "Participation",
+    "fr": "Participation",
+    "pt": "Participação"
+  },
+  "Esta es una cuenta administrada de organización. La coordinación administra su verificación; las nuevas organizaciones colaboran con membresías personales.": {
+    "en": "This is a managed organization account. Coordination manages verification; new organizations collaborate through personal memberships.",
+    "fr": "Il s’agit d’un compte d’organisation administré. La coordination gère sa vérification ; les nouvelles organisations collaborent par adhésion personnelle.",
+    "pt": "Esta é uma conta de organização administrada. A coordenação gerencia a verificação; novas organizações colaboram por meio de membros pessoais."
+  },
+  "Activa el perfil difusor para preparar borradores. Cada envío pasa por revisión editorial.": {
+    "en": "Enable the promoter profile to prepare drafts. Every submission undergoes editorial review.",
+    "fr": "Activez le profil diffuseur pour préparer des brouillons. Chaque envoi passe en révision éditoriale.",
+    "pt": "Ative o perfil divulgador para preparar rascunhos. Cada envio passa por revisão editorial."
+  },
+  "Preparar y revisar mis eventos ↗": {
+    "en": "Prepare and review my events ↗",
+    "fr": "Préparer et revoir mes événements ↗",
+    "pt": "Preparar e revisar meus eventos ↗"
+  },
+  "Activar perfil difusor": {
+    "en": "Enable promoter profile",
+    "fr": "Activer le profil diffuseur",
+    "pt": "Ativar perfil divulgador"
+  },
+  "Crear un widget": {
+    "en": "Create a widget",
+    "fr": "Créer un widget",
+    "pt": "Criar um widget"
+  },
+  "Cerrar sesión": {
+    "en": "Sign out",
+    "fr": "Se déconnecter",
+    "pt": "Sair"
+  },
+  "Las contribuciones están temporalmente desactivadas mientras se completan los textos legales.": {
+    "en": "Contributions are temporarily disabled while legal notices are completed.",
+    "fr": "Les contributions sont temporairement désactivées pendant la finalisation des textes juridiques.",
+    "pt": "As contribuições estão temporariamente desativadas enquanto os textos legais são concluídos."
+  },
+  "Tu lugar en Radar Cultural": {
+    "en": "Your place in Radar Cultural",
+    "fr": "Votre place dans Radar Cultural",
+    "pt": "Seu lugar no Radar Cultural"
+  },
+  "La cultura también empieza contigo": {
+    "en": "Culture starts with you too",
+    "fr": "La culture commence aussi avec vous",
+    "pt": "A cultura também começa com você"
+  },
+  "Explora sin cuenta. Entra para guardar tus gustos o preparar eventos con un perfil difusor.": {
+    "en": "Explore without an account. Sign in to save your interests or prepare events as a promoter.",
+    "fr": "Explorez sans compte. Connectez-vous pour enregistrer vos goûts ou préparer des événements comme diffuseur.",
+    "pt": "Explore sem conta. Entre para salvar seus gostos ou preparar eventos como divulgador."
+  },
+  "Seguir explorando la agenda ↗": {
+    "en": "Keep exploring events ↗",
+    "fr": "Continuer à explorer l’agenda ↗",
+    "pt": "Continuar explorando a agenda ↗"
+  },
+  "La cuenta no está disponible": {
+    "en": "Account unavailable",
+    "fr": "Compte indisponible",
+    "pt": "Conta indisponível"
+  },
+  "Comprueba tu conexión y vuelve a consultar el servicio.": {
+    "en": "Check your connection and try the service again.",
+    "fr": "Vérifiez votre connexion et réessayez le service.",
+    "pt": "Verifique sua conexão e tente o serviço novamente."
+  },
+  "Volver a consultar": {
+    "en": "Try again",
+    "fr": "Réessayer",
+    "pt": "Tentar novamente"
+  },
+  "Acceso a la cuenta": {
+    "en": "Account access",
+    "fr": "Accès au compte",
+    "pt": "Acesso à conta"
+  },
+  "Entrar": {
+    "en": "Sign in",
+    "fr": "Se connecter",
+    "pt": "Entrar"
+  },
+  "Crear cuenta": {
+    "en": "Create account",
+    "fr": "Créer un compte",
+    "pt": "Criar conta"
+  },
+  "El registro público abrirá cuando se publiquen el aviso integral de privacidad y los términos definitivos. Las cuentas existentes pueden entrar.": {
+    "en": "Public registration will open when the full privacy notice and final terms are published. Existing accounts can sign in.",
+    "fr": "L’inscription ouvrira après publication de l’avis de confidentialité complet et des conditions définitives. Les comptes existants peuvent se connecter.",
+    "pt": "O cadastro público abrirá após a publicação do aviso completo de privacidade e dos termos definitivos. Contas existentes podem entrar."
+  },
+  "Hasta 150 caracteres. Letras, números y los signos @ . + - _": {
+    "en": "Up to 150 characters. Letters, numbers and @ . + - _",
+    "fr": "Jusqu’à 150 caractères. Lettres, chiffres et @ . + - _",
+    "pt": "Até 150 caracteres. Letras, números e @ . + - _"
+  },
+  "Nombre público (opcional)": {
+    "en": "Public name (optional)",
+    "fr": "Nom public (facultatif)",
+    "pt": "Nome público (opcional)"
+  },
+  "Correo electrónico": {
+    "en": "Email address",
+    "fr": "Adresse e-mail",
+    "pt": "E-mail"
+  },
+  "Contraseña": {
+    "en": "Password",
+    "fr": "Mot de passe",
+    "pt": "Senha"
+  },
+  "Soy mayor de edad, acepto los": {
+    "en": "I am an adult, I accept the",
+    "fr": "Je suis majeur, j’accepte les",
+    "pt": "Sou maior de idade, aceito os"
+  },
+  "términos": {
+    "en": "terms",
+    "fr": "conditions",
+    "pt": "termos"
+  },
+  "y he leído el": {
+    "en": "and I have read the",
+    "fr": "et j’ai lu l’",
+    "pt": "e li o"
+  },
+  "aviso de privacidad": {
+    "en": "privacy notice",
+    "fr": "avis de confidentialité",
+    "pt": "aviso de privacidade"
+  },
+  "Tu correo y tu sesión son privados. Consulta el": {
+    "en": "Your email and session are private. Read the",
+    "fr": "Votre e-mail et votre session sont privés. Consultez l’",
+    "pt": "Seu e-mail e sua sessão são privados. Consulte o"
+  },
+  "y los": {
+    "en": "and the",
+    "fr": "et les",
+    "pt": "e os"
+  },
+  "términos de uso": {
+    "en": "terms of use",
+    "fr": "conditions d’utilisation",
+    "pt": "termos de uso"
+  },
+  ". Activar el perfil difusor permite preparar propuestas; la publicación sigue requiriendo revisión editorial.": {
+    "en": ". The promoter profile allows you to prepare proposals; publication still requires editorial review.",
+    "fr": ". Le profil diffuseur permet de préparer des propositions ; la publication exige toujours une révision éditoriale.",
+    "pt": ". O perfil divulgador permite preparar propostas; a publicação continua exigindo revisão editorial."
+  },
+  "Volver a comprobar sesión": {
+    "en": "Check session again",
+    "fr": "Vérifier à nouveau la session",
+    "pt": "Verificar sessão novamente"
+  },
+  "Tus eventos y recordatorios": {
+    "en": "Your events and reminders",
+    "fr": "Vos événements et rappels",
+    "pt": "Seus eventos e lembretes"
+  },
+  "Los guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.": {
+    "en": "Saved events and notices are private. Each device needs your permission. Radar cannot guarantee delivery if the browser or system blocks it.",
+    "fr": "Les favoris et avis sont privés. Chaque appareil nécessite votre autorisation. Radar ne garantit pas la livraison si le navigateur ou le système la bloque.",
+    "pt": "Os eventos salvos e avisos são privados. Cada dispositivo precisa da sua permissão. O Radar não garante a entrega se o navegador ou sistema a bloquear."
+  },
+  "Permitir recordatorios de mis eventos": {
+    "en": "Allow reminders for my events",
+    "fr": "Autoriser les rappels de mes événements",
+    "pt": "Permitir lembretes dos meus eventos"
+  },
+  "Idioma de notificaciones": {
+    "en": "Notification language",
+    "fr": "Langue des notifications",
+    "pt": "Idioma das notificações"
+  },
+  "Anticipación por defecto": {
+    "en": "Default reminder time",
+    "fr": "Délai de rappel par défaut",
+    "pt": "Antecedência padrão"
+  },
+  "Al comenzar": {
+    "en": "At the start",
+    "fr": "Au début",
+    "pt": "Ao começar"
+  },
+  "15 minutos antes": {
+    "en": "15 minutes before",
+    "fr": "15 minutes avant",
+    "pt": "15 minutos antes"
+  },
+  "1 hora antes": {
+    "en": "1 hour before",
+    "fr": "1 heure avant",
+    "pt": "1 hora antes"
+  },
+  "1 día antes": {
+    "en": "1 day before",
+    "fr": "1 jour avant",
+    "pt": "1 dia antes"
+  },
+  "Guardar preferencias": {
+    "en": "Save preferences",
+    "fr": "Enregistrer les préférences",
+    "pt": "Salvar preferências"
+  },
+  "Este navegador no ofrece Web Push. En iPhone o iPad instala Radar en la pantalla de inicio y ábrelo desde allí. Puedes seguir usando tus eventos guardados.": {
+    "en": "This browser does not offer Web Push. On iPhone or iPad, install Radar on the home screen and open it from there. You can still use saved events.",
+    "fr": "Ce navigateur ne propose pas Web Push. Sur iPhone ou iPad, installez Radar sur l’écran d’accueil et ouvrez-le depuis celui-ci. Vos favoris restent disponibles.",
+    "pt": "Este navegador não oferece Web Push. No iPhone ou iPad, instale o Radar na tela inicial e abra-o por lá. Você ainda pode usar seus eventos salvos."
+  },
+  "El servicio push no está disponible temporalmente.": {
+    "en": "Push is temporarily unavailable.",
+    "fr": "Le service push est temporairement indisponible.",
+    "pt": "O serviço push está temporariamente indisponível."
+  },
+  "Permitir notificaciones en este dispositivo": {
+    "en": "Allow notifications on this device",
+    "fr": "Autoriser les notifications sur cet appareil",
+    "pt": "Permitir notificações neste dispositivo"
+  },
+  "El permiso está bloqueado. Cambia los ajustes de notificaciones de este sitio en el navegador.": {
+    "en": "Permission is blocked. Change this site’s notification settings in your browser.",
+    "fr": "L’autorisation est bloquée. Modifiez les paramètres de notification de ce site dans le navigateur.",
+    "pt": "A permissão está bloqueada. Altere as configurações de notificações deste site no navegador."
+  },
+  "Dispositivos conectados": {
+    "en": "Connected devices",
+    "fr": "Appareils connectés",
+    "pt": "Dispositivos conectados"
+  },
+  "Dispositivo": {
+    "en": "Device",
+    "fr": "Appareil",
+    "pt": "Dispositivo"
+  },
+  "Probar notificación": {
+    "en": "Test notification",
+    "fr": "Tester la notification",
+    "pt": "Testar notificação"
+  },
+  "Revocar": {
+    "en": "Revoke",
+    "fr": "Révoquer",
+    "pt": "Revogar"
+  },
+  "No hay dispositivos conectados.": {
+    "en": "No connected devices.",
+    "fr": "Aucun appareil connecté.",
+    "pt": "Não há dispositivos conectados."
+  },
+  "Eventos guardados": {
+    "en": "Saved events",
+    "fr": "Événements enregistrés",
+    "pt": "Eventos salvos"
+  },
+  "Quitar": {
+    "en": "Remove",
+    "fr": "Retirer",
+    "pt": "Remover"
+  },
+  "Guarda un evento desde su tarjeta o ficha.": {
+    "en": "Save an event from its card or page.",
+    "fr": "Enregistrez un événement depuis sa carte ou sa fiche.",
+    "pt": "Salve um evento pelo cartão ou pela ficha."
+  },
+  "Últimos avisos": {
+    "en": "Latest notices",
+    "fr": "Derniers avis",
+    "pt": "Últimos avisos"
+  },
+  "Todavía no tienes avisos.": {
+    "en": "You have no notices yet.",
+    "fr": "Vous n’avez pas encore d’avis.",
+    "pt": "Você ainda não tem avisos."
+  },
+  "Actualizar avisos": {
+    "en": "Refresh notices",
+    "fr": "Actualiser les avis",
+    "pt": "Atualizar avisos"
+  },
+  "Entra para guardar y recordar este evento ↗": {
+    "en": "Sign in to save this event and set a reminder ↗",
+    "fr": "Connectez-vous pour enregistrer cet événement et un rappel ↗",
+    "pt": "Entre para salvar este evento e definir um lembrete ↗"
+  },
+  "Recordatorio": {
+    "en": "Reminder",
+    "fr": "Rappel",
+    "pt": "Lembrete"
+  },
+  "Sin recordatorio": {
+    "en": "No reminder",
+    "fr": "Sans rappel",
+    "pt": "Sem lembrete"
+  },
+  "Anticipación guardada:": {
+    "en": "Saved reminder time:",
+    "fr": "Délai enregistré :",
+    "pt": "Antecedência salva:"
+  },
+  "Activa el permiso y configura tus dispositivos en": {
+    "en": "Enable permission and manage your devices in",
+    "fr": "Activez l’autorisation et gérez vos appareils dans",
+    "pt": "Ative a permissão e configure seus dispositivos em"
+  },
+  "Quitar de guardados": {
+    "en": "Remove saved event",
+    "fr": "Retirer des favoris",
+    "pt": "Remover dos salvos"
+  },
+  "Guardar": {
+    "en": "Save",
+    "fr": "Enregistrer",
+    "pt": "Salvar"
+  },
+  "Guardando…": {
+    "en": "Saving…",
+    "fr": "Enregistrement…",
+    "pt": "Salvando…"
+  },
+  "Evento guardado": {
+    "en": "Event saved",
+    "fr": "Événement enregistré",
+    "pt": "Evento salvo"
+  },
+  "Guardar evento y recordatorio": {
+    "en": "Save event and reminder",
+    "fr": "Enregistrer l’événement et le rappel",
+    "pt": "Salvar evento e lembrete"
+  },
+  "Abre tu cuenta": {
+    "en": "Create your account",
+    "fr": "Créez votre compte",
+    "pt": "Crie sua conta"
+  },
+  "Entra a tu espacio": {
+    "en": "Sign in to your space",
+    "fr": "Connectez-vous à votre espace",
+    "pt": "Entre no seu espaço"
+  },
+  "Cerrar menú": {
+    "en": "Close menu",
+    "fr": "Fermer le menu",
+    "pt": "Fechar menu"
+  },
+  "Abrir menú": {
+    "en": "Open menu",
+    "fr": "Ouvrir le menu",
+    "pt": "Abrir menu"
+  },
+  "Tema": {
+    "en": "Theme",
+    "fr": "Thème",
+    "pt": "Tema"
+  },
+  "Claro": {
+    "en": "Light",
+    "fr": "Clair",
+    "pt": "Claro"
+  },
+  "Oscuro": {
+    "en": "Dark",
+    "fr": "Sombre",
+    "pt": "Escuro"
+  },
+  "Tema claro": {
+    "en": "Light theme",
+    "fr": "Thème clair",
+    "pt": "Tema claro"
+  },
+  "Tema oscuro": {
+    "en": "Dark theme",
+    "fr": "Thème sombre",
+    "pt": "Tema escuro"
+  },
+  "API y datos abiertos ↗": {
+    "en": "API and open data ↗",
+    "fr": "API et données ouvertes ↗",
+    "pt": "API e dados abertos ↗"
+  },
+  "Abrir API navegable ↗": {
+    "en": "Open browsable API ↗",
+    "fr": "Ouvrir l’API navigable ↗",
+    "pt": "Abrir API navegável ↗"
+  },
+  "Abrir aportaciones en Radar ↗": {
+    "en": "Open contributions in Radar ↗",
+    "fr": "Ouvrir les contributions dans Radar ↗",
+    "pt": "Abrir contribuições no Radar ↗"
+  },
+  "Abrir el mapa de eventos": {
+    "en": "Open event map",
+    "fr": "Ouvrir la carte des événements",
+    "pt": "Abrir mapa de eventos"
+  },
+  "Abrir el panel de cuenta ↗": {
+    "en": "Open account panel ↗",
+    "fr": "Ouvrir le compte ↗",
+    "pt": "Abrir painel da conta ↗"
+  },
+  "Abrir generador visual ↗": {
+    "en": "Open visual builder ↗",
+    "fr": "Ouvrir le générateur visuel ↗",
+    "pt": "Abrir gerador visual ↗"
+  },
+  "Accesibilidad": {
+    "en": "Accessibility",
+    "fr": "Accessibilité",
+    "pt": "Acessibilidade"
+  },
+  "Acceso en línea": {
+    "en": "Online access",
+    "fr": "Accès en ligne",
+    "pt": "Acesso online"
+  },
+  "Actividad": {
+    "en": "Activity",
+    "fr": "Activité",
+    "pt": "Atividade"
+  },
+  "Actualizar vista previa": {
+    "en": "Update preview",
+    "fr": "Actualiser l’aperçu",
+    "pt": "Atualizar prévia"
+  },
+  "Administrar una conexión ↗": {
+    "en": "Manage a connection ↗",
+    "fr": "Gérer une connexion ↗",
+    "pt": "Gerenciar uma conexão ↗"
+  },
+  "Agenda cultural": {
+    "en": "Cultural agenda",
+    "fr": "Agenda culturel",
+    "pt": "Agenda cultural"
+  },
+  "Agenda cultural · Radar": {
+    "en": "Cultural agenda · Radar",
+    "fr": "Agenda culturel · Radar",
+    "pt": "Agenda cultural · Radar"
+  },
+  "Agenda para tu sitio": {
+    "en": "An agenda for your website",
+    "fr": "Un agenda pour votre site",
+    "pt": "Uma agenda para seu site"
+  },
+  "Agotado": {
+    "en": "Sold out",
+    "fr": "Complet",
+    "pt": "Esgotado"
+  },
+  "Animar puntos": {
+    "en": "Animate points",
+    "fr": "Animer les points",
+    "pt": "Animar pontos"
+  },
+  "Aportación:": {
+    "en": "Contribution:",
+    "fr": "Contribution :",
+    "pt": "Contribuição:"
+  },
+  "Archivo de calendario iCalendar": {
+    "en": "iCalendar file",
+    "fr": "Fichier iCalendar",
+    "pt": "Arquivo iCalendar"
+  },
+  "Artistas": {
+    "en": "Artists",
+    "fr": "Artistes",
+    "pt": "Artistas"
+  },
+  "Así se conecta": {
+    "en": "How it connects",
+    "fr": "Comment se connecter",
+    "pt": "Como se conecta"
+  },
+  "Así se verá": {
+    "en": "How it will look",
+    "fr": "Voici l’aperçu",
+    "pt": "Como ficará"
+  },
+  "Añadir al calendario ↓": {
+    "en": "Add to calendar ↓",
+    "fr": "Ajouter au calendrier ↓",
+    "pt": "Adicionar ao calendário ↓"
+  },
+  "Buscar eventos": {
+    "en": "Search events",
+    "fr": "Rechercher des événements",
+    "pt": "Buscar eventos"
+  },
+  "Búsqueda de hasta 120 caracteres": {
+    "en": "Search up to 120 characters",
+    "fr": "Recherche de 120 caractères maximum",
+    "pt": "Busca de até 120 caracteres"
+  },
+  "Categoría": {
+    "en": "Category",
+    "fr": "Catégorie",
+    "pt": "Categoria"
+  },
+  "Catálogo y filtros": {
+    "en": "Catalog and filters",
+    "fr": "Catalogue et filtres",
+    "pt": "Catálogo e filtros"
+  },
+  "Catálogos": {
+    "en": "Catalogs",
+    "fr": "Catalogues",
+    "pt": "Catálogos"
+  },
+  "Comparte la cultura": {
+    "en": "Share culture",
+    "fr": "Partagez la culture",
+    "pt": "Compartilhe a cultura"
+  },
+  "Compartir → revisar → conectar": {
+    "en": "Share → review → connect",
+    "fr": "Partager → réviser → connecter",
+    "pt": "Compartilhar → revisar → conectar"
+  },
+  "Condiciones de reutilización ↗": {
+    "en": "Reuse terms ↗",
+    "fr": "Conditions de réutilisation ↗",
+    "pt": "Condições de reutilização ↗"
+  },
+  "Conexiones de sitios": {
+    "en": "Website connections",
+    "fr": "Connexions de sites",
+    "pt": "Conexões de sites"
+  },
+  "Configura una vista pública": {
+    "en": "Configure a public view",
+    "fr": "Configurez une vue publique",
+    "pt": "Configure uma visualização pública"
+  },
+  "Configurar agenda": {
+    "en": "Configure agenda",
+    "fr": "Configurer l’agenda",
+    "pt": "Configurar agenda"
+  },
+  "Confirmar en la fuente ↗": {
+    "en": "Confirm with source ↗",
+    "fr": "Confirmer auprès de la source ↗",
+    "pt": "Confirmar na fonte ↗"
+  },
+  "Consulta": {
+    "en": "Check",
+    "fr": "Consultez",
+    "pt": "Consulte"
+  },
+  "Consultar datos abiertos": {
+    "en": "View open data",
+    "fr": "Consulter les données ouvertes",
+    "pt": "Consultar dados abertos"
+  },
+  "Consultar el origen": {
+    "en": "Check the source",
+    "fr": "Consulter la source",
+    "pt": "Consultar a origem"
+  },
+  "Consultar esta entrada ↗": {
+    "en": "View this admission option ↗",
+    "fr": "Consulter ce billet ↗",
+    "pt": "Consultar esta entrada ↗"
+  },
+  "Consultar la fuente del evento ↗": {
+    "en": "View the event source ↗",
+    "fr": "Consulter la source de l’événement ↗",
+    "pt": "Consultar fonte do evento ↗"
+  },
+  "Consultar todas las funciones": {
+    "en": "View all performances",
+    "fr": "Consulter toutes les représentations",
+    "pt": "Consultar todas as sessões"
+  },
+  "Contrato OpenAPI ↗": {
+    "en": "OpenAPI contract ↗",
+    "fr": "Contrat OpenAPI ↗",
+    "pt": "Contrato OpenAPI ↗"
+  },
+  "Contribuir requiere identidad y revisión": {
+    "en": "Contributing requires identity and review",
+    "fr": "Contribuer nécessite une identité et une révision",
+    "pt": "Contribuir exige identidade e revisão"
+  },
+  "Copiar comando": {
+    "en": "Copy command",
+    "fr": "Copier la commande",
+    "pt": "Copiar comando"
+  },
+  "Crear un widget · Radar Cultural": {
+    "en": "Create a widget · Radar Cultural",
+    "fr": "Créer un widget · Radar Cultural",
+    "pt": "Criar um widget · Radar Cultural"
+  },
+  "Cuándo": {
+    "en": "When",
+    "fr": "Quand",
+    "pt": "Quando"
+  },
+  "Código para insertar en tu sitio": {
+    "en": "Code to embed on your website",
+    "fr": "Code à intégrer sur votre site",
+    "pt": "Código para inserir no seu site"
+  },
+  "Datos abiertos": {
+    "en": "Open data",
+    "fr": "Données ouvertes",
+    "pt": "Dados abertos"
+  },
+  "Datos de eventos publicados y revisados en Radar Cultural.": {
+    "en": "Data from published and reviewed events in Radar Cultural.",
+    "fr": "Données des événements publiés et révisés dans Radar Cultural.",
+    "pt": "Dados de eventos publicados e revisados no Radar Cultural."
+  },
+  "Datos públicos": {
+    "en": "Public data",
+    "fr": "Données publiques",
+    "pt": "Dados públicos"
+  },
+  "Datos y procedencia": {
+    "en": "Data and provenance",
+    "fr": "Données et provenance",
+    "pt": "Dados e procedência"
+  },
+  "Datos · Radar Cultural": {
+    "en": "Data · Radar Cultural",
+    "fr": "Données · Radar Cultural",
+    "pt": "Dados · Radar Cultural"
+  },
+  "De la primera consulta a tu integración": {
+    "en": "From first request to integration",
+    "fr": "De la première requête à l’intégration",
+    "pt": "Da primeira consulta à integração"
+  },
+  "De un borrador a una propuesta pública": {
+    "en": "From draft to public proposal",
+    "fr": "Du brouillon à la proposition publique",
+    "pt": "Do rascunho à proposta pública"
+  },
+  "Del evento a los datos abiertos": {
+    "en": "From event to open data",
+    "fr": "De l’événement aux données ouvertes",
+    "pt": "Do evento aos dados abertos"
+  },
+  "Descargar OpenAPI": {
+    "en": "Download OpenAPI",
+    "fr": "Télécharger OpenAPI",
+    "pt": "Baixar OpenAPI"
+  },
+  "Descargar contrato OpenAPI ↗": {
+    "en": "Download OpenAPI contract ↗",
+    "fr": "Télécharger le contrat OpenAPI ↗",
+    "pt": "Baixar contrato OpenAPI ↗"
+  },
+  "Descubrimiento y cercanía": {
+    "en": "Discovery and proximity",
+    "fr": "Découverte et proximité",
+    "pt": "Descoberta e proximidade"
+  },
+  "Detener": {
+    "en": "Stop",
+    "fr": "Arrêter",
+    "pt": "Parar"
+  },
+  "Disponibilidad limitada": {
+    "en": "Limited availability",
+    "fr": "Disponibilité limitée",
+    "pt": "Disponibilidade limitada"
+  },
+  "Documentación": {
+    "en": "Documentation",
+    "fr": "Documentation",
+    "pt": "Documentação"
+  },
+  "Dónde": {
+    "en": "Where",
+    "fr": "Où",
+    "pt": "Onde"
+  },
+  "El lugar del encuentro": {
+    "en": "The meeting place",
+    "fr": "Le lieu de rencontre",
+    "pt": "O lugar do encontro"
+  },
+  "El mapa interactivo estará disponible cuando se genere el build del frontend.": {
+    "en": "The interactive map will be available after the frontend is built.",
+    "fr": "La carte interactive sera disponible après la compilation du frontend.",
+    "pt": "O mapa interativo estará disponível após gerar o build do frontend."
+  },
+  "Empezar a integrar": {
+    "en": "Start integrating",
+    "fr": "Commencer l’intégration",
+    "pt": "Começar a integrar"
+  },
+  "En la agenda ·": {
+    "en": "In the agenda ·",
+    "fr": "Dans l’agenda ·",
+    "pt": "Na agenda ·"
+  },
+  "En línea": {
+    "en": "Online",
+    "fr": "En ligne",
+    "pt": "Online"
+  },
+  "Entender relaciones e identidad externa ↗": {
+    "en": "Understand relationships and external identity ↗",
+    "fr": "Comprendre les relations et l’identité externe ↗",
+    "pt": "Entender relações e identidade externa ↗"
+  },
+  "Entrada": {
+    "en": "Admission",
+    "fr": "Entrée",
+    "pt": "Entrada"
+  },
+  "Errores y límites": {
+    "en": "Errors and limits",
+    "fr": "Erreurs et limites",
+    "pt": "Erros e limites"
+  },
+  "Esquema": {
+    "en": "Schema",
+    "fr": "Schéma",
+    "pt": "Esquema"
+  },
+  "Esquema de eventos": {
+    "en": "Event schema",
+    "fr": "Schéma des événements",
+    "pt": "Esquema de eventos"
+  },
+  "Esquema de eventos · Radar Cultural": {
+    "en": "Event schema · Radar Cultural",
+    "fr": "Schéma des événements · Radar Cultural",
+    "pt": "Esquema de eventos · Radar Cultural"
+  },
+  "Evento": {
+    "en": "Event",
+    "fr": "Événement",
+    "pt": "Evento"
+  },
+  "Evento cancelado.": {
+    "en": "Event cancelled.",
+    "fr": "Événement annulé.",
+    "pt": "Evento cancelado."
+  },
+  "Evento pospuesto.": {
+    "en": "Event postponed.",
+    "fr": "Événement reporté.",
+    "pt": "Evento adiado."
+  },
+  "Explorar el esquema ↗": {
+    "en": "Explore the schema ↗",
+    "fr": "Explorer le schéma ↗",
+    "pt": "Explorar o esquema ↗"
+  },
+  "Fechas ISO 8601 con zona explícita": {
+    "en": "ISO 8601 dates with explicit time zone",
+    "fr": "Dates ISO 8601 avec fuseau explicite",
+    "pt": "Datas ISO 8601 com fuso explícito"
+  },
+  "Fechas anteriores": {
+    "en": "Previous dates",
+    "fr": "Dates précédentes",
+    "pt": "Datas anteriores"
+  },
+  "Fechas y funciones": {
+    "en": "Dates and performances",
+    "fr": "Dates et représentations",
+    "pt": "Datas e sessões"
+  },
+  "Filtra sin perder el contexto": {
+    "en": "Filter without losing context",
+    "fr": "Filtrez sans perdre le contexte",
+    "pt": "Filtre sem perder o contexto"
+  },
+  "Formatos y sincronización": {
+    "en": "Formats and synchronization",
+    "fr": "Formats et synchronisation",
+    "pt": "Formatos e sincronização"
+  },
+  "Fuente de imagen": {
+    "en": "Image source",
+    "fr": "Source de l’image",
+    "pt": "Fonte da imagem"
+  },
+  "Fuente original ↗": {
+    "en": "Original source ↗",
+    "fr": "Source originale ↗",
+    "pt": "Fonte original ↗"
+  },
+  "Funciones": {
+    "en": "Performances",
+    "fr": "Représentations",
+    "pt": "Sessões"
+  },
+  "Funciones públicas descendientes, paginadas": {
+    "en": "Paginated public child performances",
+    "fr": "Représentations descendantes publiques et paginées",
+    "pt": "Sessões públicas descendentes, paginadas"
+  },
+  "Generador Django ↗": {
+    "en": "Django builder ↗",
+    "fr": "Générateur Django ↗",
+    "pt": "Gerador Django ↗"
+  },
+  "Gratuita": {
+    "en": "Free",
+    "fr": "Gratuit",
+    "pt": "Gratuita"
+  },
+  "Gustos, tiempo y distancia": {
+    "en": "Interests, time and distance",
+    "fr": "Goûts, temps et distance",
+    "pt": "Gostos, tempo e distância"
+  },
+  "Idempotencia": {
+    "en": "Idempotency",
+    "fr": "Idempotence",
+    "pt": "Idempotência"
+  },
+  "Identidad externa": {
+    "en": "External identity",
+    "fr": "Identité externe",
+    "pt": "Identidade externa"
+  },
+  "Imagen:": {
+    "en": "Image:",
+    "fr": "Image :",
+    "pt": "Imagem:"
+  },
+  "Incluye funciones en curso con actividades pendientes": {
+    "en": "Includes ongoing performances with upcoming activities",
+    "fr": "Inclut les représentations en cours avec des activités à venir",
+    "pt": "Inclui sessões em andamento com atividades futuras"
+  },
+  "Información editorial": {
+    "en": "Editorial information",
+    "fr": "Informations éditoriales",
+    "pt": "Informação editorial"
+  },
+  "Información publicada por:": {
+    "en": "Information published by:",
+    "fr": "Informations publiées par :",
+    "pt": "Informação publicada por:"
+  },
+  "Iniciar simulación": {
+    "en": "Start simulation",
+    "fr": "Démarrer la simulation",
+    "pt": "Iniciar simulação"
+  },
+  "Inicio rápido": {
+    "en": "Quick start",
+    "fr": "Démarrage rapide",
+    "pt": "Início rápido"
+  },
+  "Ir al enlace del evento ↗": {
+    "en": "Open event link ↗",
+    "fr": "Ouvrir le lien de l’événement ↗",
+    "pt": "Abrir link do evento ↗"
+  },
+  "JSON-LD con vocabulario Schema.org": {
+    "en": "JSON-LD with Schema.org vocabulary",
+    "fr": "JSON-LD avec le vocabulaire Schema.org",
+    "pt": "JSON-LD com vocabulário Schema.org"
+  },
+  "La consulta se ejecuta sólo cuando la solicitas.": {
+    "en": "The request runs only when you ask.",
+    "fr": "La requête s’exécute uniquement à votre demande.",
+    "pt": "A consulta é executada apenas quando você solicita."
+  },
+  "La cultura sucede. Que nadie se la pierda.": {
+    "en": "Culture is happening. Let nobody miss out.",
+    "fr": "La culture est en mouvement. Que personne ne la manque.",
+    "pt": "A cultura acontece. Que ninguém fique de fora."
+  },
+  "La simulación es ilustrativa y no modifica datos.": {
+    "en": "The simulation is illustrative and does not change data.",
+    "fr": "La simulation est illustrative et ne modifie pas les données.",
+    "pt": "A simulação é ilustrativa e não altera dados."
+  },
+  "Lectura sin cuenta": {
+    "en": "Read without an account",
+    "fr": "Lire sans compte",
+    "pt": "Leitura sem conta"
+  },
+  "Lee la primera página": {
+    "en": "Read the first page",
+    "fr": "Lisez la première page",
+    "pt": "Leia a primeira página"
+  },
+  "Licencia de la imagen ↗": {
+    "en": "Image license ↗",
+    "fr": "Licence de l’image ↗",
+    "pt": "Licença da imagem ↗"
+  },
+  "Lo esencial": {
+    "en": "The essentials",
+    "fr": "L’essentiel",
+    "pt": "O essencial"
+  },
+  "Los ejemplos se ejecutan en este servidor. No representan el estado de otro dominio.": {
+    "en": "Examples run on this server. They do not represent another domain’s state.",
+    "fr": "Les exemples s’exécutent sur ce serveur. Ils ne représentent pas l’état d’un autre domaine.",
+    "pt": "Os exemplos são executados neste servidor. Não representam o estado de outro domínio."
+  },
+  "Modalidad": {
+    "en": "Attendance mode",
+    "fr": "Modalité",
+    "pt": "Modalidade"
+  },
+  "Modelo seleccionado": {
+    "en": "Selected model",
+    "fr": "Modèle sélectionné",
+    "pt": "Modelo selecionado"
+  },
+  "Mostrar imágenes reutilizables con sus créditos": {
+    "en": "Show reusable images with credits",
+    "fr": "Afficher les images réutilisables avec leurs crédits",
+    "pt": "Mostrar imagens reutilizáveis com créditos"
+  },
+  "Mostrar mapa interactivo": {
+    "en": "Show interactive map",
+    "fr": "Afficher la carte interactive",
+    "pt": "Mostrar mapa interativo"
+  },
+  "Más información": {
+    "en": "More information",
+    "fr": "Plus d’informations",
+    "pt": "Mais informações"
+  },
+  "Máximo de eventos": {
+    "en": "Maximum events",
+    "fr": "Nombre maximum d’événements",
+    "pt": "Máximo de eventos"
+  },
+  "No hay eventos publicados para estos filtros.": {
+    "en": "No published events match these filters.",
+    "fr": "Aucun événement publié ne correspond à ces filtres.",
+    "pt": "Não há eventos publicados para estes filtros."
+  },
+  "No hay funciones públicas para esta búsqueda y ventana de fechas.": {
+    "en": "No public performances match this search and date range.",
+    "fr": "Aucune représentation publique pour cette recherche et ces dates.",
+    "pt": "Não há sessões públicas para esta busca e período."
+  },
+  "Nueva fecha": {
+    "en": "New date",
+    "fr": "Nouvelle date",
+    "pt": "Nova data"
+  },
+  "Nueva fecha.": {
+    "en": "New date.",
+    "fr": "Nouvelle date.",
+    "pt": "Nova data."
+  },
+  "Obra": {
+    "en": "Work",
+    "fr": "Œuvre",
+    "pt": "Obra"
+  },
+  "Opciones de entrada": {
+    "en": "Admission options",
+    "fr": "Options d’entrée",
+    "pt": "Opções de entrada"
+  },
+  "Organiza:": {
+    "en": "Organized by:",
+    "fr": "Organisation :",
+    "pt": "Organização:"
+  },
+  "Paginación; tamaño máximo 100": {
+    "en": "Pagination; maximum page size 100",
+    "fr": "Pagination ; taille maximale 100",
+    "pt": "Paginação; tamanho máximo 100"
+  },
+  "Para planear tu visita": {
+    "en": "Plan your visit",
+    "fr": "Préparez votre visite",
+    "pt": "Para planejar sua visita"
+  },
+  "Para quién:": {
+    "en": "For whom:",
+    "fr": "Pour qui :",
+    "pt": "Para quem:"
+  },
+  "Permiso registrado; consulta las condiciones de la fuente.": {
+    "en": "Permission recorded; check the source terms.",
+    "fr": "Autorisation enregistrée ; consultez les conditions de la source.",
+    "pt": "Permissão registrada; consulte as condições da fonte."
+  },
+  "Presentación": {
+    "en": "Layout",
+    "fr": "Présentation",
+    "pt": "Apresentação"
+  },
+  "Probar lectura pública": {
+    "en": "Test public reading",
+    "fr": "Tester la lecture publique",
+    "pt": "Testar leitura pública"
+  },
+  "Programa": {
+    "en": "Program",
+    "fr": "Programme",
+    "pt": "Programa"
+  },
+  "Propuestas moderadas": {
+    "en": "Moderated proposals",
+    "fr": "Propositions modérées",
+    "pt": "Propostas moderadas"
+  },
+  "Próximos días": {
+    "en": "Coming days",
+    "fr": "Prochains jours",
+    "pt": "Próximos dias"
+  },
+  "Recursos públicos": {
+    "en": "Public resources",
+    "fr": "Ressources publiques",
+    "pt": "Recursos públicos"
+  },
+  "Representación RDF": {
+    "en": "RDF representation",
+    "fr": "Représentation RDF",
+    "pt": "Representação RDF"
+  },
+  "Reserva anticipada": {
+    "en": "Pre-order",
+    "fr": "Prévente",
+    "pt": "Reserva antecipada"
+  },
+  "Revisa la configuración": {
+    "en": "Review configuration",
+    "fr": "Vérifiez la configuration",
+    "pt": "Revise a configuração"
+  },
+  "Seleccionar eventos concretos": {
+    "en": "Select specific events",
+    "fr": "Sélectionner des événements précis",
+    "pt": "Selecionar eventos específicos"
+  },
+  "Serie · festival · función": {
+    "en": "Series · festival · performance",
+    "fr": "Série · festival · représentation",
+    "pt": "Série · festival · sessão"
+  },
+  "Sesiones y equipos": {
+    "en": "Sessions and teams",
+    "fr": "Sessions et équipes",
+    "pt": "Sessões e equipes"
+  },
+  "Simular un recorrido": {
+    "en": "Simulate a journey",
+    "fr": "Simuler un parcours",
+    "pt": "Simular um percurso"
+  },
+  "Slug del catálogo correspondiente": {
+    "en": "Corresponding catalog slug",
+    "fr": "Slug du catalogue correspondant",
+    "pt": "Slug do catálogo correspondente"
+  },
+  "Sobre el evento": {
+    "en": "About the event",
+    "fr": "À propos de l’événement",
+    "pt": "Sobre o evento"
+  },
+  "Subir información de un evento": {
+    "en": "Submit event information",
+    "fr": "Soumettre des informations d’événement",
+    "pt": "Enviar informações de um evento"
+  },
+  "Sólo en línea": {
+    "en": "Online only",
+    "fr": "En ligne uniquement",
+    "pt": "Somente online"
+  },
+  "Sólo presencial": {
+    "en": "In person only",
+    "fr": "En personne uniquement",
+    "pt": "Somente presencial"
+  },
+  "Termina": {
+    "en": "Ends",
+    "fr": "Fin",
+    "pt": "Termina"
+  },
+  "Terminal · GET": {
+    "en": "Terminal · GET",
+    "fr": "Terminal · GET",
+    "pt": "Terminal · GET"
+  },
+  "Texto:": {
+    "en": "Text:",
+    "fr": "Texte :",
+    "pt": "Texto:"
+  },
+  "Todas": {
+    "en": "All",
+    "fr": "Toutes",
+    "pt": "Todas"
+  },
+  "Todos": {
+    "en": "All",
+    "fr": "Tous",
+    "pt": "Todos"
+  },
+  "Trata cada estado de forma explícita": {
+    "en": "Handle each status explicitly",
+    "fr": "Traitez chaque état explicitement",
+    "pt": "Trate cada estado explicitamente"
+  },
+  "UUID del recinto o slug de la organización": {
+    "en": "Venue UUID or organization slug",
+    "fr": "UUID du lieu ou slug de l’organisation",
+    "pt": "UUID do local ou slug da organização"
+  },
+  "Ubicación en el mapa": {
+    "en": "Map location",
+    "fr": "Localisation sur la carte",
+    "pt": "Localização no mapa"
+  },
+  "Un canal entre servidores con permisos acotados": {
+    "en": "A server-to-server channel with limited permissions",
+    "fr": "Un canal entre serveurs aux permissions limitées",
+    "pt": "Um canal entre servidores com permissões limitadas"
+  },
+  "Un catálogo": {
+    "en": "One catalog",
+    "fr": "Un catalogue",
+    "pt": "Um catálogo"
+  },
+  "Una ficha canónica, múltiples formas de conectar": {
+    "en": "One canonical record, many ways to connect",
+    "fr": "Une fiche canonique, plusieurs façons de connecter",
+    "pt": "Uma ficha canônica, várias formas de conectar"
+  },
+  "Una ficha, varios formatos": {
+    "en": "One record, several formats",
+    "fr": "Une fiche, plusieurs formats",
+    "pt": "Uma ficha, vários formatos"
+  },
+  "Una representación, varias salidas": {
+    "en": "One representation, multiple outputs",
+    "fr": "Une représentation, plusieurs sorties",
+    "pt": "Uma representação, várias saídas"
+  },
+  "Ver eventos alrededor ↗": {
+    "en": "See nearby events ↗",
+    "fr": "Voir les événements à proximité ↗",
+    "pt": "Ver eventos por perto ↗"
+  },
+  "Ver mapa del lugar ↗": {
+    "en": "View venue map ↗",
+    "fr": "Voir la carte du lieu ↗",
+    "pt": "Ver mapa do local ↗"
+  },
+  "Ver respuesta JSON": {
+    "en": "View JSON response",
+    "fr": "Voir la réponse JSON",
+    "pt": "Ver resposta JSON"
+  },
+  "Ver todos los modelos y campos en una lista": {
+    "en": "List all models and fields",
+    "fr": "Lister tous les modèles et champs",
+    "pt": "Listar todos os modelos e campos"
+  },
+  "Ver ubicación": {
+    "en": "View location",
+    "fr": "Voir le lieu",
+    "pt": "Ver localização"
+  },
+  "Vincular una identidad externa": {
+    "en": "Link an external identity",
+    "fr": "Lier une identité externe",
+    "pt": "Vincular uma identidade externa"
+  },
+  "Volver a Radar Cultural": {
+    "en": "Back to Radar Cultural",
+    "fr": "Retour à Radar Cultural",
+    "pt": "Voltar ao Radar Cultural"
+  },
+  "Volver a la agenda ↗": {
+    "en": "Back to events ↗",
+    "fr": "Retour à l’agenda ↗",
+    "pt": "Voltar à agenda ↗"
+  },
+  "Zona del evento:": {
+    "en": "Event time zone:",
+    "fr": "Fuseau de l’événement :",
+    "pt": "Fuso do evento:"
+  },
+  "hasta": {
+    "en": "until",
+    "fr": "jusqu’à",
+    "pt": "até"
+  },
+  "la cultura": {
+    "en": "culture",
+    "fr": "la culture",
+    "pt": "a cultura"
+  },
+  "muchas conexiones": {
+    "en": "many connections",
+    "fr": "plusieurs connexions",
+    "pt": "muitas conexões"
+  },
+  "necesita": {
+    "en": "requires",
+    "fr": "nécessite",
+    "pt": "precisa de"
+  },
+  "ordena por distancia;": {
+    "en": "sorts by distance;",
+    "fr": "trie par distance ;",
+    "pt": "ordena por distância;"
+  },
+  "o": {
+    "en": "or",
+    "fr": "ou",
+    "pt": "ou"
+  },
+  "y": {
+    "en": "and",
+    "fr": "et",
+    "pt": "e"
+  },
+  "y/o": {
+    "en": "and/or",
+    "fr": "et/ou",
+    "pt": "e/ou"
+  },
+  "· Publica:": {
+    "en": "· Publisher:",
+    "fr": "· Publication :",
+    "pt": "· Publicação:"
+  },
+  "Última fecha registrada": {
+    "en": "Last recorded date",
+    "fr": "Dernière date enregistrée",
+    "pt": "Última data registrada"
+  },
+  "← Volver a la agenda": {
+    "en": "← Back to events",
+    "fr": "← Retour à l’agenda",
+    "pt": "← Voltar à agenda"
+  },
+  "01 · Inicio rápido": {
+    "en": "01 · Quick start",
+    "fr": "01 · Démarrage rapide",
+    "pt": "01 · Início rápido"
+  },
+  "02 · Catálogo": {
+    "en": "02 · Catalog",
+    "fr": "02 · Catalogue",
+    "pt": "02 · Catálogo"
+  },
+  "03 · Descubrir": {
+    "en": "03 · Discover",
+    "fr": "03 · Découvrir",
+    "pt": "03 · Descobrir"
+  },
+  "04 · Datos que viajan": {
+    "en": "04 · Data exchange",
+    "fr": "04 · Échange de données",
+    "pt": "04 · Troca de dados"
+  },
+  "05 · Sesiones de navegador": {
+    "en": "05 · Browser sessions",
+    "fr": "05 · Sessions de navigateur",
+    "pt": "05 · Sessões do navegador"
+  },
+  "06 · Tu agenda en otro sitio": {
+    "en": "06 · Your agenda elsewhere",
+    "fr": "06 · Votre agenda ailleurs",
+    "pt": "06 · Sua agenda em outro site"
+  },
+  "07 · Aportaciones nativas": {
+    "en": "07 · Native contributions",
+    "fr": "07 · Contributions natives",
+    "pt": "07 · Contribuições nativas"
+  },
+  "08 · Sitios de organizaciones": {
+    "en": "08 · Organization websites",
+    "fr": "08 · Sites d’organisations",
+    "pt": "08 · Sites de organizações"
+  },
+  "09 · Respuestas y límites": {
+    "en": "09 · Responses and limits",
+    "fr": "09 · Réponses et limites",
+    "pt": "09 · Respostas e limites"
+  },
+  "Al mostrar el mapa se consultan teselas de OpenStreetMap. Calcular tu distancia requiere tu permiso; la ubicación se procesa en tu navegador.": {
+    "en": "Displaying the map requests OpenStreetMap tiles. Calculating your distance requires permission; location is processed in your browser.",
+    "fr": "L’affichage de la carte charge des tuiles OpenStreetMap. Le calcul de distance nécessite votre autorisation ; la localisation est traitée dans votre navigateur.",
+    "pt": "Exibir o mapa consulta blocos do OpenStreetMap. Calcular sua distância exige permissão; a localização é processada no navegador."
+  },
+  "Consulta eventos públicos, conserva su procedencia y conecta tu agenda. Los borradores pasan por revisión antes de formar parte del catálogo.": {
+    "en": "Browse public events, preserve their provenance and connect your agenda. Drafts are reviewed before joining the catalog.",
+    "fr": "Consultez les événements publics, conservez leur provenance et connectez votre agenda. Les brouillons sont révisés avant d’intégrer le catalogue.",
+    "pt": "Consulte eventos públicos, preserve sua procedência e conecte sua agenda. Os rascunhos passam por revisão antes de entrar no catálogo."
+  },
+  "Consulta la entrada y la sede en cada función.": {
+    "en": "Check admission and venue for each performance.",
+    "fr": "Consultez les billets et le lieu de chaque représentation.",
+    "pt": "Consulte a entrada e o local em cada sessão."
+  },
+  "Consulta la fuente para conocer las indicaciones de quien organiza.": {
+    "en": "Check the source for the organizer’s instructions.",
+    "fr": "Consultez la source pour connaître les consignes de l’organisation.",
+    "pt": "Consulte a fonte para conhecer as instruções da organização."
+  },
+  "Consulta la respuesta real del servicio. Para consumir JSON usa": {
+    "en": "Check the actual service response. To consume JSON use",
+    "fr": "Consultez la réponse réelle du service. Pour utiliser JSON, employez",
+    "pt": "Consulte a resposta real do serviço. Para consumir JSON use"
+  },
+  "Consulta las opciones en la fuente.": {
+    "en": "Check options at the source.",
+    "fr": "Consultez les options à la source.",
+    "pt": "Consulte as opções na fonte."
+  },
+  "Consulta los datos estructurados de esta ficha y conserva su fuente al reutilizarlos.": {
+    "en": "View this entry’s structured data and preserve its source when reusing it.",
+    "fr": "Consultez les données structurées de cette fiche et conservez leur source lors de la réutilisation.",
+    "pt": "Consulte os dados estruturados desta ficha e preserve sua fonte ao reutilizá-los."
+  },
+  "Elige el aspecto y los eventos. La agenda conserva sus fuentes y se actualiza cada vez que se carga.": {
+    "en": "Choose the appearance and events. The agenda preserves its sources and updates each time it loads.",
+    "fr": "Choisissez l’apparence et les événements. L’agenda conserve ses sources et s’actualise à chaque chargement.",
+    "pt": "Escolha a aparência e os eventos. A agenda preserva suas fontes e se atualiza sempre que carrega."
+  },
+  "Esta ficha muestra el horario actualizado; las fechas anteriores se conservan más abajo.": {
+    "en": "This entry shows the updated schedule; previous dates are kept below.",
+    "fr": "Cette fiche affiche l’horaire actualisé ; les dates précédentes sont conservées ci-dessous.",
+    "pt": "Esta ficha mostra o horário atualizado; as datas anteriores são preservadas abaixo."
+  },
+  "Esta función se reprogramó. Consulta arriba su nueva fecha y estado.": {
+    "en": "This performance was rescheduled. Check its new date and status above.",
+    "fr": "Cette représentation a été reprogrammée. Consultez sa nouvelle date et son état ci-dessus.",
+    "pt": "Esta sessão foi remarcada. Consulte acima a nova data e o estado."
+  },
+  "La disponibilidad pública no concede una licencia común sobre todas las fotografías y descripciones.": {
+    "en": "Public availability does not grant a common license over all photographs and descriptions.",
+    "fr": "L’accès public n’accorde pas de licence commune à toutes les photographies et descriptions.",
+    "pt": "A disponibilidade pública não concede uma licença comum a todas as fotografias e descrições."
+  },
+  "La fecha puede cambiar. Confirma la información en la fuente antes de planear tu visita.": {
+    "en": "The date may change. Confirm information at the source before planning your visit.",
+    "fr": "La date peut changer. Confirmez les informations à la source avant de préparer votre visite.",
+    "pt": "A data pode mudar. Confirme as informações na fonte antes de planejar sua visita."
+  },
+  "Los datos entran como borradores, pasan por revisión editorial y sólo entonces se exponen en la API. Cada función puede tener sede, entradas y estado propios.": {
+    "en": "Data arrives as drafts, undergoes editorial review and only then appears in the API. Each performance may have its own venue, admission and status.",
+    "fr": "Les données arrivent en brouillons, passent en révision éditoriale et apparaissent ensuite dans l’API. Chaque représentation peut avoir son lieu, ses billets et son état.",
+    "pt": "Os dados entram como rascunhos, passam por revisão editorial e só então aparecem na API. Cada sessão pode ter local, entradas e estado próprios."
+  },
+  "Los eventos retirados desaparecen en la siguiente carga. No se solicita una cuenta a quienes consultan el widget.": {
+    "en": "Withdrawn events disappear on the next load. Widget visitors do not need an account.",
+    "fr": "Les événements retirés disparaissent au prochain chargement. Aucun compte n’est demandé aux visiteurs du widget.",
+    "pt": "Eventos retirados desaparecem no próximo carregamento. Visitantes do widget não precisam de conta."
+  },
+  "Opcional, hasta 12. Sin selección se muestra la agenda por filtros. Usa la búsqueda para encontrar otras funciones.": {
+    "en": "Optional, up to 12. Without a selection, filters determine the agenda. Use search to find other performances.",
+    "fr": "Facultatif, jusqu’à 12. Sans sélection, les filtres déterminent l’agenda. Utilisez la recherche pour trouver d’autres représentations.",
+    "pt": "Opcional, até 12. Sem seleção, os filtros determinam a agenda. Use a busca para encontrar outras sessões."
+  },
+  "Selecciona un modelo. En pantallas pequeñas puedes desplazar el diagrama horizontalmente o usar la lista inferior.": {
+    "en": "Select a model. On small screens, scroll the diagram horizontally or use the list below.",
+    "fr": "Sélectionnez un modèle. Sur petit écran, faites défiler le diagramme horizontalement ou utilisez la liste ci-dessous.",
+    "pt": "Selecione um modelo. Em telas pequenas, role o diagrama horizontalmente ou use a lista abaixo."
+  },
+  "Selecciona una caja del esquema o un modelo de la lista.": {
+    "en": "Select a schema box or a model from the list.",
+    "fr": "Sélectionnez une case du schéma ou un modèle de la liste.",
+    "pt": "Selecione uma caixa do esquema ou um modelo da lista."
+  },
+  "Selecciona una caja para conocer el modelo y sus campos. El diagrama muestra la estructura de eventos, sin datos de cuentas ni registros privados.": {
+    "en": "Select a box to explore the model and its fields. The diagram shows event structure, without account data or private records.",
+    "fr": "Sélectionnez une case pour découvrir le modèle et ses champs. Le diagramme montre la structure des événements, sans comptes ni données privées.",
+    "pt": "Selecione uma caixa para conhecer o modelo e seus campos. O diagrama mostra a estrutura dos eventos, sem dados de contas nem registros privados."
+  },
+  "Selecciona y copia el código completo. La vista previa y el código usan la misma configuración.": {
+    "en": "Select and copy the entire code. Preview and code use the same configuration.",
+    "fr": "Sélectionnez et copiez le code complet. L’aperçu et le code utilisent la même configuration.",
+    "pt": "Selecione e copie o código completo. A prévia e o código usam a mesma configuração."
+  },
+  "Solicita permiso antes de usar ubicación. Radar no necesita conservar las coordenadas para mostrar resultados.": {
+    "en": "Ask permission before using location. Radar does not need to retain coordinates to display results.",
+    "fr": "Demandez l’autorisation avant d’utiliser la localisation. Radar n’a pas besoin de conserver les coordonnées pour afficher les résultats.",
+    "pt": "Solicite permissão antes de usar a localização. O Radar não precisa guardar as coordenadas para mostrar resultados."
+  },
+  "La identidad canónica es el UUID. El slug lleva a la ficha legible; cada función tiene fuente y condiciones de reutilización de sus textos e imágenes.": {
+    "en": "The canonical identity is the UUID. The slug leads to a readable page; each performance has a source and reuse terms for its text and images.",
+    "fr": "L’identité canonique est l’UUID. Le slug mène à la fiche lisible ; chaque représentation conserve sa source et les conditions de réutilisation de ses textes et images.",
+    "pt": "A identidade canônica é o UUID. O slug leva à ficha legível; cada sessão tem fonte e condições de reutilização de textos e imagens."
+  },
+  "La lectura pública no necesita credenciales. Pide JSON de forma explícita. Esta consulta devuelve como máximo dos registros aprobados; también puede devolver una lista vacía.": {
+    "en": "Public reading needs no credentials. Request JSON explicitly. This request returns at most two approved records and may return an empty list.",
+    "fr": "La lecture publique ne nécessite pas d’identifiants. Demandez explicitement JSON. Cette requête renvoie au maximum deux fiches approuvées, ou une liste vide.",
+    "pt": "A leitura pública não exige credenciais. Solicite JSON explicitamente. Esta consulta retorna até dois registros aprovados, ou uma lista vazia."
+  },
+  "La lista normal muestra funciones concretas. Para series y festivales usa": {
+    "en": "The normal list shows individual performances. For series and festivals use",
+    "fr": "La liste normale affiche des représentations individuelles. Pour les séries et festivals, utilisez",
+    "pt": "A lista normal mostra sessões individuais. Para séries e festivais use"
+  },
+  "; cada función conserva su fecha, sede y entradas. Una agrupación no sustituye a sus funciones.": {
+    "en": "; each performance keeps its date, venue and admission. A group does not replace its performances.",
+    "fr": "; chaque représentation conserve sa date, son lieu et ses billets. Un regroupement ne remplace pas ses représentations.",
+    "pt": "; cada sessão mantém sua data, local e entradas. Um agrupamento não substitui suas sessões."
+  },
+  "La respuesta incluye": {
+    "en": "The response includes",
+    "fr": "La réponse inclut",
+    "pt": "A resposta inclui"
+  },
+  ". Sigue la página siguiente conservando los filtros; comprueba el origen de la URL antes de usar credenciales. Las horas de la API incluyen zona: muestra la hora del visitante con": {
+    "en": ". Follow the next page preserving filters; check the URL origin before using credentials. API times include a time zone: display visitor time with",
+    "fr": ". Suivez la page suivante en conservant les filtres ; vérifiez l’origine de l’URL avant d’utiliser des identifiants. Les horaires incluent un fuseau : affichez l’heure du visiteur avec",
+    "pt": ". Siga a próxima página preservando filtros; confira a origem da URL antes de usar credenciais. Os horários da API incluem fuso: mostre a hora do visitante com"
+  },
+  "ofrece descubrimiento con una semilla de orden estable. Sin sesión no usa preferencias privadas; con sesión puede usar los gustos declarados.": {
+    "en": "offers discovery with a stable ordering seed. Without a session it uses no private preferences; signed-in users can use their declared interests.",
+    "fr": "propose une découverte avec un ordre stable. Sans session, aucune préférence privée n’est utilisée ; avec session, les goûts déclarés peuvent être utilisés.",
+    "pt": "oferece descoberta com ordenação estável. Sem sessão, não usa preferências privadas; com sessão, pode usar os gostos declarados."
+  },
+  "conserva esa selección y": {
+    "en": "preserves that selection and",
+    "fr": "conserve cette sélection et",
+    "pt": "preserva essa seleção e"
+  },
+  "permite explorar al azar temporalmente sin modificar preferencias. La respuesta informa el modo aplicado.": {
+    "en": "allows temporary random exploration without changing preferences. The response reports the applied mode.",
+    "fr": "permet une exploration aléatoire temporaire sans modifier les préférences. La réponse indique le mode appliqué.",
+    "pt": "permite explorar ao acaso temporariamente sem alterar preferências. A resposta informa o modo aplicado."
+  },
+  ". El radio admite 1–500 km y la ventana temporal hasta 90 días.": {
+    "en": ". The radius supports 1–500 km and the time window up to 90 days.",
+    "fr": ". Le rayon va de 1 à 500 km et la période jusqu’à 90 jours.",
+    "pt": ". O raio permite 1–500 km e o período até 90 dias."
+  },
+  "prioriza fecha. Son filtros independientes. La distancia es geodésica, no una ruta de transporte.": {
+    "en": "prioritizes date. These are independent filters. Distance is geodesic, not a transport route.",
+    "fr": "privilégie la date. Ces filtres sont indépendants. La distance est géodésique, pas un itinéraire de transport.",
+    "pt": "prioriza a data. São filtros independentes. A distância é geodésica, não uma rota de transporte."
+  },
+  "Revalida las fichas antes de mostrarlas. Borradores, retiradas y contenido oculto responden como inexistentes; las retiradas deben desaparecer también de la agenda que los consume. El catálogo no concede una licencia común sobre fotografías o descripciones.": {
+    "en": "Revalidate entries before displaying them. Drafts, withdrawals and hidden content appear nonexistent; withdrawals must also disappear from consuming agendas. The catalog grants no common license over photographs or descriptions.",
+    "fr": "Revalidez les fiches avant affichage. Les brouillons, retraits et contenus masqués sont inexistants pour le public ; les retraits doivent disparaître des agendas clients. Le catalogue n’accorde pas de licence commune sur les photos ou descriptions.",
+    "pt": "Revalide as fichas antes de exibi-las. Rascunhos, retiradas e conteúdo oculto aparecem como inexistentes; retiradas também devem desaparecer das agendas clientes. O catálogo não concede licença comum sobre fotos ou descrições."
+  },
+  "No precargues el catálogo entero ni consultes en cada pulsación. Conserva paginación, cancela peticiones anteriores y ofrece reintento. El contrato descargable especifica campos, enumeraciones, validaciones y respuestas de cada recurso.": {
+    "en": "Do not preload the full catalog or request on every keystroke. Preserve pagination, cancel previous requests and offer retry. The downloadable contract defines fields, enums, validation and responses.",
+    "fr": "Ne préchargez pas tout le catalogue et ne requêtez pas à chaque frappe. Conservez la pagination, annulez les requêtes précédentes et proposez une nouvelle tentative. Le contrat décrit champs, énumérations, validations et réponses.",
+    "pt": "Não pré-carregue o catálogo inteiro nem consulte a cada tecla. Preserve a paginação, cancele consultas anteriores e ofereça nova tentativa. O contrato define campos, enumerações, validações e respostas."
+  },
+  "Comprueba sesión, CSRF, permisos o capacidad habilitada": {
+    "en": "Check session, CSRF, permissions or enabled capability",
+    "fr": "Vérifiez la session, le CSRF, les permissions ou la fonctionnalité activée",
+    "pt": "Confira sessão, CSRF, permissões ou funcionalidade ativa"
+  },
+  "Ficha inexistente o no pública; deja de mostrarla": {
+    "en": "Entry missing or not public; stop displaying it",
+    "fr": "Fiche inexistante ou non publique ; cessez de l’afficher",
+    "pt": "Ficha inexistente ou não pública; pare de mostrá-la"
+  },
+  "Conflicto de revisión, duplicado activo o transición incompatible; consulta el estado antes de reenviar": {
+    "en": "Revision conflict, active duplicate or incompatible transition; check status before resubmitting",
+    "fr": "Conflit de révision, doublon actif ou transition incompatible ; vérifiez l’état avant de renvoyer",
+    "pt": "Conflito de revisão, duplicata ativa ou transição incompatível; consulte o estado antes de reenviar"
+  },
+  "Respeta Retry-After y evita reintentos continuos": {
+    "en": "Respect Retry-After and avoid continuous retries",
+    "fr": "Respectez Retry-After et évitez les tentatives continues",
+    "pt": "Respeite Retry-After e evite tentativas contínuas"
+  },
+  "Revisa los filtros o campos indicados por la respuesta": {
+    "en": "Review the filters or fields indicated in the response",
+    "fr": "Vérifiez les filtres ou champs indiqués dans la réponse",
+    "pt": "Revise os filtros ou campos indicados na resposta"
+  },
+  "Canal cerrado o servicio no disponible; conserva el borrador y ofrece alternativa": {
+    "en": "Channel closed or service unavailable; keep the draft and offer an alternative",
+    "fr": "Canal fermé ou service indisponible ; conservez le brouillon et proposez une alternative",
+    "pt": "Canal fechado ou serviço indisponível; preserve o rascunho e ofereça alternativa"
+  },
+  "El widget público no escribe en Radar. Una conexión de sitio es un canal independiente, autenticado y moderado: el servidor externo propone cambios, y Radar conserva la publicación canónica.": {
+    "en": "The public widget does not write to Radar. A site connection is an independent, authenticated, moderated channel: the external server proposes changes and Radar keeps canonical publication.",
+    "fr": "Le widget public n’écrit pas dans Radar. Une connexion de site est un canal distinct, authentifié et modéré : le serveur propose des changements et Radar conserve la publication canonique.",
+    "pt": "O widget público não escreve no Radar. Uma conexão de site é um canal independente, autenticado e moderado: o servidor propõe alterações e o Radar mantém a publicação canônica."
+  },
+  "valida filtros y genera el iframe de Django.": {
+    "en": "validates filters and generates the Django iframe.",
+    "fr": "valide les filtres et génère l’iframe Django.",
+    "pt": "valida filtros e gera o iframe do Django."
+  },
+  "muestra únicamente eventos públicos y admite la incrustación. El generador Vue ofrece además mapa y personalización visual; conserva su propia URL de configuración.": {
+    "en": "shows only public events and supports embedding. The Vue builder also offers a map and visual customization; preserve its own configuration URL.",
+    "fr": "affiche uniquement des événements publics et autorise l’intégration. Le générateur Vue offre aussi une carte et une personnalisation ; conservez son URL de configuration.",
+    "pt": "mostra apenas eventos públicos e permite incorporação. O gerador Vue também oferece mapa e personalização; preserve sua própria URL de configuração."
+  },
+  ", lo edita y confirma publicación y código de conducta antes de": {
+    "en": ", edits it and confirms publication and the code of conduct before",
+    "fr": ", le modifie et confirme la publication et le code de conduite avant de",
+    "pt": ", edita e confirma a publicação e o código de conduta antes de"
+  },
+  ". El envío queda en revisión, sin publicación automática.": {
+    "en": ". The submission goes to review, without automatic publication.",
+    "fr": ". L’envoi passe en révision, sans publication automatique.",
+    "pt": ". O envio fica em revisão, sem publicação automática."
+  },
+  "Cambios y retiradas de la propia conexión; cursor firmado, páginas acotadas y revalidación pública": {
+    "en": "Changes and withdrawals for this connection only; signed cursor, bounded pages and public revalidation",
+    "fr": "Changements et retraits de cette connexion ; curseur signé, pages limitées et revalidation publique",
+    "pt": "Alterações e retiradas da própria conexão; cursor assinado, páginas limitadas e revalidação pública"
+  },
+  "Después de verificarlo, la credencial opaca se muestra una sola vez, con scopes": {
+    "en": "After verification, the opaque credential is shown only once, with scopes",
+    "fr": "Après vérification, l’identifiant opaque est affiché une seule fois, avec les portées",
+    "pt": "Após a verificação, a credencial opaca é mostrada uma única vez, com escopos"
+  },
+  "El contrato especifica autenticación Bearer para estos clientes servidor a servidor. No uses esta credencial desde un navegador; el panel continúa usando sesión y CSRF.": {
+    "en": "The contract specifies Bearer authentication for server-to-server clients. Do not use this credential in a browser; the panel uses session and CSRF.",
+    "fr": "Le contrat spécifie une authentification Bearer pour les clients entre serveurs. N’utilisez pas cet identifiant dans un navigateur ; le panneau utilise session et CSRF.",
+    "pt": "O contrato especifica autenticação Bearer para clientes entre servidores. Não use esta credencial no navegador; o painel usa sessão e CSRF."
+  },
+  "Hasta 180 y 6000 caracteres de texto plano; no HTML": {
+    "en": "Up to 180 and 6000 plain-text characters; no HTML",
+    "fr": "Jusqu’à 180 et 6000 caractères de texte brut ; sans HTML",
+    "pt": "Até 180 e 6000 caracteres de texto simples; sem HTML"
+  },
+  "Hasta cinco URL públicas distintas; no se descargan": {
+    "en": "Up to five different public URLs; not downloaded",
+    "fr": "Jusqu’à cinq URL publiques distinctes ; non téléchargées",
+    "pt": "Até cinco URLs públicas distintas; não são baixadas"
+  },
+  "Hasta doce UUID públicos distintos": {
+    "en": "Up to twelve different public UUIDs",
+    "fr": "Jusqu’à douze UUID publics distincts",
+    "pt": "Até doze UUIDs públicos distintos"
+  },
+  "Historial privado paginado sin secretos ni payloads; consulta y revocación se conservan con el intercambio cerrado": {
+    "en": "Paginated private history without secrets or payloads; reading and revocation remain available when exchange is closed",
+    "fr": "Historique privé paginé sans secrets ni contenus ; consultation et révocation restent disponibles quand l’échange est fermé",
+    "pt": "Histórico privado paginado sem segredos nem conteúdo; consulta e revogação continuam com a troca fechada"
+  },
+  "La identidad compartida entre productos, favoritos, asistencia, recordatorios y notificaciones siguen pendientes de arquitectura. No generes claves permanentes ni reutilices cuentas de otro sistema.": {
+    "en": "Shared identity between products remains pending. Radar manages private saved events and reminders locally. Do not generate permanent keys or reuse accounts from another system.",
+    "fr": "L’identité partagée entre produits reste en attente. Radar gère localement les favoris et rappels privés. Ne générez pas de clés permanentes et ne réutilisez pas les comptes d’un autre système.",
+    "pt": "A identidade compartilhada entre produtos continua pendente. O Radar gerencia localmente eventos salvos e lembretes privados. Não gere chaves permanentes nem reutilize contas de outro sistema."
+  },
+  "La persona conserva consulta y retirada propias aunque se cierre la recepción. La moderación requiere permiso editorial explícito y una razón privada. GitHub mantiene sus issues independientes: no se crea una issue ni se sincroniza una conversación por inferencia.": {
+    "en": "Users retain access to their own submissions and withdrawals when reception closes. Moderation requires explicit editorial permission and a private reason. GitHub issues remain independent: no issue or conversation is created or synchronized by inference.",
+    "fr": "La consultation et le retrait personnels restent possibles quand la réception ferme. La modération exige une permission éditoriale et un motif privé. Les issues GitHub restent indépendantes : aucune issue ou conversation n’est créée ou synchronisée par déduction.",
+    "pt": "O usuário mantém consulta e retirada próprias quando a recepção fecha. A moderação exige permissão editorial e motivo privado. As issues do GitHub são independentes: nenhuma issue ou conversa é criada ou sincronizada por inferência."
+  },
+  "Propone una versión con origin_id, revision y base_radar_revision; nunca publica por sí sola": {
+    "en": "Proposes a version with origin_id, revision and base_radar_revision; never publishes by itself",
+    "fr": "Propose une version avec origin_id, revision et base_radar_revision ; ne publie jamais seule",
+    "pt": "Propõe uma versão com origin_id, revision e base_radar_revision; nunca publica sozinha"
+  },
+  "Reintenta el mismo payload/revisión; una base obsoleta o contenido incompatible devuelve 409": {
+    "en": "Retry the same payload/revision; a stale base or incompatible content returns 409",
+    "fr": "Réessayez le même contenu/révision ; une base obsolète ou un contenu incompatible renvoie 409",
+    "pt": "Repita o mesmo conteúdo/revisão; base obsoleta ou conteúdo incompatível retorna 409"
+  },
+  "antes de ofrecer registro o contribuciones: en producción están desactivados por defecto mientras faltan términos y aviso integral. La sesión usa cookies y CSRF. Obtén": {
+    "en": "before offering registration or contributions; availability depends on deployment settings. Sessions use cookies and CSRF. Obtain",
+    "fr": "avant de proposer inscription ou contribution ; la disponibilité dépend du déploiement. La session utilise des cookies et CSRF. Obtenez",
+    "pt": "antes de oferecer cadastro ou contribuições; a disponibilidade depende do ambiente. A sessão usa cookies e CSRF. Obtenha"
+  },
+  "aporta identidades externas que pueden enlazarse tras revisar la correspondencia. Los UUID de Radar mantienen la identidad de las fichas.": {
+    "en": "provides external identities that can be linked after reviewing the match. Radar UUIDs preserve record identity.",
+    "fr": "fournit des identités externes liées après vérification de la correspondance. Les UUID Radar préservent l’identité des fiches.",
+    "pt": "fornece identidades externas que podem ser vinculadas após revisar a correspondência. Os UUIDs do Radar preservam a identidade das fichas."
+  },
+  "conserva gustos privados;": {
+    "en": "stores private interests;",
+    "fr": "conserve les goûts privés ;",
+    "pt": "preserva gostos privados;"
+  },
+  "controla el intercambio. La gestión privada vive en": {
+    "en": "controls exchange. Private management is in",
+    "fr": "contrôle l’échange. La gestion privée se trouve dans",
+    "pt": "controla a troca. A gestão privada fica em"
+  },
+  "define el vocabulario con el que Radar publica sus eventos.": {
+    "en": "defines the vocabulary Radar uses to publish events.",
+    "fr": "définit le vocabulaire utilisé par Radar pour publier ses événements.",
+    "pt": "define o vocabulário usado pelo Radar para publicar eventos."
+  },
+  "draft → submitted → public; withdrawn deja de ser público": {
+    "en": "draft → submitted → public; withdrawn is no longer public",
+    "fr": "draft → submitted → public ; withdrawn n’est plus public",
+    "pt": "draft → submitted → public; withdrawn deixa de ser público"
+  },
+  "en capabilities.": {
+    "en": "in capabilities.",
+    "fr": "dans capabilities.",
+    "pt": "em capabilities."
+  },
+  "los envía a revisión. Las organizaciones y membresías se consultan con": {
+    "en": "sends them for review. Organizations and memberships are queried with",
+    "fr": "les envoie en révision. Organisations et adhésions se consultent avec",
+    "pt": "envia para revisão. Organizações e membros são consultados com"
+  },
+  "muestra únicamente aportaciones aprobadas. Una cuenta guarda su borrador en": {
+    "en": "shows only approved contributions. An account saves its draft in",
+    "fr": "affiche uniquement les contributions approuvées. Un compte enregistre son brouillon dans",
+    "pt": "mostra apenas contribuições aprovadas. Uma conta salva seu rascunho em"
+  },
+  "para cada escritura.": {
+    "en": "for every write.",
+    "fr": "pour chaque écriture.",
+    "pt": "para cada escrita."
+  },
+  "permite borradores propios y": {
+    "en": "allows personal drafts and",
+    "fr": "permet les brouillons personnels et",
+    "pt": "permite rascunhos próprios e"
+  },
+  "; invitaciones y roles requieren permisos del equipo. La publicación y las cuentas de organización se gestionan en Django Admin.": {
+    "en": "; invitations and roles require team permissions. Publication and organization accounts are managed in Django Admin.",
+    "fr": "; invitations et rôles exigent des permissions d’équipe. La publication et les comptes d’organisation se gèrent dans Django Admin.",
+    "pt": "; convites e funções exigem permissões da equipe. Publicação e contas de organização são gerenciadas no Django Admin."
+  },
+  "y envía su token en": {
+    "en": "and send its token in",
+    "fr": "et envoyez son jeton dans",
+    "pt": "e envie seu token em"
+  },
+  "y exige administración activa de una organización verificada, sesión y CSRF. Crear una conexión no la activa: debes demostrar control del dominio mediante el TXT indicado por Radar.": {
+    "en": "and requires active administration of a verified organization, session and CSRF. Creating a connection does not activate it: prove domain control using the TXT record specified by Radar.",
+    "fr": "et exige l’administration active d’une organisation vérifiée, une session et CSRF. Créer une connexion ne l’active pas : prouvez le contrôle du domaine avec le TXT indiqué par Radar.",
+    "pt": "e exige administração ativa de organização verificada, sessão e CSRF. Criar uma conexão não a ativa: prove o controle do domínio com o TXT indicado pelo Radar."
+  },
+  "y vigencia de uno a 90 días. Guárdala exclusivamente en el servidor de tu sitio. La rotación invalida la anterior; la revocación cierra su acceso. Nunca la incluyas en VITE_*, JavaScript público, localStorage o un iframe.": {
+    "en": "and a validity of one to 90 days. Store it only on your site’s server. Rotation invalidates the previous credential; revocation ends access. Never place it in VITE_*, public JavaScript, localStorage or an iframe.",
+    "fr": "et une validité de un à 90 jours. Stockez-la uniquement sur votre serveur. La rotation invalide l’ancienne ; la révocation coupe l’accès. Ne l’incluez jamais dans VITE_*, JavaScript public, localStorage ou une iframe.",
+    "pt": "e validade de um a 90 dias. Guarde apenas no servidor do seu site. A rotação invalida a anterior; a revogação encerra o acesso. Nunca inclua em VITE_*, JavaScript público, localStorage ou iframe."
+  },
+  "Programado": {
+    "en": "Scheduled",
+    "fr": "Programmé",
+    "pt": "Programado"
+  },
+  "Cancelado": {
+    "en": "Cancelled",
+    "fr": "Annulé",
+    "pt": "Cancelado"
+  },
+  "Pospuesto": {
+    "en": "Postponed",
+    "fr": "Reporté",
+    "pt": "Adiado"
+  },
+  "Reprogramado": {
+    "en": "Rescheduled",
+    "fr": "Reprogrammé",
+    "pt": "Remarcado"
+  },
+  "Revisar": {
+    "en": "Review",
+    "fr": "Réviser",
+    "pt": "Revisar"
+  },
+  "Encontrar": {
+    "en": "Find",
+    "fr": "Trouver",
+    "pt": "Encontrar"
+  },
+  "Conectar": {
+    "en": "Connect",
+    "fr": "Connecter",
+    "pt": "Conectar"
+  },
+  "Una persona difusora prepara lugar, horario y fuente y envía el borrador a revisión.": {
+    "en": "An event promoter prepares the place, time and source and submits the draft for review.",
+    "fr": "Une personne prépare le lieu, l’horaire et la source puis envoie le brouillon en révision.",
+    "pt": "Uma pessoa divulgadora prepara local, horário e fonte e envia o rascunho para revisão."
+  },
+  "El equipo comprueba la información y el acceso público. Sólo después de aprobarse aparece en la agenda.": {
+    "en": "The team checks the information and public access. Only approved events appear in the agenda.",
+    "fr": "L’équipe vérifie les informations et l’accès public. Seuls les événements approuvés apparaissent dans l’agenda.",
+    "pt": "A equipe verifica as informações e o acesso público. Somente após aprovação aparece na agenda."
+  },
+  "Otra persona abre el mapa, elige un punto y encuentra el evento publicado.": {
+    "en": "Someone else opens the map, chooses a point and finds the published event.",
+    "fr": "Une autre personne ouvre la carte, choisit un point et trouve l’événement publié.",
+    "pt": "Outra pessoa abre o mapa, escolhe um ponto e encontra o evento publicado."
+  },
+  "La ficha reúne sede, hora y detalles para planear la visita. La ruta dibujada aquí es ilustrativa.": {
+    "en": "The page brings together the venue, time and details for a visit. The route shown here is illustrative.",
+    "fr": "La fiche réunit le lieu, l’horaire et les détails pour préparer la visite. Le trajet dessiné ici est illustratif.",
+    "pt": "A ficha reúne local, horário e detalhes para planejar a visita. A rota desenhada aqui é ilustrativa."
+  },
+  "Elegir un punto": {
+    "en": "Choose a point",
+    "fr": "Choisir un point",
+    "pt": "Escolher um ponto"
+  },
+  "Abrir la ficha": {
+    "en": "Open event page",
+    "fr": "Ouvrir la fiche",
+    "pt": "Abrir a ficha"
+  },
+  "Un evento cerca de aquí": {
+    "en": "An event near here",
+    "fr": "Un événement près d’ici",
+    "pt": "Um evento por perto"
+  },
+  "Sede, horario y detalles": {
+    "en": "Venue, time and details",
+    "fr": "Lieu, horaire et détails",
+    "pt": "Local, horário e detalhes"
+  },
+  "Abriendo la cartelera…": {
+    "en": "Loading events…",
+    "fr": "Chargement des événements…",
+    "pt": "Carregando eventos…"
+  },
+  "Cambiar a modo claro": {
+    "en": "Switch to light mode",
+    "fr": "Passer au mode clair",
+    "pt": "Mudar para modo claro"
+  },
+  "Cambiar a modo oscuro": {
+    "en": "Switch to dark mode",
+    "fr": "Passer au mode sombre",
+    "pt": "Mudar para modo escuro"
+  },
+  "Configurar recordatorios en Radar": {
+    "en": "Configure reminders in Radar",
+    "fr": "Configurer les rappels dans Radar",
+    "pt": "Configurar lembretes no Radar"
+  },
+  "Preferencias guardadas.": {
+    "en": "Preferences saved.",
+    "fr": "Préférences enregistrées.",
+    "pt": "Preferências salvas."
+  },
+  "Dispositivo conectado. Usa la prueba para comprobar la recepción.": {
+    "en": "Device connected. Use the test to check delivery.",
+    "fr": "Appareil connecté. Utilisez le test pour vérifier la réception.",
+    "pt": "Dispositivo conectado. Use o teste para verificar o recebimento."
+  },
+  "Dispositivo revocado.": {
+    "en": "Device revoked.",
+    "fr": "Appareil révoqué.",
+    "pt": "Dispositivo revogado."
+  },
+  "Prueba en cola. Puede tardar hasta un minuto; el sistema operativo debe permitir notificaciones.": {
+    "en": "Test queued. It may take up to a minute; your operating system must allow notifications.",
+    "fr": "Test en attente. Cela peut prendre une minute ; votre système doit autoriser les notifications.",
+    "pt": "Teste na fila. Pode levar até um minuto; o sistema deve permitir notificações."
+  },
+  "Evento eliminado de guardados.": {
+    "en": "Event removed from saved items.",
+    "fr": "Événement retiré des favoris.",
+    "pt": "Evento removido dos salvos."
+  },
+  "El navegador no concedió permiso. Puedes cambiarlo en sus ajustes.": {
+    "en": "The browser did not grant permission. You can change it in its settings.",
+    "fr": "Le navigateur n’a pas donné l’autorisation. Vous pouvez modifier ses paramètres.",
+    "pt": "O navegador não concedeu permissão. Você pode alterá-la nas configurações."
+  },
+  "No se pudo conectar el dispositivo.": {
+    "en": "Could not connect the device.",
+    "fr": "Impossible de connecter l’appareil.",
+    "pt": "Não foi possível conectar o dispositivo."
+  },
+  "Proveedor push no admitido o no disponible.": {
+    "en": "Push provider unsupported or unavailable.",
+    "fr": "Fournisseur push non pris en charge ou indisponible.",
+    "pt": "Provedor push não suportado ou indisponível."
+  },
+  "La solicitud contiene parámetros inválidos.": {
+    "en": "The request contains invalid parameters.",
+    "fr": "La requête contient des paramètres invalides.",
+    "pt": "A solicitação contém parâmetros inválidos."
+  },
+  "El servicio no está disponible. Vuelve a intentar en unos momentos.": {
+    "en": "The service is unavailable. Try again shortly.",
+    "fr": "Le service est indisponible. Réessayez dans quelques instants.",
+    "pt": "O serviço está indisponível. Tente novamente em instantes."
+  },
+  "No se pudieron consultar tus eventos guardados.": {
+    "en": "Could not load your saved events.",
+    "fr": "Impossible de charger vos événements enregistrés.",
+    "pt": "Não foi possível consultar seus eventos salvos."
+  },
+  "No se pudieron cargar los recordatorios.": {
+    "en": "Could not load reminders.",
+    "fr": "Impossible de charger les rappels.",
+    "pt": "Não foi possível carregar os lembretes."
+  },
+  "No se pudo guardar.": {
+    "en": "Could not save.",
+    "fr": "Impossible d’enregistrer.",
+    "pt": "Não foi possível salvar."
+  },
+  "No se pudo eliminar.": {
+    "en": "Could not remove.",
+    "fr": "Impossible de supprimer.",
+    "pt": "Não foi possível remover."
+  },
+  "CoAfina 2026 · Reto 09": {
+    "en": "CoAfina 2026 · Reto 09",
+    "fr": "CoAfina 2026 · Reto 09",
+    "pt": "CoAfina 2026 · Reto 09"
+  },
+  "CoAfina 2026": {
+    "en": "CoAfina 2026",
+    "fr": "CoAfina 2026",
+    "pt": "CoAfina 2026"
+  },
+  "Aa": {
+    "en": "Aa",
+    "fr": "Aa",
+    "pt": "Aa"
+  },
+  "Español": {
+    "en": "Español",
+    "fr": "Español",
+    "pt": "Español"
+  },
+  "English": {
+    "en": "English",
+    "fr": "English",
+    "pt": "English"
+  },
+  "Français": {
+    "en": "Français",
+    "fr": "Français",
+    "pt": "Français"
+  },
+  "Português": {
+    "en": "Português",
+    "fr": "Português",
+    "pt": "Português"
+  },
+  "DEMO": {
+    "en": "DEMO",
+    "fr": "DEMO",
+    "pt": "DEMO"
+  },
+  "Radar Cultural · Descubrir y conectar": {
+    "en": "Radar Cultural · Descubrir y conectar",
+    "fr": "Radar Cultural · Descubrir y conectar",
+    "pt": "Radar Cultural · Descubrir y conectar"
+  },
+  "Entrada libre": {
+    "en": "Free admission",
+    "fr": "Entrée libre",
+    "pt": "Entrada gratuita"
+  },
+  "Con costo": {
+    "en": "Paid admission",
+    "fr": "Entrée payante",
+    "pt": "Entrada paga"
+  },
+  "Híbrido": {
+    "en": "Hybrid",
+    "fr": "Hybride",
+    "pt": "Híbrido"
+  },
+  "km en línea recta": {
+    "en": "km in a straight line",
+    "fr": "km à vol d’oiseau",
+    "pt": "km em linha reta"
+  },
+  "hora local": {
+    "en": "local time",
+    "fr": "heure locale",
+    "pt": "hora local"
+  },
+  "Disponible": {
+    "en": "Available",
+    "fr": "Disponible",
+    "pt": "Disponível"
+  },
+  "Consultar entrada ↗": {
+    "en": "View admission ↗",
+    "fr": "Consulter les billets ↗",
+    "pt": "Consultar entrada ↗"
+  },
+  "Consulta las opciones de entrada en la fuente de esta función.": {
+    "en": "Check admission options at the performance source.",
+    "fr": "Consultez les billets à la source de cette représentation.",
+    "pt": "Consulte as opções de entrada na fonte desta sessão."
+  }
+}

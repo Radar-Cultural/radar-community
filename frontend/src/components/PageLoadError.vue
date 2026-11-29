@@ -1,17 +1,22 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 function reload() {
   window.location.reload()
 }
 </script>
 <template>
   <section class="page-load-error page-width" role="alert">
-    <p class="flow-kicker">No se pudo abrir esta vista</p>
-    <h1>Vuelve a cargar la página</h1>
+    <p class="flow-kicker">{{ t('No se pudo abrir esta vista') }}</p>
+    <h1>{{ t('Vuelve a cargar la página') }}</h1>
     <p>
-      Comprueba tu conexión. Si estabas guardando algo, revisa su estado antes de volver a enviarlo.
+      {{
+        t(
+          'Comprueba tu conexión. Si estabas guardando algo, revisa su estado antes de volver a enviarlo.',
+        )
+      }}
     </p>
-    <button class="flow-button" type="button" @click="reload">Volver a cargar</button
-    ><a href="/">Ir al inicio</a>
+    <button class="flow-button" type="button" @click="reload">{{ t('Volver a cargar') }}</button
+    ><a href="/">{{ t('Ir al inicio') }}</a>
   </section>
 </template>
 <style scoped>

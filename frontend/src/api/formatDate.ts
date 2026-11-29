@@ -1,13 +1,14 @@
+import { language, t } from '../i18n'
 export function formatEventDate(value: string, timeZone: string | null, style: 'long' | 'full') {
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
-  const locale = 'es-MX'
+  const locale = language.value
   const options: Intl.DateTimeFormatOptions = {
     dateStyle: style,
     timeStyle: 'short',
     timeZone: zone,
   }
   try {
-    const label = zone === timeZone || !timeZone ? zone : `${zone} (hora local)`
+    const label = zone === timeZone || !timeZone ? zone : `${zone} (${t('hora local')})`
     return `${new Intl.DateTimeFormat(locale, options).format(new Date(value))} · ${label}`
   } catch (error) {
     if (!(error instanceof RangeError)) throw error
@@ -23,9 +24,11 @@ export function formatEventTeaserDate(value: string, timeZone: string | null) {
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || timeZone || 'UTC',
   }
   try {
-    return new Intl.DateTimeFormat('es-MX', options).format(new Date(value))
+    return new Intl.DateTimeFormat(language.value, options).format(new Date(value))
   } catch (error) {
     if (!(error instanceof RangeError)) throw error
-    return new Intl.DateTimeFormat('es-MX', { ...options, timeZone: 'UTC' }).format(new Date(value))
+    return new Intl.DateTimeFormat(language.value, { ...options, timeZone: 'UTC' }).format(
+      new Date(value),
+    )
   }
 }

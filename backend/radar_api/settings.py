@@ -63,6 +63,7 @@ MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'radar_api.cache_control.PublicContentCacheControlMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -83,6 +84,7 @@ TEMPLATES = [
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
+                'django.template.context_processors.i18n',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
             ],
@@ -247,3 +249,8 @@ WEB_PUSH_ENABLED = env.bool('WEB_PUSH_ENABLED', default=False)
 WEB_PUSH_PRIVATE_KEY = env('WEB_PUSH_PRIVATE_KEY', default='')
 WEB_PUSH_PUBLIC_KEY = env('WEB_PUSH_PUBLIC_KEY', default='')
 WEB_PUSH_CONTACT = env('WEB_PUSH_CONTACT', default='mailto:info@radarcultural.mx')
+
+USE_I18N = True
+LANGUAGES = [('es', 'Español'), ('en', 'English'), ('fr', 'Français'), ('pt', 'Português')]
+LOCALE_PATHS = [BASE_DIR / 'locale']
+LANGUAGE_COOKIE_SAMESITE = 'Lax'

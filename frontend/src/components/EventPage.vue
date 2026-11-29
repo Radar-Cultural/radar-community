@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import EventSaveControl from './EventSaveControl.vue'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { getEvent, listEventOccurrences, type CulturalEvent } from '../api/radar'
 import { setPageMeta } from '../api/pageMeta'
@@ -81,6 +82,7 @@ onUnmounted(() => request.abort())
     <RequestLoader v-if="state === 'loading'" text="Cargando el evento…" />
     <div v-else-if="state === 'error'" role="alert">
       <h1>No pudimos cargar el evento</h1>
+      <EventSaveControl v-if="event" :event-id="event.id" />
       <button type="button" @click="load">Volver a intentar</button>
     </div>
     <div v-else-if="state === 'missing'">
@@ -117,6 +119,9 @@ onUnmounted(() => request.abort())
         <div class="event-page__story">
           <img
             v-if="event.image"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
             class="event-page__image"
             :src="event.image.url"
             :alt="`Imagen de ${event.title}`"

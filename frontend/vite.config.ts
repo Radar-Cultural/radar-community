@@ -41,6 +41,7 @@ export default defineConfig(({ mode }) => {
       manifest: true,
       rollupOptions: {
         input: {
+          'account-tools': resolve(process.cwd(), 'src/detailTools.ts'),
           'event-map': resolve(process.cwd(), 'src/detailMap.ts'),
           home: resolve(process.cwd(), 'index.html'),
           colaborar: resolve(process.cwd(), 'colaborar/index.html'),

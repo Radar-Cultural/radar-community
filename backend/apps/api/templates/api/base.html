@@ -1,21 +1,22 @@
-{% load static radar_ui %}{% frontend_origin as frontend_url %}{% portal_meta as page_meta %}<!doctype html>
-<html lang="es-MX">
+{% load i18n %}{% load static radar_ui %}{% frontend_origin as frontend_url %}{% portal_meta as page_meta %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#faf8f5" id="theme-color">
 <meta name="description" content="API de Radar Cultural: catálogo público, documentación, esquema de eventos y herramientas para conectar agendas.">
 <meta property="og:title" content="{{ page_meta.title }}"><meta property="og:description" content="Explora el catálogo público y conecta tu proyecto con Radar Cultural."><link rel="canonical" href="{{ page_meta.canonical }}"><meta property="og:url" content="{{ page_meta.canonical }}"><meta name="twitter:title" content="{{ page_meta.title }}"><meta property="og:type" content="website"><meta property="og:image" content="{{ page_meta.image }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{ page_meta.image }}">
 {% platform_metadata %}
 <link rel="alternate" type="application/ld+json" href="{% url 'platform-schema' %}"><link rel="service-desc" type="application/yaml" href="{% url 'api-contract' %}">
-<title>{% block title %}Datos · Radar Cultural{% endblock %}</title>
+<title>{% block title %} {% translate "Datos · Radar Cultural" %} {% endblock %}</title>
 <link rel="icon" href="{{ frontend_url }}/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="{% static 'api/portal.css' %}">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('radar-theme')==='dark'?'dark':'light'}catch{document.documentElement.dataset.theme='light'}</script>
 {% block head %}{% endblock %}</head>
-<body><a class="skip" href="#main">Saltar al contenido</a>
-<header class="site-header"><a class="brand" href="{% url 'backend-home' %}"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 11a21 21 0 1 0 21 21" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><rect x="39" y="7" width="18" height="18" rx="4" fill="var(--coral)"/><circle cx="42" cy="43" r="6" fill="var(--amber)"/></svg><span>Radar Cultural<small>Datos abiertos</small></span></a>
-<nav aria-label="Navegación de datos"><a href="{% url 'backend-home' %}">API</a><a href="{% url 'backend-home' %}#documentacion">Documentación</a><a href="{% url 'event-data-schema' %}">Esquema</a><a href="{% url 'widget-studio' %}">Widgets</a></nav>
-<button type="button" id="theme-toggle" aria-label="Cambiar a modo oscuro">Oscuro</button></header>
+<body><a class="skip" href="#main"> {% translate "Saltar al contenido" %} </a>
+<header class="site-header"><a class="brand" href="{% url 'backend-home' %}"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 11a21 21 0 1 0 21 21" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><rect x="39" y="7" width="18" height="18" rx="4" fill="var(--coral)"/><circle cx="42" cy="43" r="6" fill="var(--amber)"/></svg><span> {% translate "Radar Cultural" %} <small> {% translate "Datos abiertos" %} </small></span></a>
+<nav aria-label="Navegación de datos"><a href="{% url 'backend-home' %}"> {% translate "API" %} </a><a href="{% url 'backend-home' %}#documentacion"> {% translate "Documentación" %} </a><a href="{% url 'event-data-schema' %}"> {% translate "Esquema" %} </a><a href="{% url 'widget-studio' %}"> {% translate "Widgets" %} </a></nav>
+<label class="language-switch"><span class="sr-only">{% translate "Idioma de la interfaz" %}</span><select name="language" aria-label="{% translate 'Idioma de la interfaz' %}"><option value="es">Español</option><option value="en">English</option><option value="fr">Français</option><option value="pt">Português</option></select></label><button type="button" id="theme-toggle" aria-label="Cambiar a modo oscuro"> {% translate "Oscuro" %} </button></header>
 <main id="main">{% block content %}{% endblock %}</main>
-<footer><a class="footer-home" href="{{ frontend_url }}/">Volver a Radar Cultural <span aria-hidden="true">↗</span></a><p>Una ficha canónica, múltiples formas de conectar</p><a href="{% url 'api-contract' %}">Descargar OpenAPI</a><a href="https://github.com/Radar-Cultural/radar-community">Repositorio ↗</a></footer>
+<footer><a class="footer-home" href="{{ frontend_url }}/"> {% translate "Volver a Radar Cultural" %} <span aria-hidden="true">↗</span></a><p> {% translate "Una ficha canónica, múltiples formas de conectar" %} </p><a href="{% url 'api-contract' %}"> {% translate "Descargar OpenAPI" %} </a><a href="https://github.com/Radar-Cultural/radar-community"> {% translate "Repositorio ↗" %} </a></footer>
 <p class="sr-only" id="copy-status" role="status"></p>
 <script src="{% static 'api/portal.js' %}" defer></script>
+<script src="{% static 'api/language.js' %}" defer></script>
 {% block script %}{% endblock %}</body></html>

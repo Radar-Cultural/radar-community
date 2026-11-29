@@ -208,6 +208,11 @@ const API_ROOT = PUBLIC_BACKEND_HOSTS.has(window.location.hostname) ? '/backend/
 
 function errorMessage(body: unknown): string {
   if (typeof body === 'object' && body !== null) {
+    const errors = (body as { errors?: unknown }).errors
+    if (errors && typeof errors === 'object') {
+      const first = Object.values(errors)[0]
+      if (Array.isArray(first) && typeof first[0] === 'string') return first[0].slice(0, 600)
+    }
     const value = Object.values(body)[0]
     if (typeof value === 'string') return value
     if (Array.isArray(value) && typeof value[0] === 'string') return value[0]

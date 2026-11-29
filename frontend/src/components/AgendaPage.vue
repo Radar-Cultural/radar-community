@@ -460,7 +460,12 @@ onUnmounted(() => {
         </div>
         <template v-else>
           <div class="agenda__grid">
-            <EventTile v-for="event in events" :key="event.id" :event="event" />
+            <EventTile
+              v-for="(event, index) in events"
+              :key="event.id"
+              :event="event"
+              :priority="index === 0"
+            />
           </div>
           <button
             v-if="hasMore"

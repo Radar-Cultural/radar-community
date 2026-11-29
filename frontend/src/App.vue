@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from './i18n'
 import { defineAsyncComponent, onMounted, onErrorCaptured, ref, type Component } from 'vue'
 import PageLoadError from './components/PageLoadError.vue'
 import PageLoading from './components/PageLoading.vue'
@@ -55,7 +56,7 @@ onMounted(initTheme)
 <template>
   <EmbedWidget v-if="isEmbed" />
   <template v-else>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <a class="skip-link" href="#contenido">{{ t('Saltar al contenido') }}</a>
     <SiteHeader :home="isHome" />
     <main id="contenido">
       <PageLoadError v-if="pageError" />

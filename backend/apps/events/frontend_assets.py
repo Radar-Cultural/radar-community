@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 from django.conf import settings
 
 
-def event_map_assets(request=None):
+def event_map_assets(request=None, *, entry_name='src/detailMap.ts'):
     if settings.DEBUG:
         origin = settings.FRONTEND_ORIGIN
         if request is not None:
@@ -16,7 +16,7 @@ def event_map_assets(request=None):
             host = request.get_host()
             if urlsplit(f'//{host}').port not in (None, int(request.get_port())):
                 origin = f'{request.scheme}://{host}'
-        return {'script': f'{origin}/src/detailMap.ts', 'styles': []}
+        return {'script': f'{origin}/{entry_name}', 'styles': []}
     manifest_path = (
         Path(getattr(settings, 'FRONTEND_DIST_DIR', settings.BASE_DIR.parent / 'frontend' / 'dist'))
         / '.vite'
@@ -24,7 +24,7 @@ def event_map_assets(request=None):
     )
     try:
         manifest = json.loads(manifest_path.read_text())
-        entry = manifest['src/detailMap.ts']
+        entry = manifest[entry_name]
         styles = set()
         visited = set()
 
@@ -37,7 +37,7 @@ def event_map_assets(request=None):
             for imported in chunk.get('imports', []):
                 collect(imported)
 
-        collect('src/detailMap.ts')
+        collect(entry_name)
         paths = [entry['file'], *sorted(styles)]
         if any(not path.startswith('assets/') or '..' in Path(path).parts for path in paths):
             return None
