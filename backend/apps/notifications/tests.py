@@ -127,6 +127,11 @@ class NotificationFlowTests(TestCase):
         )
         self.assertEqual(response.status_code, 400)
 
+    def test_known_google_alternative_has_bounded_path(self):
+        validate_endpoint('https://jmt17.google.com/fcm/send/test-fixture')
+        with self.assertRaises(ValidationError):
+            validate_endpoint('https://jmt17.google.com/log')
+
     def test_preferences_off_by_default_and_no_endpoint_leak(self):
         self.assertFalse(self.client.get('/api/v1/me/notifications/settings/').data['enabled'])
         device = self.device()

@@ -17,7 +17,14 @@ from apps.events.models import Event
 
 from .models import Bookmark, Notification, NotificationSettings, PushDelivery, PushSubscription
 
-PROVIDERS = {'fcm.googleapis.com', 'updates.push.services.mozilla.com', 'web.push.apple.com'}
+# Chrome also supplies this exact Google endpoint in documented field trials.
+# https://chromium.googlesource.com/chromium/src/+/master/testing/variations/
+PROVIDERS = {
+    'fcm.googleapis.com',
+    'jmt17.google.com',
+    'updates.push.services.mozilla.com',
+    'web.push.apple.com',
+}
 
 
 def validate_endpoint(value, *, resolve=False):
@@ -30,6 +37,10 @@ def validate_endpoint(value, *, resolve=False):
             and parsed.username is None
             and parsed.password is None
             and not parsed.fragment
+            and (
+                parsed.hostname != 'jmt17.google.com'
+                or parsed.path.startswith(('/fcm/send/', '/wp/'))
+            )
             and len(value) <= 2048
             and len(parsed.path) > 1
             and not any(ord(c) < 33 for c in value)
