@@ -283,7 +283,7 @@ onUnmounted(() => {
         <p v-else>No hay recintos con coordenadas para esta búsqueda.</p>
       </div>
       <div class="explore-map__filters">
-        <form @submit.prevent="applyPageSize">
+        <form class="explore-map__quantity" @submit.prevent="applyPageSize">
           <label for="map-page-size">Eventos por página del mapa (1–100)</label>
           <input
             id="map-page-size"
@@ -293,7 +293,6 @@ onUnmounted(() => {
             max="100"
             step="1"
             required
-            style="width: 6rem"
           />
           <button type="submit">Aplicar cantidad</button>
         </form>

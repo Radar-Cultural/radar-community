@@ -339,3 +339,37 @@
     padding: 0.6rem 0.7rem;
   }
 }
+
+.explore-map__quantity {
+  display: grid;
+  grid-template-columns: 5.5rem auto;
+  gap: 0.4rem 0.5rem;
+  max-width: 100%;
+}
+.explore-map__quantity label {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+.explore-map__quantity input {
+  width: 100%;
+  min-width: 0;
+}
+.explore-map__quantity button {
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.explore-map__quantity button:hover {
+  border-color: var(--accent-ink);
+}
+.explore-map__quantity button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+}

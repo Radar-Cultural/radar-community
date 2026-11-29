@@ -361,12 +361,12 @@
 .cultural-map .maplibregl-marker {
   z-index: 3;
 }
-/* The origin remains draggable around a co-located event without covering its count. */
+/* Keep a small draggable handle above co-located event markers in every mode. */
 .cultural-map .cultural-map__origin {
-  width: 64px;
-  height: 64px;
-  pointer-events: none;
-  z-index: 2;
+  width: 24px;
+  height: 24px;
+  pointer-events: auto;
+  z-index: 6;
 }
 .cultural-map__origin-dot {
   position: absolute;
