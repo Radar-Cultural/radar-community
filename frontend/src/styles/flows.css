@@ -1,0 +1,191 @@
+.flow-page {
+  min-height: 76svh;
+  padding-block: clamp(3rem, 8vw, 8rem);
+  background: var(--canvas);
+}
+
+.flow-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 0.85fr);
+  gap: clamp(2rem, 8vw, 9rem);
+  align-items: start;
+}
+
+.flow-kicker {
+  margin: 0 0 1.2rem;
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.flow-intro h1,
+.flow-panel h2 {
+  margin: 0;
+  font-family: var(--display);
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.flow-intro h1 {
+  max-width: 12ch;
+  font-size: clamp(3.4rem, 6.8vw, 7rem);
+}
+
+.flow-intro > p:not(.flow-kicker) {
+  max-width: 32rem;
+  margin: 2rem 0;
+  color: var(--text-soft);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.flow-intro__line {
+  width: min(100%, 26rem);
+  height: 5rem;
+  border-top: 2px solid var(--accent-ink);
+  border-right: 2px solid var(--accent-ink);
+  border-radius: 0 100% 0 0;
+}
+
+.flow-panel {
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.flow-panel h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.8rem, 3vw, 3rem);
+}
+
+.flow-panel p {
+  line-height: 1.6;
+}
+
+.flow-panel .flow-note {
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.flow-status {
+  padding: 1rem;
+  border-left: 3px solid var(--mint);
+  background: color-mix(in srgb, var(--mint) 10%, transparent);
+}
+
+.flow-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.flow-tabs button {
+  min-height: 2.8rem;
+  padding: 0.5rem 0.2rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+.flow-tabs button[aria-pressed='true'] {
+  border-color: var(--coral);
+  color: var(--text);
+}
+
+.flow-form {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.flow-form label {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.flow-form input,
+.flow-form select,
+.flow-form textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.55rem;
+  outline: none;
+  background: var(--canvas);
+  color: var(--text);
+  font: 500 1rem var(--body);
+}
+
+.flow-form textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.flow-form input:focus-visible,
+.flow-form select:focus-visible,
+.flow-form textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.flow-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 3.1rem;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--accent-ink);
+  border-radius: 0.55rem;
+  background: var(--accent-ink);
+  color: var(--canvas);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 340ms var(--ease-out),
+    background-color 340ms var(--ease-out);
+}
+
+.flow-button:hover {
+  transform: translateY(-2px);
+}
+
+.flow-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.flow-button--quiet {
+  background: transparent;
+  color: var(--text);
+}
+
+.flow-error {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--coral);
+  background: color-mix(in srgb, var(--coral) 10%, transparent);
+}
+
+@media (max-width: 800px) {
+  .flow-layout {
+    grid-template-columns: 1fr;
+  }
+  .flow-intro h1 {
+    max-width: 16ch;
+  }
+}

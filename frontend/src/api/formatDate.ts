@@ -1,13 +1,14 @@
 export function formatEventDate(value: string, timeZone: string | null, style: 'long' | 'full') {
-  const zone = timeZone || 'UTC'
-  const locale = navigator.language || 'es-MX'
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+  const locale = 'es-MX'
   const options: Intl.DateTimeFormatOptions = {
     dateStyle: style,
     timeStyle: 'short',
     timeZone: zone,
   }
   try {
-    return `${new Intl.DateTimeFormat(locale, options).format(new Date(value))} · ${zone}`
+    const label = zone === timeZone || !timeZone ? zone : `${zone} (hora local)`
+    return `${new Intl.DateTimeFormat(locale, options).format(new Date(value))} · ${label}`
   } catch (error) {
     if (!(error instanceof RangeError)) throw error
     return `${new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(new Date(value))} · UTC`
@@ -19,7 +20,7 @@ export function formatEventTeaserDate(value: string, timeZone: string | null) {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-    timeZone: timeZone || 'UTC',
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || timeZone || 'UTC',
   }
   try {
     return new Intl.DateTimeFormat('es-MX', options).format(new Date(value))

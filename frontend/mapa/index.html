@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171c1b" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="description"
+      content="Encuentra eventos culturales publicados cerca de ti o en cualquier parte del mundo."
+    />
+    <link rel="canonical" href="https://radarcultural.mx/mapa/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        const t = localStorage.getItem('radar-theme')
+        document.documentElement.dataset.theme = t === 'light' || t === 'dark' ? t : 'light'
+      } catch (_) {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
+    <title>Mapa cultural | Radar Cultural</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

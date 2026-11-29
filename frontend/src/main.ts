@@ -1,13 +1,22 @@
 import { createApp } from 'vue'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import App from './App.vue'
-import { reveal } from './directives/reveal'
 import './styles/base.css'
+import './styles/flows.css'
 
-gsap.registerPlugin(ScrollTrigger)
+createApp(App).mount('#app')
 
-createApp(App).directive('reveal', reveal).mount('#app')
-
-window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true })
-void document.fonts.ready.then(() => ScrollTrigger.refresh())
+if (
+  import.meta.env.PROD &&
+  'serviceWorker' in navigator &&
+  window.location.pathname !== '/embed/'
+) {
+  window.addEventListener(
+    'load',
+    () => {
+      void navigator.serviceWorker.register('/sw.js').catch(() => {
+        /* Browsing works without installation. */
+      })
+    },
+    { once: true },
+  )
+}

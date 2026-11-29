@@ -45,6 +45,19 @@ onMounted(() => {
         Esta página todavía no constituye un aviso de privacidad completo ni se presenta para
         obtener consentimiento. La consulta pública de eventos no requiere crear una cuenta.
       </p>
+      <h2>Funciones en preparación</h2>
+      <p>
+        El registro, cuando se habilite, tratará nombre de usuario, correo, nombre público y una
+        contraseña protegida por el servidor. Una sesión utilizará cookies HttpOnly y protección
+        CSRF. Las aportaciones conservarán la autoría interna y las decisiones de revisión, sin
+        exponer esos datos en el catálogo público.
+      </p>
+      <p>
+        El mapa pide ubicación sólo si eliges compartirla. Las coordenadas se envían en la URL de
+        búsqueda y pueden figurar en registros operativos; no se asocian con tu perfil. Al abrir el
+        mapa también se solicitan teselas a un proveedor externo. Antes de habilitar cuentas y el
+        mapa público a escala se definirá el tratamiento completo y su retención.
+      </p>
     </template>
 
     <template v-else-if="page === 'terms'">
@@ -57,6 +70,12 @@ onMounted(() => {
       <p>
         Por ahora puedes consultar las publicaciones públicas y su fuente. La incorporación de
         contenido por la comunidad todavía no está abierta en este sitio.
+      </p>
+      <p>
+        El flujo previsto admite sólo actividades abiertas al público, gratuitas o con costo, con
+        fuente comprobable. Quien las comparta confirmará que la información es exacta y que tiene
+        derecho a publicarla. El equipo editorial revisará cada propuesta antes de hacerla visible.
+        Estas reglas describen el producto en preparación y no sustituyen los términos definitivos.
       </p>
     </template>
 
@@ -109,7 +128,7 @@ onMounted(() => {
 }
 .information__eyebrow {
   margin-top: 4rem;
-  color: var(--wine);
+  color: var(--accent-ink);
   font-size: 0.8rem;
   font-weight: 750;
   letter-spacing: 0.1em;

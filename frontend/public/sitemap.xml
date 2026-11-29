@@ -2,5 +2,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://radarcultural.mx/</loc></url>
   <url><loc>https://radarcultural.mx/agenda/</loc></url>
+  <url><loc>https://radarcultural.mx/mapa/</loc></url>
+  <url><loc>https://radarcultural.mx/colaborar/</loc></url>
+  <url><loc>https://radarcultural.mx/widgets/</loc></url>
+  <url><loc>https://radarcultural.mx/publicar/</loc></url>
   <url><loc>https://radarcultural.mx/codigo-de-conducta/</loc></url>
 </urlset>

@@ -1,19 +1,46 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import BrandMark from './BrandMark.vue'
 import ThemeToggle from './ThemeToggle.vue'
-
 defineProps<{ home?: boolean }>()
-
+const root = ref<HTMLElement | null>(null)
+const menuButton = ref<HTMLButtonElement | null>(null)
 const menuOpen = ref(false)
-const closeMenu = () => {
+const path = window.location.pathname
+const links = [
+  ['Agenda', '/agenda/'],
+  ['Mapa', '/mapa/'],
+  ['Publicar', '/publicar/'],
+  ['Widgets', '/widgets/'],
+  ['Colaborar', '/colaborar/'],
+] as const
+function closeMenu() {
   menuOpen.value = false
 }
+function keydown(event: KeyboardEvent) {
+  if (event.key === 'Escape' && menuOpen.value) {
+    closeMenu()
+    menuButton.value?.focus()
+  }
+}
+function outside(event: PointerEvent) {
+  if (!root.value?.contains(event.target as Node)) closeMenu()
+}
+function focusout(event: FocusEvent) {
+  if (!root.value?.contains(event.relatedTarget as Node)) closeMenu()
+}
+onMounted(() => {
+  document.addEventListener('keydown', keydown)
+  document.addEventListener('pointerdown', outside)
+})
+onUnmounted(() => {
+  document.removeEventListener('keydown', keydown)
+  document.removeEventListener('pointerdown', outside)
+})
 </script>
-
 <template>
-  <header class="site-header">
-    <div class="site-header__inner page-width">
+  <header ref="root" class="site-header" @focusout="focusout">
+    <div class="site-header__inner">
       <BrandMark />
       <nav
         id="site-navigation"
@@ -21,14 +48,29 @@ const closeMenu = () => {
         :class="{ 'site-nav--open': menuOpen }"
         aria-label="Principal"
       >
-        <a href="/agenda/" @click="closeMenu">Agenda</a>
-        <a :href="home ? '#proyecto' : '/#proyecto'" @click="closeMenu">Cómo funciona</a>
-        <a :href="home ? '#datos' : '/#datos'" @click="closeMenu">Datos abiertos</a>
-        <a :href="home ? '#comunidad' : '/#comunidad'" @click="closeMenu">Comunidad</a>
+        <a
+          v-for="[label, href] in links"
+          :key="href"
+          :href="href"
+          :aria-current="path === href ? 'page' : undefined"
+          @click="closeMenu"
+          >{{ label }}<span aria-hidden="true">↗</span></a
+        >
       </nav>
       <div class="site-header__actions">
         <ThemeToggle />
+        <a
+          class="site-header__account"
+          href="/cuenta/"
+          aria-label="Abrir mi cuenta"
+          :aria-current="path === '/cuenta/' ? 'page' : undefined"
+          ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2" /></svg
+          ><span>Mi cuenta</span></a
+        >
         <button
+          ref="menuButton"
           class="menu-toggle"
           type="button"
           :aria-expanded="menuOpen"
@@ -36,239 +78,248 @@ const closeMenu = () => {
           :aria-label="menuOpen ? 'Cerrar menú' : 'Abrir menú'"
           @click="menuOpen = !menuOpen"
         >
-          <span></span><span></span><span></span>
+          <span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 </template>
-
 <style scoped>
 .site-header {
-  position: fixed;
+  position: sticky;
   z-index: 100;
-  top: clamp(0.7rem, 1.35vw, 1.15rem);
-  right: 0;
-  left: 0;
-  color: var(--text);
-  pointer-events: none;
+  top: max(0.75rem, env(safe-area-inset-top));
+  width: min(calc(100% - 2.5rem), 90rem);
+  margin: 1rem auto 0;
+  border: 1px solid var(--line);
+  border-radius: 1.4rem;
+  background: var(--surface);
+  box-shadow: 0 0.5rem 2.5rem rgb(18 17 22/0.07);
 }
-
+@supports (backdrop-filter: blur(18px)) {
+  .site-header {
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    backdrop-filter: blur(18px);
+  }
+}
 .site-header__inner {
-  position: relative;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  min-height: calc(var(--header) - 1.25rem);
-  padding-inline: clamp(0.85rem, 1.45vw, 1.35rem);
-  border: 1px solid color-mix(in srgb, var(--line-strong) 72%, transparent);
-  border-radius: 1rem 1rem 0.78rem 0.78rem;
-  background: transparent;
-  box-shadow:
-    0 1.1rem 3rem rgb(8 9 13 / 0.1),
-    inset 0 1px 0 color-mix(in srgb, var(--text) 9%, transparent);
-  pointer-events: auto;
+  gap: 1.5rem;
+  min-height: 4.7rem;
+  padding: 0.55rem 1.1rem;
 }
-
-.site-header__inner::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  border-radius: inherit;
-  content: '';
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--text) 9%, transparent),
-      transparent 42%,
-      color-mix(in srgb, var(--blue) 5%, transparent)
-    ),
-    color-mix(in srgb, var(--acrylic) 64%, transparent);
-  background-clip: padding-box;
-  pointer-events: none;
-  backdrop-filter: blur(38px) saturate(175%);
-  -webkit-backdrop-filter: blur(38px) saturate(175%);
+.site-header :deep(.brand) {
+  font-size: 1.35rem;
+  letter-spacing: -0.055em;
 }
-
-.site-header__inner > * {
-  position: relative;
-  z-index: 1;
+.site-header :deep(.brand__symbol) {
+  width: 2.3rem;
+  height: 2.3rem;
 }
-
-.site-nav {
-  display: flex;
-  gap: clamp(1.6rem, 3.2vw, 3.5rem);
-}
-
-.site-nav a {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  padding: 0.5rem 0;
-  color: var(--text-soft);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.site-nav a::after {
-  position: absolute;
-  right: 0;
-  bottom: 0.15rem;
-  left: 0;
-  height: 2px;
-  content: '';
-  background: var(--coral);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 220ms var(--ease-out);
-}
-
-.site-nav a:hover,
-.site-nav a:focus-visible {
-  color: var(--text);
-}
-
-.site-nav a:hover::after,
-.site-nav a:focus-visible::after {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
+.site-nav,
 .site-header__actions {
   display: flex;
-  justify-self: end;
   align-items: center;
-  gap: 0.65rem;
 }
-
+.site-nav {
+  gap: 0.25rem;
+}
+.site-nav a {
+  position: relative;
+  padding: 0.8rem 0.85rem;
+  color: var(--text-soft);
+  border-radius: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav a > span {
+  display: none;
+}
+.site-nav a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transform: scale(0.88);
+  transition:
+    transform 320ms var(--ease-out),
+    opacity 320ms var(--ease-out);
+}
+.site-nav a:hover,
+.site-nav a[aria-current] {
+  color: var(--text);
+}
+.site-nav a:hover::before,
+.site-nav a[aria-current]::before {
+  opacity: 1;
+  transform: scale(1);
+}
+.site-header__actions {
+  justify-self: end;
+  gap: 0.5rem;
+}
+.site-header :deep(.theme-toggle) {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  border-radius: 0.8rem;
+}
+.site-header :deep(.theme-toggle span) {
+  display: none;
+}
+.site-header__account {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header__account svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.site-header__account:hover {
+  background: var(--canvas);
+}
 .menu-toggle {
   display: none;
-  width: 3rem;
-  height: 3rem;
+  width: 44px;
+  height: 44px;
   padding: 0.7rem;
   border: 1px solid var(--line-strong);
-  border-radius: 0.65rem 0.65rem 0.48rem 0.48rem;
-  background: color-mix(in srgb, var(--acrylic) 68%, transparent);
-  transition:
-    transform 220ms var(--ease-out),
-    background-color 220ms ease;
+  border-radius: 0.8rem;
+  background: transparent;
 }
-
-.menu-toggle:hover,
-.menu-toggle:focus-visible {
-  background: color-mix(in srgb, var(--acrylic-strong) 82%, transparent);
-  transform: rotate(1.5deg);
-}
-
 .menu-toggle span {
   display: block;
-  height: 1.5px;
+  height: 2px;
   margin-block: 0.3rem;
-  background: currentColor;
+  background: var(--text);
+  transition: transform 320ms var(--ease-out);
 }
-
-@media (max-width: 860px) {
-  .site-header {
-    top: 0.55rem;
-  }
-
+.menu-toggle[aria-expanded='true'] span:first-child {
+  transform: translateY(3.4px) rotate(45deg);
+}
+.menu-toggle[aria-expanded='true'] span:last-child {
+  transform: translateY(-3.4px) rotate(-45deg);
+}
+@media (max-width: 1100px) {
   .site-header__inner {
     grid-template-columns: 1fr auto;
-    min-height: calc(var(--header) - 0.7rem);
-    padding-inline: 0.75rem;
   }
-
   .menu-toggle {
     display: block;
   }
-
   .site-nav {
     position: absolute;
-    top: calc(100% + 0.55rem);
+    top: calc(100% + 0.6rem);
     right: 0;
     left: 0;
-    display: grid;
-    gap: 0;
-    padding: 0.55rem 0.65rem 0.7rem;
-    overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--line-strong) 72%, transparent);
-    border-radius: 0.9rem 0.9rem 1.15rem 1.15rem;
-    background:
-      linear-gradient(
-        145deg,
-        color-mix(in srgb, var(--text) 8%, transparent),
-        transparent 46%,
-        color-mix(in srgb, var(--blue) 5%, transparent)
-      ),
-      color-mix(in srgb, var(--acrylic-strong) 62%, transparent);
-    background-clip: padding-box;
-    box-shadow:
-      0 1.4rem 3.8rem rgb(8 9 13 / 0.22),
-      inset 0 1px 0 color-mix(in srgb, var(--text) 8%, transparent);
-    visibility: hidden;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(-0.65rem) scale(0.985);
-    transform-origin: 50% 0;
-    transition:
-      opacity 220ms ease,
-      transform 260ms var(--ease-out),
-      visibility 220ms;
-    backdrop-filter: blur(42px) saturate(185%);
-    -webkit-backdrop-filter: blur(42px) saturate(185%);
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 1.4rem;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    max-height: calc(100dvh - 8rem);
+    overflow: auto;
   }
-
   .site-nav--open {
-    visibility: visible;
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0) scale(1);
+    display: flex;
+    animation: menu-enter 320ms var(--ease-out);
   }
-
   .site-nav a {
-    min-height: 3.35rem;
-    padding: 0.9rem 0.85rem;
-    border-bottom: 1px solid var(--line);
-    border-radius: 0.55rem;
-    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
     font-size: 1rem;
-    transition:
-      padding-left 220ms var(--ease-out),
-      background-color 220ms ease;
+    background: var(--canvas);
   }
-
-  .site-nav a:last-child {
-    border-bottom: 0;
+  .site-nav a > span {
+    display: block;
   }
-
-  .site-nav a::after {
+  .site-nav a[aria-current] {
+    color: var(--accent-ink);
+    border: 1px solid var(--line-strong);
+  }
+}
+@keyframes menu-enter {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (max-width: 620px) {
+  .site-header {
+    width: calc(100% - 1.5rem);
+    margin-top: 0.75rem;
+    border-radius: 1.2rem;
+  }
+  .site-header__inner {
+    gap: 0.25rem;
+    padding: 0.4rem 0.65rem;
+    min-height: 4.2rem;
+  }
+  .site-header :deep(.brand) {
+    font-size: 1.15rem;
+  }
+  .site-header :deep(.brand__symbol) {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+  .site-header__actions {
+    gap: 0.15rem;
+  }
+  .site-header__account {
+    width: 44px;
+    padding: 0.6rem;
+  }
+  .site-header__account > span {
     display: none;
   }
-
-  .site-nav a:hover,
-  .site-nav a:focus-visible {
-    padding-left: 1.15rem;
-    background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+@media (max-width: 360px) {
+  .site-header :deep(.brand > span) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .site-header :deep(.brand__symbol) {
+    width: 2.3rem;
+    height: 2.3rem;
   }
 }
-
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-header__inner::before {
-    background: color-mix(in srgb, var(--acrylic-strong) 92%, transparent);
-  }
-
-  .site-nav {
-    background: color-mix(in srgb, var(--acrylic-strong) 96%, transparent);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .site-nav,
-  .site-nav a,
-  .menu-toggle {
-    transition: none;
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>

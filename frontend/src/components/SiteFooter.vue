@@ -1,82 +1,192 @@
 <script setup lang="ts">
 import BrandMark from './BrandMark.vue'
-import ThemeToggle from './ThemeToggle.vue'
+import InstallApp from './InstallApp.vue'
+import CulturalMorph from './CulturalMorph.vue'
+import { backendPortal } from '../api/links'
 </script>
-
 <template>
   <footer class="site-footer">
+    <div class="page-width site-footer__invitation">
+      <div>
+        <p>Radar Cultural · Descubrir y conectar</p>
+        <h2>Que nadie<br /><span>se la pierda</span></h2>
+        <a href="/agenda/">Explorar la agenda <span aria-hidden="true">↗</span></a>
+      </div>
+      <CulturalMorph />
+    </div>
     <div class="site-footer__inner page-width">
-      <BrandMark />
-      <p>La cultura sucede. Que nadie se la pierda.</p>
-      <nav aria-label="Enlaces del pie">
-        <a href="/agenda/">Agenda</a>
-        <a href="/privacidad/">Privacidad</a>
-        <a href="/terminos/">Términos</a>
-        <a href="/codigo-de-conducta/">Código de conducta</a>
-        <a href="https://github.com/Radar-Cultural/radar-community" target="_blank" rel="noreferrer"
-          >GitHub</a
-        >
-        <a
-          href="https://github.com/Radar-Cultural/radar-community/security"
-          target="_blank"
-          rel="noreferrer"
-          >Seguridad</a
-        >
+      <div class="site-footer__brand">
+        <BrandMark />
+        <p>Eventos, experiencias y espacios culturales. Difusión gratuita y datos abiertos.</p>
+      </div>
+      <nav aria-label="Explorar">
+        <strong>Explora</strong><a href="/agenda/">Agenda</a><a href="/mapa/">Mapa</a
+        ><a href="/publicar/">Compartir un evento</a><a href="/widgets/">Widgets</a>
       </nav>
-      <ThemeToggle />
+      <nav aria-label="Proyecto">
+        <strong>Conecta</strong><a href="/colaborar/">Colaborar</a
+        ><a href="/colaborar/#coafina-2026">CoAfina 2026</a
+        ><a :href="backendPortal">API y documentación</a
+        ><a href="https://github.com/Radar-Cultural/radar-community">Repositorio ↗</a
+        ><a href="/cuenta/">Mi cuenta</a>
+      </nav>
+      <nav aria-label="Información">
+        <strong>Información</strong><a href="/privacidad/">Privacidad</a
+        ><a href="/terminos/">Términos</a><a href="/codigo-de-conducta/">Código de conducta</a>
+      </nav>
+    </div>
+    <div class="site-footer__bottom page-width">
+      <InstallApp /><a href="#contenido">Volver arriba ↑</a>
     </div>
   </footer>
 </template>
-
 <style scoped>
 .site-footer {
-  color: var(--text);
-  background: var(--canvas);
+  background: var(--dark-canvas);
+  color: var(--light-text);
+  --text: #f7f5f0;
+  --text-soft: #cbc5ce;
+  --accent-ink: #ffb5ae;
+  --focus-ring: #ffb5ae;
+  overflow: clip;
+}
+.site-footer__invitation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-bottom: 1px solid rgb(247 245 240/0.2);
+}
+.site-footer__invitation p {
+  font-size: 0.8rem;
+  color: var(--text-soft);
+  margin: 0 0 1.5rem;
+}
+.site-footer h2 {
+  font: 600 clamp(2.8rem, 6.6vw, 7rem)/1.1 var(--display);
+  letter-spacing: -0.055em;
+  margin: 0 0 2rem;
+}
+.site-footer h2 span {
+  color: #ffb5ae;
+}
+.site-footer__invitation a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 48px;
+  padding: 0.85rem 1.3rem;
+  border: 1px solid #cbc5ce;
+  border-radius: 3rem;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+.site-footer__invitation a:hover {
+  background: var(--dark-surface);
 }
 .site-footer__inner {
   display: grid;
-  grid-template-columns: auto 1fr auto auto;
-  gap: clamp(1.3rem, 3vw, 3.2rem);
-  align-items: center;
-  min-height: 7rem;
-  border-top: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 0.7fr));
+  gap: clamp(2rem, 5vw, 6rem);
+  padding-block: 4rem;
 }
-.site-footer p {
-  margin: 0;
-  padding-left: clamp(1.2rem, 2.6vw, 2.8rem);
-  border-left: 1px solid var(--line);
-  font-size: 0.86rem;
+.site-footer__brand p {
+  max-width: 22rem;
+  margin: 1.5rem 0 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.7;
 }
 .site-footer nav {
   display: flex;
-  gap: clamp(1rem, 2vw, 2.2rem);
+  flex-direction: column;
+  align-items: start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.site-footer nav strong {
+  margin-bottom: 0.8rem;
+  color: #ffb5ae;
+  font-size: 0.8rem;
 }
 .site-footer nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-  color: inherit;
-  font-size: 0.84rem;
+  color: #cbc5ce;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  padding: 0.55rem 0;
   text-decoration: none;
+  overflow-wrap: anywhere;
 }
 .site-footer nav a:hover {
-  color: var(--wine);
+  color: #f7f5f0;
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
 }
-@media (max-width: 930px) {
+.site-footer__bottom {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid rgb(247 245 240/0.2);
+  color: #cbc5ce;
+  font-size: 0.85rem;
+}
+.site-footer__bottom > a {
+  padding-block: 0.65rem;
+  min-height: 44px;
+  white-space: nowrap;
+}
+@media (max-width: 950px) {
   .site-footer__inner {
-    grid-template-columns: 1fr auto;
-    padding-block: 2rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .site-footer p,
-  .site-footer nav {
-    grid-column: 1 / -1;
+  .site-footer__brand {
+    grid-column: 1/-1;
   }
-  .site-footer p {
-    padding-left: 0;
-    border: 0;
+  .site-footer__invitation .cultural-morph {
+    width: 13rem;
   }
-  .site-footer nav {
-    flex-wrap: wrap;
+}
+@media (max-width: 550px) {
+  .site-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1rem;
+    padding-block: 3rem;
+  }
+  .site-footer__invitation {
+    gap: 1rem;
+    align-items: end;
+  }
+  .site-footer__invitation .cultural-morph {
+    width: 6rem;
+    flex: none;
+    margin-bottom: 4rem;
+  }
+  .site-footer__invitation a {
+    gap: 0.75rem;
+    padding-inline: 1rem;
+    font-size: 0.8rem;
+  }
+  .site-footer h2 {
+    font-size: clamp(2.2rem, 9vw, 3rem);
+  }
+  .site-footer__invitation p {
+    max-width: 15rem;
+  }
+  .site-footer__bottom {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .site-footer__brand :deep(.brand) {
+    font-size: 1.7rem;
+  }
+}
+@media (max-width: 360px) {
+  .site-footer__invitation .cultural-morph {
+    display: none;
   }
 }
 </style>
