@@ -8,8 +8,8 @@ const labels: Record<string, string> = {
   '/widgets/': 'Widgets culturales',
   '/colaborar/': 'Colaborar',
   '/embed/': 'Widget cultural',
-  '/privacidad/': 'Aviso de privacidad en preparación',
-  '/terminos/': 'Términos y condiciones en preparación',
+  '/privacidad/': 'Aviso de privacidad',
+  '/terminos/': 'Términos y condiciones',
   '/codigo-de-conducta/': 'Código de conducta',
 }
 export function pageMetadata(origin: string, development: boolean): Plugin {
@@ -40,6 +40,40 @@ export function pageMetadata(origin: string, development: boolean): Plugin {
             'name="robots" content="noindex, nofollow"',
           )
         const tags = [
+          ...(path === '/'
+            ? [
+                {
+                  tag: 'script',
+                  attrs: { type: 'application/ld+json' },
+                  children: JSON.stringify({
+                    '@context': 'https://schema.org',
+                    '@type': 'WebSite',
+                    '@id': `${origin}/#website`,
+                    name: 'Radar Cultural',
+                    url: `${origin}/`,
+                    inLanguage: 'es-MX',
+                    description:
+                      'Descubre y difunde eventos culturales con datos abiertos y fuentes revisadas.',
+                  }).replace(/</g, '\\u003c'),
+                },
+              ]
+            : []),
+          {
+            tag: 'link',
+            attrs: {
+              rel: 'service-desc',
+              type: 'application/yaml',
+              href: `${origin}/backend/openapi.yaml`,
+            },
+          },
+          {
+            tag: 'link',
+            attrs: {
+              rel: 'alternate',
+              type: 'application/ld+json',
+              href: `${origin}/backend/platform.jsonld`,
+            },
+          },
           { tag: 'link', attrs: { rel: 'canonical', href: canonical } },
           { tag: 'link', attrs: { rel: 'manifest', href: '/manifest.webmanifest' } },
           {

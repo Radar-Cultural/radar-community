@@ -46,6 +46,16 @@ async function load() {
     event.value = await getEvent(props.slug, request.signal)
     state.value = 'ready'
     setPageMeta(event.value.title, event.value.summary)
+    if (event.value.image) {
+      for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]'])
+        document.querySelector(selector)?.setAttribute('content', event.value.image.url)
+      for (const selector of [
+        'meta[property="og:image:width"]',
+        'meta[property="og:image:height"]',
+        'meta[property="og:image:type"]',
+      ])
+        document.querySelector(selector)?.remove()
+    }
     if (isGroup.value) void loadOccurrences()
   } catch (error) {
     if (request.signal.aborted) return

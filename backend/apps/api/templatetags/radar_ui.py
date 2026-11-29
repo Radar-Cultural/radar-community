@@ -32,3 +32,18 @@ def portal_meta(context):
         'title': f'{title} | Radar Cultural',
         'canonical': request.build_absolute_uri(request.path),
     }
+
+
+@register.simple_tag
+def platform_metadata():
+    from django.utils.html import json_script
+    from django.utils.safestring import mark_safe
+
+    from radar_api.discovery import platform_graph
+
+    # json_script escapes HTML-sensitive characters; JSON-LD needs its MIME type.
+    return mark_safe(
+        json_script(platform_graph(), 'platform-metadata').replace(
+            'application/json', 'application/ld+json'
+        )
+    )

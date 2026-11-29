@@ -1,5 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /backend/admin/
+Disallow: /backend/api/v1/auth/
+Disallow: /backend/api/v1/me/
+Disallow: /api/v1/auth/
+Disallow: /api/v1/me/
+Disallow: /cuenta/
+Disallow: /embed/
 
 Sitemap: https://radarcultural.mx/sitemap.xml
-

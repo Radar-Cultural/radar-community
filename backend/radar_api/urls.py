@@ -9,10 +9,14 @@ from apps.api.widget_views import widget_studio
 from apps.events.image_views import reviewed_event_image
 from apps.events.services.social import event_image, section_image
 from apps.events.views import public_event_page
+from radar_api.discovery import llms, platform_schema, robots
 from radar_api.sitemaps import sitemaps
 
 core_patterns = [
     path('', portal_page, name='backend-home'),
+    path('robots.txt', robots, name='robots'),
+    path('llms.txt', llms, name='llms'),
+    path('platform.jsonld', platform_schema, name='platform-schema'),
     path('media/events/<str:key>.webp', reviewed_event_image, name='reviewed-event-image'),
     path('og/events/<slug:slug>.png', event_image, name='event-social-image'),
     path('og/<slug:section>.png', section_image, name='section-social-image'),
