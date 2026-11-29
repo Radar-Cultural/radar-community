@@ -1,0 +1,23 @@
+{
+  "release": "20261129-reminders-languages-v4",
+  "postgresql": {
+    "tests": 319,
+    "skipped": 2
+  },
+  "domains": [
+    {
+      "origin": "https://radarcultural.mx",
+      "browser_checks": 27,
+      "javascript_errors": 0,
+      "public_events": 50,
+      "with_image": 50
+    },
+    {
+      "origin": "https://test.radarcultural.mx",
+      "browser_checks": 27,
+      "javascript_errors": 0,
+      "public_events": 258,
+      "with_image": 54
+    }
+  ]
+}

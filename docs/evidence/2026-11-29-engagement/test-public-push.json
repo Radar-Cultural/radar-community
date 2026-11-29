@@ -1,0 +1,16 @@
+{
+  "origin": "https://test.radarcultural.mx",
+  "temporaryPrivateTestAccount": true,
+  "realProvider": true,
+  "registration": 201,
+  "subscriptionCreated": true,
+  "testQueued": true,
+  "received": [
+    {
+      "title": "Las notificaciones de Radar están listas",
+      "body": "Radar Cultural"
+    }
+  ],
+  "revoked": true,
+  "errors": []
+}

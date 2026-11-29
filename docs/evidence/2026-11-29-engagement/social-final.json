@@ -1,0 +1,236 @@
+[
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/agenda/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/mapa/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/cuenta/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/publicar/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/widgets/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/colaborar/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/privacidad/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/terminos/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/codigo-de-conducta/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/backend/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/backend/esquema/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://radarcultural.mx",
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/agenda/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/mapa/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/cuenta/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/publicar/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/widgets/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/colaborar/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/privacidad/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/terminos/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/codigo-de-conducta/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/backend/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/backend/esquema/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "origin": "https://test.radarcultural.mx",
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "html": 200,
+    "image": 200,
+    "type": "image/png",
+    "width": 1200,
+    "height": 630
+  }
+]

@@ -15,7 +15,7 @@ No se copia a Radar la personalización visual de tarjetas ni se trasladan token
    de Django actualizan el cursor del evento. Cargas masivas con `QuerySet.update()` o SQL directo
    deben tocar `Event.updated_at` de los eventos afectados.
 4. La importación es idempotente por `radar_event_id`; no usa título, slug ni URL como identidad.
-5. Una cancelación o reprogramación actualiza la ficha; la gestión de recordatorios privados en Radar sigue pendiente; Luna muestra el estado recibido.
+5. Una cancelación o reprogramación actualiza la ficha; Radar gestiona recordatorios privados con consentimiento y dispositivos propios; Luna muestra el estado recibido.
 6. Si un evento antes conocido deja de estar disponible, Luna lo retira de descubrimiento y conserva sólo la caché mínima necesaria para continuidad. Las relaciones privadas siguen siendo autoridad de Radar.
 7. `updated_since` no comunica retiradas porque filtra eventos todavía públicos. Antes del corte hace falta un registro de cambios con retiradas explícitas y reconciliación, descrito en [el inventario de brechas](radar-api-central-gap.md).
 

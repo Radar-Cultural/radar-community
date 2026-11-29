@@ -1,8 +1,9 @@
 # Radar como API central: brechas frente a Luna
 
 Este documento separa las funciones comprobables en el código local de Radar Community de las
-que faltan para que Luna y las próximas agendas consuman a Radar como motor principal. Es un
-plan para convertir en issues y contratos; no describe funciones desplegadas.
+que faltan para que Luna y las próximas agendas consuman a Radar como motor principal. Combina el
+inventario de arquitectura con capacidades implementadas; el [estado operativo](production-runtime.md)
+identifica qué versión está desplegada.
 
 ## Decisión de autoridad
 
@@ -26,11 +27,11 @@ de corrección y retirada.
   navegador, preferencias privadas, descubrimiento y borradores personales/de equipo se prueban localmente. Vue consume esa API
   en desarrollo local y ofrece mapa y widgets configurables.
 - **Radar pendiente:** identidad compartida y autenticación de clientes externos; endpoints
-  privados y modelos de favoritos, asistencia, recordatorios y notificaciones;
+  de asistencia; identidad compartida y autenticación de clientes externos;
   reportes por API, entrega programada y registro de retiradas para consumidores. La decisión
   para cuentas de navegador, borradores, mapa y widgets se registra en
   [interacciones de Community](community-interactions.md); su implementación se comprueba por separado.
-- **Operación:** el backend está desplegado en ambos dominios; la entrega actual se activó sólo en test ([estado](production-runtime.md)). Los tres eventos DEMO se generan sólo en
+- **Operación:** el backend está desplegado en ambos dominios; la entrega actual se activó en producción y TEST ([estado](production-runtime.md)). Los tres eventos DEMO se generan sólo en
   SQLite con `DEBUG=True`; no son programación real ni datos para sincronizar con Luna.
 
 ## Inventario de paridad
@@ -40,11 +41,11 @@ de corrección y retirada.
 | Eventos, actividades, categorías, públicos, lugares, organizadores, licencias y Schema.org | Modelos, Admin y lectura pública | Operar con publicaciones reales aprobadas y pruebas de contrato. |
 | Cuentas y perfil de gustos | Sesión local y gustos explícitos privados; registro desactivado por defecto en producción | Identidad entre agendas, consentimiento definitivo y gestión integral de cuenta. Los estilos de tarjeta quedan fuera. |
 | Descubrimiento por intereses y exploración general | Agenda, proximidad y feed estable de 15 minutos: aleatorio anónimo o por gustos explícitos | Integrar feed/preferencias en clientes autorizados y comprobar diversidad en operación; sin métricas personales. |
-| Eventos guardados (`EventBookmark`) | Sin modelo ni endpoint | Favoritos por persona y evento, lista paginada y alta/baja idempotente. |
+| Eventos guardados (`EventBookmark`) | Modelo y API privada paginada, sesión/CSRF | Implementado en Radar; integración privada de clientes externos pendiente. |
 | Asistencia (`EventAttendance`) | Sin modelo ni endpoint | Estado privado por persona y evento, transiciones válidas y reglas para eventos retirados o pasados. |
-| Recordatorios (`EventReminder`, `ReminderDelivery`) | iCalendar sin estado personal | Preferencias, programación, entregas idempotentes y actualización por reprogramación/cancelación. |
-| Notificaciones y lectura (`Notification`) | Sin modelo ni endpoint | Bandeja privada paginada, marcar como leída y política de retención. |
-| Push y Google Calendar | Sin conexión ni entrega | Consentimiento, secretos protegidos, revocación y trabajos aislados antes de ofrecer esos canales. |
+| Recordatorios | Guardados con anticipación, ledger y entregas por dispositivo | Implementado en Radar con actualización por fecha/estado; identidad entre clientes pendiente. |
+| Notificaciones (`Notification`) | Bandeja privada paginada y borrado | Implementada; no se ofrece estado de lectura compartido entre clientes. |
+| Push y Google Calendar | Web Push con consentimiento, revocación y worker por instancia | Push implementado; Google Calendar pendiente. |
 | Creación, colaboración y reportes | Borradores personales/de equipo, membresías, invitaciones y auditoría local; publicación y moderación en Admin | Reportes por API e integración de clientes; textos legales y operación de equipos antes de habilitar producción. |
 | Consumo desde otras agendas | `updated_since` sobre eventos todavía públicos | Cursor estable y registro de altas, cambios y retiradas; contrato de errores, cuotas y versión. |
 
@@ -165,4 +166,5 @@ La nueva decisión y contrato viven en `backend/apps/notifications/CONTRACT.md` 
 Radar conserva favoritos y anticipación privados; ajustes globales, dispositivos consentidos
 y bandeja propia, con sesión/CSRF y borrado/revocación. No incluye identidad compartida,
 asistencia ni Google Calendar. Los endpoints push y sus claves son privados; VAPID distinto
-por instancia. El despliegue y recepción efectiva se documentan por separado al validar.
+por instancia. Ambos dominios están activos; la recepción real en TEST y los límites se registran en
+[la evidencia de entrega](notifications-languages-release.md).
