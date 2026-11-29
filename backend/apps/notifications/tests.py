@@ -258,3 +258,14 @@ class NotificationFlowTests(TestCase):
             format='json',
         )
         self.assertEqual(response.status_code, 201, response.data)
+
+    def test_inbox_remains_readable_after_a_reminder_is_rescheduled(self):
+        self.bookmark()
+        self.device()
+        scan_reminders()
+        self.event.starts_at += timedelta(days=2)
+        self.event.save()
+        scan_reminders()
+        response = self.client.get('/api/v1/me/notifications/')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data['count'], 2)

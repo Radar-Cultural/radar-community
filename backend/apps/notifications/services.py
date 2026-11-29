@@ -172,7 +172,7 @@ MESSAGES = {
 }
 
 
-def payload(note):
+def payload(note, *, delivery=True):
     pref = NotificationSettings.objects.filter(user=note.user).first()
     language = pref.language if pref else 'es'
     messages = MESSAGES.get(language, MESSAGES['es'])
@@ -190,7 +190,11 @@ def payload(note):
         return None
     return {
         'title': messages[note.kind],
-        'body': event.title if event else 'Radar Cultural',
+        'body': (
+            event.title[:150] + ' · ' + event.starts_at.isoformat() + ' · ' + event.event_status
+        )
+        if event
+        else 'Radar Cultural',
         'url': '/eventos/' + event.slug + '/' if event else '/cuenta/',
         'tag': str(note.pk),
     }

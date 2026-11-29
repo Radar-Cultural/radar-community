@@ -244,7 +244,10 @@ class NotificationsView(PrivateView):
                 'id': str(row.pk),
                 'kind': row.kind,
                 'created_at': row.created_at,
-                **payload(row),
+                **(
+                    payload(row, delivery=False)
+                    or {'title': 'Radar Cultural', 'body': '', 'url': '/cuenta/'}
+                ),
             },
         )
 
