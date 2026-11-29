@@ -364,6 +364,10 @@ class Activator:
         self.integrity_failed = False
         self.stopped = False
         self.only_test = getattr(args, 'only_test', False)
+        self.only_production = getattr(args, 'only_production', False)
+        if self.only_test and self.only_production:
+            raise ActivationError('Choose exactly one authorized instance')
+        self.protected_test_links = {}
         self.backend_link = ROOT / ('instances/test/current' if self.only_test else 'current')
         self.changed_unit = False
         self.state = {'phase': 'plan', 'database_rollback': False, 'recovery_errors': []}
@@ -406,11 +410,17 @@ class Activator:
         return result.stdout if output is None else b''
 
     def systemd(self, action, unit):
-        allowed = (
-            {'radar-community-clean-test.timer', 'radar-community-test.service'}
-            if self.only_test
-            else TIMERS | {item['unit'] for item in self.instances}
-        )
+        if self.only_production:
+            allowed = {
+                'radar-community-clean-production.timer',
+                'radar-community-production.service',
+            }
+        else:
+            allowed = (
+                {'radar-community-clean-test.timer', 'radar-community-test.service'}
+                if self.only_test
+                else TIMERS | {item['unit'] for item in self.instances}
+            )
         if unit not in allowed:
             raise ActivationError('Unit is outside the Radar allowlist')
         return self.run(['systemctl', action, unit], label=action + ' ' + unit)
@@ -438,6 +448,13 @@ class Activator:
         return values
 
     def assert_scope(self, item=None):
+        if self.only_production:
+            items = [item] if item is not None else self.instances
+            if (item is None and len(items) != 1) or any(
+                value['name'] != 'production' or value['database'] != 'radar_community_prod'
+                for value in items
+            ):
+                raise ActivationError('Only the production Radar instance is authorized')
         if self.only_test:
             items = [item] if item is not None else self.instances
             if (item is None and len(items) != 1) or any(
@@ -447,13 +464,17 @@ class Activator:
                 raise ActivationError('Only the test Radar instance is authorized')
 
     def assert_global_unchanged(self):
+        if self.only_production:
+            for path, target in self.protected_test_links.items():
+                if not path.is_symlink() or os.readlink(path) != target:
+                    raise ActivationError('Protected TEST link changed; never overwrite it')
         if self.only_test:
             current = ROOT / 'current'
             if not current.is_symlink() or os.readlink(current) != self.global_target:
                 raise ActivationError('Global production current changed; never overwrite it')
 
     def backup_guard(self):
-        if not self.only_test:
+        if not (self.only_test or self.only_production):
             return
         self.assert_global_unchanged()
         if self.property('radar-community-backup.service', 'ActiveState') != 'inactive':
@@ -464,7 +485,7 @@ class Activator:
                 raise ActivationError('Shared backup next schedule cannot be proven safe')
             raw = self.run(['date', '--date=' + stamp, '+%s'], label='read backup schedule')
             if int(raw.strip()) <= time.time() + self.args.maintenance_window_seconds:
-                raise ActivationError('Shared backup is due inside the test maintenance window')
+                raise ActivationError('Shared backup is due inside the Radar maintenance window')
 
     def install_test_unit(self):
         if not self.only_test:
@@ -573,6 +594,14 @@ class Activator:
         ):
             raise ActivationError('Active backend changed since operator inspection')
         self.global_target = os.readlink(current)
+        if self.only_production:
+            for path in (
+                ROOT / 'instances/test/current',
+                WEB_ROOT / 'test.radarcultural.mx/current',
+            ):
+                if not path.is_symlink():
+                    raise ActivationError('Expected isolated TEST link is missing')
+                self.protected_test_links[path] = os.readlink(path)
         if self.only_test:
             self.links = {self.backend_link: None}
             expected_unit_link = current
@@ -601,7 +630,12 @@ class Activator:
             self.links = {current: os.readlink(current)}
             expected_unit_link = current
         self.frontend_roots = []
-        selected = [item for item in INSTANCES if not self.only_test or item[0] == 'test']
+        selected = [
+            item
+            for item in INSTANCES
+            if (not self.only_test or item[0] == 'test')
+            and (not self.only_production or item[0] == 'production')
+        ]
         for name, user, database, host, api_port, nginx_port in selected:
             env_path = ENV_ROOT / (name + '.env')
             raw, values, actual_database = read_environment(env_path)
@@ -675,6 +709,8 @@ class Activator:
             unit = fields[0]
             if self.only_test and unit != 'radar-community-clean-test.timer':
                 continue
+            if self.only_production and unit != 'radar-community-clean-production.timer':
+                continue
             state = self.property(unit, 'ActiveState')
             if state in {'activating', 'deactivating'}:
                 raise ActivationError('Radar timer is changing state')
@@ -684,7 +720,9 @@ class Activator:
                 if self.property(unit, 'Unit') != unit.removesuffix('.timer') + '.service':
                     raise ActivationError('Timer activates an unexpected unit')
                 self.active_timers.append(unit)
-        suffix = self.args.release_id + ('-test' if self.only_test else '')
+        suffix = self.args.release_id + (
+            '-test' if self.only_test else '-production' if self.only_production else ''
+        )
         self.deployment = ROOT / 'deployments' / suffix
         self.private_path = STATE / 'activations' / suffix
         private = self.private_path
@@ -694,7 +732,11 @@ class Activator:
         return {
             'ok': True,
             'mode': 'plan',
-            'scope': 'test_only' if self.only_test else 'both',
+            'scope': 'test_only'
+            if self.only_test
+            else 'production_only'
+            if self.only_production
+            else 'both',
             'global_current_will_change': not self.only_test,
             'release_id': self.args.release_id,
             'artifact_sha256': self.verified['archive_sha256'],
@@ -1021,7 +1063,11 @@ class Activator:
             self.save_state()
             return {
                 'ok': True,
-                'scope': 'test_only' if self.only_test else 'both',
+                'scope': 'test_only'
+                if self.only_test
+                else 'production_only'
+                if self.only_production
+                else 'both',
                 'global_current_changed': not self.only_test,
                 'release_id': self.args.release_id,
                 'loopback_verified': True,
@@ -1048,10 +1094,13 @@ def main():
     parser.add_argument('--sha256', required=True)
     parser.add_argument('--release-id', required=True)
     parser.add_argument('--expected-current', required=True)
-    parser.add_argument('--only-test', action='store_true', required=True)
+    scope = parser.add_mutually_exclusive_group(required=True)
+    scope.add_argument('--only-test', action='store_true')
+    scope.add_argument('--only-production', action='store_true')
     parser.add_argument('--expected-test-current')
     parser.add_argument('--maintenance-window-seconds', type=int, default=900)
     parser.add_argument('--approved-plan-test')
+    parser.add_argument('--approved-plan-production')
     parser.add_argument('--apply', action='store_true')
     parser.add_argument('--command-timeout', type=int, default=300)
     args = parser.parse_args()

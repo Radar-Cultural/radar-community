@@ -114,6 +114,40 @@ class ActivationPreparationTests(unittest.TestCase):
             activator.systemd('restart', 'luna.service')
         activator.run.assert_not_called()
 
+    def test_production_scope_refuses_test_service_and_database(self):
+        activator = module.Activator(argparse.Namespace(only_production=True))
+        activator.run = Mock()
+        activator.instances = [{'name': 'production', 'database': 'radar_community_prod'}]
+        activator.assert_scope()
+        for unit in (
+            'radar-community-test.service',
+            'radar-community-clean-test.timer',
+            'radar-community-luna-sync-test.timer',
+            'luna.service',
+        ):
+            with self.subTest(unit=unit), self.assertRaises(module.ActivationError):
+                activator.systemd('stop', unit)
+        activator.run.assert_not_called()
+        with self.assertRaises(module.ActivationError):
+            activator.assert_scope({'name': 'test', 'database': 'radar_community_test'})
+        activator.systemd('restart', 'radar-community-production.service')
+        activator.run.assert_called_once()
+
+    def test_production_guard_detects_changes_to_protected_test_links(self):
+        activator = module.Activator(argparse.Namespace(only_production=True))
+        link = self.root / 'test-current'
+        link.symlink_to('/fixture/test-old')
+        activator.protected_test_links = {link: '/fixture/test-old'}
+        activator.assert_global_unchanged()
+        link.unlink()
+        link.symlink_to('/fixture/test-other')
+        with self.assertRaises(module.ActivationError):
+            activator.assert_global_unchanged()
+
+    def test_mutually_exclusive_instance_scopes_are_refused(self):
+        with self.assertRaises(module.ActivationError):
+            module.Activator(argparse.Namespace(only_test=True, only_production=True))
+
     def test_backward_or_destructive_migration_is_not_approved(self):
         activator = module.Activator(argparse.Namespace())
         activator.python = Path('/unused/python')
