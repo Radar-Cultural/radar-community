@@ -225,3 +225,36 @@ class NotificationFlowTests(TestCase):
             204,
         )
         self.assertEqual(PushDelivery.objects.count(), 0)
+
+    def test_real_browser_session_with_csrf_can_write_every_private_resource(self):
+        client = APIClient(enforce_csrf_checks=True)
+        client.force_login(self.user)
+        token = client.get('/api/v1/auth/csrf/').data['csrfToken']
+        client.credentials(HTTP_X_CSRFTOKEN=token)
+        response = client.post(
+            '/api/v1/me/bookmarks/',
+            {'event_id': str(self.event.pk), 'reminder_minutes': 60},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 201, response.data)
+        response = client.patch(
+            '/api/v1/me/notifications/settings/', {'enabled': True}, format='json'
+        )
+        self.assertEqual(response.status_code, 200, response.data)
+        response = client.post(
+            '/api/v1/me/notifications/subscriptions/',
+            {
+                'endpoint': 'https://fcm.googleapis.com/fcm/send/session-fixture',
+                'keys': self.keys,
+                'consent': True,
+                'privacy_version': '2026-11-29',
+            },
+            format='json',
+        )
+        self.assertEqual(response.status_code, 201, response.data)
+        response = client.post(
+            '/api/v1/me/notifications/test/',
+            {'subscription_id': response.data['id']},
+            format='json',
+        )
+        self.assertEqual(response.status_code, 201, response.data)

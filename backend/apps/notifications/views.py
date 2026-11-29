@@ -2,6 +2,7 @@ import hashlib
 import uuid
 from datetime import timedelta
 
+from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import transaction
 from django.db.models import Prefetch
@@ -103,7 +104,7 @@ class BookmarksView(PrivateView):
         form = BookmarkInput(data=request.data)
         form.is_valid(raise_exception=True)
         # Serialize quotas and duplicate submissions for this user only.
-        type(request.user).objects.select_for_update().get(pk=request.user.pk)
+        get_user_model().objects.select_for_update().get(pk=request.user.pk)
         event = get_object_or_404(Event.objects.public(), pk=form.validated_data['event_id'])
         bookmark = Bookmark.objects.filter(user=request.user, event=event).first()
         if not bookmark and Bookmark.objects.filter(user=request.user).count() >= 500:
@@ -166,7 +167,7 @@ class SettingsView(PrivateView):
     def patch(self, request):
         form = SettingsInput(data=request.data)
         form.is_valid(raise_exception=True)
-        type(request.user).objects.select_for_update().get(pk=request.user.pk)
+        get_user_model().objects.select_for_update().get(pk=request.user.pk)
         pref, _ = NotificationSettings.objects.get_or_create(user=request.user)
         for key, value in form.validated_data.items():
             setattr(pref, key, value)
@@ -190,7 +191,7 @@ class SubscriptionsView(PrivateView):
             return Response({'detail': 'El canal push no está disponible.'}, status=503)
         form = SubscriptionInput(data=request.data)
         form.is_valid(raise_exception=True)
-        type(request.user).objects.select_for_update().get(pk=request.user.pk)
+        get_user_model().objects.select_for_update().get(pk=request.user.pk)
         endpoint = form.validated_data['endpoint']
         digest = hashlib.sha256(endpoint.encode()).hexdigest()
         existing = PushSubscription.objects.filter(endpoint_hash=digest).first()
@@ -263,7 +264,7 @@ class TestPushView(PrivateView):
     def post(self, request):
         form = TestInput(data=request.data)
         form.is_valid(raise_exception=True)
-        type(request.user).objects.select_for_update().get(pk=request.user.pk)
+        get_user_model().objects.select_for_update().get(pk=request.user.pk)
         subscription = get_object_or_404(
             PushSubscription, pk=form.validated_data['subscription_id'], user=request.user
         )
