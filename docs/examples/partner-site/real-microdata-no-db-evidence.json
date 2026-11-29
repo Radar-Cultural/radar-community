@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "database_sql_executed": false,
+  "source_file": "docs/examples/partner-site/index.html",
+  "sha256": "44ce1213dc97305442363b233b8543c79bdc576d55127439537071517e5d4462",
+  "items": 1,
+  "title": "Celebrating Celine - A New Day",
+  "external_id": "ebdd0fba-ffb6-572e-8943-9cf64c47670d",
+  "errors": [],
+  "warnings": [],
+  "action": "upsert",
+  "jsonld_file_sha256": "8e634d848ae6d451d231ec74d67cfd27826b6b6b764e8028bd69ca35495a9240",
+  "jsonld_items": 1,
+  "jsonld_errors": [],
+  "jsonld_warnings": [
+    "keywords: requiere conciliación editorial; no se copia al catálogo."
+  ],
+  "same_identity_event_and_place_across_methods": true,
+  "note": "Parsing and normalization only; no Source/Run/Revision/Event was created or published."
+}

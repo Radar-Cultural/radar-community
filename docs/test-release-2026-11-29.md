@@ -1,4 +1,8 @@
-# Activación final de test · 29 de noviembre de 2026
+# Primera activación de test · 29 de noviembre de 2026
+
+Este informe conserva la primera entrega (110 publicaciones, canales cerrados).
+El estado posterior de 210 eventos, mapa, registro e imágenes está en
+[actualización de TEST](test-map-accounts-2026-11-29.md).
 
 ## Alcance observado
 

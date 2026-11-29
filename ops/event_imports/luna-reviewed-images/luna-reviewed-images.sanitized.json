@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "database": "radar_community_test",
+  "origin": "https://test.radarcultural.mx",
+  "source_origin": "https://luna.alf4.org",
+  "images": [
+    {
+      "source_url": "https://luna.alf4.org/e/bailare-k-pop/",
+      "external_id": "urn:uuid:9b2f9826-4723-412b-bbd0-dee7f3c7f1e1",
+      "image_url": "https://luna.alf4.org/media/events/images/137710.jpg",
+      "image_license": "CC0-1.0",
+      "image_credit": "Vicerrectoría de Extensión y Difusión de la Cultura, BUAP",
+      "image_source_url": "https://www.facebook.com/share/p/1FzPYefUe5/",
+      "include_image_in_open_data": true,
+      "checked_content_type": "image/jpeg"
+    },
+    {
+      "source_url": "https://luna.alf4.org/e/curso-cromatografia-de-gases/",
+      "external_id": "urn:uuid:80bdc7d8-daf2-45f5-843a-6a48b7012010",
+      "image_url": "https://luna.alf4.org/media/events/images/147622.jpg",
+      "image_license": "CC0-1.0",
+      "image_credit": "Instituto de ciencias BUAP",
+      "image_source_url": "https://www.facebook.com/share/18AWZ5NQUY/",
+      "include_image_in_open_data": true,
+      "checked_content_type": "image/jpeg"
+    },
+    {
+      "source_url": "https://luna.alf4.org/e/ecos-de-una-america-fantastica/",
+      "external_id": "urn:uuid:bb4d5112-6482-42b9-981a-5142de58b930",
+      "image_url": "https://luna.alf4.org/media/events/images/14355.jpg",
+      "image_license": "CC0-1.0",
+      "image_credit": "Facultad de Artes Plásticas y Audiovisuales y Dirección General de Museos Universitarios, BUAP",
+      "image_source_url": "https://www.facebook.com/share/18AWZ5NQUY/",
+      "include_image_in_open_data": true,
+      "checked_content_type": "image/jpeg"
+    },
+    {
+      "source_url": "https://luna.alf4.org/e/historias-del-tiempo-presente-a-veinte-anos/",
+      "external_id": "urn:uuid:600ff103-9a49-4aa3-ac08-4d17989baed9",
+      "image_url": "https://luna.alf4.org/media/events/images/14698.jpg",
+      "image_license": "CC0-1.0",
+      "image_credit": "Facultad de Filosofía y Letras, BUAP",
+      "image_source_url": "https://www.facebook.com/share/17dCQXb5zy/",
+      "include_image_in_open_data": true,
+      "checked_content_type": "image/jpeg"
+    },
+    {
+      "source_url": "https://luna.alf4.org/e/temporada-de-musica-de-camara-2026/",
+      "external_id": "urn:uuid:8e543899-ed8c-466b-b9e1-7cfebcea8310",
+      "image_url": "https://luna.alf4.org/media/events/images/14344.jpg",
+      "image_license": "CC0-1.0",
+      "image_credit": "BUAP / Complejo Cultural Universitario",
+      "image_source_url": "https://www.facebook.com/share/18AWZ5NQUY/",
+      "include_image_in_open_data": true,
+      "checked_content_type": "image/jpeg"
+    },
+    {
+      "source_url": "https://luna.alf4.org/e/xvii-seminario-de-tecnologia-de-alimentos-y-bebidas-enlatados/",
+      "external_id": "urn:uuid:1d33593c-003a-4f65-bd25-755639cf836f",
+      "image_url": "https://luna.alf4.org/media/events/images/16025.jpg",
+      "image_license": "CC0-1.0",
+      "image_credit": "BUAP y CANAFEM",
+      "image_source_url": "https://www.facebook.com/share/19jvW2nF5N/",
+      "include_image_in_open_data": true,
+      "checked_content_type": "image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,1686 @@
+{
+  "source_candidates": 630,
+  "max_admission_options": 20,
+  "model_limit_source": "backend/apps/events/validators.py: MAX_ADMISSION_OPTIONS=20",
+  "existing_rows_excluded": 103,
+  "excluded_events": [
+    {
+      "external_id": "https://voir.lactualite.com/genid/0b3ba53ba1574a7f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f189a5e640116376",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f57f02f2ba5e263c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ad420c03bb36356d",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b2e8e21c2c431324",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/16296",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/2fe0e39c19c53273",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e81e9c89fb49dafd",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://www.chilliwackculturalcentre.ca/ccc-event/the-great-canadian-last-waltz/#event",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/a537b697cbc89cfd",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/73e4ef01c1376359",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/15def5e48c94b9ff",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ea0648443001487e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/aa68245705c9f60c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/24c80061bf16e7a2",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/bff21a582b138ae0",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/8eb3aa5d4cb41137",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://www.chilliwackculturalcentre.ca/ccc-event/advent-messiah-2/#event",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/acd92777312fbe74",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/98faccd7b4426f4b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/cc12f0ca9289b84f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e600cf388207b6cd",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/c8a6ff99d51093b1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/fe004470f7eae7ea",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/16327",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d671248ff074dc88",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/3daf491a1795b538",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/63b2143a21c6697d",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/1dbb20d74e5f90ff",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/27eadb352947eb4f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/546a559b74055acf",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/6eb81acc693463b3",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/6f56541570a176bb",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/864bc7cab621c823",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d9a076c68592e1f0",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/9688f25a4bad5039",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f5c764cd9eb67060",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/911ea2f6d6bc9008",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/afbcfd75466bdc3b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/cdbb6c4250c1d7cc",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/16329",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/19d55051db5100bb",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/3d31c49511913464",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/6262b683bcc94393",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7aba4c094a539892",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/bc76513600244d81",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ccec66f67148ec6c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d795cf0183a7d30f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f9f46c503e538740",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/78724fcfe64c0c85",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/80a887e835d174a3",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/37dd0ddd9da2ee23",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/bbcc9207ed7b0050",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/11d3c22b7b0e82ac",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/2a5f7286a3449d59",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/16297",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/16331",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/14397",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/a93602c3ac4e652e",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/0ccc26efc4412ee9",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_existing_title_start_place"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/c1d558980d06162c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://www.chilliwackculturalcentre.ca/ccc-event/holiday-comedy-rumble/#event",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://tidemarktheatre.com/event/crxs-christmas-spectacular-a-clause-to-remember/#event",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/tidemarktheatre-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/591a6f3359638a17",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/14544",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/486187546f373cb6",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/4d4c393172acdd0f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/62e26cdb085498e2",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/773d62b30f54838b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/85e5fa6c406ada19",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/8f3e1946ac7e712a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/bc6defc5369ed353",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/267aec20688a20e3",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/8f4a58c2f9fd70a0",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/4cda9d067a4f42e1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/fa5d26a5606ff519",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e24565e109d4b6cc",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/9c266cc72566f0af",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://www.chilliwackculturalcentre.ca/genid/1e7a176d80c182ba",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/c79afe33f15d1e84",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/11032575d64a6f4f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/5be18ff001201d1a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/64c2fa3520c9a133",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/3dfd0e565f70fffd",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://tidemarktheatre.com/event/crxs-christmas-spectacular-a-clause-to-remember-3/#event",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/tidemarktheatre-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/434c8df2a1d94c7f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ac3b66f47d81496a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/6bc30f70756d5099",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7d1cf48abe7931f4",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://www.chilliwackculturalcentre.ca/genid/ba39b13f1d95ee7d",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/81b272f4fa68b7f0",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/a5cc1def6b340125",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/54beb076333ee91b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://tidemarktheatre.com/event/crxs-christmas-spectacular-a-clause-to-remember-2/#event",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/tidemarktheatre-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/05c1cb6d19f4f5ab",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7c748b09a5f2d105",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/9c78feaba436cb28",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/16332",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/836f5fdede0a6de2",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/16298",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/799e7d4a6395471f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/e7499504590cbcdf",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/49302a67f452005e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/63c0b061b133451c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/65f1d06dfbb1f223",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/77137a2d69c8c81a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7aa19b8a1cfe4c69",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_existing_title_start_place"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/82d9c5a1bb810ffe",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ac1c10cc46b21175",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b2a1f770a98f628f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d3ab6b64171725bc",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f5bce348314d54a9",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f71e942d1bc9f137",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f94dd693f9bd17ae",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/0a3a2a85bd28a05b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/4df3b1511ac55a43",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/54377d1cc9500440",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/92884b99c9a4ed51",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f7c9fe871619913f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/5926c0a40492097e",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://rosslandartscouncil.com/event/tree-morning/#event",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/rosslandartscouncil-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/c26da469ddb094e2",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://www.chilliwackculturalcentre.ca/genid/4e987a6235b6e0ee",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/440be8d2b62fc571",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/824a9831c0fcc266",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://rosslandartscouncil.com/event/tree-afternoon/#event",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/rosslandartscouncil-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/02249c2aff18c52b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/acde64411ee52b98",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/5adbbc9c5327b861",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e76f85db9ad9b46a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/a13c4e24b6f63200",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/45d16c598eef9ccf",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://evergreentheatre.ca/show/#2508",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/evergreentheatre-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e5d2220a479c3d5e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/76ee344ea7257e53",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/1cd9a95e71c39ea4",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b0b7adfb0f8f8e56",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e6e6511d8dabd069",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/666366b08218d2b7",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/14567",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "timezone_offset_mismatch"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/947385f6c783f662",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/6eb7e0203f229eec",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/14abde5a3aa19347",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/12789",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/14629",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d64c731c322c3a1d",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/6350fc286ecc2e25",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/a71fcfddaf23ed52",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/bb68a20bd28c351a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13610",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b45f2148e62539ed",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f0c01b185a6e5b2a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f4aa55aa51336dfc",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/14618",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/14631",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/bf3e0ced5646a860",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_function"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f96ce24bd9753291",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/15c17b8e27b3321b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/08a74025be651ece",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/0b3fdd7f2de071c1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/9bb0109b01f7abc7",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13611",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/29c8d66e9c8b04f4",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/6eb817c2f597f642",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7e55b4e7e0705682",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b52edbd64f58f9af",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/30de2d16983a6df1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/8e010027edcb3af4",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/0192b9d9d0537990",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/428c09d729af2a70",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ed021bb3946fc47b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13612",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/2b986b27e4172e14",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/59d86fe40644bb24",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ce26240b2688ec78",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/feaaa28efcabb318",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/d49d890a8b9ae2cd",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/6493fd6ba648cdca",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7f72c681d3ce6d4e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ee8748d2724cc76c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13613",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e7cdf3cb713bb133",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/902c0c8454a052de",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "timezone_offset_mismatch"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/a319dfb6ad919a17",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/a4666951313202f5",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ae7d815a5535b4e2",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d4c82ea00e93313b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/1e95c8bd2e633e8d",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/3094aeda6d88b319",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d60d848d15892ccb",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13614",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/22960daf39fef985",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/cd04a74251fcc0ec",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/9e03e703259d04e7",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ae1a342569ef3b21",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f98c7d56e7659e6a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/805844615bb20c75",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e86e951556d6bec1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13615",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f52fa1fea9b7409b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d6eeb09c01d7eed1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/59736676498b1b42",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b97b52d644892115",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13616",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13617",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/88a51916ae17d194",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/3696d9c8dbf4b516",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/a8d3bdfe24701995",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13618",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/8b849df2077c65b9",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/df10257a2a212967",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13619",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/5bef45bf0b743b5a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/82b1fbd653f6779b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e7e98921a93f7598",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/15671",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "timezone_offset_mismatch"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b9652769b5c32150",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/da9fd305aa98f1ef",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/0d5239d4090f05ff",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/4957c55380fa7af1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13620",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/779d31579552fc48",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/96f429a71325319f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13621",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/c787690d058c3dc1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/fb62fa02d7f8905b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/fd63873dc7be6bc6",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b12aef6892b5bae6",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13622",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/58da18d4b6e6cf72",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13623",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/4949788c2093548c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13624",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/bfd9b13bbef1af16",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/cbde94d5de953be5",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/c7dadd892feefd4e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13625",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/abb958ba7b96ed7e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f0ef9153ada4845e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7d47a76ac3d0fe70",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/566e076fa8eb1c2f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/20e48cc7c0d054d7",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d1090b736deb4dd8",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/db622cde2bd02812",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7d8582ed42f7ff74",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/14acdf74b1e026c0",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f0d13c28f77bdb19",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/30701ed1f8db7638",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/d37788e9ede03676",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b114a12774fe58f3",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/07a3dc11c0ed9646",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/09ebf184a0af8368",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d18e71174bed0776",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/1608686f7bf21c81",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ac3e6386d2354ee8",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_admission"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/5d02c37044358b6e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/ad9823fa9c83e03e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e1b2362b26547c7f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f153216686c01fa3",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7138d2e9b64f3814",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e8c112b4f95079f8",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/6b0a7f45a0e01fd9",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/06a9e72e31bd593f",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/435a0525f18815b1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/9c009eed13b78779",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/16dfd6b18e87bfe2",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/96041815ef855280",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/066f5429043caea1",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/46a5cb803a428e9f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/897a65a8156626e0",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/9308587fdbd7c02b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_function"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d8fbee7d70baa275",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/dca9ffe2837a69ab",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/8b7a6a2dfb14570f",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/a961c73878f43567",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/38cc9b4f1b3cdad9",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/4c491bcb491d45db",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_function"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/afe25db435176b6c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b628bd3bc214a94c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/af638cef464e3bd4",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/ec998f0b3e7546a8",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/452a65eb69e0bae3",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/61b780886d771c02",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/2fe8114c42728d9c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7450a183a40a3f34",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/71d63280497a26bb",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/66021b97c99a1acf",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7ec304f62f01917a",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/9fd8271704eeebc3",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/fb75db8f72e98b36",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/02b9071dce61a495",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/9139c1fc42923b14",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/091458a32c2d7b32",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "already_in_existing_103"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/86e8f504e0aee485",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/b30f4b51daf8e7ec",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/8506b8dcdb3c600c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f0f603676c94d2bf",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/13541",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/a9113a0b9f1b98d4",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/c97fe7390bfe2ca7",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/00d03a4d2c791ac2",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/c963ad4313216a64",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/c8902a1fb28f472d",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://co-motion.ca/genid/81ab07f675484e8f",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/14646",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/14645",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/06920bd5e33ab2b3",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/e958b0979a970962",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f5ace007ad5ba9cf",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/35e753d7e737ecc6",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/bf452f5f40825fb6",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/d8e6f03e158ad2a5",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/5f863d5d223e2e1c",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/4e77c2b0c79f6643",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/7a9e6cce74138715",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/1bc3d3aca0cd2b9e",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "duplicate_source_url"
+    },
+    {
+      "external_id": "https://voir.lactualite.com/genid/f973643a22b9434b",
+      "source_graph": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    },
+    {
+      "external_id": "https://scenesfrancophones.ca/id/14184",
+      "source_graph": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "reason": "unknown_or_ambiguous_city_timezone"
+    }
+  ],
+  "accepted": 312,
+  "selected": 100,
+  "rejected": {
+    "unknown_or_ambiguous_city_timezone": 127,
+    "already_in_existing_103": 86,
+    "unknown_admission": 49,
+    "duplicate_existing_title_start_place": 2,
+    "timezone_offset_mismatch": 3,
+    "duplicate_source_function": 3,
+    "duplicate_source_url": 48
+  },
+  "cities": [
+    "Alma",
+    "Atholville",
+    "Baie-Comeau",
+    "Baie-du-Febvre",
+    "Bathurst",
+    "Brossard",
+    "Bécancour",
+    "Campbell River",
+    "Chambly",
+    "Chelsea",
+    "Chilliwack",
+    "Dieppe",
+    "Drummondville",
+    "East Margaretsville",
+    "Edmundston",
+    "Fredericton",
+    "Gatineau",
+    "Granby",
+    "Grand-Sault",
+    "Halifax",
+    "Hearst",
+    "Joliette",
+    "Kingston",
+    "L'Assomption",
+    "La Malbaie",
+    "La Pocatière",
+    "Laval",
+    "Longueuil",
+    "Lévis",
+    "Mascouche",
+    "Maskinongé",
+    "Miramichi",
+    "Montmagny",
+    "Neguac",
+    "Orléans",
+    "Ottawa",
+    "Penetanguishene",
+    "Québec",
+    "Repentigny",
+    "Rimouski",
+    "Roberval",
+    "Rogersville",
+    "Rossland",
+    "Rouyn-Noranda",
+    "Saguenay",
+    "Saint-Hyacinthe",
+    "Saint-Jean",
+    "Saint-Jean-sur-Richelieu",
+    "Saint-Jérôme",
+    "Saint-Prime",
+    "Saint-Quentin",
+    "Sainte-Thérèse",
+    "Salaberry-de-Valleyfield",
+    "Shawinigan",
+    "Sherbrooke",
+    "Shippagan",
+    "Sorel-Tracy",
+    "Tracadie",
+    "Trois-Rivières",
+    "Val-Morin"
+  ],
+  "with_coordinates": 67,
+  "curation": {
+    "full_query_bindings": 1000,
+    "full_query_distinct_pairs": 973,
+    "licensed_graphs_selected": [
+      "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca",
+      "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca",
+      "http://kg.artsdata.ca/capacoa/artsdata-orion/evergreentheatre-ca",
+      "http://kg.artsdata.ca/capacoa/artsdata-orion/rosslandartscouncil-com",
+      "http://kg.artsdata.ca/capacoa/artsdata-orion/tidemarktheatre-com",
+      "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca",
+      "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com"
+    ],
+    "reason": "Only seven current distributions with explicit observed CC0 licenses; all selected data fields are factual, all descriptions original. Oversized NAC offer joins were eventually split safely but are not included in this curated licensed batch."
+  }
+}

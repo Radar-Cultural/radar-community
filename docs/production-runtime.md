@@ -1,16 +1,16 @@
 # Estado operativo actual: 29 de noviembre de 2026
 
-La entrega `20261129-coafina-test-final` está activa **sólo en test.radarcultural.mx**.
-Incluye frontend, backend y migraciones aditivas verificadas; el catálogo test tiene
-110 publicaciones (100 Artsdata, siete Luna, tres existentes). Producción conserva
-`20261129-verified-8006f58`; no recibió esta activación ni estas importaciones.
+La entrega vigente se activa **sólo en test.radarcultural.mx**. TEST contiene 210 eventos,
+seis imágenes WebP verificadas, cuenta publicadora de Luna, registro y perfil difusor con
+avisos versionados, mapa con clusters y alternativa 2D, SEO y metadatos de intercambio.
+La versión final y sus pruebas están en [la entrega TEST](test-map-accounts-2026-11-29.md).
+Producción conserva `20261129-verified-8006f58` y no recibió estas importaciones.
 
-La unidad test usa `/opt/radar-community/instances/test/current`; el enlace global
-`/opt/radar-community/current` sigue apuntando al release anterior de producción.
-La evidencia final está en [despliegue test](test-release-2026-11-29.md).
-
-El registro y las contribuciones públicas siguen cerrados. R2 no se utiliza y el cron
-Cloudflare de operaciones permanece pausado. Los respaldos locales conservan su programación.
+La unidad test usa `/opt/radar-community/instances/test/current`; el enlace global se
+conserva para producción. El timer específico de Luna recopila para revisión cada quince
+minutos, sin publicación automática; su exportador v1 todavía no tiene recibos aprobados.
+R2 no se utiliza y el cron Cloudflare de operaciones permanece pausado. Los respaldos
+locales conservan su programación.
 
 ---
 
@@ -189,8 +189,9 @@ provisión inicial sobre una instalación existente.
 
 ## Registro y términos
 
-El propietario confirmó que la identidad del responsable y los contactos siguen en trámite.
-Registro y contribuciones públicas permanecen desactivados en ambos entornos. La propuesta
+El propietario proporcionó los datos públicos del responsable mediante configuración privada.
+Registro y perfil difusor están habilitados en TEST con documentos versionados y CSRF;
+producción conserva su configuración anterior con esos canales cerrados. La propuesta
 completa está en [terminos-propuesta.md](terminos-propuesta.md); no se presenta como un
 contrato definitivo ni sustituye el aviso integral. Publicar datos reales y revisar esos
 documentos precede a habilitar estas funciones. El panel administrativo privado sí funciona.
@@ -200,3 +201,9 @@ Fuentes técnicas contrastadas: [Django 5.2, despliegue](https://docs.djangoproj
 [Cloudflare, cabeceras de origen](https://developers.cloudflare.com/fundamentals/reference/http-headers/),
 [reglas de caché](https://developers.cloudflare.com/cache/how-to/cache-rules/settings/) y
 [disponibilidad de rate limiting](https://developers.cloudflare.com/waf/rate-limiting-rules/#availability).
+
+
+La actualización de mapa, cuenta de Luna, imágenes, SEO y los PR posteriores se registra
+en [la entrega TEST](test-map-accounts-2026-11-29.md). El timer nuevo de Luna sólo recopila
+para revisión; detenerlo antes de futuras capturas de conservación y reactivarlo después.
+El cron Cloudflare de operaciones permanece pausado y no se activó R2.

@@ -1,0 +1,16 @@
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX bd: <http://www.bigdata.com/rdf#>
+
+SELECT ?entity ?entityLabel ?type ?typeLabel ?country ?countryLabel ?website ?coordinates
+WHERE {
+  VALUES ?entity { wd:Q495032 wd:Q3328379 wd:Q41567 wd:Q3360900 }
+  OPTIONAL { ?entity wdt:P31 ?type. }
+  OPTIONAL { ?entity wdt:P17 ?country. }
+  OPTIONAL { ?entity wdt:P856 ?website. }
+  OPTIONAL { ?entity wdt:P625 ?coordinates. }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en,fr". }
+}
+ORDER BY ?entity ?type
+LIMIT 30

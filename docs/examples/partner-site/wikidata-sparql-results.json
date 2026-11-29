@@ -1,0 +1,212 @@
+{
+  "head" : {
+    "vars" : [ "entity", "entityLabel", "type", "typeLabel", "country", "countryLabel", "website", "coordinates" ]
+  },
+  "results" : {
+    "bindings" : [ {
+      "entity" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3328379"
+      },
+      "type" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q207694"
+      },
+      "entityLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Museo Amparo"
+      },
+      "typeLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "museo de arte"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q96"
+      },
+      "website" : {
+        "type" : "uri",
+        "value" : "http://www.museoamparo.com/"
+      },
+      "coordinates" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-98.1985 19.0408)"
+      },
+      "countryLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "México"
+      }
+    }, {
+      "entity" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3360900"
+      },
+      "type" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q18674739"
+      },
+      "entityLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Palacio Montcalm"
+      },
+      "typeLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "lugar para eventos"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "website" : {
+        "type" : "uri",
+        "value" : "https://www.palaismontcalm.ca/"
+      },
+      "coordinates" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-71.213371 46.812105)"
+      },
+      "countryLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Canadá"
+      }
+    }, {
+      "entity" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3360900"
+      },
+      "type" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q294422"
+      },
+      "entityLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Palacio Montcalm"
+      },
+      "typeLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "edificio público"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "website" : {
+        "type" : "uri",
+        "value" : "https://www.palaismontcalm.ca/"
+      },
+      "coordinates" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-71.213371 46.812105)"
+      },
+      "countryLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Canadá"
+      }
+    }, {
+      "entity" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3360900"
+      },
+      "type" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q57660343"
+      },
+      "entityLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Palacio Montcalm"
+      },
+      "typeLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "edificio para artes escénicas"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q16"
+      },
+      "website" : {
+        "type" : "uri",
+        "value" : "https://www.palaismontcalm.ca/"
+      },
+      "coordinates" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-71.213371 46.812105)"
+      },
+      "countryLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Canadá"
+      }
+    }, {
+      "entity" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q495032"
+      },
+      "type" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q3918"
+      },
+      "entityLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Benemérita Universidad Autónoma de Puebla"
+      },
+      "typeLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "universidad"
+      },
+      "country" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q96"
+      },
+      "website" : {
+        "type" : "uri",
+        "value" : "http://www.buap.mx"
+      },
+      "coordinates" : {
+        "datatype" : "http://www.opengis.net/ont/geosparql#wktLiteral",
+        "type" : "literal",
+        "value" : "Point(-98.200512 19.000742)"
+      },
+      "countryLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "México"
+      }
+    }, {
+      "entity" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q41567"
+      },
+      "type" : {
+        "type" : "uri",
+        "value" : "http://www.wikidata.org/entity/Q116476516"
+      },
+      "entityLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "Hamlet"
+      },
+      "typeLabel" : {
+        "xml:lang" : "es",
+        "type" : "literal",
+        "value" : "obra dramática"
+      }
+    } ]
+  }
+}

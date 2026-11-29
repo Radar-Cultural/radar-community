@@ -1,0 +1,35 @@
+{
+  "errors": [],
+  "registrationEnabled": true,
+  "contributionsEnabled": true,
+  "legalProfileComplete": true,
+  "registrationForm": true,
+  "organizationLogin": true,
+  "organizationType": "organization",
+  "publisherCanContribute": true,
+  "logout": true,
+  "publicImages": 6,
+  "webpImages": 6,
+  "ogUsesEventImage": true,
+  "mapControlsLive": true,
+  "/llms.txt": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8"
+  },
+  "/robots.txt": {
+    "status": 200,
+    "type": "text/plain; charset=utf-8"
+  },
+  "/backend/platform.jsonld": {
+    "status": 200,
+    "type": "application/ld+json"
+  },
+  "/backend/og/inicio.png": {
+    "status": 200,
+    "type": "image/png"
+  },
+  "/backend/og/mapa.png": {
+    "status": 200,
+    "type": "image/png"
+  }
+}

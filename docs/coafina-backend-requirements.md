@@ -1,5 +1,7 @@
 # Requisitos de backend del reto CoAfina
 
+Estado actualizado y recorrido reproducible: [entrega posterior](test-map-accounts-2026-11-29.md) y [guion de 4:40](demostracion-reto.md).
+
 Fuente: [CoAfina 2026: reto de Radar Cultural](https://docs.google.com/document/d/1nytJc74GONRhOlhO1-fYRsCDfhlTR9vfsYsuAuayhDQ/edit),
 leído completo, todas las pestañas, el 29 de noviembre de 2026. Se conservan las diferencias
 entre obligaciones, recomendaciones y posibilidades; una referencia preliminar no se declara
@@ -9,17 +11,17 @@ estándar normativo ni una capacidad implementada.
 
 | ID | Nivel del reto | Resultado comprobable | Issue y estado de esta revisión |
 | --- | --- | --- | --- |
-| C01 | DEBE | Intercambio funcional entre sitios independientes, con identidad, procedencia y derechos | #21 y #23: integración autenticada implementada; fuente Luna y recopilación editorial en desarrollo. Despliegue Luna pendiente del propietario. |
-| C02 | DEBE | Widget integrado y actualizado desde Radar, retirada sin fuga de contenido | #14 y #24: widget/API existentes; frontend prepara evidencia en otro origen. |
-| C03 | DEBE | Publicación y recopilación de Schema.org en páginas | #24: JSON-LD existente; microdatos HTML añadidos desde la misma proyección pública. Recolector de archivos HTML en desarrollo; no ejecuta scripts. |
-| C04 | DEBE | Publicación y recopilación de archivos estructurados descargables | #23 y #24: descarga JSON-LD pública paginada añadida al contrato; consumidor editorial y exportador Luna en desarrollo. |
+| C01 | DEBE | Intercambio funcional entre sitios independientes, con identidad, procedencia y derechos | #21 y #23: integración autenticada implementada; siete eventos Luna revisados e importados; cuenta publicadora y consumidor v1 activo en TEST. El nuevo acceso de navbar/widget Luna está integrado en su main, pendiente de actualizar su servidor. |
+| C02 | DEBE | Widget integrado y actualizado desde Radar, retirada sin fuga de contenido | #14 y #24: widget/API existentes; inserción comprobada desde un origen local independiente, seis tamaños/temas. |
+| C03 | DEBE | Publicación y recopilación de Schema.org en páginas | #24: JSON-LD existente; microdatos HTML añadidos desde la misma proyección pública. parser/normalizador de HTML comprobado con un evento real sin SQL; CLI y revisión editoriales implementados, sin ejecutar scripts. |
+| C04 | DEBE | Publicación y recopilación de archivos estructurados descargables | #23 y #24: descarga JSON-LD pública paginada añadida al contrato; consumidor editorial y exportador Luna implementados; v1 responde vacío hasta autorizar registros en Luna. |
 | C05 | DEBERÍA | Comparar métodos y sus pérdidas, actualización, retirada, accesibilidad y operación | Comparación abajo; cada método requiere evidencia independiente. |
 | C06 | DEBERÍA | Mostrar complementariedad Schema.org/Wikidata para eventos complejos | #15–#17 y perfil enlazado abajo. Jerarquías/funciones, obras y enlaces verificados existen; no se afirma cobertura total de exposiciones, repertorios o relaciones múltiples. |
-| C07 | PUEDE | Consultas e intercambio por SPARQL | Artsdata ya fue fuente de la carga real de test. No se instala un endpoint SPARQL propio ni se escribe en Wikidata. |
+| C07 | PUEDE | Consultas e intercambio por SPARQL | Artsdata aportó dos lotes revisados de cien; consulta Wikidata SPARQL real y resultado conservado en el ejemplo. No se instala un endpoint SPARQL propio ni se escribe en Wikidata. |
 | C08 | PUEDE | Perfil de aplicación para edición, presentación e intercambio y vacíos ontológicos | Perfil documentado y brechas de modelado identificadas; nuevas decisiones se registran en issues, sin inventar clases estándar. |
 | C09 | Condición de los datasets | Acceso, contenido, licencia, formato y tamaño verificables | Luna declara esos metadatos en su exportador. Rights desconocidos impiden aplicar la revisión. Tamaño y conteos se miden sobre archivos reales; no se publican cifras supuestas. |
 
-El importador no implica que se haya importado Luna en los dominios actuales. Tampoco se
+La ingesta real observada pertenece a TEST, no a producción. El éxito de legacy no equivale a recibir registros nuevos v1. Tampoco se
 equipara una prueba con un doble de DNS a una verificación de dominio real. Las pruebas y el
 despliegue se registran por separado en la auditoría de backend.
 
@@ -62,10 +64,10 @@ a los datos legales reales; la lectura pública no necesita registro.
 
 - Candidato inactivo inicial: 242 tests PostgreSQL, correctos; dos pruebas exclusivas de SQLite
   omitidas. Seis carreras de catálogo, equipos e integración ejecutadas expresamente: correctas.
-- Descarga/microdatos: siete pruebas nuevas correctas en SQLite, con contrato, límites, derechos,
-  ocultación de ancestros y escape de HTML. Falta integrarlas en la suite final.
-- La nueva fuente Luna empieza sin autorizaciones de exportación asumidas. El propietario debe
-  desplegarla y revisar los registros/derechos reales antes de una importación a test.
+- Suite final del backend: 303 pruebas PostgreSQL correctas, dos omitidas por ser SQLite.
+  Migración desde vacío y clon con 1262 filas en 49 tablas conservadas sin cambios ni borrados.
+- La fuente Luna conserva siete fichas legacy, UUID, publicadora y horarios. La lectura v1 programada
+  devolvió cero recibos aprobados; el propietario debe autorizar los registros/derechos en Luna. No se simula una importación v1 positiva.
 - No se copia ninguna base de datos de cuentas de Luna ni se cambia la BD de producción por
   una carga de prueba. La validación de migraciones usa clones nuevos y compara todas las filas.
 

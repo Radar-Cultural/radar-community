@@ -1,0 +1,8 @@
+{
+  "rdf_url": "https://test.radarcultural.mx/backend/api/v1/events/celebrating-celine-a-new-day-ebdd0fba/schema.rdf",
+  "http_status": 200,
+  "same_as_verified_qid": "Q3360900",
+  "rdf_sha256": "7c91df43d8c1938c597e984a9ba2265ee3e20c03ff7925532876bea81bac759c",
+  "cf_ray": "a621bd0cef802ca4-DFW",
+  "cache_control": "no-store"
+}

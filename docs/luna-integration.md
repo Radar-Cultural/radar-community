@@ -99,8 +99,8 @@ asistencia ni suscripciones. Radar sigue siendo autoridad del catálogo revisado
 personal de sus clientes. El despliegue de los cambios de Luna lo realizará el propietario.
 
 La decisión de [recopilación](harvesting.md) es CLI y Admin privados, con archivos locales
-acotados, propuestas, derechos por campo y revisión humana. No hay un recolector remoto activo,
-ni se descargan URLs o contextos indicados por un archivo. `HARVESTING_ENABLED=False` por defecto;
+acotados, propuestas, derechos por campo y revisión humana. La lectura remota autorizada se limita a dos endpoints fijos de Luna mediante
+`sync_luna_export`; no se descargan contextos o destinos arbitrarios del documento. `HARVESTING_ENABLED=False` por defecto;
 su activación para una carga editorial de test es independiente del registro público.
 
 Sólo personal con permisos explícitos configura fuentes, prepara revisiones y decide su
@@ -113,7 +113,7 @@ no se exporta su identidad. La conservación y limpieza explícita se describen 
 
 El 29 de noviembre se importaron y revisaron siete eventos reales de Luna en test,
 con cuatro horarios internos en una temporada. Se conservaron identificadores y fechas,
-sin copiar datos personales ni imágenes. El lote público legacy aportó los hechos CC0;
+sin copiar datos personales; posteriormente se verificaron seis imágenes CC0 y se prepararon como WebP. El lote público legacy aportó los hechos CC0;
 el nuevo v1 respondió vacío. Véanse [resultado y límites](test-release-2026-11-29.md).
 
 ## Registro con documentos vigentes (#39)
@@ -126,3 +126,17 @@ difusor si faltan datos del responsable. El nombre, domicilio y contacto se inye
 variables privadas de operación; no se incluyen domicilios particulares en Git.
 La persona puede activar difusión y enviar borradores propios a revisión; no publica
 ni verifica identidades Wikidata. No hay inicio de sesión compartido con Luna.
+
+## Operación actual de la conexión TEST
+
+La organización Luna ya tiene una cuenta administradora propia y siete enlaces de
+publicadora. No se copiaron personas de Luna ni se sustituyó al organizador real de
+los eventos. El acceso se conserva en un archivo privado del propietario, fuera de Git.
+`radar-community-luna-sync-test.timer` lee cada quince minutos los recibos públicos y
+prepara revisión editorial; actualmente snapshot_revision=0 y cero recibos aprobados.
+La nueva sección y navbar `/radar/` están en el PR #2 de Luna, integrado en su main.
+El propietario debe actualizar ese despliegue y autorizar registros para su exportación.
+
+Antes de otra migración o gate de filas, detener sólo ese timer y esperar su servicio
+inactivo; reactivarlo después. Las revisiones no se publican sin decisión editorial.
+No se han abierto integraciones de escritura de sitios ni sesiones compartidas.

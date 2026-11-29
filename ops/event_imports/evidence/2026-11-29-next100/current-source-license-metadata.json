@@ -1,0 +1,573 @@
+{
+  "head" : {
+    "vars" : [
+      "g",
+      "p",
+      "o"
+    ]
+  },
+  "results" : {
+    "bindings" : [
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/artspring-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/artspring-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/artspring-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/artspring-ca/2026-11-25T17_21_57#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/capitol-nb-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/capitol-nb-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/capitol-nb-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/capitol-nb-ca/2026-11-25T15_59_04#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/centredesarts-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/centredesarts-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/centredesarts-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/centredesarts-ca/2026-11-26T17_38_54#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/centreinthesquare-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/centreinthesquare-com"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/centreinthesquare-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/centreinthesquare-com/2026-11-25T10_48_14#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/chilliwackculturalcentre-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/chilliwackculturalcentre-ca/2026-11-25T15_56_45#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/co-motion-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/co-motion-ca/2026-11-25T04_42_40#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/evergreentheatre-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/evergreentheatre-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/evergreentheatre-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/evergreentheatre-ca/2026-11-27T18_24_03#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/naccnt-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/naccnt-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/naccnt-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/naccnt-ca/2026-11-25T12_10_00#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/petittheatre-org"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/petittheatre-org"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/petittheatre-org"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/petittheatre-org/2026-11-25T13_17_44#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/rosslandartscouncil-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/rosslandartscouncil-com"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/rosslandartscouncil-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/rosslandartscouncil-com/2026-11-25T19_35_02#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/rsmq-org"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/rsmq-org"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/rsmq-org"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/rsmq-org/2026-11-26T13_56_43#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/tidemarktheatre-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/tidemarktheatre-com"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-orion/tidemarktheatre-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/tidemarktheatre-com/2026-11-26T10_07_43#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-planet-boost/duceppe-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-planet-boost/duceppe-com"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-planet-boost/duceppe-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-planet-boost/duceppe-com/2026-06-04T05_54_41#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-planet-boost/gatewaytheatre-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-planet-boost/gatewaytheatre-com"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-planet-boost/gatewaytheatre-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-planet-boost/gatewaytheatre-com/2026-08-10T05_15_46#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca/2026-11-16T00_09_48#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-orion/camroselive-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-orion/camroselive-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-orion/camroselive-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-orion/camroselive-ca/2026-11-23T21_20_20#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-orion/lachapelle-org"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-orion/lachapelle-org"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-orion/lachapelle-org"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-orion/lachapelle-org/2026-11-24T00_36_14#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-orion/voir-lactualite-com"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-orion/voir-lactualite-com/2026-11-26T01_11_37#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-planet-gtq/derived-grandtheatre-qc-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-planet-gtq/derived-grandtheatre-qc-ca"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-planet-gtq/derived-grandtheatre-qc-ca"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-planet-gtq/derived-grandtheatre-qc-ca/2026-11-26T23_14_58#DataId"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-planet-nac/nac-events"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-planet-nac/nac-events"
+        }
+      },
+      {
+        "g" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/culture-creates/artsdata-planet-nac/nac-events"
+        },
+        "p" : {
+          "type" : "uri",
+          "value" : "http://www.w3.org/ns/prov#wasDerivedFrom"
+        },
+        "o" : {
+          "type" : "uri",
+          "value" : "http://kg.artsdata.ca/databus/culture-creates/artsdata-planet-nac/nac-events/2026-11-23T23_24_42#DataId"
+        }
+      }
+    ]
+  }
+}
