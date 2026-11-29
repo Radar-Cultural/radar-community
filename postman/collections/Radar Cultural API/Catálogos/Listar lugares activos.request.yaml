@@ -8,16 +8,15 @@ settings: {}
 examples: ./.resources/Listar lugares activos.resources/examples
 order: 3000
 queryParams:
-  - key: page
-    value: '1'
-  - key: page_size
-    value: '20'
+- key: page
+  value: '1'
+- key: page_size
+  value: '20'
 scripts:
-  - type: afterResponse
-    language: text/javascript
-    code: |-
-      pm.test('mantiene la envoltura paginada', () => {
-        const body = pm.response.json();
-        pm.expect(body).to.have.all.keys('count', 'next', 'previous', 'results');
-        pm.expect(body.results).to.be.an('array');
-      });
+- type: afterResponse
+  language: text/javascript
+  code: "pm.test('mantiene la envoltura paginada', () => {\n  const body = pm.response.json();\n  pm.expect(body).to.have.all.keys('count',\
+    \ 'next', 'previous', 'results');\n  pm.expect(body.results).to.be.an('array');\n});"
+- type: afterResponse
+  language: text/javascript
+  code: const rows=pm.response.json().results; if(rows.length) pm.collectionVariables.set('placeId', rows[0].id);

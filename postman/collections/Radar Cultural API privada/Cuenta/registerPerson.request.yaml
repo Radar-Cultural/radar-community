@@ -1,0 +1,20 @@
+$kind: http-request
+description: 'Registrar persona y abrir sesión cuando el registro público esté habilitado
+
+  OperationId: registerPerson'
+method: POST
+url: '{{baseUrl}}/auth/register/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 11700
+body:
+  type: json
+  content: "{\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\"\
+    : \"{{testPassword}}\"\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(201));

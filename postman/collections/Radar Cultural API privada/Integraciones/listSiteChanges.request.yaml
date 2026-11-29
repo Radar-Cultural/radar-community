@@ -1,0 +1,18 @@
+$kind: http-request
+description: 'Cambios y retiradas de vínculos propios con cursor firmado
+
+
+  OperationId: listSiteChanges
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: GET
+url: '{{baseUrl}}/integrations/changes/'
+headers:
+  Accept: application/json
+  Authorization: Bearer {{siteToken}}
+settings: {}
+order: 26400
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([200]).to.include(pm.response.code));

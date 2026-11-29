@@ -1,0 +1,52 @@
+$kind: collection
+description: Plantillas privadas con sesión + CSRF. Desactivadas por defecto; ejecutar
+  sólo en una instancia local aislada. No contienen credenciales.
+variables:
+- key: baseUrl
+  value: http://127.0.0.1:8000/api/v1
+- key: allowPrivateRequests
+  value: 'false'
+- key: csrfToken
+  value: ''
+- key: testUsername
+  value: radar_private_probe
+- key: testEmail
+  value: radar_private_probe@example.test
+- key: testPassword
+  value: ''
+- key: eventStartsAt
+  value: '2027-04-10T19:00:00+02:00'
+- key: eventId
+  value: ''
+- key: eventSlug
+  value: demo-danza
+- key: organizationSlug
+  value: ''
+- key: memberId
+  value: ''
+- key: invitationId
+  value: ''
+- key: invitationToken
+  value: ''
+- key: inviteEmail
+  value: invite@example.test
+- key: proposalId
+  value: ''
+- key: integrationId
+  value: ''
+- key: credentialId
+  value: ''
+- key: originId
+  value: local-demo-1
+- key: siteToken
+  value: ''
+- key: categoryId
+  value: ''
+auth:
+  type: noauth
+scripts:
+- type: http:beforeRequest
+  language: text/javascript
+  code: "const local = /^https?:\\/\\/(localhost|127\\.0\\.0\\.1|\\[::1\\])(?::[0-9]+)?\\\
+    //.test(pm.variables.replaceIn(pm.request.url.toString()));\nif (pm.variables.get('allowPrivateRequests')\
+    \ !== 'true' || !local) {\n  pm.execution.skipRequest();\n}\n"

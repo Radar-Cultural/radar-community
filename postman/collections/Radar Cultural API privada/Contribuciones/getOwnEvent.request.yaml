@@ -1,0 +1,14 @@
+$kind: http-request
+description: 'getOwnEvent
+
+  OperationId: getOwnEvent'
+method: GET
+url: '{{baseUrl}}/me/events/{{eventId}}/'
+headers:
+  Accept: application/json
+settings: {}
+order: 12400
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

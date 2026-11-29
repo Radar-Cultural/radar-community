@@ -1,25 +1,89 @@
 import uuid
-from decimal import Decimal, InvalidOperation
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator, URLValidator
-from django.db import models
+from django.db import connections, models, transaction
+from django.db.models import Q
 from django.utils import timezone
 
 from apps.accounts.models import OrganizationProfile
 from apps.catalog.models import Audience, Category, Place
-from apps.events.validators import validate_iana_time_zone
+from apps.events.validators import (
+    MAX_ADMISSION_NAME_LENGTH,
+    MAX_ADMISSION_OPTIONS,
+    validate_admission_price,
+    validate_iana_time_zone,
+)
+from apps.events.write_protocol import serialized_catalog_write
 from radar_api.identifiers import unique_slug
+
+
+def lock_event_writes(using='default'):
+    """All event writers take this lock before any event row lock on PostgreSQL."""
+    connection = connections[using]
+    if connection.vendor == 'postgresql':
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT pg_advisory_xact_lock(7200415)')
 
 
 class EventQuerySet(models.QuerySet):
     def public(self):
-        return self.filter(
+        queryset = self.filter(
             publication_status=Event.PUBLICATION_PUBLISHED,
             visibility_status=Event.VISIBILITY_PUBLIC,
             published_at__isnull=False,
         )
+
+        # The hierarchy is at most four levels. Every ancestor must be public;
+        # withdrawing a series immediately removes its descendants everywhere.
+        for level in range(1, 4):
+            prefix = 'parent__' * level
+            queryset = queryset.filter(
+                Q(**{prefix[:-2] + '__isnull': True})
+                | Q(
+                    **{
+                        prefix + 'publication_status': Event.PUBLICATION_PUBLISHED,
+                        prefix + 'visibility_status': Event.VISIBILITY_PUBLIC,
+                        prefix + 'published_at__isnull': False,
+                    }
+                )
+            )
+        return queryset
+
+
+class CreativeWork(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    title = models.CharField(max_length=255)
+    description = models.TextField(max_length=5000, blank=True)
+    source_url = models.URLField()
+    is_public = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.title
+
+    @serialized_catalog_write
+    def save(self, *args, **kwargs):
+        return super().save(*args, **kwargs)
+
+
+class Performer(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.CharField(max_length=255)
+    schema_type = models.CharField(
+        max_length=24,
+        default='Person',
+        choices=[('Person', 'Artista'), ('PerformingGroup', 'Agrupación artística')],
+    )
+    source_url = models.URLField()
+    is_public = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.name
+
+    @serialized_catalog_write
+    def save(self, *args, **kwargs):
+        return super().save(*args, **kwargs)
 
 
 class Event(models.Model):
@@ -95,6 +159,24 @@ class Event(models.Model):
         (IMAGE_ALL_RIGHTS, 'Todos los derechos reservados'),
     ]
 
+    KIND_OCCURRENCE = 'occurrence'
+    KIND_SERIES = 'series'
+    KIND_FESTIVAL = 'festival'
+    KIND_CHOICES = [
+        (KIND_OCCURRENCE, 'Función'),
+        (KIND_SERIES, 'Serie o producción'),
+        (KIND_FESTIVAL, 'Festival o edición'),
+    ]
+
+    event_kind = models.CharField(max_length=16, choices=KIND_CHOICES, default=KIND_OCCURRENCE)
+    parent = models.ForeignKey(
+        'self', on_delete=models.PROTECT, null=True, blank=True, related_name='children'
+    )
+    work = models.ForeignKey(
+        CreativeWork, on_delete=models.PROTECT, null=True, blank=True, related_name='events'
+    )
+    performers = models.ManyToManyField(Performer, related_name='events', blank=True)
+    accessibility = models.TextField(max_length=2000, blank=True)
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     slug = models.SlugField(max_length=280, unique=True, blank=True)
     title = models.CharField(max_length=255)
@@ -152,6 +234,13 @@ class Event(models.Model):
         null=True,
         blank=True,
         related_name='events',
+    )
+    publisher = models.ForeignKey(
+        OrganizationProfile,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name='published_catalog_events',
     )
     external_organizer_name = models.CharField(max_length=255, blank=True)
     contribution_role = models.CharField(
@@ -212,6 +301,11 @@ class Event(models.Model):
             ),
             models.Index(fields=('event_status', 'starts_at'), name='event_status_start_idx'),
         ]
+        constraints = [
+            models.CheckConstraint(
+                condition=~Q(parent=models.F('pk')), name='event_not_own_parent'
+            ),
+        ]
         permissions = [
             ('review_event', 'Puede revisar eventos'),
             ('publish_event', 'Puede publicar eventos'),
@@ -220,7 +314,18 @@ class Event(models.Model):
     def __str__(self):
         return self.title
 
+    @transaction.atomic
     def save(self, *args, **kwargs):
+        # Serialize hierarchy changes on PostgreSQL, including concurrent A→B/B→A.
+        # SQLite already serializes writers; direct SQL/bulk updates are unsupported.
+        lock_event_writes()
+        # A form may hold a parent loaded before another hierarchy write committed.
+        # Read ancestors again under the lock instead of trusting that relation cache.
+        self._state.fields_cache.pop('parent', None)
+        self.validate_hierarchy()
+        previous = None
+        if not self._state.adding:
+            previous = Event.objects.filter(pk=self.pk).values('starts_at').first()
         if not self.slug:
             self.slug = unique_slug(
                 Event,
@@ -232,20 +337,66 @@ class Event(models.Model):
         if self.publication_status == self.PUBLICATION_PUBLISHED and not self.published_at:
             self.published_at = timezone.now()
         super().save(*args, **kwargs)
+        fields = kwargs.get('update_fields')
+        if (
+            previous
+            and previous['starts_at'] != self.starts_at
+            and (fields is None or 'starts_at' in fields)
+        ):
+            EventDateChange.objects.create(
+                event=self, previous_start=previous['starts_at'], new_start=self.starts_at
+            )
+
+    def validate_hierarchy(self):
+        seen = {self.pk}
+        ancestor = self.parent if self.parent_id else None
+        depth = 1
+        while ancestor:
+            if ancestor.pk in seen:
+                raise ValidationError({'parent': 'La jerarquía no puede tener ciclos.'})
+            seen.add(ancestor.pk)
+            depth += 1
+            if depth > 4:
+                raise ValidationError({'parent': 'La jerarquía admite como máximo cuatro niveles.'})
+            if ancestor.event_kind == self.KIND_OCCURRENCE:
+                raise ValidationError(
+                    {'parent': 'Una función no agrupa otras funciones; usa una serie.'}
+                )
+            ancestor = ancestor.parent if ancestor.parent_id else None
+        # Moving an existing subtree must also respect the depth limit.
+        frontier = [self.pk] if not self._state.adding else []
+        for _ in range(4):
+            frontier = (
+                list(Event.objects.filter(parent_id__in=frontier).values_list('pk', flat=True))
+                if frontier
+                else []
+            )
+            if not frontier:
+                break
+            depth += 1
+            if depth > 4:
+                raise ValidationError({'parent': 'Los descendientes superarían cuatro niveles.'})
+        if self.event_kind == self.KIND_OCCURRENCE and self.children.exists():
+            raise ValidationError(
+                {'event_kind': 'Una agrupación con funciones no puede ser función.'}
+            )
 
     def clean(self):
+        self.validate_hierarchy()
         errors = {}
         if self.publication_status == self.PUBLICATION_PUBLISHED and not self.time_zone:
             errors['time_zone'] = 'Indica la zona horaria verificada antes de publicar.'
         if self.ends_at and self.ends_at < self.starts_at:
             errors['ends_at'] = 'La fecha de término no puede ser anterior al inicio.'
         if (
-            self.attendance_mode in (self.ATTENDANCE_OFFLINE, self.ATTENDANCE_MIXED)
+            self.event_kind == self.KIND_OCCURRENCE
+            and self.attendance_mode in (self.ATTENDANCE_OFFLINE, self.ATTENDANCE_MIXED)
             and not self.place
         ):
             errors['place'] = 'Los eventos presenciales o híbridos requieren un lugar.'
         if (
-            self.attendance_mode in (self.ATTENDANCE_ONLINE, self.ATTENDANCE_MIXED)
+            self.event_kind == self.KIND_OCCURRENCE
+            and self.attendance_mode in (self.ATTENDANCE_ONLINE, self.ATTENDANCE_MIXED)
             and not self.online_url
         ):
             errors['online_url'] = 'Los eventos en línea o híbridos requieren un enlace.'
@@ -279,21 +430,24 @@ class Event(models.Model):
     def _validate_admission_options(self):
         if not isinstance(self.admission_options, list) or not self.admission_options:
             return 'Un evento con costo requiere al menos una opción de entrada.'
+        if len(self.admission_options) > MAX_ADMISSION_OPTIONS:
+            return 'Usa hasta veinte opciones de entrada.'
         validator = URLValidator()
         normalized = []
         for index, option in enumerate(self.admission_options, start=1):
             if not isinstance(option, dict):
                 return f'La opción {index} debe ser un objeto.'
-            name = str(option.get('name', '')).strip()
+            raw_name = option.get('name', '')
+            if not isinstance(raw_name, str) or len(raw_name) > MAX_ADMISSION_NAME_LENGTH:
+                return f'La opción {index} requiere un nombre de hasta 160 caracteres.'
+            name = raw_name.strip()
             currency = str(option.get('price_currency', '')).strip().upper()
             try:
-                price = Decimal(str(option.get('price', '')))
-            except (InvalidOperation, TypeError, ValueError):
-                return f'La opción {index} requiere un precio numérico.'
+                price = validate_admission_price(option.get('price', ''))
+            except ValidationError as error:
+                return f'La opción {index}: {error.messages[0]}'
             if not name:
                 return f'La opción {index} requiere nombre.'
-            if not price.is_finite() or price < 0:
-                return f'La opción {index} requiere un precio finito y no negativo.'
             if len(currency) != 3 or not currency.isascii() or not currency.isalpha():
                 return f'La opción {index} requiere una moneda de tres letras ASCII.'
             purchase_url = str(option.get('url', '')).strip()
@@ -309,6 +463,18 @@ class Event(models.Model):
             }
             if purchase_url:
                 normalized_option['url'] = purchase_url
+            availability = option.get('availability', '')
+            if availability:
+                if availability not in {
+                    'InStock',
+                    'SoldOut',
+                    'PreOrder',
+                    'LimitedAvailability',
+                    'OnlineOnly',
+                    'OfflineOnly',
+                }:
+                    return f'La opción {index} requiere una disponibilidad Schema.org válida.'
+                normalized_option['availability'] = availability
             normalized.append(normalized_option)
         self.admission_options = normalized
         return ''
@@ -358,6 +524,10 @@ class EventScheduleItem(models.Model):
 
     def __str__(self):
         return f'{self.event}: {self.title}'
+
+    @serialized_catalog_write
+    def save(self, *args, **kwargs):
+        return super().save(*args, **kwargs)
 
     def clean(self):
         errors = {}
@@ -449,3 +619,16 @@ class EventPublicationDecision(models.Model):
 
     def __str__(self):
         return f'{self.event} · {self.previous_status} → {self.new_status}'
+
+
+class EventDateChange(models.Model):
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name='date_changes')
+    previous_start = models.DateTimeField()
+    new_start = models.DateTimeField()
+    changed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ('changed_at', 'pk')
+
+    def __str__(self):
+        return f'{self.event_id}: {self.previous_start} → {self.new_start}'

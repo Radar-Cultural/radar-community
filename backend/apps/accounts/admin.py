@@ -1,13 +1,26 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.core.exceptions import PermissionDenied
+from django.db import transaction
 from django.utils import timezone
 
-from .models import OrganizationProfile, User
+from .models import (
+    OrganizationAudit,
+    OrganizationInvitation,
+    OrganizationMembership,
+    OrganizationProfile,
+    User,
+)
 
 
 @admin.register(User)
 class RadarUserAdmin(UserAdmin):
+    add_fieldsets = UserAdmin.add_fieldsets + (
+        (
+            'Radar Cultural',
+            {'fields': ('email', 'account_type', 'public_name', 'is_organizer')},
+        ),
+    )
     fieldsets = UserAdmin.fieldsets + (
         (
             'Radar Cultural',
@@ -59,3 +72,79 @@ class OrganizationProfileAdmin(admin.ModelAdmin):
         if previous:
             obj.user_id = previous.user_id
         super().save_model(request, obj, form, change)
+
+
+@admin.register(OrganizationMembership)
+class OrganizationMembershipAdmin(admin.ModelAdmin):
+    list_display = ('organization', 'user', 'role', 'is_active')
+    list_filter = ('role', 'is_active')
+    readonly_fields = ('created_at', 'revoked_at')
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = super().get_readonly_fields(request, obj)
+        return (*fields, 'organization', 'user') if obj else fields
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    @transaction.atomic
+    def changeform_view(self, request, object_id=None, form_url='', extra_context=None):
+        if request.method == 'POST' and object_id:
+            membership = self.get_object(request, object_id)
+            if membership:
+                OrganizationProfile.objects.select_for_update().get(pk=membership.organization_id)
+        return super().changeform_view(request, object_id, form_url, extra_context)
+
+    @transaction.atomic
+    def save_model(self, request, obj, form, change):
+        OrganizationProfile.objects.select_for_update().get(pk=obj.organization_id)
+        obj.full_clean()
+        obj.revoked_at = None if obj.is_active else timezone.now()
+        super().save_model(request, obj, form, change)
+        OrganizationAudit.objects.create(
+            organization=obj.organization,
+            actor=request.user,
+            action='admin_saved_member',
+            subject_id=obj.pk,
+            details={'role': obj.role, 'active': obj.is_active},
+        )
+
+
+@admin.register(OrganizationInvitation)
+class OrganizationInvitationAdmin(admin.ModelAdmin):
+    list_display = ('organization', 'email', 'role', 'expires_at', 'accepted_at', 'revoked_at')
+    readonly_fields = (
+        'organization',
+        'email',
+        'role',
+        'invited_by',
+        'expires_at',
+        'accepted_at',
+        'revoked_at',
+        'created_at',
+    )
+    exclude = ('token_hash',)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(OrganizationAudit)
+class OrganizationAuditAdmin(admin.ModelAdmin):
+    list_display = ('organization', 'action', 'created_at')
+    readonly_fields = ('organization', 'actor', 'action', 'subject_id', 'details', 'created_at')
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

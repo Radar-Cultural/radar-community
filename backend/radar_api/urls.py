@@ -1,12 +1,22 @@
+from django.conf import settings
 from django.contrib import admin
 from django.contrib.sitemaps.views import index as sitemap_index
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 
+from apps.api.portal import contract_file, portal_page, schema_page
+from apps.api.widget_views import widget_studio
+from apps.events.services.social import event_image, section_image
 from apps.events.views import public_event_page
 from radar_api.sitemaps import sitemaps
 
-urlpatterns = [
+core_patterns = [
+    path('', portal_page, name='backend-home'),
+    path('og/events/<slug:slug>.png', event_image, name='event-social-image'),
+    path('og/<slug:section>.png', section_image, name='section-social-image'),
+    path('widgets/', widget_studio, name='widget-studio'),
+    path('esquema/', schema_page, name='event-data-schema'),
+    path('openapi.yaml', contract_file, name='api-contract'),
     path('admin/', admin.site.urls),
     path('api/v1/', include('apps.api.urls')),
     path('eventos/<slug:slug>/', public_event_page, name='public-event-page'),
@@ -18,3 +28,10 @@ urlpatterns = [
         name='django.contrib.sitemaps.views.sitemap',
     ),
 ]
+
+
+urlpatterns = (
+    [path(settings.BACKEND_PATH_PREFIX.lstrip('/') + '/', include(core_patterns))]
+    if settings.BACKEND_PATH_PREFIX
+    else core_patterns
+)

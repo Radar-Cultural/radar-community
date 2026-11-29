@@ -1,0 +1,20 @@
+$kind: http-request
+description: 'Guardar únicamente preferencias declaradas, sin inferencias de historial
+
+  OperationId: updateOwnPreferences'
+method: PATCH
+url: '{{baseUrl}}/me/preferences/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 11000
+body:
+  type: json
+  content: "{\n  \"enabled\": true,\n  \"category_ids\": [],\n  \"place_ids\": [],\n  \"attendance_modes\"\
+    : [],\n  \"languages\": []\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

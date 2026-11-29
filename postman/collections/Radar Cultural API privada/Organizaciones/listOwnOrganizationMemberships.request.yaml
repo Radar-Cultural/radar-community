@@ -1,0 +1,14 @@
+$kind: http-request
+description: 'Membresías activas de la sesión, sin contactos internos
+
+  OperationId: listOwnOrganizationMemberships'
+method: GET
+url: '{{baseUrl}}/me/organizations/'
+headers:
+  Accept: application/json
+settings: {}
+order: 10200
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

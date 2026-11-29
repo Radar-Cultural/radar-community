@@ -1,0 +1,15 @@
+$kind: http-request
+description: 'Mezcla aleatoria sin cuenta o por gustos explícitos con cuenta
+
+  OperationId: discoverEvents'
+method: GET
+url: '{{baseUrl}}/events/discover/'
+headers:
+  Accept: application/json
+settings: {}
+order: 11200
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('recorrido con explicación', () => {const body=pm.response.json(); pm.expect(body.mode).to.be.oneOf(['random','personalized']);
+    pm.expect(body.results).to.be.an('array');});

@@ -1,0 +1,9 @@
+.venv/
+
+!.env.production.example
+!.env.test.example
+
+# Private per-instance environment files; keep committed templates.
+.env.*
+!.env.*.example
+!.env.example

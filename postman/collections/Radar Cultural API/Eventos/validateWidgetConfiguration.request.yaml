@@ -1,0 +1,10 @@
+$kind: http-request
+description: 'Validar configuración pública y obtener URL y código de iframe
+
+  OperationId: validateWidgetConfiguration'
+method: GET
+url: '{{baseUrl}}/widgets/config/'
+headers:
+  Accept: application/json
+settings: {}
+order: 10000

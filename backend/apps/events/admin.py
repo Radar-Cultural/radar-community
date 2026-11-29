@@ -3,13 +3,42 @@ from django.core.exceptions import PermissionDenied
 from django.db import transaction
 
 from .models import (
+    CreativeWork,
     Event,
     EventContributor,
+    EventDateChange,
     EventPublicationDecision,
     EventScheduleItem,
+    Performer,
     PublicationAcceptance,
+    lock_event_writes,
 )
 from .services.publication import ALLOWED_TRANSITIONS, authorize_publication_transition
+
+
+@admin.register(CreativeWork)
+class CreativeWorkAdmin(admin.ModelAdmin):
+    list_display = ('title', 'is_public')
+    search_fields = ('title',)
+
+
+@admin.register(Performer)
+class PerformerAdmin(admin.ModelAdmin):
+    list_display = ('name', 'schema_type', 'is_public')
+    search_fields = ('name',)
+
+
+class EventDateChangeInline(admin.TabularInline):
+    model = EventDateChange
+    extra = 0
+    can_delete = False
+    readonly_fields = ('previous_start', 'new_start', 'changed_at')
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
 
 
 class EventScheduleInline(admin.TabularInline):
@@ -55,8 +84,13 @@ class EventAdmin(admin.ModelAdmin):
         'created_at',
         'updated_at',
     )
-    filter_horizontal = ('categories', 'audiences')
-    inlines = (EventScheduleInline, EventContributorInline, EventPublicationDecisionInline)
+    filter_horizontal = ('categories', 'audiences', 'performers')
+    inlines = (
+        EventScheduleInline,
+        EventContributorInline,
+        EventPublicationDecisionInline,
+        EventDateChangeInline,
+    )
 
     def get_form(self, request, obj=None, **kwargs):
         form = super().get_form(request, obj, **kwargs)
@@ -89,6 +123,7 @@ class EventAdmin(admin.ModelAdmin):
 
     @transaction.atomic
     def save_model(self, request, obj, form, change):
+        lock_event_writes()
         previous = None
         if change:
             previous = (
@@ -120,6 +155,10 @@ class EventAdmin(admin.ModelAdmin):
         if changed_status and obj.publication_status == Event.PUBLICATION_PUBLISHED:
             obj.published_by = request.user
         super().save_model(request, obj, form, change)
+        if obj.publication_status == Event.PUBLICATION_PUBLISHED and obj.place_id:
+            if not obj.place.is_active:
+                obj.place.is_active = True
+                obj.place.save(update_fields=('is_active', 'updated_at'))
         if changed_status:
             EventPublicationDecision.objects.create(
                 event=obj,

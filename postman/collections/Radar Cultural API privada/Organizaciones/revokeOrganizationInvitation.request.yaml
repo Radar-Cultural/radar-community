@@ -1,0 +1,15 @@
+$kind: http-request
+description: 'Revocar invitación sin borrar auditoría
+
+  OperationId: revokeOrganizationInvitation'
+method: DELETE
+url: '{{baseUrl}}/organizations/{{organizationSlug}}/invitations/{{invitationId}}/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+settings: {}
+order: 10700
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(204));

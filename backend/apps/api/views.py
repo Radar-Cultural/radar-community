@@ -3,9 +3,10 @@ from uuid import UUID
 
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
+from django.urls import reverse
 from django.utils.dateparse import parse_datetime
 from rest_framework import permissions, viewsets
-from rest_framework.decorators import api_view, permission_classes, renderer_classes
+from rest_framework.decorators import action, api_view, permission_classes, renderer_classes
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
@@ -13,6 +14,7 @@ from apps.accounts.models import OrganizationProfile
 from apps.catalog.models import Audience, Category, Place
 from apps.events.models import Event
 from apps.events.services.calendar import render_event_calendar
+from apps.events.services.public_query import public_event_queryset
 from apps.events.services.rdf import render_event_rdf
 from apps.events.services.semantic import build_event_schema
 
@@ -80,14 +82,33 @@ class EventViewSet(PublicReadOnlyViewSet):
     serializer_class = EventSerializer
     lookup_field = 'slug'
 
-    def get_queryset(self):
-        queryset = (
-            Event.objects.public()
-            .select_related('place', 'place__parent', 'organizer')
-            .prefetch_related('categories', 'audiences', 'schedule_items')
-            .order_by('starts_at', 'title')
-        )
-        params = self.request.query_params
+    def get_queryset(self, params=None):
+        queryset = public_event_queryset().order_by('starts_at', 'title')
+        params = self.request.query_params if params is None else params
+        if kind := params.get(
+            'event_kind', 'occurrence' if getattr(self, 'action', None) == 'list' else ''
+        ).strip():
+            if kind not in dict(Event.KIND_CHOICES):
+                raise ValidationError({'event_kind': 'Usa occurrence, series o festival.'})
+            queryset = queryset.filter(event_kind=kind)
+        if parent := params.get('parent', '').strip():
+            try:
+                parent_id = UUID(parent)
+            except ValueError as error:
+                raise ValidationError({'parent': 'Usa un UUID válido.'}) from error
+            queryset = queryset.filter(parent_id=parent_id)
+        if selection := params.get('event_ids', '').strip():
+            if len(selection) > 443:
+                raise ValidationError({'event_ids': 'Selecciona hasta 12 UUID distintos.'})
+            try:
+                selected_ids = [UUID(value.strip()) for value in selection.split(',')]
+            except ValueError as error:
+                raise ValidationError(
+                    {'event_ids': 'Usa UUID válidos separados por comas.'}
+                ) from error
+            if len(selected_ids) > 12 or len(selected_ids) != len(set(selected_ids)):
+                raise ValidationError({'event_ids': 'Selecciona hasta 12 UUID distintos.'})
+            queryset = queryset.filter(pk__in=selected_ids)
         query = params.get('q', '').strip()
         if len(query) > 120:
             raise ValidationError({'q': 'La búsqueda no puede exceder 120 caracteres.'})
@@ -163,6 +184,28 @@ class EventViewSet(PublicReadOnlyViewSet):
             raise ValidationError({'ordering': 'Usa un orden permitido por el contrato.'})
         return queryset.distinct().order_by(ordering, 'id')
 
+    @action(detail=False, methods=['get'])
+    def discover(self, request):
+        from .discovery import discovery_response
+
+        return discovery_response(self)
+
+    @action(detail=True, methods=['get'])
+    def occurrences(self, request, slug=None):
+        parent = get_object_or_404(Event.objects.public(), slug=slug)
+        ids = [parent.pk]
+        descendant_ids = []
+        for _ in range(3):
+            ids = list(
+                Event.objects.public().filter(parent_id__in=ids).values_list('pk', flat=True)
+            )
+            descendant_ids.extend(ids)
+        queryset = self.get_queryset().filter(
+            pk__in=descendant_ids, event_kind=Event.KIND_OCCURRENCE
+        )
+        page = self.paginate_queryset(queryset)
+        return self.get_paginated_response(self.get_serializer(page, many=True).data)
+
     @staticmethod
     def _slug_filter(params, field, max_length):
         value = params.get(field, '').strip()
@@ -174,7 +217,10 @@ class EventViewSet(PublicReadOnlyViewSet):
     def _parse_datetime(value, field):
         if len(value) > 64:
             raise ValidationError({field: 'La fecha y hora supera 64 caracteres.'})
-        parsed = parse_datetime(value)
+        try:
+            parsed = parse_datetime(value)
+        except (ValueError, OverflowError) as error:
+            raise ValidationError({field: 'Usa una fecha y hora ISO 8601 existente.'}) from error
         if parsed is None:
             raise ValidationError({field: 'Usa una fecha y hora válida en formato ISO 8601.'})
         if parsed.utcoffset() is None:
@@ -189,11 +235,7 @@ def status_view(_request):
 
 
 def _public_event(slug):
-    queryset = (
-        Event.objects.public()
-        .select_related('place', 'place__parent', 'organizer')
-        .prefetch_related('categories', 'audiences', 'schedule_items')
-    )
+    queryset = public_event_queryset()
     return get_object_or_404(queryset, slug=slug)
 
 
@@ -217,7 +259,15 @@ def event_rdf_view(request, slug):
 @renderer_classes([CalendarRenderer])
 def event_calendar_view(request, slug):
     event = _public_event(slug)
-    event_url = request.build_absolute_uri(f'/api/v1/events/{event.slug}/')
-    response = Response(render_event_calendar(event, event_url))
+    from apps.events.services.calendar import render_series_calendar
+
+    if event.event_kind == Event.KIND_OCCURRENCE:
+        event_url = request.build_absolute_uri(
+            reverse('public-event-page', kwargs={'slug': event.slug})
+        )
+        content = render_event_calendar(event, event_url)
+    else:
+        content = render_series_calendar(event, request)
+    response = Response(content)
     response['Content-Disposition'] = f'inline; filename="{event.slug}.ics"'
     return response

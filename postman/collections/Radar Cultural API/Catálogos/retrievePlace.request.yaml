@@ -1,0 +1,14 @@
+$kind: http-request
+description: 'Consultar un lugar activo
+
+  OperationId: retrievePlace'
+method: GET
+url: '{{baseUrl}}/places/{{placeId}}/'
+headers:
+  Accept: application/json
+settings: {}
+order: 13800
+scripts:
+- type: beforeRequest
+  language: text/javascript
+  code: if (!pm.variables.get('placeId')) pm.execution.skipRequest();

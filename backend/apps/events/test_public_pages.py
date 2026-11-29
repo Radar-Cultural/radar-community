@@ -8,6 +8,7 @@ from django.utils import timezone
 from apps.accounts.models import User
 from apps.catalog.models import Audience, Place
 from apps.events.models import Event, EventScheduleItem
+from apps.events.testing_html import admission_entries
 
 
 @override_settings(
@@ -140,7 +141,10 @@ class PublicEventPageTests(TestCase):
         self.assertContains(response, 'Sesión principal')
         self.assertContains(response, 'Programa oficial ↗')
         self.assertContains(response, 'Paris, FR')
-        self.assertContains(response, 'Tarifa general · 12.50 EUR')
+        entries = admission_entries(response.content.decode())
+        self.assertEqual(len(entries), 1)
+        self.assertIn('Tarifa general', entries[0])
+        self.assertIn('12.50 EUR', entries[0])
         self.assertContains(response, 'https://example.test/entradas')
 
     def test_sitemap_lists_only_public_events_and_excludes_legal_drafts(self):

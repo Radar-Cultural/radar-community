@@ -1,7 +1,7 @@
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 
-from apps.events.models import Event
+from apps.events.models import Event, lock_event_writes
 
 from .models import ContentReport, ModerationDecision
 
@@ -23,6 +23,7 @@ def record_moderation_decision(*, report, moderator, action, reason):
     if action not in ACTION_EFFECTS:
         raise ValidationError({'action': 'Selecciona una acción de moderación válida.'})
 
+    lock_event_writes()
     locked_report = ContentReport.objects.select_for_update().get(pk=report.pk)
     if locked_report.event_id is None:
         raise ValidationError(

@@ -3,8 +3,10 @@ from rest_framework.reverse import reverse
 
 from apps.accounts.models import OrganizationProfile
 from apps.catalog.models import Audience, Category, Place
-from apps.events.models import Event, EventScheduleItem
+from apps.catalog.services.wikidata import verified_urls
+from apps.events.models import CreativeWork, Event, EventScheduleItem
 from apps.events.services.public_fields import public_admission_options, public_links
+from apps.events.services.public_query import public_performers
 from apps.events.services.semantic import license_url
 
 
@@ -71,10 +73,27 @@ class EventScheduleItemSerializer(serializers.ModelSerializer):
         fields = ('title', 'starts_at', 'ends_at', 'position')
 
 
+class CreativeWorkSerializer(serializers.ModelSerializer):
+    same_as = serializers.SerializerMethodField()
+
+    def get_same_as(self, obj):
+        return verified_urls(obj)
+
+    class Meta:
+        model = CreativeWork
+        fields = ('id', 'title', 'description', 'source_url', 'same_as')
+
+
 class EventSerializer(serializers.ModelSerializer):
+    parent = serializers.SerializerMethodField()
+    occurrences_url = serializers.SerializerMethodField()
+    previous_start_dates = serializers.SerializerMethodField()
+    work = serializers.SerializerMethodField()
+    performers = serializers.SerializerMethodField()
     id = serializers.UUIDField(read_only=True)
     place = PlaceSerializer(read_only=True)
     organizer = serializers.SerializerMethodField()
+    publisher = serializers.SerializerMethodField()
     categories = CategorySerializer(many=True, read_only=True)
     audiences = AudienceSerializer(many=True, read_only=True)
     schedule = EventScheduleItemSerializer(source='schedule_items', many=True, read_only=True)
@@ -94,6 +113,13 @@ class EventSerializer(serializers.ModelSerializer):
             'id',
             'slug',
             'title',
+            'event_kind',
+            'parent',
+            'occurrences_url',
+            'previous_start_dates',
+            'work',
+            'performers',
+            'accessibility',
             'summary',
             'description',
             'language_code',
@@ -108,6 +134,8 @@ class EventSerializer(serializers.ModelSerializer):
             'location_details',
             'online_url',
             'organizer',
+            'publisher',
+            'contribution_role',
             'categories',
             'audiences',
             'schedule',
@@ -121,6 +149,47 @@ class EventSerializer(serializers.ModelSerializer):
             'calendar_url',
             'updated_at',
         )
+
+    def get_parent(self, obj):
+        if not obj.parent_id:
+            return None
+        parent = obj.parent
+        return {
+            'id': str(parent.pk),
+            'slug': parent.slug,
+            'title': parent.title,
+            'url': reverse(
+                'public-event-page', kwargs={'slug': parent.slug}, request=self.context['request']
+            ),
+        }
+
+    def get_occurrences_url(self, obj):
+        return reverse(
+            'event-occurrences', kwargs={'slug': obj.slug}, request=self.context['request']
+        )
+
+    def get_previous_start_dates(self, obj):
+        return [item.previous_start.isoformat() for item in obj.date_changes.all()]
+
+    def get_performers(self, obj):
+        return [
+            {
+                'id': str(p.pk),
+                'name': p.name,
+                'schema_type': p.schema_type,
+                'source_url': p.source_url,
+                'same_as': verified_urls(p),
+            }
+            for p in public_performers(obj)
+        ]
+
+    def get_work(self, obj):
+        return CreativeWorkSerializer(obj.work).data if obj.work_id and obj.work.is_public else None
+
+    def get_publisher(self, obj):
+        if obj.publisher_id and obj.publisher.is_verified:
+            return OrganizationSerializer(obj.publisher).data
+        return None
 
     def get_organizer(self, obj):
         if obj.organizer_id:

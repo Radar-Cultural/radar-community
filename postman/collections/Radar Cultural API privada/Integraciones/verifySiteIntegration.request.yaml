@@ -1,0 +1,18 @@
+$kind: http-request
+description: 'Verificar TXT mediante DoH a proveedor fijo; no descarga sitios
+
+
+  OperationId: verifySiteIntegration
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: POST
+url: '{{baseUrl}}/me/organizations/{{organizationSlug}}/integrations/{{integrationId}}/verify/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+settings: {}
+order: 25700
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([200]).to.include(pm.response.code));

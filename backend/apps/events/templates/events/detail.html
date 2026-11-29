@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#08090d" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b0a0f" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
     <meta name="description" content="{{ event.summary }}">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta property="og:type" content="event">
@@ -12,10 +12,13 @@
     <meta property="og:title" content="{{ event.title }} | Radar Cultural">
     <meta property="og:description" content="{{ event.summary }}">
     <meta property="og:url" content="{{ canonical_url }}">
-    {% if image %}<meta property="og:image" content="{{ image.contentUrl }}">{% endif %}
+    <meta property="og:image" content="{{ social_image_url }}">
+    <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{{ event.title }} | Radar Cultural">
+    <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ event.title }} | Radar Cultural"><meta name="twitter:description" content="{{ event.summary }}"><meta name="twitter:image" content="{{ social_image_url }}">
+    <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="canonical" href="{{ canonical_url }}">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="stylesheet" href="{% static 'events/detail.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'events/detail.css' %}?v=9">
     <script type="application/ld+json">{{ schema_json }}</script>
     <script>
       (() => {
@@ -24,10 +27,10 @@
           document.documentElement.dataset.theme =
             saved === 'light' || saved === 'dark'
               ? saved
-              : matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+              : 'light';
         } catch (_) {
           document.documentElement.dataset.theme =
-            matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            'light';
         }
       })();
     </script>
@@ -37,27 +40,25 @@
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="site-header">
       <div class="site-header__inner">
-        <a class="brand" href="/" aria-label="Radar Cultural, inicio"><span>Radar Cultural</span></a>
+        <a class="brand" href="/" aria-label="Radar Cultural, inicio"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 11a21 21 0 1 0 21 21" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><rect x="39" y="7" width="18" height="18" rx="4" fill="#ff5a4f"/><circle cx="42" cy="43" r="6" fill="#ea580c"/></svg><span>Radar Cultural</span></a>
         <nav id="site-navigation" class="site-nav" aria-label="Principal">
           <a href="/agenda/">Agenda</a>
-          <a href="/#proyecto">Cómo funciona</a>
-          <a href="/#datos">Datos abiertos</a>
-          <a href="/#comunidad">Comunidad</a>
+          <a href="/mapa/">Mapa</a>
+          <a href="/publicar/">Publicar</a>
+          <a href="/widgets/">Widgets</a>
+          <a href="/colaborar/">Colaborar</a>
         </nav>
         <div class="site-header__actions">
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema">
-            <span class="theme-toggle__track" aria-hidden="true">
-              <svg class="theme-toggle__icon theme-toggle__moon" viewBox="0 0 24 24"><path d="M19 15.2A7.5 7.5 0 0 1 8.8 5 7.7 7.7 0 1 0 19 15.2Z"/></svg>
-              <svg class="theme-toggle__icon theme-toggle__sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.4v2.2M12 19.4v2.2M4.6 12H2.4M21.6 12h-2.2M5.2 5.2l1.55 1.55M17.25 17.25l1.55 1.55M18.8 5.2l-1.55 1.55M6.75 17.25 5.2 18.8"/></svg>
-              <span class="theme-toggle__thumb"></span>
-            </span>
-          </button>
-          <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Cambiar tema"><svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.5A8.7 8.7 0 0 1 8.5 3.8a8.8 8.8 0 1 0 11.7 11.7Z"/></svg><span class="theme-toggle__label">Tema</span></button>
+          <a class="site-header__account" href="/cuenta/" aria-label="Abrir mi cuenta"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Mi cuenta</span></a>
+          <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Abrir menú"><span></span><span></span></button>
         </div>
       </div>
     </header>
     <main id="contenido">
       <article class="event">
+        {% include 'events/microdata.html' %}
+        {% if event.parent_id %}<p><a href="{% url 'public-event-page' slug=event.parent.slug %}">← {{ event.parent.title }}</a></p>{% endif %}
         <a class="back" href="/agenda/">← Volver a la agenda</a>
         <div class="intro">
           <div>
@@ -67,14 +68,16 @@
           </div>
           <span class="status">{{ event.get_event_status_display }}</span>
         </div>
+        {% if event.event_status == 'EventCancelled' %}<p class="event-notice"><strong>Evento cancelado.</strong> Consulta la fuente para conocer las indicaciones de quien organiza.</p>{% elif event.event_status == 'EventPostponed' %}<p class="event-notice"><strong>Evento pospuesto.</strong> La fecha puede cambiar. Confirma la información en la fuente antes de planear tu visita.</p>{% elif event.event_status == 'EventRescheduled' %}<p class="event-notice"><strong>Nueva fecha.</strong> Esta ficha muestra el horario actualizado; las fechas anteriores se conservan más abajo.</p>{% endif %}
+        <div class="content-grid">
+          <section class="event-story" aria-labelledby="about-title">
         {% if image %}
           <figure class="cover">
             <img src="{{ image.contentUrl }}" alt="" loading="eager">
             <figcaption>Imagen: {{ image.creditText }} · <a href="{{ image.acquireLicensePage }}" target="_blank" rel="noopener noreferrer">Fuente</a></figcaption>
           </figure>
         {% endif %}
-        <div class="content-grid">
-          <section aria-labelledby="about-title">
+            <nav class="event-jump" aria-label="En esta ficha"><a href="#about-title">Sobre el evento</a>{% if event.schedule_items.all %}<a href="#schedule-title">Programa</a>{% endif %}{% if event.place and event.place.latitude != None and event.place.longitude != None %}<a href="#detail-map-title">Ver ubicación</a>{% endif %}</nav>
             <h2 id="about-title">Sobre el evento</h2>
             <div class="description"{% if event.language_code %} lang="{{ event.language_code }}"{% endif %}>{{ event.description|linebreaks }}</div>
             {% if event.categories.all %}
@@ -85,6 +88,23 @@
             {% if event.audiences.all %}
               <p class="audiences"><strong>Para quién:</strong> {% for audience in event.audiences.all %}{{ audience.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
             {% endif %}
+            {% if event.work_id and event.work.is_public %}<section class="detail-section"><h3>Obra</h3><p><a href="{{ event.work.source_url }}">{{ event.work.title }}</a></p></section>{% endif %}
+            {% if public_performers %}<section class="detail-section"><h3>Artistas</h3><ul>{% for performer in public_performers %}<li><a href="{{ performer.source_url }}">{{ performer.name }}</a></li>{% endfor %}</ul></section>{% endif %}
+            {% if public_children %}
+              <section class="detail-section" aria-labelledby="functions-title">
+                <h3 id="functions-title">Fechas y funciones</h3>
+                <ul>{% for child in public_children %}<li><a href="{% url 'public-event-page' slug=child.slug %}">{{ child.title }}</a> · <time class="localized-time" datetime="{{ child.starts_at|date:'c' }}">{{ child.starts_at|date:'j F Y, H:i T' }}</time> · {{ child.get_event_status_display }}</li>{% endfor %}</ul>
+                <a href="{% url 'event-occurrences' slug=event.slug %}">Consultar todas las funciones</a>
+              </section>
+            {% endif %}
+            {% if event.event_status == 'EventRescheduled' and event.date_changes.all %}
+              <section class="detail-section" aria-labelledby="previous-dates-title">
+                <h3 id="previous-dates-title">Fechas anteriores</h3>
+                <p>Esta función se reprogramó. Consulta arriba su nueva fecha y estado.</p>
+                <ul>{% for change in event.date_changes.all %}<li><time class="localized-time" datetime="{{ change.previous_start|date:'c' }}">{{ change.previous_start|date:'j F Y, H:i T' }}</time></li>{% endfor %}</ul>
+              </section>
+            {% endif %}
+            {% if event.accessibility %}<section class="detail-section"><h3>Accesibilidad</h3><p>{{ event.accessibility }}</p></section>{% endif %}
             {% if event.schedule_items.all %}
               <section class="detail-section" aria-labelledby="schedule-title">
                 <h3 id="schedule-title">Programa</h3>
@@ -92,8 +112,8 @@
                   {% for item in event.schedule_items.all %}
                     <li>
                       <strong>{{ item.title }}</strong>
-                      <time datetime="{{ item.starts_at|date:'c' }}">{{ item.starts_at|date:'j F Y, H:i T' }}</time>
-                      {% if item.ends_at %}<span>hasta <time datetime="{{ item.ends_at|date:'c' }}">{{ item.ends_at|date:'j F Y, H:i T' }}</time></span>{% endif %}
+                      <time class="localized-time" datetime="{{ item.starts_at|date:'c' }}">{{ item.starts_at|date:'j F Y, H:i T' }}</time>
+                      {% if item.ends_at %}<span>hasta <time class="localized-time" datetime="{{ item.ends_at|date:'c' }}">{{ item.ends_at|date:'j F Y, H:i T' }}</time></span>{% endif %}
                     </li>
                   {% endfor %}
                 </ol>
@@ -107,22 +127,25 @@
                 </ul>
               </section>
             {% endif %}
+            {% if event.publisher_id and event.publisher.is_verified %}<p><strong>Información publicada por:</strong> {{ event.publisher.official_name }}</p>{% endif %}
+            <p><strong>Aportación:</strong> {{ event.get_contribution_role_display }}</p>
             <a class="source" href="{{ event.source_url }}" target="_blank" rel="noopener noreferrer">Consultar la fuente del evento ↗</a>
+            <details class="event-data"><summary>Datos y procedencia</summary><p>Consulta los datos estructurados de esta ficha y conserva su fuente al reutilizarlos.</p><div class="event-data__links"><a href="{% url 'event-schema' slug=event.slug %}" download="{{ event.slug }}.jsonld">JSON-LD ↓</a><a href="{% url 'event-rdf' slug=event.slug %}" download="{{ event.slug }}.rdf">RDF ↓</a><a href="{% url 'event-calendar' slug=event.slug %}">iCalendar ↓</a></div><p><strong>Texto:</strong> {% if event.description_license == 'CC0-1.0' %}CC0 1.0{% else %}Permiso registrado; consulta las condiciones de la fuente.{% endif %}{% if description_license_url %} · <a href="{{ description_license_url }}" target="_blank" rel="noopener noreferrer">Condiciones de reutilización ↗</a>{% endif %}</p>{% if image %}<p><strong>Imagen:</strong> {{ image.creditText }} · <a href="{{ image.license }}" target="_blank" rel="noopener noreferrer">Licencia de la imagen ↗</a></p>{% endif %}<p>La disponibilidad pública no concede una licencia común sobre todas las fotografías y descripciones.</p></details>
           </section>
-          <aside aria-labelledby="practical-title">
-            <h2 id="practical-title">Cuándo y dónde</h2>
+          <aside id="practical-details" class="practical" aria-labelledby="practical-title">
+            <p class="eyebrow">Para planear tu visita</p><h2 id="practical-title">Lo esencial</h2>
             <dl>
-              <dt>Inicio</dt>
-              <dd><time datetime="{{ event.starts_at|date:'c' }}">{{ event.starts_at|date:'j F Y, H:i T' }}</time></dd>
-              <dd class="address">Zona del evento: {{ event.time_zone|default:'UTC (registro heredado)' }}</dd>
+              <dt>{% if event.event_status == 'EventRescheduled' %}Nueva fecha{% elif event.event_status == 'EventPostponed' %}Última fecha registrada{% else %}Cuándo{% endif %}</dt>
+              <dd><time class="localized-time localized-time--primary" datetime="{{ event.starts_at|date:'c' }}">{{ event.starts_at|date:'j F Y, H:i T' }}</time></dd>
+              <dd class="address"><span class="visitor-zone"></span>Zona del evento: {{ event.time_zone|default:'UTC (registro heredado)' }}</dd>
               {% if event.ends_at %}
-                <dt>Fin</dt>
-                <dd><time datetime="{{ event.ends_at|date:'c' }}">{{ event.ends_at|date:'j F Y, H:i T' }}</time></dd>
+                <dt>Termina</dt>
+                <dd><time class="localized-time" datetime="{{ event.ends_at|date:'c' }}">{{ event.ends_at|date:'j F Y, H:i T' }}</time></dd>
               {% endif %}
               <dt>Modalidad</dt>
               <dd>{{ event.get_attendance_mode_display }}</dd>
               {% if event.place %}
-                <dt>Lugar</dt>
+                <dt>Dónde</dt>
                 <dd>{{ event.place.name }}{% if event.location_details %} · {{ event.location_details }}{% endif %}</dd>
                 <dd class="address">{% if event.place.address %}{{ event.place.address }}, {% endif %}{% if event.place.locality %}{{ event.place.locality }}, {% endif %}{% if event.place.region %}{{ event.place.region }}, {% endif %}{{ event.place.country_code }}</dd>
               {% endif %}
@@ -130,7 +153,7 @@
                 <dt>Acceso en línea</dt>
                 <dd><a href="{{ event.online_url }}" target="_blank" rel="noopener noreferrer">Ir al enlace del evento ↗</a></dd>
               {% endif %}
-              {% if event.admission_type == 'free' %}
+              {% if event.event_kind != 'occurrence' %}<dt>Funciones</dt><dd>Consulta la entrada y la sede en cada función.</dd>{% elif event.admission_type == 'free' %}
                 <dt>Entrada</dt>
                 <dd>Gratuita</dd>
               {% else %}
@@ -139,7 +162,7 @@
                   <ul class="admission-list">
                     {% for option in admission_options %}
                       <li>
-                        {% if option.url %}<a href="{{ option.url }}" target="_blank" rel="noopener noreferrer">{% endif %}{{ option.name }} · {{ option.price }} {{ option.price_currency }}{% if option.url %} ↗</a>{% endif %}
+                        <strong>{{ option.name }}</strong><span>{{ option.price }} {{ option.price_currency }}</span>{% if option.availability == 'SoldOut' %}<span>Agotado</span>{% elif option.availability == 'LimitedAvailability' %}<span>Disponibilidad limitada</span>{% elif option.availability == 'PreOrder' %}<span>Reserva anticipada</span>{% elif option.availability == 'OnlineOnly' %}<span>Sólo en línea</span>{% elif option.availability == 'OfflineOnly' %}<span>Sólo presencial</span>{% endif %}{% if option.url %}<a href="{{ option.url }}" target="_blank" rel="noopener noreferrer">Consultar esta entrada ↗</a>{% endif %}
                       </li>
                     {% empty %}
                       <li>Consulta las opciones en la fuente.</li>
@@ -148,12 +171,23 @@
                 </dd>
               {% endif %}
             </dl>
-            <a class="calendar" href="{% url 'event-calendar' slug=event.slug %}">Añadir al calendario ↓</a>
+            <div class="practical-actions"><a class="calendar" href="{% url 'event-calendar' slug=event.slug %}">Añadir al calendario ↓</a>{% if event.place and event.place.latitude != None and event.place.longitude != None %}<a class="practical-map" href="#detail-map-title">Ver mapa del lugar ↗</a>{% endif %}<a class="practical-source" href="{{ event.source_url }}" target="_blank" rel="noopener noreferrer">Confirmar en la fuente ↗</a></div>
           </aside>
         </div>
+        {% if event.place and event.place.latitude != None and event.place.longitude != None %}
+          <section class="detail-map" aria-labelledby="detail-map-title">
+            <div class="detail-map__heading"><div><p class="eyebrow">El lugar del encuentro</p><h2 id="detail-map-title">Ubicación en el mapa</h2><p>{{ event.place.name }}{% if event.place.locality %}, {{ event.place.locality }}{% endif %}</p></div><a href="/mapa/?lat={{ event.place.latitude }}&amp;lon={{ event.place.longitude }}">Ver eventos alrededor ↗</a></div>
+            <p class="detail-map__privacy">Al mostrar el mapa se consultan teselas de OpenStreetMap. Calcular tu distancia requiere tu permiso; la ubicación se procesa en tu navegador.</p>
+            {% if detail_map_assets %}
+              <button id="load-detail-map" type="button" data-script="{{ detail_map_assets.script }}" data-styles="{{ detail_map_assets.styles|join:',' }}">Mostrar mapa interactivo <span aria-hidden="true">↗</span></button>
+              <div data-event-location-map data-lat="{{ event.place.latitude }}" data-lon="{{ event.place.longitude }}" data-label="{{ event.title }}" data-demo="{% if event.title|slice:':4' == 'DEMO' %}true{% else %}false{% endif %}"></div>
+              <p id="detail-map-status" role="status"></p>
+            {% else %}<p>El mapa interactivo estará disponible cuando se genere el build del frontend. <a href="/mapa/?lat={{ event.place.latitude }}&amp;lon={{ event.place.longitude }}">Abrir el mapa de eventos</a></p>{% endif %}
+          </section>
+        {% endif %}
       </article>
     </main>
-    <footer><a href="/">Radar Cultural</a><span>La cultura sucede. Que nadie se la pierda.</span></footer>
+    <footer><a href="/">Radar Cultural</a><span>La cultura sucede. Que nadie se la pierda.</span><a href="{% url 'backend-home' %}">API y datos abiertos ↗</a><a href="/agenda/">Volver a la agenda ↗</a></footer>
     <script>
       const themeToggle = document.getElementById('theme-toggle');
       const menuToggle = document.getElementById('menu-toggle');
@@ -162,7 +196,7 @@
         const target = document.documentElement.dataset.theme === 'dark' ? 'claro' : 'oscuro';
         themeToggle.setAttribute('aria-label', `Cambiar a modo ${target}`);
         themeToggle.setAttribute('title', `Cambiar a modo ${target}`);
-        themeToggle.classList.toggle('is-light', document.documentElement.dataset.theme === 'light');
+        themeToggle.querySelector('.theme-toggle__label').textContent = target === 'claro' ? 'Claro' : 'Oscuro';
       };
       updateThemeToggleLabel();
       themeToggle.addEventListener('click', () => {
@@ -171,18 +205,54 @@
         try { localStorage.setItem('radar-theme', next); } catch (_) {}
         updateThemeToggleLabel();
       });
-      menuToggle.addEventListener('click', () => {
-        const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+      const setMenuOpen = (open) => {
         menuToggle.setAttribute('aria-expanded', String(open));
         menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
         navigation.classList.toggle('site-nav--open', open);
-      });
+      };
+      menuToggle.addEventListener('click', () => setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true'));
       navigation.addEventListener('click', (event) => {
-        if (event.target.closest('a')) {
-          menuToggle.setAttribute('aria-expanded', 'false');
-          menuToggle.setAttribute('aria-label', 'Abrir menú');
-          navigation.classList.remove('site-nav--open');
+        if (event.target.closest('a')) setMenuOpen(false);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+          menuToggle.focus();
         }
+      });
+      const header = document.querySelector('.site-header');
+      document.addEventListener('pointerdown', (event) => {
+        if (!header.contains(event.target)) setMenuOpen(false);
+      });
+      header.addEventListener('focusout', (event) => {
+        if (!header.contains(event.relatedTarget)) setMenuOpen(false);
+      });
+      const dateFormat = new Intl.DateTimeFormat('es-MX', { dateStyle: 'full', timeStyle: 'short' });
+      const visitorZone = dateFormat.resolvedOptions().timeZone;
+      document.querySelectorAll('.localized-time').forEach((item) => {
+        const parsed = new Date(item.dateTime);
+        if (!Number.isFinite(parsed.valueOf())) return;
+        if (item.classList.contains('localized-time--primary')) {
+          const day = document.createElement('span'); day.className = 'practical-date'; day.textContent = new Intl.DateTimeFormat('es-MX', { dateStyle: 'long' }).format(parsed);
+          const clock = document.createElement('span'); clock.className = 'practical-clock'; clock.textContent = new Intl.DateTimeFormat('es-MX', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(parsed);
+          item.replaceChildren(day, clock);
+        } else item.textContent = `${dateFormat.format(parsed)} · ${visitorZone}`;
+      });
+      document.querySelectorAll('.visitor-zone').forEach(item => {item.textContent = `Tu hora local (${visitorZone}). `;});
+      document.getElementById('load-detail-map')?.addEventListener('click', (event) => {
+        const button = event.currentTarget;
+        const status = document.getElementById('detail-map-status');
+        button.disabled = true;
+        status.textContent = 'Cargando mapa interactivo…';
+        button.dataset.styles.split(',').filter(Boolean).forEach(href => {
+          const link = document.createElement('link');
+          link.rel = 'stylesheet'; link.href = href; document.head.append(link);
+        });
+        const script = document.createElement('script');
+        script.type = 'module'; script.src = button.dataset.script;
+        script.onload = () => { status.textContent = ''; button.remove(); document.querySelector('[data-event-location-map] button')?.focus(); };
+        script.onerror = () => { status.textContent = 'No pudimos cargar el mapa. Puedes usar el enlace a eventos alrededor.'; button.disabled = false; script.remove(); };
+        document.body.append(script);
       });
     </script>
   </body>

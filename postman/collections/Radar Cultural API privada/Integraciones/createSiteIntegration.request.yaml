@@ -1,0 +1,23 @@
+$kind: http-request
+description: 'Crear conexión pendiente de verificar por DNS
+
+
+  OperationId: createSiteIntegration
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: POST
+url: '{{baseUrl}}/me/organizations/{{organizationSlug}}/integrations/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 25400
+body:
+  type: json
+  content: "{\n  \"name\": \"DEMO · Conexión local\",\n  \"domain\": \"events.example.org\"\
+    \n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([201]).to.include(pm.response.code));

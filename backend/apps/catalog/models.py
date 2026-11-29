@@ -1,10 +1,13 @@
 import hashlib
 import unicodedata
 import uuid
+from decimal import Decimal, InvalidOperation
 
+from django.core.exceptions import ValidationError
 from django.core.validators import RegexValidator
 from django.db import models
 
+from apps.events.write_protocol import serialized_catalog_write
 from radar_api.identifiers import compact_identity_text, unique_slug
 
 
@@ -41,6 +44,7 @@ class NamedCatalog(models.Model):
     def __str__(self):
         return self.name
 
+    @serialized_catalog_write
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = unique_slug(
@@ -135,6 +139,7 @@ class Place(models.Model):
     def __str__(self):
         return self.name
 
+    @serialized_catalog_write
     def save(self, *args, **kwargs):
         self.country_code = self.country_code.upper()
         normalized_name = normalize_catalog_text(self.name)
@@ -160,11 +165,28 @@ class Place(models.Model):
             )
         super().save(*args, **kwargs)
 
+    def clean(self):
+        errors = {}
+        for field, lower, upper in (('latitude', -90, 90), ('longitude', -180, 180)):
+            value = getattr(self, field)
+            if value is None:
+                continue
+            try:
+                coordinate = Decimal(str(value))
+            except (InvalidOperation, ValueError, TypeError):
+                errors[field] = 'Indica una coordenada numérica válida.'
+                continue
+            if not coordinate.is_finite() or not lower <= coordinate <= upper:
+                errors[field] = f'Usa una coordenada entre {lower} y {upper}.'
+        if errors:
+            raise ValidationError(errors)
+
     @property
     def authority_url(self):
-        if self.wikidata_id:
-            return f'https://www.wikidata.org/wiki/{self.wikidata_id}'
-        return self.same_as
+        from .services.wikidata import verified_urls
+
+        urls = verified_urls(self)
+        return urls[0] if urls else ''
 
 
 class PlaceAlias(models.Model):
@@ -188,3 +210,189 @@ class PlaceAlias(models.Model):
     def save(self, *args, **kwargs):
         self.normalized_name = compact_identity_text(normalize_catalog_text(self.name))
         super().save(*args, **kwargs)
+
+
+class ExternalIdentity(models.Model):
+    """Candidate matches stay private until an editor verifies the exact identity."""
+
+    STATE_CHOICES = [
+        ('suggested', 'Sugerida'),
+        ('verified', 'Verificada'),
+        ('rejected', 'Rechazada'),
+        ('withdrawn', 'Desvinculada'),
+    ]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    qid = models.CharField(max_length=32, validators=[RegexValidator(r'^Q[1-9][0-9]*$')])
+    place = models.ForeignKey(
+        Place, on_delete=models.CASCADE, null=True, blank=True, related_name='external_identities'
+    )
+    organization = models.ForeignKey(
+        'accounts.OrganizationProfile',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='external_identities',
+    )
+    work = models.ForeignKey(
+        'events.CreativeWork',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='external_identities',
+    )
+    performer = models.ForeignKey(
+        'events.Performer',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='external_identities',
+    )
+    event = models.ForeignKey(
+        'events.Event',
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='external_identities',
+    )
+    audience = models.ForeignKey(
+        Audience,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True,
+        related_name='external_identities',
+    )
+    state = models.CharField(max_length=16, choices=STATE_CHOICES, default='suggested')
+    source_url = models.URLField(help_text='Fuente que demuestra la correspondencia exacta.')
+    review_notes = models.TextField(max_length=2000, blank=True)
+    checked_at = models.DateTimeField(null=True, blank=True, editable=False)
+    reviewed_at = models.DateTimeField(null=True, blank=True, editable=False)
+    reviewed_by = models.ForeignKey(
+        'accounts.User',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        editable=False,
+        related_name='+',
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        permissions = [('verify_externalidentity', 'Puede conciliar identidades externas')]
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    models.Q(
+                        place__isnull=False,
+                        organization__isnull=True,
+                        work__isnull=True,
+                        performer__isnull=True,
+                        event__isnull=True,
+                        audience__isnull=True,
+                    )
+                    | models.Q(
+                        place__isnull=True,
+                        organization__isnull=False,
+                        work__isnull=True,
+                        performer__isnull=True,
+                        event__isnull=True,
+                        audience__isnull=True,
+                    )
+                    | models.Q(
+                        place__isnull=True,
+                        organization__isnull=True,
+                        work__isnull=False,
+                        performer__isnull=True,
+                        event__isnull=True,
+                        audience__isnull=True,
+                    )
+                    | models.Q(
+                        place__isnull=True,
+                        organization__isnull=True,
+                        work__isnull=True,
+                        performer__isnull=False,
+                        event__isnull=True,
+                        audience__isnull=True,
+                    )
+                    | models.Q(
+                        place__isnull=True,
+                        organization__isnull=True,
+                        work__isnull=True,
+                        performer__isnull=True,
+                        event__isnull=False,
+                        audience__isnull=True,
+                    )
+                    | models.Q(
+                        place__isnull=True,
+                        organization__isnull=True,
+                        work__isnull=True,
+                        performer__isnull=True,
+                        event__isnull=True,
+                        audience__isnull=False,
+                    )
+                ),
+                name='external_identity_one_target',
+            ),
+            *[
+                models.UniqueConstraint(
+                    fields=[target],
+                    condition=models.Q(state='verified'),
+                    name=f'one_verified_qid_{target}',
+                )
+                for target in ['place', 'organization', 'work', 'performer', 'event', 'audience']
+            ],
+        ]
+
+    def __str__(self):
+        return f'{self.qid} · {self.get_state_display()}'
+
+    @serialized_catalog_write
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            fields = [
+                'qid',
+                'source_url',
+                'place_id',
+                'organization_id',
+                'work_id',
+                'performer_id',
+                'event_id',
+                'audience_id',
+            ]
+            previous = type(self).objects.filter(pk=self.pk).values(*fields).first()
+            if previous and any(previous[key] != getattr(self, key) for key in fields):
+                self.state = 'suggested'
+                self.reviewed_by = None
+                self.reviewed_at = None
+                self.checked_at = None
+                kwargs.pop('update_fields', None)
+        super().save(*args, **kwargs)
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        targets = ['place', 'organization', 'work', 'performer', 'event', 'audience']
+        if sum(bool(getattr(self, name + '_id')) for name in targets) != 1:
+            raise ValidationError('Selecciona exactamente una entidad de Radar.')
+        if self.state == 'verified' and not (
+            self.reviewed_by_id and self.reviewed_at and self.checked_at
+        ):
+            raise ValidationError('Verifica la identidad mediante el flujo editorial.')
+
+
+class IdentityDecision(models.Model):
+    identity = models.ForeignKey(
+        ExternalIdentity, on_delete=models.CASCADE, related_name='decisions'
+    )
+    actor = models.ForeignKey(
+        'accounts.User', on_delete=models.SET_NULL, null=True, related_name='+'
+    )
+    previous_state = models.CharField(max_length=16)
+    new_state = models.CharField(max_length=16)
+    qid = models.CharField(max_length=32)
+    source_url = models.URLField()
+    notes = models.TextField(max_length=2000, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.qid}: {self.previous_state} → {self.new_state}'

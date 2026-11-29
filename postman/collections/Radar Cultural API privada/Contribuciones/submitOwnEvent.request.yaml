@@ -1,0 +1,19 @@
+$kind: http-request
+description: 'Enviar borrador completo a revisión sin publicarlo
+
+  OperationId: submitOwnEvent'
+method: POST
+url: '{{baseUrl}}/me/events/{{eventId}}/submit/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 12700
+body:
+  type: json
+  content: "{\n  \"confirms_accuracy\": true,\n  \"confirms_rights\": true\n}"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

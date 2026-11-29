@@ -1,0 +1,10 @@
+$kind: http-request
+description: 'Obtener cookie y token CSRF para operaciones de navegador
+
+  OperationId: getCsrfToken'
+method: GET
+url: '{{baseUrl}}/auth/csrf/'
+headers:
+  Accept: application/json
+settings: {}
+order: 11600

@@ -81,3 +81,38 @@ def render_event_calendar(event, event_url):
         lines.append(f'DTEND:{_ical_datetime(event.ends_at)}')
     lines.extend(('END:VEVENT', 'END:VCALENDAR', ''))
     return '\r\n'.join(_fold(line) for line in lines)
+
+
+def render_series_calendar(event, request):
+    from django.db.models import Q
+    from django.urls import reverse
+    from rest_framework.exceptions import ValidationError
+
+    from apps.events.models import Event
+
+    query = Q(parent=event) | Q(parent__parent=event) | Q(parent__parent__parent=event)
+    events = list(
+        Event.objects.public()
+        .filter(query, event_kind=Event.KIND_OCCURRENCE)
+        .select_related('place')
+        .order_by('starts_at', 'id')[:501]
+    )
+    if len(events) > 500:
+        raise ValidationError(
+            {'detail': 'El calendario supera 500 funciones; usa la API paginada.'}
+        )
+    lines = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Radar Cultural//Radar Cultural API//ES',
+        'CALSCALE:GREGORIAN',
+        'METHOD:PUBLISH',
+    ]
+    for child in events:
+        url = request.build_absolute_uri(reverse('public-event-page', kwargs={'slug': child.slug}))
+        rendered = render_event_calendar(child, url)
+        lines.append(
+            rendered[rendered.index('BEGIN:VEVENT') : rendered.index('END:VCALENDAR')].rstrip()
+        )
+    lines.extend(['END:VCALENDAR', ''])
+    return '\r\n'.join(lines)

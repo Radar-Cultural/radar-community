@@ -40,6 +40,11 @@ class AdminPublicationHttpTests(TestCase):
         data = {
             'title': self.event.title,
             'summary': self.event.summary,
+            'event_kind': Event.KIND_OCCURRENCE,
+            'date_changes-TOTAL_FORMS': '0',
+            'date_changes-INITIAL_FORMS': '0',
+            'date_changes-MIN_NUM_FORMS': '0',
+            'date_changes-MAX_NUM_FORMS': '1000',
             'description': self.event.description,
             'language_code': '',
             'time_zone': self.event.time_zone,

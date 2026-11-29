@@ -1,12 +1,21 @@
 $kind: collection
-description: Contrato de lectura pública de Radar Cultural para eventos, catálogos, organizaciones y representaciones interoperables. Las operaciones de escritura permanecen fuera de la API pública.
+description: Contrato de lectura pública de Radar Cultural para eventos, catálogos,
+  organizaciones y representaciones interoperables. Las operaciones de escritura permanecen
+  fuera de la API pública.
 variables:
-  - key: baseUrl
-    value: http://127.0.0.1:8000/api/v1
-  - key: eventSlug
-    value: demo-danza
+- key: baseUrl
+  value: http://127.0.0.1:8000/api/v1
+- key: eventSlug
+  value: demo-danza
+- key: placeId
+  value: ''
+- key: organizationSlug
+  value: ''
+- key: eventId
+  value: ''
+- key: proposalId
+  value: ''
 scripts:
-  - type: http:afterResponse
-    language: text/javascript
-    code: |-
-      pm.test('responde HTTP 200', () => pm.response.to.have.status(200));
+- type: http:afterResponse
+  language: text/javascript
+  code: pm.test('responde HTTP 200', () => pm.response.to.have.status(200));

@@ -1,0 +1,23 @@
+$kind: http-request
+description: 'Editar sólo borrador propio
+
+
+  OperationId: editOwnProposal
+
+  Plantilla local aislada; no guardar secretos en Git.'
+method: PATCH
+url: '{{baseUrl}}/me/proposals/{{proposalId}}/'
+headers:
+  Accept: application/json
+  X-CSRFToken: '{{csrfToken}}'
+  Content-Type: application/json
+settings: {}
+order: 24600
+body:
+  type: json
+  content: "{\n  \"body\": \"Contenido ficticio corregido para revisión local.\"\n\
+    }"
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.expect([200]).to.include(pm.response.code));

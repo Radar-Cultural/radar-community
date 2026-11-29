@@ -1,28 +1,1845 @@
 openapi: 3.1.0
 info:
   title: Radar Cultural API
-  version: 0.3.0
+  version: 0.5.0
   description: >-
     Fuente canónica de lectura pública para eventos culturales publicados, sus
     organizaciones y catálogos. Incluye representaciones Schema.org e iCalendar
-    para consumidores como Luna. Las operaciones de escritura permanecen fuera
-    de la API pública y se gestionan mediante administración protegida. Las
+    para consumidores como Luna. Las operaciones de cuenta y contribución son privadas,
+    usan sesión de mismo origen y token CSRF, y no publican eventos directamente. Las
     URL absolutas de las respuestas usan el Host validado de la solicitud.
     Las respuestas públicas de la API usan Cache-Control no-store para que
     publicaciones, catálogos u organizaciones retiradas no permanezcan en caché.
   license:
-    name: Licencia de Radar Community pendiente
+    name: Creative Commons Attribution 4.0 International
+    url: https://creativecommons.org/licenses/by/4.0/
 servers:
-  - url: https://radarcultural.mx/api/v1
+  - url: https://radarcultural.mx/backend/api/v1
     description: Producción
+  - url: https://test.radarcultural.mx/backend/api/v1
+    description: Pruebas (instancia y base independientes)
   - url: http://127.0.0.1:8000/api/v1
     description: Desarrollo local
 tags:
+  - name: Propuestas
+  - name: Integraciones
   - name: Sistema
   - name: Eventos
   - name: Catálogos
   - name: Organizaciones
+  - name: Cuenta
+  - name: Contribuciones
 paths:
+  /proposals/:
+    get:
+      tags:
+      - Propuestas
+      operationId: listPublicProposals
+      summary: Propuestas moderadas públicas
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Propuestas moderadas públicas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPublicProposals'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: kind
+        in: query
+        schema:
+          type: string
+          enum:
+          - suggestion
+          - proposal
+  /proposals/{id}/:
+    get:
+      tags:
+      - Propuestas
+      operationId: retrievePublicProposal
+      summary: Detalle sólo de una propuesta pública
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Detalle sólo de una propuesta pública
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /me/proposals/:
+    get:
+      tags:
+      - Propuestas
+      operationId: listOwnProposals
+      summary: Borradores y propuestas propios
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Borradores y propuestas propios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOwnProposals'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: kind
+        in: query
+        schema:
+          type: string
+          enum:
+          - suggestion
+          - proposal
+      - name: state
+        in: query
+        schema:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - public
+          - withdrawn
+    post:
+      tags:
+      - Propuestas
+      operationId: createOwnProposal
+      summary: Crear borrador privado propio
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '201':
+          description: Crear borrador privado propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalInput'
+  /me/proposals/{id}/:
+    get:
+      tags:
+      - Propuestas
+      operationId: retrieveOwnProposal
+      summary: Detalle privado propio
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Detalle privado propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    patch:
+      tags:
+      - Propuestas
+      operationId: editOwnProposal
+      summary: Editar sólo borrador propio
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Editar sólo borrador propio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalPatch'
+    delete:
+      tags:
+      - Propuestas
+      operationId: discardOwnProposal
+      summary: Descartar lógicamente borrador propio
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '204':
+          description: Descartar lógicamente borrador propio
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+  /me/proposals/{id}/submit/:
+    post:
+      tags:
+      - Propuestas
+      operationId: submitOwnProposal
+      summary: Enviar a revisión tras consentimiento
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Enviar a revisión tras consentimiento
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalConsent'
+  /me/proposals/{id}/withdraw/:
+    post:
+      tags:
+      - Propuestas
+      operationId: withdrawOwnProposal
+      summary: Retirar envío o publicación propios
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Retirar envío o publicación propios
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+  /editorial/proposals/:
+    get:
+      tags:
+      - Propuestas
+      operationId: listEditorialProposals
+      summary: Lista privada para permiso proposals.moderate_proposal
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Lista privada para permiso proposals.moderate_proposal
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOwnProposals'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: kind
+        in: query
+        schema:
+          type: string
+          enum:
+          - suggestion
+          - proposal
+      - name: state
+        in: query
+        schema:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - public
+          - withdrawn
+  /editorial/proposals/{id}/:
+    get:
+      tags:
+      - Propuestas
+      operationId: retrieveEditorialProposal
+      summary: Detalle editorial y últimas 50 transiciones
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Detalle editorial y últimas 50 transiciones
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditorialProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+  /editorial/proposals/{id}/decision/:
+    post:
+      tags:
+      - Propuestas
+      operationId: moderateProposal
+      summary: Decisión editorial auditada con razón privada
+      description: 'Radar es autoridad; GitHub sólo vínculo editorial opcional sin sincronización automática.
+        Texto plano, no HTML. Canal de vulnerabilidades: SECURITY.md. Cache-Control: no-store.'
+      responses:
+        '200':
+          description: Decisión editorial auditada con razón privada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OwnProposal'
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '403':
+          description: Sesión/CSRF o permiso requerido
+        '404':
+          description: Objeto inexistente o no accesible
+        '409':
+          description: Duplicado activo o transición incompatible
+        '429':
+          description: Cuota o límite de peticiones excedido
+        '503':
+          description: Recepción nativa desactivada por configuración
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProposalDecision'
+  /me/organizations/{slug}/integrations/:
+    get:
+      tags:
+      - Integraciones
+      operationId: listSiteIntegrations
+      summary: Conexiones reales de una organización administrada
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteIntegrationPage'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+      - Integraciones
+      operationId: createSiteIntegration
+      summary: Crear conexión pendiente de verificar por DNS
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '201':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteIntegration'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SiteIntegrationInput'
+  /me/organizations/{slug}/integrations/{integration_id}/:
+    get:
+      tags:
+      - Integraciones
+      operationId: retrieveSiteIntegration
+      summary: Estado observado, desafío DNS y credenciales sin secretos
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      - name: integration_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteIntegration'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      description: La respuesta incluye también credentials (array SiteCredential), sin hash ni secreto.
+    delete:
+      tags:
+      - Integraciones
+      operationId: revokeSiteIntegration
+      summary: Revocar conexión y todas sus credenciales
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      - name: integration_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '204':
+          description: Operación completada
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /me/organizations/{slug}/integrations/{integration_id}/verify/:
+    post:
+      tags:
+      - Integraciones
+      operationId: verifySiteIntegration
+      summary: Verificar TXT mediante DoH a proveedor fijo; no descarga sitios
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      - name: integration_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteIntegration'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /me/organizations/{slug}/integrations/{integration_id}/credentials/:
+    post:
+      tags:
+      - Integraciones
+      operationId: issueSiteCredential
+      summary: Emitir secreto de servidor de vida limitada
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      - name: integration_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '201':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteCredentialSecret'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SiteCredentialInput'
+  /me/organizations/{slug}/integrations/{integration_id}/credentials/{credential_id}/:
+    delete:
+      tags:
+      - Integraciones
+      operationId: revokeSiteCredential
+      summary: Revocar una credencial de la conexión
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      - name: integration_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: credential_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '204':
+          description: Operación completada
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /me/organizations/{slug}/integrations/{integration_id}/credentials/{credential_id}/rotate/:
+    post:
+      tags:
+      - Integraciones
+      operationId: rotateSiteCredential
+      summary: Revocar secreto anterior y emitir otro
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      - name: integration_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: credential_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '201':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteCredentialSecret'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SiteCredentialInput'
+  /me/organizations/{slug}/integrations/{integration_id}/activity/:
+    get:
+      tags:
+      - Integraciones
+      operationId: listSiteExchanges
+      summary: Intercambios observados sin payload ni secretos
+      security:
+      - SessionCookie: []
+      parameters:
+      - name: slug
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      - name: integration_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: page
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteExchangePage'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /integrations/events/:
+    post:
+      tags:
+      - Integraciones
+      operationId: proposeSiteEvent
+      summary: Recibir propuesta idempotente; nunca publica directamente
+      security:
+      - SiteBearer: []
+      parameters: []
+      responses:
+        '201':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteEventState'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '200':
+          description: 'Repetición idéntica: no crea una propuesta nueva'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteEventState'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SiteProposalInput'
+  /integrations/events/{origin_id}/:
+    get:
+      tags:
+      - Integraciones
+      operationId: retrieveSiteEvent
+      summary: Estado de una función propia del cliente
+      security:
+      - SiteBearer: []
+      parameters:
+      - name: origin_id
+        in: path
+        required: true
+        schema:
+          type: string
+          maxLength: 200
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteEventState'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /integrations/changes/:
+    get:
+      tags:
+      - Integraciones
+      operationId: listSiteChanges
+      summary: Cambios y retiradas de vínculos propios con cursor firmado
+      security:
+      - SiteBearer: []
+      parameters:
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 2048
+      - name: page_size
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 50
+          default: 20
+      responses:
+        '200':
+          description: Operación completada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SiteChanges'
+        '400':
+          description: Validación
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Credencial inválida o caducada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Permiso o capacidad no habilitados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Objeto no accesible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Revisión o idempotencia en conflicto
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Cuota excedida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /widgets/config/:
+    get:
+      tags: [Eventos]
+      operationId: validateWidgetConfiguration
+      summary: Validar configuración pública y obtener URL y código de iframe
+      description: Sin almacenamiento, cuenta ni escrituras; comparte filtros con la agenda pública.
+      parameters:
+        - {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 12, default: 6}}
+        - {name: days, in: query, schema: {type: integer, minimum: 1, maximum: 90, default: 30}}
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: category, in: query, schema: {type: string, maxLength: 180}}
+        - {name: place, in: query, schema: {type: string, format: uuid}}
+        - {name: attendance_mode, in: query, schema: {type: string}}
+        - {name: layout, in: query, schema: {type: string, enum: [list, grid], default: list}}
+        - {name: theme, in: query, schema: {type: string, enum: [auto, light, dark], default: auto}}
+        - {name: images, in: query, schema: {type: boolean, default: false}}
+        - name: event_ids
+          in: query
+          description: Hasta 12 UUID separados por comas, sin repetidos; conserva el orden elegido y sólo muestra funciones públicas vigentes.
+          style: form
+          explode: false
+          schema: {type: array, maxItems: 12, uniqueItems: true, items: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Configuración validada y código escapado del iframe público
+          content:
+            application/json:
+              schema: {type: object, properties: {version: {type: integer}, config: {type: object}, embed_url: {type: string, format: uri}, embed_code: {type: string}}}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+  /widgets/preview/:
+    get:
+      tags: [Eventos]
+      operationId: previewPublicWidget
+      summary: Widget HTML público de sólo lectura, sin sesión, scripts ni datos personales
+      description: >-
+        Usa los mismos parámetros que widgets/config. Sólo esta vista permite iframe.
+        Muestra hasta 12 funciones públicas vigentes, atribución y enlaces canónicos.
+        Cache-Control no-store; retirar un evento lo elimina en la siguiente carga.
+      responses:
+        '200': {description: Widget HTML accesible, content: {text/html: {schema: {type: string}}}}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+  /me/organizations/:
+    get:
+      tags: [Organizaciones]
+      operationId: listOwnOrganizationMemberships
+      summary: Membresías activas de la sesión, sin contactos internos
+      security: [{SessionCookie: []}]
+      responses:
+        '200': {description: Lista paginada de membresías propias}
+        '403': {description: Requiere sesión}
+  /organizations/{slug}/members/:
+    get:
+      tags: [Organizaciones]
+      operationId: listOrganizationMembers
+      summary: Administradores de la organización consultan su equipo
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: Equipo propio paginado}
+        '404': {description: Organización o permiso no disponible}
+  /organizations/{slug}/members/{member_id}/:
+    patch:
+      tags: [Organizaciones]
+      operationId: changeOrganizationMember
+      summary: Promover, degradar o revocar miembros; conservar un administrador activo
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+        - {name: member_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/CsrfToken'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: {type: string, enum: [promote, demote, revoke]}
+      responses:
+        '200': {description: Membresía actualizada y decisión auditada}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '404': {description: Organización o permiso no disponible}
+  /organizations/{slug}/leave/:
+    post:
+      tags: [Organizaciones]
+      operationId: leaveOrganization
+      summary: Salir de una organización; transferir responsabilidad antes si es el último administrador
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+        - {$ref: '#/components/parameters/CsrfToken'}
+      responses:
+        '204': {description: Membresía revocada}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+  /organizations/{slug}/invitations/:
+    post:
+      tags: [Organizaciones]
+      operationId: inviteOrganizationMember
+      summary: Crear invitación de siete días; el enlace se entrega manualmente, sin correo automático
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+        - {$ref: '#/components/parameters/CsrfToken'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, role]
+              properties:
+                email: {type: string, format: email}
+                role: {type: string, enum: [editor, admin]}
+      responses:
+        '201':
+          description: Token privado mostrado sólo al crear; compartirlo con la persona destinataria
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: {type: string, format: uuid}
+                  token: {type: string}
+                  expires_at: {type: string, format: date-time}
+        '404': {description: Organización o permiso no disponible}
+  /organizations/{slug}/invitations/{invitation_id}/:
+    delete:
+      tags: [Organizaciones]
+      operationId: revokeOrganizationInvitation
+      summary: Revocar invitación sin borrar auditoría
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+        - {name: invitation_id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/CsrfToken'}
+      responses:
+        '204': {description: Invitación revocada}
+        '404': {description: "Organización, invitación o permiso no disponible"}
+  /organization-invitations/accept/:
+    post:
+      tags: [Organizaciones]
+      operationId: acceptOrganizationInvitation
+      summary: Aceptar con cuenta personal cuyo correo coincide; no concede rol editorial
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token]
+              properties:
+                token: {type: string, maxLength: 128}
+      responses:
+        '200': {description: Membresía activa}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: "Sesión, correo destinatario o CSRF rechazado"}
+  /me/preferences/:
+    get:
+      tags: [Cuenta]
+      operationId: exportOwnPreferences
+      summary: Consultar o exportar gustos declarados propios
+      security: [{SessionCookie: []}]
+      responses:
+        '200':
+          description: Preferencias privadas; nunca se incluyen en el catálogo público
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/DiscoveryPreferences'}
+        '403': {description: Requiere sesión}
+    patch:
+      tags: [Cuenta]
+      operationId: updateOwnPreferences
+      summary: Guardar únicamente preferencias declaradas, sin inferencias de historial
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DiscoveryPreferences'}
+      responses:
+        '200': {description: Preferencias propias guardadas}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Sesión o CSRF rechazados}
+    delete:
+      tags: [Cuenta]
+      operationId: deleteOwnPreferences
+      summary: Borrar gustos y recorridos personalizados temporales propios
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '204': {description: Preferencias borradas; vuelve a mezcla aleatoria}
+        '403': {description: Sesión o CSRF rechazados}
+  /events/discover/:
+    get:
+      tags: [Eventos]
+      operationId: discoverEvents
+      summary: Mezcla aleatoria sin cuenta o por gustos explícitos con cuenta
+      description: >-
+        Fotografía temporal de hasta 500 funciones elegibles, con cursor firmado de
+        15 minutos. Sin duplicados en el recorrido; retiradas y funciones terminadas
+        se vuelven a filtrar en cada página. Máximo tres funciones por organizador
+        y una por agrupación por página; pueden resultar páginas menores al límite.
+        Personalización sólo con preferencias habilitadas; 20 por ciento de los
+        puestos reservados a exploración. No usa clics, vistas, favoritos ni pagos.
+        Admite q, category, audience, place, parent, organizer, from, to,
+        not_finished_at, has_image, status, attendance_mode y updated_since.
+        Sólo funciones; no admite ordering, page, event_ids ni event_kind.
+      parameters:
+        - {name: cursor, in: query, schema: {type: string, maxLength: 512}}
+        - {name: page_size, in: query, schema: {type: integer, minimum: 1, maximum: 50, default: 20}}
+        - {name: mode, in: query, schema: {type: string, enum: [auto, random], default: auto}}
+      responses:
+        '200':
+          description: Mezcla con explicación por resultado; cursor privado si hay cuenta
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count: {type: integer, maximum: 500}
+                  sampled: {type: boolean}
+                  mode: {type: string, enum: [random, personalized]}
+                  next: {type: [string, 'null'], format: uri}
+                  results:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DiscoveryEvent'
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: El cursor personalizado pertenece a otra cuenta}
+  /editorial/wikidata/search/:
+    get:
+      tags: [Catálogos]
+      operationId: searchWikidataCandidates
+      summary: Buscar hasta cinco candidatos, sin publicar referencias automáticamente
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string, minLength: 2, maxLength: 80}}
+      responses:
+        '200':
+          description: Candidatos externos para revisión humana; tipo y ubicación cuando existan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  candidates: {type: array, maxItems: 5, items: {type: object}}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Requiere permiso editorial de conciliación}
+        '503': {description: Proveedor no disponible; no se cambió la base de datos}
+  /events/{slug}/occurrences/:
+    get:
+      tags: [Eventos]
+      operationId: listEventOccurrences
+      summary: Funciones públicas descendientes de una serie, paginadas
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+        - {$ref: '#/components/parameters/Page'}
+        - {$ref: '#/components/parameters/PageSize'}
+      responses:
+        '200':
+          description: Funciones concretas con lugar, horario y entrada propios
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  count: {type: integer}
+                  next: {type: [string, 'null']}
+                  previous: {type: [string, 'null']}
+                  results: {type: array, items: {$ref: '#/components/schemas/Event'}}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /auth/capabilities/:
+    get:
+      tags: [Cuenta]
+      operationId: getAccountCapabilities
+      summary: Indicar si registro y contribuciones están habilitados
+      responses:
+        '200':
+          description: Capacidades públicas
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [registration_enabled, contributions_enabled, proposals_enabled, site_integrations_enabled]
+                properties:
+                  registration_enabled: {type: boolean}
+                  contributions_enabled: {type: boolean}
+                  proposals_enabled: {type: boolean}
+                  site_integrations_enabled: {type: boolean}
+  /auth/csrf/:
+    get:
+      tags: [Cuenta]
+      operationId: getCsrfToken
+      summary: Obtener cookie y token CSRF para operaciones de navegador
+      responses:
+        '200':
+          description: Token CSRF
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [csrfToken]
+                properties:
+                  csrfToken: {type: string}
+  /auth/register/:
+    post:
+      tags: [Cuenta]
+      operationId: registerPerson
+      summary: Registrar persona y abrir sesión cuando el registro público esté habilitado
+      description: Deshabilitado en producción hasta publicar el aviso integral y términos definitivos.
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, email, password]
+              properties:
+                username: {type: string, maxLength: 150}
+                email: {type: string, format: email}
+                password: {type: string, format: password, maxLength: 4096}
+                public_name: {type: string, maxLength: 150}
+      responses:
+        '201':
+          description: Cuenta creada; cookie de sesión emitida
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CurrentUser'}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: CSRF rechazado o registro cerrado}
+        '429': {$ref: '#/components/responses/Throttled'}
+  /auth/login/:
+    post:
+      tags: [Cuenta]
+      operationId: loginPerson
+      summary: Iniciar sesión con correo y contraseña
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: {type: string, format: email}
+                password: {type: string, format: password, maxLength: 4096}
+      responses:
+        '200':
+          description: Sesión iniciada
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CurrentUser'}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: CSRF rechazado}
+        '429': {$ref: '#/components/responses/Throttled'}
+  /auth/logout/:
+    post:
+      tags: [Cuenta]
+      operationId: logoutPerson
+      summary: Cerrar sesión actual
+      security: [{SessionCookie: []}]
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '204': {description: Sesión cerrada}
+  /auth/me/:
+    get:
+      tags: [Cuenta]
+      operationId: getCurrentUser
+      summary: Obtener identidad y permisos de la sesión
+      security: [{SessionCookie: []}]
+      responses:
+        '200':
+          description: Cuenta actual
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CurrentUser'}
+        '403': {description: Se requiere sesión}
+  /auth/organizer/:
+    post:
+      tags: [Cuenta]
+      operationId: enableOrganizer
+      summary: Activar voluntariamente el perfil difusor de una persona
+      security: [{SessionCookie: []}]
+      parameters:
+        - $ref: '#/components/parameters/CsrfToken'
+      responses:
+        '200':
+          description: Perfil activado
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CurrentUser'}
+        '403': {description: Se requiere sesión y CSRF}
+  /me/events/:
+    get:
+      tags: [Contribuciones]
+      operationId: listOwnEvents
+      summary: Listar sólo borradores y contribuciones propias
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/Page'}, {$ref: '#/components/parameters/PageSize'}]
+      responses:
+        '200': {description: Lista paginada propia}
+        '403': {description: Se requiere sesión de difusor}
+    post:
+      tags: [Contribuciones]
+      operationId: createOwnEvent
+      summary: Crear un borrador propio
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EventDraftInput'}
+      responses:
+        '201': {description: Borrador creado}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Se requiere sesión de difusor y CSRF}
+  /me/events/{id}/:
+    get:
+      tags: [Contribuciones]
+      operationId: getOwnEvent
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/OwnEventId'}]
+      responses:
+        '200': {description: Contribución propia}
+        '404': {$ref: '#/components/responses/NotFound'}
+    patch:
+      tags: [Contribuciones]
+      operationId: updateOwnEvent
+      summary: Editar sólo un borrador propio
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/OwnEventId'}, {$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EventDraftPatch'}
+      responses:
+        '200': {description: Borrador actualizado}
+        '403': {description: Sin permiso o evento ya enviado}
+        '404': {$ref: '#/components/responses/NotFound'}
+    delete:
+      tags: [Contribuciones]
+      operationId: discardOwnDraft
+      summary: Descartar un borrador autorizado conservando historial editorial
+      description: >-
+        La eliminación de una contribución es lógica: archiva sólo borradores propios o del equipo
+        activo autorizado. No permite retirar publicaciones, eludir revisión ni descartar una
+        agrupación con funciones activas. Después responde como inexistente en la API privada.
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/OwnEventId'}, {$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '204': {description: Borrador descartado y decisión auditada}
+        '400': {description: La agrupación conserva funciones activas}
+        '403': {description: Sin permiso o contribución fuera de estado borrador}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /me/events/{id}/submit/:
+    post:
+      tags: [Contribuciones]
+      operationId: submitOwnEvent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [confirms_accuracy, confirms_rights]
+              properties:
+                confirms_accuracy: {type: boolean, const: true}
+                confirms_rights: {type: boolean, const: true}
+      summary: Enviar borrador completo a revisión sin publicarlo
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/OwnEventId'}, {$ref: '#/components/parameters/CsrfToken'}]
+      responses:
+        '200': {description: En revisión}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Sin permiso}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /events/nearby/:
+    get:
+      tags: [Eventos]
+      operationId: listNearbyEvents
+      summary: Eventos públicos cercanos en distancia y tiempo
+      description: Incluye funciones en curso cuyo programa interno aún conserva actividades futuras; no duplica una función por tener varias actividades.
+      parameters:
+        - {name: lat, in: query, required: true, schema: {type: number, minimum: -90, maximum: 90}}
+        - {name: lon, in: query, required: true, schema: {type: number, minimum: -180, maximum: 180}}
+        - {name: radius_km, in: query, schema: {type: number, minimum: 1, maximum: 500, default: 50}}
+        - {name: from, in: query, schema: {type: string, format: date-time}}
+        - {name: to, in: query, schema: {type: string, format: date-time}}
+        - {name: q, in: query, schema: {type: string, maxLength: 120}}
+        - {name: category, in: query, schema: {type: string, maxLength: 180}}
+        - {name: attendance_mode, in: query, schema: {type: string, enum: [OfflineEventAttendanceMode, OnlineEventAttendanceMode, MixedEventAttendanceMode]}}
+        - {name: proximity_order, in: query, schema: {type: string, enum: [starts_at, distance], default: starts_at}, description: "Orden independiente de la ventana temporal; distancia geodésica, no recorrido por calles."}
+        - {$ref: '#/components/parameters/Page'}
+        - {$ref: '#/components/parameters/PageSize'}
+      responses:
+        '200': {description: "Lista paginada por proximidad, sólo de eventos públicos"}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
   /status/:
     get:
       tags: [Sistema]
@@ -46,6 +1863,14 @@ paths:
       description: Sólo devuelve eventos con publicación y visibilidad públicas.
       operationId: listEvents
       parameters:
+        - name: event_ids
+          in: query
+          description: Hasta 12 UUID distintos separados por comas; filtra exclusivamente dentro del catálogo público y conserva la paginación.
+          style: form
+          explode: false
+          schema: {type: array, maxItems: 12, uniqueItems: true, items: {type: string, format: uuid}}
+        - {name: event_kind, in: query, schema: {type: string, enum: [occurrence, series, festival], default: occurrence}, description: La agenda normal lista funciones concretas.}
+        - {name: parent, in: query, schema: {type: string, format: uuid}, description: Filtrar hijos directos de una agrupación.}
         - $ref: '#/components/parameters/Page'
         - $ref: '#/components/parameters/PageSize'
         - name: q
@@ -170,6 +1995,49 @@ paths:
                 $ref: '#/components/schemas/Event'
         '404':
           $ref: '#/components/responses/NotFound'
+  /exports/events.jsonld:
+    get:
+      tags: [Eventos]
+      operationId: downloadPublicEventPage
+      summary: Descargar una página del catálogo público como JSON-LD
+      description: >-
+        Archivo acotado con eventos de todos los tipos, procedencia y derechos por componente.
+        Sólo lectura pública. Páginas vivas ordenadas por UUID, sin instantánea transaccional entre
+        peticiones ni garantía de completitud para inferir retiradas. El cursor firmado dura una
+        hora y conserva tamaño y origen. Reutilizar exige revisar derechos de cada texto e imagen;
+        no existe una licencia global implícita. No incluye borradores, ocultos ni retirados.
+      parameters:
+        - name: page_size
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 50, default: 20}
+        - name: cursor
+          in: query
+          schema: {type: string, maxLength: 1024}
+      responses:
+        '200':
+          description: Archivo de una página; seguir hydra:view/hydra:next si existe.
+          headers:
+            Cache-Control:
+              $ref: '#/components/headers/NoStore'
+            Content-Disposition:
+              schema: {type: string}
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/PublicEventExportPage'
+        '400':
+          description: Parámetros o cursor inválidos
+          content:
+            application/ld+json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '429':
+          description: Límite temporal de solicitudes superado
+          headers:
+            Retry-After:
+              schema: {type: integer}
+          content:
+            application/ld+json:
+              schema: {$ref: '#/components/schemas/Error'}
   /events/{slug}/schema/:
     get:
       tags: [Eventos]
@@ -342,6 +2210,17 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
 components:
+  securitySchemes:
+    SiteBearer:
+      type: http
+      scheme: bearer
+      description: Credencial opaca de servidor hash-only, ámbitos y caducidad propios por conexión. No
+        acepta sesión de navegador.
+    SessionCookie:
+      type: apiKey
+      in: cookie
+      name: radar_sessionid
+      description: Cookie de sesión; SESSION_COOKIE_NAME configura nombres independientes por instancia. El cliente debe usar el Cookie Jar y los Set-Cookie del servidor, nunca un encabezado de API key.
   headers:
     NoStore:
       description: Evita conservar una publicación que luego pueda ser retirada.
@@ -349,6 +2228,16 @@ components:
         type: string
         const: no-store
   parameters:
+    CsrfToken:
+      name: X-CSRFToken
+      in: header
+      required: true
+      schema: {type: string}
+    OwnEventId:
+      name: id
+      in: path
+      required: true
+      schema: {type: string, format: uuid}
     EventSlug:
       name: slug
       in: path
@@ -393,6 +2282,826 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
   schemas:
+    SiteEventDraftInput:
+      allOf:
+      - $ref: '#/components/schemas/EventDraftInput'
+      - type: object
+        properties:
+          event_status:
+            type: string
+            enum:
+            - EventScheduled
+            - EventCancelled
+            - EventPostponed
+            - EventRescheduled
+            description: Opcional. Al actualizar se conserva si se omite; requiere revisión
+              antes de cambiar la publicación canónica.
+    ProposalInput:
+      type: object
+      additionalProperties: false
+      required:
+      - kind
+      - title
+      - body
+      properties:
+        kind:
+          type: string
+          enum:
+          - suggestion
+          - proposal
+        title:
+          type: string
+          minLength: 1
+          maxLength: 180
+        body:
+          type: string
+          minLength: 1
+          maxLength: 6000
+        links:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            format: uri
+            maxLength: 500
+    ProposalPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        kind:
+          type: string
+          enum:
+          - suggestion
+          - proposal
+        title:
+          type: string
+          minLength: 1
+          maxLength: 180
+        body:
+          type: string
+          minLength: 1
+          maxLength: 6000
+        links:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            format: uri
+            maxLength: 500
+    PublicProposal:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - kind
+      - title
+      - body
+      - links
+      - state
+      - github_issue_url
+      - published_at
+      - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum:
+          - suggestion
+          - proposal
+        title:
+          type: string
+          minLength: 1
+          maxLength: 180
+        body:
+          type: string
+          minLength: 1
+          maxLength: 6000
+        links:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            format: uri
+            maxLength: 500
+        state:
+          type: string
+          enum:
+          - public
+        github_issue_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+        published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    OwnProposal:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - kind
+      - title
+      - body
+      - links
+      - state
+      - github_issue_url
+      - published_at
+      - updated_at
+      - created_at
+      - submitted_at
+      - withdrawn_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum:
+          - suggestion
+          - proposal
+        title:
+          type: string
+          minLength: 1
+          maxLength: 180
+        body:
+          type: string
+          minLength: 1
+          maxLength: 6000
+        links:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            format: uri
+            maxLength: 500
+        state:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - public
+          - withdrawn
+        github_issue_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+        published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        submitted_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        withdrawn_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+    ProposalConsent:
+      type: object
+      additionalProperties: false
+      required:
+      - confirms_publication
+      - confirms_conduct
+      properties:
+        confirms_publication:
+          const: true
+        confirms_conduct:
+          const: true
+    ProposalDecision:
+      type: object
+      additionalProperties: false
+      required:
+      - action
+      - reason
+      properties:
+        action:
+          type: string
+          enum:
+          - publish
+          - return_to_draft
+          - withdraw
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 2000
+        github_issue_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+          maxLength: 500
+    ProposalTransition:
+      type: object
+      additionalProperties: false
+      required:
+      - action
+      - previous_state
+      - new_state
+      - reason
+      - created_at
+      properties:
+        action:
+          type: string
+          enum:
+          - submit
+          - publish
+          - return_to_draft
+          - withdraw
+          - discard
+        previous_state:
+          type: string
+        new_state:
+          type: string
+        reason:
+          type: string
+          maxLength: 2000
+        created_at:
+          type: string
+          format: date-time
+    EditorialProposal:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - kind
+      - title
+      - body
+      - links
+      - state
+      - github_issue_url
+      - published_at
+      - updated_at
+      - created_at
+      - submitted_at
+      - withdrawn_at
+      - transition_history
+      properties:
+        id:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum:
+          - suggestion
+          - proposal
+        title:
+          type: string
+          minLength: 1
+          maxLength: 180
+        body:
+          type: string
+          minLength: 1
+          maxLength: 6000
+        links:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items:
+            type: string
+            format: uri
+            maxLength: 500
+        state:
+          type: string
+          enum:
+          - draft
+          - submitted
+          - public
+          - withdrawn
+        github_issue_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+        published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        created_at:
+          type: string
+          format: date-time
+        submitted_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        withdrawn_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        transition_history:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/ProposalTransition'
+    PaginatedPublicProposals:
+      type: object
+      additionalProperties: false
+      required:
+      - count
+      - next
+      - previous
+      - results
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/PublicProposal'
+    PaginatedOwnProposals:
+      type: object
+      additionalProperties: false
+      required:
+      - count
+      - next
+      - previous
+      - results
+      properties:
+        count:
+          type: integer
+          minimum: 0
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/OwnProposal'
+    SiteIntegrationInput:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 120
+        domain:
+          type: string
+          minLength: 4
+          maxLength: 253
+      required:
+      - name
+      - domain
+    SiteIntegration:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        domain:
+          type: string
+        status:
+          type: string
+          enum:
+          - domain_pending
+          - active
+          - revoked
+          - organization_unverified
+          - disabled
+        enabled:
+          type: boolean
+        verified_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        revoked_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        last_exchange_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        last_result:
+          type:
+          - string
+          - 'null'
+        dns_record:
+          type: object
+          additionalProperties: false
+          properties:
+            type:
+              type: string
+              const: TXT
+            name:
+              type: string
+            value:
+              type: string
+          required:
+          - type
+          - name
+          - value
+        credentials:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/SiteCredential'
+      required:
+      - id
+      - name
+      - domain
+      - status
+      - enabled
+      - verified_at
+      - revoked_at
+      - last_exchange_at
+      - last_result
+      - dns_record
+      - credentials
+    SiteCredentialInput:
+      type: object
+      additionalProperties: false
+      properties:
+        scopes:
+          type: array
+          minItems: 1
+          maxItems: 2
+          uniqueItems: true
+          items:
+            type: string
+            enum:
+            - events:propose
+            - events:sync
+        expires_in_days:
+          type: integer
+          minimum: 1
+          maximum: 90
+          default: 30
+      required:
+      - scopes
+    SiteCredential:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        prefix:
+          type: string
+        scopes:
+          type: array
+          minItems: 1
+          maxItems: 2
+          uniqueItems: true
+          items:
+            type: string
+            enum:
+            - events:propose
+            - events:sync
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        revoked_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+      required:
+      - id
+      - prefix
+      - scopes
+      - created_at
+      - expires_at
+      - revoked_at
+    SiteCredentialSecret:
+      type: object
+      additionalProperties: false
+      properties:
+        credential:
+          $ref: '#/components/schemas/SiteCredential'
+        token:
+          type: string
+          description: Secreto mostrado sólo en esta respuesta privada. Guardar únicamente en servidor propio,
+            nunca VITE_*, iframe o localStorage.
+      required:
+      - credential
+      - token
+    SiteProposalInput:
+      type: object
+      additionalProperties: false
+      properties:
+        origin_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+          pattern: ^[A-Za-z0-9._:-]+$
+        revision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        base_radar_revision:
+          type: integer
+          minimum: 0
+          default: 0
+        action:
+          type: string
+          enum:
+          - upsert
+          - withdraw
+        confirms_accuracy:
+          type: boolean
+          const: true
+        confirms_rights:
+          type: boolean
+          const: true
+        event:
+          $ref: '#/components/schemas/SiteEventDraftInput'
+      required:
+      - origin_id
+      - revision
+      - action
+      - confirms_accuracy
+      - confirms_rights
+    SiteEventState:
+      type: object
+      additionalProperties: false
+      properties:
+        origin_id:
+          type: string
+        source_revision:
+          type: integer
+        radar_revision:
+          type: integer
+        proposal_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        proposal_status:
+          type:
+          - string
+          - 'null'
+          enum:
+          - pending_review
+          - accepted
+          - rejected
+          - null
+        catalog_status:
+          type: string
+          enum:
+          - not_published
+          - public
+          - withdrawn
+        event_id:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        event:
+          anyOf:
+          - $ref: '#/components/schemas/Event'
+          - type: 'null'
+      required:
+      - origin_id
+      - source_revision
+      - radar_revision
+      - proposal_id
+      - proposal_status
+      - catalog_status
+      - event_id
+      - event
+    SiteExchange:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          format: uuid
+        created_at:
+          type: string
+          format: date-time
+        operation:
+          type: string
+        origin_id:
+          type: string
+        result:
+          type: string
+      required:
+      - id
+      - created_at
+      - operation
+      - origin_id
+      - result
+    SiteChanges:
+      type: object
+      additionalProperties: false
+      properties:
+        results:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/SiteEventState'
+        next_cursor:
+          type: string
+        has_more:
+          type: boolean
+      required:
+      - results
+      - next_cursor
+      - has_more
+    SiteIntegrationPage:
+      type: object
+      additionalProperties: false
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/SiteIntegration'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    SiteExchangePage:
+      type: object
+      additionalProperties: false
+      properties:
+        count:
+          type: integer
+        next:
+          type:
+          - string
+          - 'null'
+          format: uri
+        previous:
+          type:
+          - string
+          - 'null'
+          format: uri
+        results:
+          type: array
+          maxItems: 100
+          items:
+            $ref: '#/components/schemas/SiteExchange'
+      required:
+      - count
+      - next
+      - previous
+      - results
+    DiscoveryPreferences:
+      type: object
+      additionalProperties: false
+      properties:
+        enabled: {type: boolean, default: false}
+        category_ids: {type: array, maxItems: 8, uniqueItems: true, items: {type: string, format: uuid}}
+        place_ids: {type: array, maxItems: 20, uniqueItems: true, items: {type: string, format: uuid}}
+        attendance_modes: {type: array, maxItems: 3, uniqueItems: true, items: {type: string, enum: [OfflineEventAttendanceMode, OnlineEventAttendanceMode, MixedEventAttendanceMode]}}
+        languages: {type: array, maxItems: 8, uniqueItems: true, items: {type: string, maxLength: 35}}
+    CurrentUser:
+      type: object
+      additionalProperties: false
+      required: [id, username, email, public_name, account_type, is_organizer]
+      properties:
+        id: {type: string, format: uuid}
+        username: {type: string}
+        email: {type: string, format: email}
+        public_name: {type: string}
+        account_type: {type: string, enum: [person, organization]}
+        is_organizer: {type: boolean}
+    EventDraftInput:
+      type: object
+      description: Sólo campos de contribución; el servidor fija autor, visibilidad y estado editorial.
+      required: [title, summary, description, starts_at, time_zone, attendance_mode, source_url]
+      properties:
+        publisher_id: {type: [string, 'null'], format: uuid, description: Organización publicadora verificada donde la persona tiene membresía activa. Sólo se elige al crear.}
+        organizer_id: {type: [string, 'null'], format: uuid, description: Organizador real verificado; difundir una fuente no otorga su representación.}
+        event_kind: {type: string, enum: [occurrence, series, festival], default: occurrence}
+        parent_id: {type: [string, 'null'], format: uuid, description: Serie propia; no permite enlazar borradores ajenos.}
+        contribution_role: {type: string, enum: [organizer, public_source]}
+        external_organizer_name: {type: string, maxLength: 255}
+        language_code: {type: string, maxLength: 35}
+        accessibility: {type: string, maxLength: 2000}
+        title: {type: string, maxLength: 255}
+        summary: {type: string, maxLength: 500}
+        description: {type: string, maxLength: 10000}
+        starts_at: {type: string, format: date-time, description: ISO 8601 con Z o desfase explícito; no se supone la zona del servidor.}
+        ends_at: {type: [string, 'null'], format: date-time, description: ISO 8601 con Z o desfase explícito cuando existe.}
+        time_zone: {type: string, maxLength: 64}
+        attendance_mode: {type: string, enum: [OfflineEventAttendanceMode, OnlineEventAttendanceMode, MixedEventAttendanceMode]}
+        online_url: {type: string, format: uri}
+        category_ids: {type: array, maxItems: 8, items: {type: string, format: uuid}}
+        location_details: {type: string, maxLength: 500}
+        place:
+          type: [object, 'null']
+          required: [name, country_code, latitude, longitude]
+          properties:
+            name: {type: string, maxLength: 255}
+            address: {type: string, maxLength: 500}
+            locality: {type: string, maxLength: 160}
+            region: {type: string, maxLength: 160}
+            country_code: {type: string, pattern: '^[A-Za-z]{2}$'}
+            latitude: {type: number, minimum: -90, maximum: 90}
+            longitude: {type: number, minimum: -180, maximum: 180}
+        source_url: {type: string, format: uri}
+        admission_type: {type: string, enum: [free, paid]}
+        admission_options: {type: array, maxItems: 20, items: {$ref: '#/components/schemas/AdmissionOption'}}
+    EventDraftPatch:
+      type: object
+      description: Sólo campos modificados; el servidor combina el resto del borrador y valida el resultado completo.
+      properties:
+        publisher_id: {type: [string, 'null'], format: uuid, description: Organización publicadora verificada donde la persona tiene membresía activa. Sólo se elige al crear.}
+        organizer_id: {type: [string, 'null'], format: uuid, description: Organizador real verificado; difundir una fuente no otorga su representación.}
+        event_kind: {type: string, enum: [occurrence, series, festival], default: occurrence}
+        parent_id: {type: [string, 'null'], format: uuid, description: Serie propia; no permite enlazar borradores ajenos.}
+        contribution_role: {type: string, enum: [organizer, public_source]}
+        external_organizer_name: {type: string, maxLength: 255}
+        language_code: {type: string, maxLength: 35}
+        accessibility: {type: string, maxLength: 2000}
+        title: {type: string, maxLength: 255}
+        summary: {type: string, maxLength: 500}
+        description: {type: string, maxLength: 10000}
+        starts_at: {type: string, format: date-time, description: ISO 8601 con Z o desfase explícito; no se supone la zona del servidor.}
+        ends_at: {type: [string, 'null'], format: date-time, description: ISO 8601 con Z o desfase explícito cuando existe.}
+        time_zone: {type: string, maxLength: 64}
+        attendance_mode: {type: string, enum: [OfflineEventAttendanceMode, OnlineEventAttendanceMode, MixedEventAttendanceMode]}
+        online_url: {type: string, format: uri}
+        category_ids: {type: array, maxItems: 8, items: {type: string, format: uuid}}
+        location_details: {type: string, maxLength: 500}
+        place:
+          type: [object, 'null']
+          required: [name, country_code, latitude, longitude]
+          properties:
+            name: {type: string, maxLength: 255}
+            address: {type: string, maxLength: 500}
+            locality: {type: string, maxLength: 160}
+            region: {type: string, maxLength: 160}
+            country_code: {type: string, pattern: '^[A-Za-z]{2}$'}
+            latitude: {type: number, minimum: -90, maximum: 90}
+            longitude: {type: number, minimum: -180, maximum: 180}
+        source_url: {type: string, format: uri}
+        admission_type: {type: string, enum: [free, paid]}
+        admission_options: {type: array, maxItems: 20, items: {$ref: '#/components/schemas/AdmissionOption'}}
     Status:
       type: object
       additionalProperties: false
@@ -456,11 +3165,9 @@ components:
           maxLength: 2
           pattern: '^[A-Z]{2}$'
         latitude:
-          type: string
-          nullable: true
+          type: [string, 'null']
         longitude:
-          type: string
-          nullable: true
+          type: [string, 'null']
         same_as:
           type: [string, 'null']
           format: uri
@@ -499,15 +3206,45 @@ components:
           type: string
           format: date-time
         ends_at:
-          type: string
+          type: [string, 'null']
           format: date-time
-          nullable: true
         position:
           type: integer
           minimum: 0
-    Event:
+    PublicEventReference:
       type: object
-      additionalProperties: false
+      required: [id, slug, title, url]
+      properties:
+        id: {type: string, format: uuid}
+        slug: {type: string}
+        title: {type: string}
+        url: {type: string, format: uri}
+    CreativeWork:
+      type: object
+      required: [id, title, description, source_url, same_as]
+      properties:
+        id: {type: string, format: uuid}
+        title: {type: string}
+        description: {type: string}
+        source_url: {type: string, format: uri}
+        same_as:
+          type: array
+          description: Identidades externas verificadas editorialmente; una candidatura no se expone.
+          items: {type: string, format: uri}
+    Event:
+      allOf:
+        - {$ref: '#/components/schemas/EventFields'}
+      unevaluatedProperties: false
+    DiscoveryEvent:
+      allOf:
+        - {$ref: '#/components/schemas/EventFields'}
+        - type: object
+          required: [recommendation_reason]
+          properties:
+            recommendation_reason: {type: string}
+      unevaluatedProperties: false
+    EventFields:
+      type: object
       required:
         - id
         - slug
@@ -532,6 +3269,36 @@ components:
         - calendar_url
         - updated_at
       properties:
+        publisher:
+          oneOf:
+            - {$ref: '#/components/schemas/Organization'}
+            - {type: 'null'}
+        contribution_role: {type: string, enum: [organizer, public_source]}
+        event_kind: {type: string, enum: [occurrence, series, festival]}
+        parent:
+          oneOf:
+            - {$ref: '#/components/schemas/PublicEventReference'}
+            - {type: 'null'}
+        occurrences_url: {type: string, format: uri}
+        work:
+          oneOf:
+            - {$ref: '#/components/schemas/CreativeWork'}
+            - {type: 'null'}
+        previous_start_dates: {type: array, items: {type: string, format: date-time}}
+        accessibility: {type: string, maxLength: 2000}
+        performers:
+          type: array
+          items:
+            type: object
+            required: [id, name, schema_type, source_url, same_as]
+            properties:
+              id: {type: string, format: uuid}
+              name: {type: string}
+              schema_type: {type: string, enum: [Person, PerformingGroup]}
+              source_url: {type: string, format: uri}
+              same_as:
+                type: array
+                items: {type: string, format: uri}
         id:
           type: string
           format: uuid
@@ -555,9 +3322,8 @@ components:
           type: string
           format: date-time
         ends_at:
-          type: string
+          type: [string, 'null']
           format: date-time
-          nullable: true
         event_status:
           type: string
           enum: [EventScheduled, EventCancelled, EventPostponed, EventRescheduled]
@@ -569,6 +3335,7 @@ components:
           enum: [free, paid]
         admission_options:
           type: array
+          maxItems: 20
           items:
             $ref: '#/components/schemas/AdmissionOption'
         place:
@@ -584,6 +3351,7 @@ components:
           oneOf:
             - $ref: '#/components/schemas/Organization'
             - type: object
+              additionalProperties: false
               properties:
                 name:
                   type: string
@@ -636,13 +3404,21 @@ components:
       additionalProperties: false
       required: [name, price, price_currency]
       properties:
+        availability:
+          type: string
+          enum: [InStock, SoldOut, PreOrder, LimitedAvailability, OnlineOnly, OfflineOnly]
         name:
           type: string
+          minLength: 1
+          maxLength: 160
         price:
+          description: Precio finito no negativo; máximo 1000000000000, 18 dígitos totales y seis decimales. La entrada textual se limita a 64 caracteres y se valida antes de expandir exponentes.
           oneOf:
             - type: string
+              maxLength: 64
             - type: number
-          minimum: 0
+              minimum: 0
+              maximum: 1000000000000
         price_currency:
           type: string
           minLength: 3
@@ -679,6 +3455,43 @@ components:
         source_url:
           type: string
           format: uri
+    PublicEventExportPage:
+      type: object
+      additionalProperties: false
+      required: ['@context', '@type', '@id', identifier, dateCreated, description, dataFeedElement, 'hydra:view']
+      properties:
+        '@context':
+          type: array
+          prefixItems:
+            - {const: 'https://schema.org'}
+            - {type: object, properties: {hydra: {const: 'http://www.w3.org/ns/hydra/core#'}}, required: [hydra], additionalProperties: false}
+          minItems: 2
+          maxItems: 2
+        '@type': {const: DataFeed}
+        '@id': {type: string, format: uri}
+        identifier: {const: radar-public-events-v1}
+        dateCreated: {type: string, format: date-time}
+        description: {type: string}
+        dataFeedElement:
+          type: array
+          maxItems: 50
+          items:
+            type: object
+            additionalProperties: false
+            required: ['@type', dateModified, item]
+            properties:
+              '@type': {const: DataFeedItem}
+              dateModified: {type: string, format: date-time}
+              item: {$ref: '#/components/schemas/SchemaOrgEvent'}
+        'hydra:view':
+          type: object
+          additionalProperties: false
+          required: ['@id', '@type', 'hydra:itemsPerPage', 'hydra:next']
+          properties:
+            '@id': {type: string, format: uri}
+            '@type': {const: 'hydra:PartialCollectionView'}
+            'hydra:itemsPerPage': {type: integer, minimum: 1, maximum: 50}
+            'hydra:next': {type: [string, 'null'], format: uri}
     SchemaOrgEvent:
       type: object
       required: ['@context', '@type', '@id', url, name, startDate, eventStatus, eventAttendanceMode]
@@ -688,7 +3501,7 @@ components:
           const: https://schema.org
         '@type':
           type: string
-          const: Event
+          enum: [Event, EventSeries, Festival]
         '@id':
           type: string
         url:

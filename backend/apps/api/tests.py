@@ -9,6 +9,7 @@ from rest_framework.test import APIClient
 from apps.accounts.models import OrganizationProfile, User
 from apps.catalog.models import Audience, Category, Place
 from apps.events.models import Event, EventScheduleItem
+from apps.events.testing_html import admission_entries
 
 
 class PublicApiTests(TestCase):
@@ -86,6 +87,53 @@ class PublicApiTests(TestCase):
         self.assertTrue(body['results'][0]['schema_url'].endswith('/schema/'))
         self.assertTrue(body['results'][0]['rdf_url'].endswith('/schema.rdf'))
         self.assertTrue(body['results'][0]['calendar_url'].endswith('/calendar.ics'))
+
+    def test_nearby_filters_time_distance_and_private_events(self):
+        self.place.latitude = 19.0414
+        self.place.longitude = -98.2063
+        self.place.save()
+        response = self.client.get(
+            '/api/v1/events/nearby/',
+            {
+                'lat': 19.04,
+                'lon': -98.2,
+                'radius_km': 20,
+                'from': (timezone.now() - timedelta(days=1)).isoformat(),
+            },
+        )
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(response.json()['count'], 1)
+        self.assertEqual(response.json()['results'][0]['slug'], self.published.slug)
+        self.assertLess(response.json()['results'][0]['distance_km'], 2)
+        self.assertEqual(
+            self.client.get('/api/v1/events/nearby/?lat=NaN&lon=-98.2').status_code, 400
+        )
+
+    def test_nearby_keeps_an_ongoing_function_with_future_program_items(self):
+        now = timezone.now()
+        self.place.latitude = 19.0414
+        self.place.longitude = -98.2063
+        self.place.save()
+        self.published.starts_at = now - timedelta(days=1)
+        self.published.ends_at = None
+        self.published.save()
+        item = self.published.schedule_items.get()
+        item.starts_at = now + timedelta(hours=1)
+        item.ends_at = now + timedelta(hours=2)
+        item.save()
+        response = self.client.get(
+            '/api/v1/events/nearby/',
+            {
+                'lat': 19.04,
+                'lon': -98.2,
+                'radius_km': 20,
+                'from': now.isoformat(),
+                'to': (now + timedelta(days=1)).isoformat(),
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['count'], 1)
+        self.assertEqual(response.json()['results'][0]['id'], str(self.published.pk))
 
     @override_settings(ALLOWED_HOSTS=['radarcultural.mx', 'www.radarcultural.mx'])
     def test_absolute_urls_ignore_client_forwarded_host(self):
@@ -178,7 +226,10 @@ class PublicApiTests(TestCase):
                     self.assertEqual(len(response.json()['offers']), 1)
                     self.assertEqual(response.json()['offers'][0]['price'], '12.50')
                 if path.startswith('/eventos/'):
-                    self.assertContains(response, 'General · 12.50 EUR')
+                    entries = admission_entries(body)
+                    self.assertEqual(len(entries), 1)
+                    self.assertIn('General', entries[0])
+                    self.assertIn('12.50 EUR', entries[0])
 
     def test_invalid_legacy_paid_options_do_not_break_public_representations(self):
         Event.objects.filter(pk=self.published.pk).update(

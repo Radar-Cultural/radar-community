@@ -2,8 +2,10 @@ import uuid
 
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.db.models.functions import Lower
 from django.utils import timezone
 
+from apps.events.write_protocol import serialized_catalog_write
 from radar_api.identifiers import unique_slug
 
 
@@ -36,6 +38,10 @@ class User(AbstractUser):
     class Meta:
         verbose_name = 'persona usuaria'
         verbose_name_plural = 'personas usuarias'
+        constraints = [
+            models.UniqueConstraint(Lower('username'), name='user_username_case_unique'),
+            models.UniqueConstraint(Lower('email'), name='user_email_case_unique'),
+        ]
 
     def save(self, *args, **kwargs):
         self.email = self.email.strip().casefold()
@@ -52,7 +58,9 @@ class OrganizationProfile(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.OneToOneField(
         User,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name='organization_profile',
         limit_choices_to={'account_type': User.ACCOUNT_ORGANIZATION},
     )
@@ -84,6 +92,7 @@ class OrganizationProfile(models.Model):
     def __str__(self):
         return self.official_name
 
+    @serialized_catalog_write
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = unique_slug(
@@ -99,11 +108,129 @@ class OrganizationProfile(models.Model):
 
     @property
     def authority_urls(self):
-        urls = []
-        if self.wikidata_id:
-            urls.append(f'https://www.wikidata.org/wiki/{self.wikidata_id}')
-        if self.same_as:
-            urls.append(self.same_as)
-        if self.website:
-            urls.append(self.website)
-        return list(dict.fromkeys(urls))
+        from apps.catalog.services.wikidata import verified_urls
+
+        return verified_urls(self)
+
+
+class DiscoveryPreferences(models.Model):
+    user = models.OneToOneField(
+        User, on_delete=models.CASCADE, related_name='discovery_preferences'
+    )
+    enabled = models.BooleanField(default=False)
+    categories = models.ManyToManyField('catalog.Category', blank=True)
+    places = models.ManyToManyField('catalog.Place', blank=True)
+    attendance_modes = models.JSONField(default=list, blank=True)
+    languages = models.JSONField(default=list, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f'Preferencias privadas de {self.user_id}'
+
+
+class DiscoverySnapshot(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    owner = models.ForeignKey(
+        User, on_delete=models.CASCADE, null=True, blank=True, related_name='+'
+    )
+    payload = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    expires_at = models.DateTimeField(db_index=True)
+
+    def __str__(self):
+        return f'Recorrido temporal {self.pk}'
+
+
+class OrganizationMembership(models.Model):
+    ROLE_CHOICES = [('editor', 'Miembro editor'), ('admin', 'Administrador del equipo')]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    organization = models.ForeignKey(
+        OrganizationProfile, on_delete=models.CASCADE, related_name='memberships'
+    )
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name='organization_memberships'
+    )
+    role = models.CharField(max_length=12, choices=ROLE_CHOICES, default='editor')
+    is_active = models.BooleanField(default=True, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=('organization', 'user'), name='unique_organization_member'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.organization} · {self.user_id} · {self.role}'
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        if self.user_id and self.organization_id:
+            if (
+                self.user.account_type != User.ACCOUNT_PERSON
+                and self.organization.user_id != self.user_id
+            ):
+                raise ValidationError(
+                    'El equipo requiere cuentas personales; '
+                    'sólo se conserva el ancla heredada de esa organización.'
+                )
+        previous = type(self).objects.filter(pk=self.pk).first()
+        if previous and (
+            previous.organization_id != self.organization_id or previous.user_id != self.user_id
+        ):
+            raise ValidationError('No reasignes una membresía; revócala y crea otra.')
+        if (
+            previous
+            and previous.is_active
+            and previous.role == 'admin'
+            and (not self.is_active or self.role != 'admin')
+        ):
+            if (
+                not type(self)
+                .objects.filter(
+                    organization_id=previous.organization_id,
+                    role='admin',
+                    is_active=True,
+                    user__is_active=True,
+                )
+                .exclude(pk=self.pk)
+                .exists()
+            ):
+                raise ValidationError(
+                    'Transfiere la responsabilidad antes de retirar al último administrador.'
+                )
+
+
+class OrganizationInvitation(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    organization = models.ForeignKey(
+        OrganizationProfile, on_delete=models.CASCADE, related_name='team_invitations'
+    )
+    email = models.EmailField()
+    role = models.CharField(max_length=12, choices=OrganizationMembership.ROLE_CHOICES)
+    token_hash = models.CharField(max_length=64, unique=True, editable=False)
+    invited_by = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='+')
+    expires_at = models.DateTimeField()
+    accepted_at = models.DateTimeField(null=True, blank=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.organization_id} · invitación {self.pk}'
+
+
+class OrganizationAudit(models.Model):
+    organization = models.ForeignKey(
+        OrganizationProfile, on_delete=models.PROTECT, related_name='team_audit'
+    )
+    actor = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='+')
+    action = models.CharField(max_length=32)
+    subject_id = models.UUIDField(null=True, blank=True)
+    details = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.organization_id} · {self.action} · {self.created_at}'

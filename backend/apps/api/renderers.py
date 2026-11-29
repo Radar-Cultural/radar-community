@@ -1,4 +1,4 @@
-from rest_framework.renderers import BaseRenderer, JSONRenderer
+from rest_framework.renderers import BaseRenderer, BrowsableAPIRenderer, JSONRenderer
 
 
 class JsonLdRenderer(JSONRenderer):
@@ -27,3 +27,7 @@ class CalendarRenderer(BaseRenderer):
         if isinstance(data, bytes):
             return data
         return str(data).encode(self.charset)
+
+
+class RadarBrowsableRenderer(BrowsableAPIRenderer):
+    template = 'api/browse.html'

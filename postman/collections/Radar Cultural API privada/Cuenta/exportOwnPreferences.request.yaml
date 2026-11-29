@@ -1,0 +1,14 @@
+$kind: http-request
+description: 'Consultar o exportar gustos declarados propios
+
+  OperationId: exportOwnPreferences'
+method: GET
+url: '{{baseUrl}}/me/preferences/'
+headers:
+  Accept: application/json
+settings: {}
+order: 10900
+scripts:
+- type: afterResponse
+  language: text/javascript
+  code: pm.test('respuesta documentada', () => pm.response.to.have.status(200));

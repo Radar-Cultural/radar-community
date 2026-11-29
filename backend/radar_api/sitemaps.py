@@ -8,7 +8,15 @@ class StaticSitemap(Sitemap):
     protocol = 'https'
 
     def items(self):
-        return ('/', '/agenda/', '/codigo-de-conducta/')
+        return (
+            '/',
+            '/agenda/',
+            '/mapa/',
+            '/colaborar/',
+            '/widgets/',
+            '/publicar/',
+            '/codigo-de-conducta/',
+        )
 
     def location(self, item):
         return item
