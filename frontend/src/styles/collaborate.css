@@ -1,0 +1,524 @@
+.collaborate {
+  color: var(--text);
+}
+.collaborate__hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  gap: 4rem;
+  align-items: center;
+  padding-block: clamp(3rem, 6vw, 6rem) 3rem;
+}
+.collaborate__hero h1 {
+  margin: 0;
+  font: 600 clamp(3.2rem, 6.8vw, 7rem)/1.06 var(--display);
+  letter-spacing: -0.06em;
+}
+.collaborate__hero h1 span {
+  color: var(--accent-ink);
+}
+.collaborate__hero p:last-child {
+  max-width: 36rem;
+  color: var(--text-soft);
+  line-height: 1.65;
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0;
+}
+.collaborate__hero-art {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+.collaborate__hero-art > svg {
+  aspect-ratio: 1;
+}
+.collaborate__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.collaborate__nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 44px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.collaborate__nav svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.collaborate__section {
+  padding-block: clamp(5rem, 7vw, 7rem);
+  scroll-margin-top: 1rem;
+}
+.collaborate h2 {
+  margin: 0;
+  font: 600 clamp(2.3rem, 4vw, 4rem)/1.15 var(--display);
+  letter-spacing: -0.05em;
+}
+.collaborate h3 {
+  margin: 0 0 1rem;
+  font: 600 clamp(1.2rem, 2.5vw, 1.6rem)/1.3 var(--display);
+  letter-spacing: -0.035em;
+}
+.collaborate__section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr);
+  gap: 3rem;
+  align-items: end;
+  margin-bottom: 3rem;
+}
+.collaborate__section-head > p,
+.collaborate__section-head > div > p:not(.flow-kicker),
+.collaborate__compose-layout > div > p {
+  max-width: 34rem;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+.collaborate__lanes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-bottom: 3rem;
+}
+.collaborate__lanes article {
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.collaborate__lanes article > span {
+  display: block;
+  margin-bottom: 1.5rem;
+  color: var(--accent-ink);
+  font-size: 0.75rem;
+}
+.collaborate__lanes h3 {
+  font-size: 1.1rem;
+}
+.collaborate__lanes p {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.github-issues {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.6rem;
+  background: var(--surface);
+}
+.github-issues__heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.github-issues__heading h3 {
+  margin: 0;
+}
+.github-issues__actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.github-issues__actions label {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-soft);
+  font-size: 0.75rem;
+}
+.github-issues input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent-ink);
+}
+.collaborate button:not(.flow-button) {
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  color: var(--text);
+  background: var(--canvas);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  font: 400 0.8rem var(--body);
+}
+.collaborate__note {
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+.github-issues__filters {
+  display: grid;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.github-issues__filters label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.75rem;
+}
+.github-issues__filters input,
+.github-issues__filters select,
+.repository-clone input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.7rem;
+  color: var(--text);
+  background: var(--canvas);
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  font: 400 0.85rem var(--body);
+}
+.github-issues__list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 1rem;
+}
+.github-issues__list > li {
+  min-width: 0;
+  padding: 1.3rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--canvas);
+}
+.github-issues__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--text-soft);
+  font-size: 0.75rem;
+}
+.github-issues h4 {
+  margin: 1rem 0;
+  font: 600 clamp(1rem, 1.5vw, 1.2rem)/1.5 var(--display);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.github-issues h4 a {
+  text-decoration: none;
+}
+.github-issues__tags {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.github-issues__tags li {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--coral);
+  border-radius: 0.4rem;
+  color: var(--text-soft);
+  background: var(--surface);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.github-issues time {
+  color: var(--text-soft);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.github-issues__pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+.github-issues__pages > span {
+  margin-inline-end: auto;
+  color: var(--text-soft);
+  font-size: 0.75rem;
+}
+.collaborate__error,
+.collaborate__empty {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  margin-block: 1rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.collaborate__error a,
+.collaborate__note a {
+  color: var(--accent-ink);
+  text-underline-offset: 0.2rem;
+}
+.collaborate__team {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.collaborate__team summary {
+  min-height: 44px;
+  padding-block: 0.75rem;
+  cursor: pointer;
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+}
+.collaborate__team ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.collaborate__team li {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.collaborate__team li span {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.collaborate__band {
+  background: var(--surface);
+}
+.collaborate__compose-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.collaborate__recent {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.collaborate__recent h3 {
+  font-size: 1rem;
+}
+.collaborate__recent ul {
+  padding-inline-start: 1.2rem;
+  line-height: 1.7;
+}
+.collaborate__recent a {
+  color: var(--accent-ink);
+}
+.collaborate__repository {
+  background: var(--surface);
+}
+.repository-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem;
+  padding: 2rem;
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--canvas);
+}
+.repository-overview__identity > span {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 0.7rem;
+  color: var(--accent-ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 2rem;
+  font-size: 0.75rem;
+}
+.repository-overview__identity h3 {
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.repository-overview__identity p {
+  color: var(--text-soft);
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+.repository-overview a,
+.repository-panels a {
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+  text-underline-offset: 0.2rem;
+}
+.repository-overview dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 0;
+}
+.repository-overview dt {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  margin-bottom: 0.5rem;
+}
+.repository-overview dd {
+  margin: 0;
+  font: 600 1.3rem/1.3 var(--display);
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.repository-overview dl > div:last-child {
+  grid-column: 1/-1;
+}
+.repository-overview dl > div:last-child dd {
+  font-size: 1rem;
+}
+.repository-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-block: 2rem;
+}
+.repository-panels > section {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--canvas);
+}
+.repository-panels > section > p {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.repository-panels ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.repository-panels li + li {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+.repository-panels li strong,
+.repository-panels li span {
+  display: block;
+  line-height: 1.5;
+}
+.repository-panels li span,
+.repository-panels time {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+.repository-panels .repository-panels__status {
+  color: var(--accent-ink);
+  font: 600 1.4rem var(--display);
+}
+.repository-clone {
+  padding: 1.5rem;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.repository-clone label {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+.repository-clone > div {
+  display: flex;
+  gap: 0.75rem;
+}
+.repository-clone input {
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+}
+.repository-clone button {
+  flex: none;
+}
+@media (max-width: 1000px) {
+  .collaborate__hero {
+    grid-template-columns: minmax(0, 1fr) 8rem;
+    gap: 2rem;
+  }
+  .collaborate__section-head {
+    gap: 2rem;
+  }
+  .collaborate__compose-layout {
+    gap: 2rem;
+  }
+  .repository-overview {
+    padding: 1.5rem;
+    gap: 2rem;
+  }
+}
+@media (max-width: 700px) {
+  .collaborate__hero {
+    grid-template-columns: 1fr;
+    padding-top: 3rem;
+  }
+  .collaborate__hero-art {
+    display: none;
+  }
+  .collaborate__nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .collaborate__nav a {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+  .collaborate__section {
+    padding-block: 3.5rem;
+  }
+  .collaborate__section-head,
+  .collaborate__compose-layout,
+  .repository-overview,
+  .repository-panels {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .collaborate__lanes {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .collaborate__lanes article {
+    padding-block: 1rem;
+  }
+  .collaborate__lanes article > span {
+    margin-bottom: 0.75rem;
+  }
+  .github-issues__filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .github-issues__filters > div:last-child {
+    grid-column: 1/-1;
+  }
+  .github-issues__list,
+  .collaborate__team ul {
+    grid-template-columns: 1fr;
+  }
+  .repository-clone {
+    padding: 1rem;
+  }
+  .repository-clone > div {
+    flex-wrap: wrap;
+  }
+}

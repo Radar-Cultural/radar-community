@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#08090d" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171c1b" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content="noindex, follow" />
     <meta
       name="description"
@@ -23,13 +23,13 @@
     <script>
       ;(() => {
         try {
-          const saved = localStorage.getItem('radar-theme')
-          const theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark'
+          let saved = null
+          try {
+            saved = localStorage.getItem('radar-theme')
+          } catch {
+            /* Storage is optional. */
+          }
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'light'
           document.documentElement.dataset.theme = theme
           document.documentElement.style.colorScheme = theme
         } catch (_) {}

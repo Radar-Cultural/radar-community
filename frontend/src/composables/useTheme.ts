@@ -2,7 +2,7 @@ import { readonly, ref } from 'vue'
 
 export type Theme = 'light' | 'dark'
 
-const theme = ref<Theme>('dark')
+const theme = ref<Theme>('light')
 let initialized = false
 
 function applyTheme(nextTheme: Theme) {
@@ -11,14 +11,19 @@ function applyTheme(nextTheme: Theme) {
   document.documentElement.style.colorScheme = nextTheme
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', nextTheme === 'dark' ? '#08090d' : '#ffffff')
+    ?.setAttribute('content', nextTheme === 'dark' ? '#0b0a0f' : '#faf8f5')
 }
 
 export function initTheme() {
   if (initialized) return
   initialized = true
-  const stored = window.localStorage.getItem('radar-theme')
-  const preferred = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  let stored: string | null = null
+  try {
+    stored = window.localStorage.getItem('radar-theme')
+  } catch {
+    /* Storage may be blocked. Theme still works in memory. */
+  }
+  const preferred = 'light'
   applyTheme(stored === 'light' || stored === 'dark' ? stored : preferred)
 }
 
@@ -26,8 +31,12 @@ export function useTheme() {
   function toggleTheme() {
     const nextTheme: Theme = theme.value === 'dark' ? 'light' : 'dark'
     applyTheme(nextTheme)
-    window.localStorage.setItem('radar-theme', nextTheme)
+    try {
+      window.localStorage.setItem('radar-theme', nextTheme)
+    } catch {
+      /* Keep the chosen theme for this page. */
+    }
   }
 
-  return { theme: readonly(theme), toggleTheme }
+  return { theme: readonly(theme), toggleTheme, setTheme: applyTheme }
 }

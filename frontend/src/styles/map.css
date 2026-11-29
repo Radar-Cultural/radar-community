@@ -1,0 +1,206 @@
+.cultural-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 24rem;
+  background: var(--canvas);
+  border-radius: 1.6rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cultural-map:fullscreen {
+  border-radius: 0;
+}
+.cultural-map__canvas {
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+}
+.cultural-map--dark .maplibregl-canvas {
+  filter: invert(1) hue-rotate(180deg) brightness(0.83) contrast(0.9);
+}
+.cultural-map__controls {
+  position: absolute;
+  z-index: 5;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 1rem;
+  background: var(--acrylic-strong);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.cultural-map__controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 0.6rem;
+  color: var(--text);
+  background: var(--surface);
+  font-size: 1.5rem;
+}
+.cultural-map__controls svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+.cultural-map__pin {
+  width: 44px;
+  height: 48px;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+.cultural-map__pin-shape {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--ink);
+  border-radius: 50% 50% 50% 0.2rem;
+  background: var(--coral);
+  box-shadow: 0 4px 12px rgb(18 17 22 / 0.18);
+  font-size: 0.8rem;
+  font-weight: 750;
+  transform: rotate(-45deg);
+  animation: var(--pin-animation, map-pin-pop) 360ms var(--ease-out) var(--pin-delay, 0ms) both;
+}
+.cultural-map__pin-shape > span {
+  transform: rotate(45deg);
+}
+.cultural-map__pin[aria-pressed='true'] .cultural-map__pin-shape {
+  background: var(--light-text);
+}
+.cultural-map__pin:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
+  border-radius: 0.7rem;
+}
+.cultural-map__origin {
+  width: 24px;
+  height: 24px;
+  cursor: grab;
+}
+.cultural-map__origin-dot {
+  display: block;
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
+  border: 4px solid var(--surface);
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--text);
+  transition: transform 360ms var(--ease-out);
+}
+.cultural-map__origin.is-dragging {
+  cursor: grabbing;
+}
+.cultural-map__origin.is-dragging .cultural-map__origin-dot {
+  transform: scale(1.25) translateY(-4px);
+}
+.cultural-map__pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 110px;
+  height: 110px;
+  margin: -55px;
+  border: 1px solid var(--coral);
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 275deg,
+    color-mix(in srgb, var(--coral) 28%, transparent) 360deg
+  );
+  opacity: 0;
+}
+.cultural-map--busy .cultural-map__pulse {
+  opacity: 1;
+  animation: map-scan 1400ms linear infinite;
+}
+.cultural-map__choose {
+  position: absolute;
+  z-index: 5;
+  bottom: 2.5rem;
+  left: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem;
+  max-width: calc(100% - 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--text);
+  background: var(--acrylic-strong);
+}
+.cultural-map__choose span {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+.cultural-map__choose button {
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.cultural-map__notice {
+  position: absolute;
+  z-index: 4;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  max-width: 25rem;
+  padding: 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.cultural-map .maplibregl-ctrl-attrib {
+  color: #121116;
+  background: #ffffff;
+  font-family: var(--body);
+}
+@keyframes map-pin-pop {
+  from {
+    transform: rotate(-45deg) translate(-6px, 6px) scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(-45deg) translate(0, 0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes map-scan {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cultural-map__pin-shape,
+  .cultural-map__pulse {
+    animation: none !important;
+  }
+  .cultural-map__origin-dot {
+    transition: none;
+  }
+}
+.cultural-map--picking .cultural-map__origin {
+  z-index: 2;
+}
+
+.cultural-map .maplibregl-ctrl-attrib {
+  margin: 0 0.5rem 0.5rem 0;
+  border-radius: 0.4rem;
+}

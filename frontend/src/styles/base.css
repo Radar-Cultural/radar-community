@@ -1,10 +1,17 @@
 @font-face {
-  font-family: 'Syne Variable';
+  font-family: 'Poppins';
   font-style: normal;
   font-display: swap;
-  font-weight: 400 800;
-  src: url('@fontsource-variable/syne/files/syne-latin-wght-normal.woff2')
-    format('woff2-variations');
+  font-weight: 600;
+  src: url('@fontsource/poppins/files/poppins-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/poppins/files/poppins-latin-700-normal.woff2') format('woff2');
 }
 
 @font-face {
@@ -17,50 +24,61 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   font-synthesis: none;
-  --ink: #08090d;
-  --ink-soft: #12141b;
-  --white: #f7f8fa;
+  --ink: #121116;
+  --ink-soft: #16141d;
+  --white: #f7f5f0;
   --white-pure: #fff;
   --gray: #aeb2bd;
   --gray-soft: #dfe2e8;
-  --blue: #3157ff;
-  --blue-bright: #6380ff;
-  --wine: #6b1536;
+  --blue: #ff5a4f;
+  --blue-bright: #ff5a4f;
+  --signal: #6b1536;
+  --mint: #ea580c;
+  --accent-ink: #6b1536;
   --coral: #ff5a4f;
-  --canvas: var(--ink);
-  --surface: var(--ink-soft);
-  --text: var(--white);
-  --text-soft: #c3c6cf;
-  --line: rgb(247 248 250 / 0.22);
-  --line-strong: rgb(247 248 250 / 0.46);
-  --acrylic: rgb(10 11 16 / 0.58);
-  --acrylic-strong: rgb(8 9 13 / 0.86);
-  --shadow: 0 1.6rem 4rem rgb(0 0 0 / 0.28);
-  --display: 'Syne Variable', 'Arial Black', sans-serif;
+  --amber: #ea580c;
+  --wine: #6b1536;
+  --dark-canvas: #0b0a0f;
+  --dark-surface: #16141d;
+  --light-text: #f7f5f0;
+  --focus-ring: #6b1536;
+  --canvas: #faf8f5;
+  --surface: #fff;
+  --text: var(--ink);
+  --text-soft: #504b55;
+  --line: rgb(18 17 22 / 0.18);
+  --line-strong: rgb(18 17 22 / 0.5);
+  --acrylic: rgb(255 255 255 / 0.7);
+  --acrylic-strong: rgb(255 255 255 / 0.9);
+  --shadow: 0 1.5rem 4rem rgb(18 17 22 / 0.12);
+  --display: 'Poppins', 'Arial Black', sans-serif;
   --body: 'Instrument Sans Variable', 'Segoe UI', sans-serif;
   --page: 96rem;
   --gutter: clamp(1.25rem, 4.25vw, 4.5rem);
   --header: 5.75rem;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   font-family: var(--body);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
-:root[data-theme='light'] {
-  color-scheme: light;
-  --canvas: var(--white-pure);
-  --surface: var(--white);
-  --text: var(--ink);
-  --text-soft: #464a55;
-  --line: rgb(8 9 13 / 0.18);
-  --line-strong: rgb(8 9 13 / 0.4);
-  --acrylic: rgb(255 255 255 / 0.64);
-  --acrylic-strong: rgb(255 255 255 / 0.88);
-  --shadow: 0 1.5rem 4rem rgb(8 9 13 / 0.14);
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: #0b0a0f;
+  --surface: #16141d;
+  --text: #f7f5f0;
+  --text-soft: #cbc5ce;
+  --signal: #ffb5ae;
+  --accent-ink: #ffb5ae;
+  --focus-ring: #ffb5ae;
+  --line: rgb(247 245 240 / 0.2);
+  --line-strong: rgb(247 245 240 / 0.43);
+  --acrylic: rgb(11 10 15 / 0.7);
+  --acrylic-strong: rgb(11 10 15 / 0.9);
+  --shadow: 0 1.5rem 4rem rgb(0 0 0 / 0.25);
 }
 
 *,
@@ -73,7 +91,7 @@ html {
   min-width: 20rem;
   background: var(--canvas);
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 7rem;
 }
 
 body {
@@ -100,8 +118,8 @@ svg {
   display: block;
 }
 ::selection {
-  color: var(--white);
-  background: var(--wine);
+  color: var(--canvas);
+  background: var(--accent-ink);
 }
 
 .page-width {
@@ -129,8 +147,8 @@ svg {
   top: 0.75rem;
   left: 0.75rem;
   padding: 0.8rem 1rem;
-  color: var(--white);
-  background: var(--blue);
+  color: var(--ink);
+  background: var(--coral);
   font-weight: 700;
   text-decoration: none;
   transform: translateY(-160%);
@@ -154,19 +172,8 @@ svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--coral);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 0.28rem;
-}
-[data-reveal='pending'] {
-  opacity: 0;
-  transform: translateY(1.5rem);
-}
-[data-revealed='true'] {
-  opacity: 1;
-  transform: translateY(0);
-  transition:
-    opacity 700ms var(--ease-out),
-    transform 700ms var(--ease-out);
 }
 
 @media (max-width: 760px) {
@@ -191,9 +198,5 @@ svg {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  [data-reveal='pending'] {
-    opacity: 1;
-    transform: none;
   }
 }
