@@ -55,6 +55,7 @@ router.register('places', PlaceViewSet, basename='place')
 router.register('organizations', OrganizationViewSet, basename='organization')
 
 urlpatterns = [
+    path('', include('apps.notifications.urls')),
     path('exports/events.jsonld', PublicEventExportView.as_view(), name='public-event-export'),
     path('', include('apps.integrations.urls')),
     path('', include('apps.proposals.urls')),
