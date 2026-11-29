@@ -18,6 +18,8 @@ const center = ref<MapCenter | null>(null)
 const picking = ref(false)
 const message = ref('')
 const page = ref(1)
+const pageSize = ref(36)
+const requestedSize = ref(36)
 const count = ref(0)
 const hasNext = ref(false)
 const radius = ref(50)
@@ -84,6 +86,7 @@ async function loadEvents(nextPage = 1) {
             to,
             proximity_order: order.value,
             page: nextPage,
+            page_size: pageSize.value,
           },
           current.signal,
         )
@@ -92,7 +95,7 @@ async function loadEvents(nextPage = 1) {
             not_finished_at: from,
             to,
             status: 'EventScheduled',
-            page_size: 12,
+            page_size: pageSize.value,
             page: nextPage,
             ordering: 'starts_at',
           },
@@ -107,6 +110,15 @@ async function loadEvents(nextPage = 1) {
   } catch {
     if (!current.signal.aborted) state.value = 'error'
   }
+}
+function applyPageSize() {
+  const value = Number(requestedSize.value)
+  if (!Number.isInteger(value) || value < 1 || value > 100) {
+    message.value = 'Elige entre 1 y 100 eventos por página del mapa.'
+    return
+  }
+  pageSize.value = value
+  void loadEvents(1)
 }
 function choosePoint(point: MapCenter) {
   center.value = point
@@ -271,6 +283,20 @@ onUnmounted(() => {
         <p v-else>No hay recintos con coordenadas para esta búsqueda.</p>
       </div>
       <div class="explore-map__filters">
+        <form @submit.prevent="applyPageSize">
+          <label for="map-page-size">Eventos por página del mapa (1–100)</label>
+          <input
+            id="map-page-size"
+            v-model.number="requestedSize"
+            type="number"
+            min="1"
+            max="100"
+            step="1"
+            required
+            style="width: 6rem"
+          />
+          <button type="submit">Aplicar cantidad</button>
+        </form>
         <label
           >Próximas fechas<select v-model.number="days">
             <option :value="7">7 días</option>

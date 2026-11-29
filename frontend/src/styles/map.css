@@ -307,6 +307,8 @@
   z-index: 3;
 }
 .cultural-map__fallback-origin {
+  cursor: grab;
+  touch-action: none;
   position: absolute;
   width: 24px;
   height: 24px;
@@ -315,7 +317,7 @@
   border-radius: 50%;
   background: var(--text);
   box-shadow: 0 0 0 2px var(--text);
-  z-index: 3;
+  z-index: 6;
 }
 .cultural-map__pan {
   position: absolute;
