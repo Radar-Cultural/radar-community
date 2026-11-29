@@ -1,0 +1,9 @@
+{
+  "policy": "https://kg.artsdata.ca/doc/image-policy",
+  "selected_events": 100,
+  "events_with_image_metadata": 86,
+  "explicit_image_license_rows": 0,
+  "image_credit_rows": 7,
+  "images_included": 0,
+  "conclusion": "No explicit reusable image license observed; URLs/credits alone do not authorize an open image. No image URL added to import batch."
+}

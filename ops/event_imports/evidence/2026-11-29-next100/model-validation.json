@@ -1,0 +1,9 @@
+{
+  "events_validated": 100,
+  "legacy_uuid5_unique": 100,
+  "collision_with_previous_103": 0,
+  "model_max_admission_options": 20,
+  "target": "disposable Django test database; no real imports",
+  "batch_sha256": "21d1bdbcc40936ede8afbc2079e44ccc97a0922e8a20fdfa4798f439944b75d7",
+  "checked_at": "2026-11-29T12:50:20.279526+00:00"
+}

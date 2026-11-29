@@ -1,0 +1,156 @@
+{
+  "scope": "test_only",
+  "requests": 16,
+  "concurrency": 2,
+  "errors": 0,
+  "p50_ms": 337.815,
+  "p95_ms": 688.92,
+  "public_catalog": 210,
+  "results": [
+    {
+      "path": "/backend/api/v1/events/?page_size=100",
+      "status": 200,
+      "elapsed_ms": 621.59,
+      "bytes": 285375,
+      "cloudflare": true,
+      "cache_control": "no-store",
+      "count": 210,
+      "results": 100
+    },
+    {
+      "path": "/backend/api/v1/events/nearby/?lat=19.043&lon=-98.198&radius_km=500&page_size=100",
+      "status": 200,
+      "elapsed_ms": 370.91,
+      "bytes": 5930,
+      "cloudflare": true,
+      "cache_control": "no-store",
+      "count": 2,
+      "results": 2
+    },
+    {
+      "path": "/backend/api/v1/exports/events.jsonld?page_size=20",
+      "status": 200,
+      "elapsed_ms": 300.8,
+      "bytes": 47750,
+      "cloudflare": true,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/backend/api/v1/events/celebrating-celine-a-new-day-ebdd0fba/schema.rdf",
+      "status": 200,
+      "elapsed_ms": 265.87,
+      "bytes": 3413,
+      "cloudflare": true,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/backend/api/v1/events/?page_size=100",
+      "status": 200,
+      "elapsed_ms": 504.72,
+      "bytes": 285375,
+      "cloudflare": true,
+      "cache_control": "no-store",
+      "count": 210,
+      "results": 100
+    },
+    {
+      "path": "/backend/api/v1/events/nearby/?lat=19.043&lon=-98.198&radius_km=500&page_size=100",
+      "status": 200,
+      "elapsed_ms": 336.51,
+      "bytes": 5930,
+      "cloudflare": true,
+      "cache_control": "no-store",
+      "count": 2,
+      "results": 2
+    },
+    {
+      "path": "/backend/api/v1/exports/events.jsonld?page_size=20",
+      "status": 200,
+      "elapsed_ms": 688.92,
+      "bytes": 47750,
+      "cloudflare": true,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/backend/api/v1/events/celebrating-celine-a-new-day-ebdd0fba/schema.rdf",
+      "status": 200,
+      "elapsed_ms": 297.24,
+      "bytes": 3413,
+      "cloudflare": true,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/backend/api/v1/events/?page_size=100",
+      "status": 200,
+      "elapsed_ms": 534.7,
+      "bytes": 285375,
+      "cloudflare": true,
+      "cache_control": "no-store",
+      "count": 210,
+      "results": 100
+    },
+    {
+      "path": "/backend/api/v1/events/nearby/?lat=19.043&lon=-98.198&radius_km=500&page_size=100",
+      "status": 200,
+      "elapsed_ms": 317.25,
+      "bytes": 5930,
+      "cloudflare": true,
+      "cache_control": "no-store",
+      "count": 2,
+      "results": 2
+    },
+    {
+      "path": "/backend/api/v1/exports/events.jsonld?page_size=20",
+      "status": 200,
+      "elapsed_ms": 366.69,
+      "bytes": 47750,
+      "cloudflare": true,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/backend/api/v1/events/celebrating-celine-a-new-day-ebdd0fba/schema.rdf",
+      "status": 200,
+      "elapsed_ms": 266.23,
+      "bytes": 3413,
+      "cloudflare": true,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/backend/api/v1/events/?page_size=100",
+      "status": 200,
+      "elapsed_ms": 539.96,
+      "bytes": 285375,
+      "cloudflare": true,
+      "cache_control": "no-store",
+      "count": 210,
+      "results": 100
+    },
+    {
+      "path": "/backend/api/v1/events/nearby/?lat=19.043&lon=-98.198&radius_km=500&page_size=100",
+      "status": 200,
+      "elapsed_ms": 244.59,
+      "bytes": 5930,
+      "cloudflare": true,
+      "cache_control": "no-store",
+      "count": 2,
+      "results": 2
+    },
+    {
+      "path": "/backend/api/v1/exports/events.jsonld?page_size=20",
+      "status": 200,
+      "elapsed_ms": 339.12,
+      "bytes": 47750,
+      "cloudflare": true,
+      "cache_control": "no-store"
+    },
+    {
+      "path": "/backend/api/v1/events/celebrating-celine-a-new-day-ebdd0fba/schema.rdf",
+      "status": 200,
+      "elapsed_ms": 294.34,
+      "bytes": 3413,
+      "cloudflare": true,
+      "cache_control": "no-store"
+    }
+  ],
+  "interpretation": "Bounded external latency sample through Cloudflare, not maximum server capacity or a load guarantee."
+}

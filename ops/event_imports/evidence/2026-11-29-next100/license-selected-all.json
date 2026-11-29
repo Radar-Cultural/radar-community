@@ -1,0 +1,104 @@
+{
+  "results": {
+    "bindings": [
+      {
+        "g": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/capacoa/artsdata-orion/chilliwackculturalcentre-ca"
+        },
+        "resource": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/chilliwackculturalcentre-ca/2026-11-25T15_56_45#Dataset"
+        },
+        "license": {
+          "type": "uri",
+          "value": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      {
+        "g": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/capacoa/artsdata-orion/co-motion-ca"
+        },
+        "resource": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/co-motion-ca/2026-11-25T04_42_40#Dataset"
+        },
+        "license": {
+          "type": "uri",
+          "value": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      {
+        "g": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/capacoa/artsdata-orion/evergreentheatre-ca"
+        },
+        "resource": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/evergreentheatre-ca/2026-11-27T18_24_03#Dataset"
+        },
+        "license": {
+          "type": "uri",
+          "value": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      {
+        "g": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/capacoa/artsdata-orion/rosslandartscouncil-com"
+        },
+        "resource": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/rosslandartscouncil-com/2026-11-25T19_35_02#Dataset"
+        },
+        "license": {
+          "type": "uri",
+          "value": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      {
+        "g": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/capacoa/artsdata-orion/tidemarktheatre-com"
+        },
+        "resource": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/databus/capacoa/artsdata-orion/tidemarktheatre-com/2026-11-26T10_07_43#Dataset"
+        },
+        "license": {
+          "type": "uri",
+          "value": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      {
+        "g": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca"
+        },
+        "resource": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/databus/capacoa/artsdata-planet-scenesfrancophones/scenesfrancophones-ca/2026-11-16T00_09_48#Dataset"
+        },
+        "license": {
+          "type": "uri",
+          "value": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      },
+      {
+        "g": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/culture-creates/artsdata-orion/voir-lactualite-com"
+        },
+        "resource": {
+          "type": "uri",
+          "value": "http://kg.artsdata.ca/databus/culture-creates/artsdata-orion/voir-lactualite-com/2026-11-26T01_11_37#Dataset"
+        },
+        "license": {
+          "type": "uri",
+          "value": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      }
+    ]
+  }
+}

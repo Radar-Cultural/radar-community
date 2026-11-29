@@ -1,0 +1,24 @@
+[Unit]
+Description=Radar TEST public Luna export collection for editorial review
+After=network-online.target radar-community-test.service
+Wants=network-online.target
+ConditionPathExists=/opt/radar-community/instances/test/current/backend/manage.py
+
+[Service]
+Type=oneshot
+User=radar-test
+Group=radar-test
+EnvironmentFile=/etc/radar-community/test.env
+Environment=DJANGO_ENV_FILE=/etc/radar-community/test.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+WorkingDirectory=/opt/radar-community/instances/test/current/backend
+ExecStart=/opt/radar-community/instances/test/current/venv/bin/python manage.py sync_luna_export --actor radar_admin_test --source luna-reviewed-puebla --apply
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/radar-community/test/reviewed-images
+MemoryMax=256M
+CPUQuota=50%
+TimeoutStartSec=180

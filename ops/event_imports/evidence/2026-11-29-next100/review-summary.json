@@ -1,0 +1,28 @@
+{
+  "prepared_at": "2026-11-29T12:50:17.846247+00:00",
+  "events": 100,
+  "cities": 60,
+  "countries": [
+    "CA"
+  ],
+  "with_coordinates": 67,
+  "unique_source_urls": 100,
+  "with_explicit_source_distribution_cc0": 100,
+  "source_graphs": 7,
+  "free": 20,
+  "paid": 80,
+  "images_included": 0,
+  "earliest_start": "2026-11-29T10:00:00-07:00",
+  "batch_sha256": "21d1bdbcc40936ede8afbc2079e44ccc97a0922e8a20fdfa4798f439944b75d7",
+  "previous_batch_rows_excluded": 103,
+  "image_audit": {
+    "policy": "https://kg.artsdata.ca/doc/image-policy",
+    "selected_events": 100,
+    "events_with_image_metadata": 86,
+    "explicit_image_license_rows": 0,
+    "image_credit_rows": 7,
+    "images_included": 0,
+    "conclusion": "No explicit reusable image license observed; URLs/credits alone do not authorize an open image. No image URL added to import batch."
+  },
+  "notice": "Selection/preparation evidence. Real import and publication in TEST completed by the primary operator; measured outcome is recorded in the delivery report."
+}

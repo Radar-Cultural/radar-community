@@ -1,0 +1,171 @@
+{
+  "origin": "https://test.radarcultural.mx",
+  "requests": 12,
+  "max_concurrency": 4,
+  "rate_ceiling_per_second": 4,
+  "seconds": 5.166,
+  "errors": 0,
+  "statuses": {
+    "200": 12
+  },
+  "routes": {
+    "/backend/api/v1/events/?page_size=20": {
+      "requests": 3,
+      "p50_ms": 917.91,
+      "p95_ms": 1245.036,
+      "max_ms": 1245.036
+    },
+    "/backend/api/v1/events/?page_size=5": {
+      "requests": 3,
+      "p50_ms": 992.73,
+      "p95_ms": 2391.047,
+      "max_ms": 2391.047
+    },
+    "/backend/api/v1/events/discover/?page_size=12": {
+      "requests": 3,
+      "p50_ms": 2264.37,
+      "p95_ms": 3512.384,
+      "max_ms": 3512.384
+    },
+    "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20": {
+      "requests": 3,
+      "p50_ms": 1485.47,
+      "p95_ms": 2086.259,
+      "max_ms": 2086.259
+    }
+  },
+  "samples": [
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 110,
+      "cf_ray": "a621b4efccff46e6-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 52967,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 917.906
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 110,
+      "cf_ray": "a621b4f12d2869c5-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 12321,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 992.731
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 105,
+      "cf_ray": "a621b4f37ee77bc7-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 34556,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 3512.384
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": "a621b4f72a60463d-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 1485.468
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 110,
+      "cf_ray": "a621b4f7288f92e6-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 52967,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 1245.036
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 110,
+      "cf_ray": "a621b4f9bbbbe9ad-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 12321,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 2391.047
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 105,
+      "cf_ray": "a621b505dd3de76a-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 36131,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 2264.369
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": "a621b5060dfce7a6-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 2086.259
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=20",
+      "status": 200,
+      "count": 110,
+      "cf_ray": "a621b506592bded6-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 52967,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 799.509
+    },
+    {
+      "route": "/backend/api/v1/events/?page_size=5",
+      "status": 200,
+      "count": 110,
+      "cf_ray": "a621b507b8e655d3-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 12321,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 567.572
+    },
+    {
+      "route": "/backend/api/v1/events/discover/?page_size=12",
+      "status": 200,
+      "count": 105,
+      "cf_ray": "a621b50a4ee1064b-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 35412,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 513.525
+    },
+    {
+      "route": "/backend/api/v1/events/nearby/?lat=45.5&lon=-73.6&radius_km=500&page_size=20",
+      "status": 200,
+      "count": 50,
+      "cf_ray": "a621b50b6fe1b91d-DFW",
+      "cache": "DYNAMIC",
+      "bytes": 58018,
+      "cache_control": "no-store",
+      "valid": true,
+      "milliseconds": 473.219
+    }
+  ]
+}

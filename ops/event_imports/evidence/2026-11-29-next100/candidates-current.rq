@@ -1,0 +1,14 @@
+PREFIX s: <http://schema.org/>
+PREFIX dbo: <http://dbpedia.org/ontology/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?g ?event ?start ?place ?organizer ?timezone WHERE {
+ GRAPH ?g { ?event s:startDate ?start; s:url ?url; s:location ?place; s:organizer ?organizer.
+ FILTER(datatype(?start)=xsd:dateTime && ?start >= "2026-11-29T12:41:28.389599+00:00"^^xsd:dateTime && ?start < "2027-08-01T00:00:00Z"^^xsd:dateTime)
+ ?place s:address ?address; s:name ?placeName.
+ ?address s:addressLocality ?city; s:addressCountry ?country; s:streetAddress ?street.
+ ?organizer s:name ?organizerName.
+ OPTIONAL { ?place dbo:timeZone ?timezone }
+ { ?event s:isAccessibleForFree ?free. FILTER(LCASE(STR(?free))="true") }
+ UNION { ?event s:offers ?offer. ?offer s:price ?price; s:priceCurrency ?currency. }
+ } FILTER(?g != <http://kg.artsdata.ca/core>)
+} ORDER BY ?start ?event LIMIT 1000

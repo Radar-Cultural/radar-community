@@ -32,7 +32,7 @@ La edición distingue al organizador real, la organización publicadora y quien 
 | Equipo de organización | Colaborar con permisos por objeto y gestionar integrantes e integraciones según su rol. |
 | Personal editorial de Radar | Revisar, publicar, corregir y retirar contenido. |
 
-**El registro y las contribuciones públicas permanecen cerrados** mientras se completan los datos reales del responsable y la documentación de privacidad. Las funciones privadas tienen pruebas aisladas y requieren acceso autorizado. No se publican credenciales de demostración.
+**El registro y la difusión se habilitan por instancia**, con aviso vigente, aceptación explícita y sesión protegida. Cada difusor prepara borradores para revisión; no publica automáticamente. La disponibilidad real se consulta en `/backend/api/v1/auth/capabilities/`. No se publican credenciales de demostración ni datos privados del responsable en Git.
 
 ## Tres métodos de intercambio cultural
 
@@ -44,7 +44,18 @@ La edición distingue al organizador real, la organización publicadora y quien 
 
 La entrada sigue el flujo **fuente → validación y derechos → cuarentena o revisión editorial → catálogo aprobado → agendas y widgets**. Importar información no la publica automáticamente. Los errores, páginas incompletas o ausencias no se interpretan como permiso para borrar eventos; las retiradas requieren evidencia explícita y revisión.
 
-**Luna ya aporta siete eventos reales revisados en test**, incluidos cuatro horarios internos de la Temporada de Música de Cámara 2026. La instancia reúne 110 publicaciones: 100 de Artsdata, siete de Luna y tres existentes. Se conservaron las fechas originales, incluidos eventos históricos; los filtros de próximas fechas pueden mostrar sólo una parte del catálogo. No se trasladaron cuentas, credenciales, OAuth ni preferencias. El nuevo exportador v1 de Luna respondió sin elementos durante la comprobación; esta importación usó el archivo público legacy con hechos CC0 y revisión individual. Véanse [integración con Luna](docs/luna-integration.md) y [verificación de datos abiertos](docs/wikidata-lod-verification.md).
+**Luna ya aporta siete eventos reales revisados en test**, incluidos cuatro horarios internos de la Temporada de Música de Cámara 2026. La instancia TEST reúne 210 publicaciones: 200 importadas de Artsdata, siete de Luna y tres existentes. La segunda carga de cien eventos conservó las fichas previas y tardó 6.66 s en importación y publicación editorial. Seis imágenes originales autorizadas de Luna ya se sirven como WebP (37 % menos bytes en conjunto); las imágenes Artsdata sin licencia declarada permanecen pendientes de evidencia. Se conservaron las fechas originales, incluidos eventos históricos; los filtros de próximas fechas pueden mostrar sólo una parte del catálogo. No se trasladaron cuentas, credenciales, OAuth ni preferencias. El nuevo exportador v1 de Luna respondió sin elementos durante la comprobación; esta importación usó el archivo público legacy con hechos CC0 y revisión individual. Véanse [integración con Luna](docs/luna-integration.md) y [verificación de datos abiertos](docs/wikidata-lod-verification.md).
+
+El [guion de demostración](docs/demostracion-reto.md) contiene un recorrido de 4:40,
+URLs reales y una página técnica que simula un sitio tercero. Incluye extracción real de
+microdatos sin SQL y consulta SPARQL reproducible. La sede Palais Montcalm ya tiene
+la equivalencia editorial verificada [Wikidata Q3360900](https://www.wikidata.org/wiki/Q3360900)
+en los JSON-LD y RDF vivos de TEST; no se afirma una verificación de todas las entidades.
+
+El mapa admite clusters y radio geodésico, alternativa 2D para navegadores sin WebGL,
+cantidad configurable entre 1 y 100 eventos por página, Ctrl+rueda y punto arrastrable.
+Los metadatos [SEO y agentes](docs/seo-and-agents.md) enlazan OpenAPI, sitemap y llms.txt;
+la integración MCP permanece propuesta en [#42](https://github.com/Radar-Cultural/radar-community/issues/42).
 
 ## Datos abiertos, Schema.org y Wikidata
 

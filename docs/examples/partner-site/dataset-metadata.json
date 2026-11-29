@@ -1,0 +1,43 @@
+{
+  "title": "Ejemplo local de intercambio: Celebrating Celine - A New Day",
+  "demo_site": true,
+  "fictional_host_site_only": true,
+  "event_is_real_public_record": true,
+  "captured_at": "2026-11-29T12:53:40.559745+00:00",
+  "source_url": "https://test.radarcultural.mx/backend/eventos/celebrating-celine-a-new-day-ebdd0fba/",
+  "original_announcement_url": "https://voir.lactualite.com/evenements/celebrating-celine-a-new-day-4a944f",
+  "event_id": "ebdd0fba-ffb6-572e-8943-9cf64c47670d",
+  "time_zone": "America/Montreal",
+  "rights": {
+    "facts": {
+      "id": "CC0-1.0",
+      "evidence": "https://test.radarcultural.mx/backend/eventos/celebrating-celine-a-new-day-ebdd0fba/"
+    },
+    "description": {
+      "id": "CC0-1.0",
+      "evidence": "https://test.radarcultural.mx/backend/api/v1/events/celebrating-celine-a-new-day-ebdd0fba/schema/"
+    },
+    "image": null
+  },
+  "images_included": false,
+  "files": [
+    {
+      "name": "event.jsonld",
+      "format": "application/ld+json",
+      "bytes": 2333,
+      "sha256": "8e634d848ae6d451d231ec74d67cfd27826b6b6b764e8028bd69ca35495a9240"
+    },
+    {
+      "name": "event.rdf",
+      "format": "application/rdf+xml",
+      "bytes": 3413,
+      "sha256": "7c91df43d8c1938c597e984a9ba2265ee3e20c03ff7925532876bea81bac759c"
+    },
+    {
+      "name": "index.html",
+      "format": "text/html",
+      "bytes": 7035,
+      "sha256": "44ce1213dc97305442363b233b8543c79bdc576d55127439537071517e5d4462"
+    }
+  ]
+}

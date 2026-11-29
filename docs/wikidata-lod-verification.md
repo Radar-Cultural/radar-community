@@ -51,3 +51,16 @@ no crea ni edita elementos en Wikidata y no ofrece un endpoint SPARQL propio.
 Los seis recursos de la comprobación HTTPS respondieron 200 a través de Cloudflare.
 El RDF se parseó como XML y el JSON-LD incluyó cuatro horarios. Esto comprueba las
 representaciones publicadas; no equivale a certificar todos los datos o un grafo externo.
+
+## Correspondencia real ya aplicada en TEST
+
+La sede de `celebrating-celine-a-new-day-ebdd0fba` está verificada como Q3360900.
+Una consulta real a Wikidata y una decisión editorial precedieron a su publicación.
+El JSON-LD y RDF vivos incluyen ese sameAs; no se cambió fecha, sede o contenido del
+evento. BUAP Q495032, Museo Amparo Q3328379 y Hamlet Q41567 siguen siendo ejemplos
+de entidades candidatas, no correspondencias ya aplicadas a eventos arbitrarios.
+
+Un difusor prepara un borrador con fuentes y puede comunicar una sugerencia de QID
+y evidencia al equipo editorial. No recibe `catalog.verify_externalidentity` ni escribe
+en Wikidata. El editor distingue sede, organización, obra y función antes de verificar.
+Véase el [guion y consulta SPARQL](demostracion-reto.md), con resultados capturados.

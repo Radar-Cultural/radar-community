@@ -1,0 +1,11 @@
+[Unit]
+Description=Collect reviewed public Luna export into Radar TEST every 15 minutes
+
+[Timer]
+OnCalendar=*:0/15
+RandomizedDelaySec=60
+Persistent=true
+Unit=radar-community-luna-sync-test.service
+
+[Install]
+WantedBy=timers.target
