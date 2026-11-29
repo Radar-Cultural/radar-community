@@ -298,6 +298,9 @@ msgstr "Verifique sua conexão e tente o serviço novamente."
 msgid "Comprueba tu conexión. Si estabas guardando algo, revisa su estado antes de volver a enviarlo."
 msgstr "Verifique sua conexão. Se estava salvando algo, confira o estado antes de enviar novamente."
 
+msgid "Con costo"
+msgstr "Entrada paga"
+
 msgid "Con identidad y procedencia"
 msgstr "Com identidade e procedência"
 
@@ -355,6 +358,9 @@ msgstr "Consulte a fonte para conhecer as instruções da organização."
 msgid "Consulta la respuesta real del servicio. Para consumir JSON usa"
 msgstr "Consulte a resposta real do serviço. Para consumir JSON use"
 
+msgid "Consulta las opciones de entrada en la fuente de esta función."
+msgstr "Consulte as opções de entrada na fonte desta sessão."
+
 msgid "Consulta las opciones en la fuente."
 msgstr "Consulte as opções na fonte."
 
@@ -366,6 +372,9 @@ msgstr "Consultar dados abertos"
 
 msgid "Consultar el origen"
 msgstr "Consultar a origem"
+
+msgid "Consultar entrada ↗"
+msgstr "Consultar entrada ↗"
 
 msgid "Consultar esta entrada ↗"
 msgstr "Consultar esta entrada ↗"
@@ -502,6 +511,9 @@ msgstr "Divulgadores"
 msgid "Disponibilidad limitada"
 msgstr "Disponibilidade limitada"
 
+msgid "Disponible"
+msgstr "Disponível"
+
 msgid "Dispositivo"
 msgstr "Dispositivo"
 
@@ -624,6 +636,9 @@ msgstr "Entre para salvar este evento e definir um lembrete ↗"
 
 msgid "Entrada"
 msgstr "Entrada"
+
+msgid "Entrada libre"
+msgstr "Entrada gratuita"
 
 msgid "Entrar"
 msgstr "Entrar"
@@ -822,6 +837,9 @@ msgstr "Olá,"
 
 msgid "Horario"
 msgstr "Horário"
+
+msgid "Híbrido"
+msgstr "Híbrido"
 
 msgid "Idempotencia"
 msgstr "Idempotência"
@@ -1518,6 +1536,12 @@ msgstr "em toda parte"
 
 msgid "hasta"
 msgstr "até"
+
+msgid "hora local"
+msgstr "hora local"
+
+msgid "km en línea recta"
+msgstr "km em linha reta"
 
 msgid "la cultura"
 msgstr "a cultura"

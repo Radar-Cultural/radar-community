@@ -298,6 +298,9 @@ msgstr "Check your connection and try the service again."
 msgid "Comprueba tu conexión. Si estabas guardando algo, revisa su estado antes de volver a enviarlo."
 msgstr "Check your connection. If you were saving something, check its status before submitting again."
 
+msgid "Con costo"
+msgstr "Paid admission"
+
 msgid "Con identidad y procedencia"
 msgstr "With identity and provenance"
 
@@ -355,6 +358,9 @@ msgstr "Check the source for the organizer’s instructions."
 msgid "Consulta la respuesta real del servicio. Para consumir JSON usa"
 msgstr "Check the actual service response. To consume JSON use"
 
+msgid "Consulta las opciones de entrada en la fuente de esta función."
+msgstr "Check admission options at the performance source."
+
 msgid "Consulta las opciones en la fuente."
 msgstr "Check options at the source."
 
@@ -366,6 +372,9 @@ msgstr "View open data"
 
 msgid "Consultar el origen"
 msgstr "Check the source"
+
+msgid "Consultar entrada ↗"
+msgstr "View admission ↗"
 
 msgid "Consultar esta entrada ↗"
 msgstr "View this admission option ↗"
@@ -502,6 +511,9 @@ msgstr "Event promoters"
 msgid "Disponibilidad limitada"
 msgstr "Limited availability"
 
+msgid "Disponible"
+msgstr "Available"
+
 msgid "Dispositivo"
 msgstr "Device"
 
@@ -624,6 +636,9 @@ msgstr "Sign in to save this event and set a reminder ↗"
 
 msgid "Entrada"
 msgstr "Admission"
+
+msgid "Entrada libre"
+msgstr "Free admission"
 
 msgid "Entrar"
 msgstr "Sign in"
@@ -822,6 +837,9 @@ msgstr "Hello,"
 
 msgid "Horario"
 msgstr "Time"
+
+msgid "Híbrido"
+msgstr "Hybrid"
 
 msgid "Idempotencia"
 msgstr "Idempotency"
@@ -1518,6 +1536,12 @@ msgstr "everywhere"
 
 msgid "hasta"
 msgstr "until"
+
+msgid "hora local"
+msgstr "local time"
+
+msgid "km en línea recta"
+msgstr "km in a straight line"
 
 msgid "la cultura"
 msgstr "culture"

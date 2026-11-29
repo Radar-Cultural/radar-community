@@ -1,4 +1,4 @@
-import { language } from '../i18n'
+import { language, t } from '../i18n'
 export function formatEventDate(value: string, timeZone: string | null, style: 'long' | 'full') {
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
   const locale = language.value
@@ -8,7 +8,7 @@ export function formatEventDate(value: string, timeZone: string | null, style: '
     timeZone: zone,
   }
   try {
-    const label = zone === timeZone || !timeZone ? zone : `${zone} (hora local)`
+    const label = zone === timeZone || !timeZone ? zone : `${zone} (${t('hora local')})`
     return `${new Intl.DateTimeFormat(locale, options).format(new Date(value))} · ${label}`
   } catch (error) {
     if (!(error instanceof RangeError)) throw error

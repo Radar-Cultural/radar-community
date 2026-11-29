@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t, language } from '../i18n'
 import EventSaveControl from './EventSaveControl.vue'
 import { ref } from 'vue'
 import type { DiscoveryEvent } from '../api/discovery'
@@ -33,7 +34,7 @@ const imageLoaded = ref(false)
       </div>
       <div class="event-tile__body">
         <span class="event-tile__category">{{
-          event.categories[0]?.name || 'Evento cultural'
+          t(event.categories[0]?.name || 'Evento cultural')
         }}</span>
         <h3 :lang="event.language_code || undefined">{{ event.title }}</h3>
         <time :datetime="event.starts_at">{{
@@ -44,17 +45,19 @@ const imageLoaded = ref(false)
           <span>{{
             event.place
               ? [event.place.name, event.place.locality].filter(Boolean).join(' · ')
-              : 'En línea'
+              : t('En línea')
           }}</span>
           <span v-if="event.distance_km !== undefined"
             >{{
-              new Intl.NumberFormat('es-MX', { maximumFractionDigits: 1 }).format(event.distance_km)
+              new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(
+                event.distance_km,
+              )
             }}
             km en línea recta</span
           >
         </div>
         <span class="event-tile__admission"
-          >{{ event.admission_type === 'free' ? 'Entrada libre' : 'Con costo'
+          >{{ t(event.admission_type === 'free' ? 'Entrada libre' : 'Con costo')
           }}<template v-if="event.attendance_mode === 'MixedEventAttendanceMode'">
             · Híbrido</template
           ></span
@@ -65,7 +68,7 @@ const imageLoaded = ref(false)
       {{ event.recommendation_reason }}
     </p>
     <p v-if="event.image && imageLoaded" class="event-tile__credit">
-      Imagen: {{ event.image.credit }} ·
+      {{ t('Imagen:') }} {{ event.image.credit }} ·
       <a :href="event.image.source_url" target="_blank" rel="noopener noreferrer">{{
         event.image.license
       }}</a>
