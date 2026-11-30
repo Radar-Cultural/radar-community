@@ -33,7 +33,7 @@ frozenlist==1.8.0
     # via
     #   aiohttp
     #   aiosignal
-gunicorn==23.0.0
+gunicorn==27.0.1
     # via -r requirements.in
 http-ece==1.2.1
     # via pywebpush
@@ -45,8 +45,6 @@ multidict==7.2.1
     # via
     #   aiohttp
     #   yarl
-packaging==26.3
-    # via gunicorn
 pillow==13.0.0
     # via -r requirements.in
 propcache==0.5.4
