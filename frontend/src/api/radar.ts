@@ -145,6 +145,7 @@ export interface AccountCapabilities {
   contributions_enabled: boolean
   site_integrations_enabled?: boolean
   proposals_enabled?: boolean
+  email_delivery_enabled?: boolean
 }
 
 export interface DraftPlace {

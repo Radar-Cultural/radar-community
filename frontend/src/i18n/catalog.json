@@ -3198,5 +3198,390 @@
     "en": "We could not expand the cluster. You can open events from the list.",
     "fr": "Impossible d’agrandir le groupe. Vous pouvez ouvrir les événements depuis la liste.",
     "pt": "Não foi possível ampliar o grupo. Você pode abrir os eventos pela lista."
+  },
+  "Acceso revocado": {
+    "en": "Access revoked",
+    "fr": "Accès révoqué",
+    "pt": "Acesso revogado"
+  },
+  "Aceptada": {
+    "en": "Accepted",
+    "fr": "Acceptée",
+    "pt": "Aceito"
+  },
+  "Aceptar invitación": {
+    "en": "Accept invitation",
+    "fr": "Accepter l’invitation",
+    "pt": "Aceitar convite"
+  },
+  "Administración": {
+    "en": "Administration",
+    "fr": "Administration",
+    "pt": "Administração"
+  },
+  "Administración del equipo": {
+    "en": "Team administration",
+    "fr": "Administration de l’équipe",
+    "pt": "Administração da equipe"
+  },
+  "Admitido por el proveedor; recepción no confirmada": {
+    "en": "Accepted by provider; receipt unconfirmed",
+    "fr": "Accepté par le prestataire ; réception non confirmée",
+    "pt": "Aceito pelo provedor; recebimento não confirmado"
+  },
+  "Caduca:": {
+    "en": "Expires:",
+    "fr": "Expire le :",
+    "pt": "Expira:"
+  },
+  "Caducada": {
+    "en": "Expired",
+    "fr": "Expirée",
+    "pt": "Expirado"
+  },
+  "Cambiar a editor": {
+    "en": "Make editor",
+    "fr": "Passer à l’édition",
+    "pt": "Alterar para editor"
+  },
+  "Cerrar este enlace": {
+    "en": "Close this link",
+    "fr": "Fermer ce lien",
+    "pt": "Fechar este link"
+  },
+  "Cerrar gestión del equipo": {
+    "en": "Close team management",
+    "fr": "Fermer la gestion de l’équipe",
+    "pt": "Fechar gestão da equipe"
+  },
+  "Comparte el enlace por un canal privado. No se envió ningún correo.": {
+    "en": "Share the link privately. No email was sent.",
+    "fr": "Partagez le lien par un canal privé. Aucun courriel n’a été envoyé.",
+    "pt": "Compartilhe o link por um canal privado. Nenhum e-mail foi enviado."
+  },
+  "Compartir enlace privado": {
+    "en": "Share a private link",
+    "fr": "Partager un lien privé",
+    "pt": "Compartilhar link privado"
+  },
+  "Confirmar": {
+    "en": "Confirm",
+    "fr": "Confirmer",
+    "pt": "Confirmar"
+  },
+  "Consultando integrantes…": {
+    "en": "Loading members…",
+    "fr": "Chargement des membres…",
+    "pt": "Carregando integrantes…"
+  },
+  "Consultando invitaciones…": {
+    "en": "Loading invitations…",
+    "fr": "Chargement des invitations…",
+    "pt": "Carregando convites…"
+  },
+  "Consultando tus equipos…": {
+    "en": "Loading your teams…",
+    "fr": "Chargement de vos équipes…",
+    "pt": "Carregando suas equipes…"
+  },
+  "Copia el enlace manualmente": {
+    "en": "Copy the link manually",
+    "fr": "Copiez le lien manuellement",
+    "pt": "Copie o link manualmente"
+  },
+  "Copiar enlace de invitación": {
+    "en": "Copy invitation link",
+    "fr": "Copier le lien d’invitation",
+    "pt": "Copiar link do convite"
+  },
+  "Correo de la persona": {
+    "en": "Recipient’s email",
+    "fr": "Courriel de la personne",
+    "pt": "E-mail da pessoa"
+  },
+  "Correo en cola": {
+    "en": "Email queued",
+    "fr": "Courriel en attente",
+    "pt": "E-mail na fila"
+  },
+  "Correo en cola; todavía no se confirma su recepción. También puedes compartir el enlace privado.": {
+    "en": "Email queued; receipt is not yet confirmed. You can also share the private link.",
+    "fr": "Courriel en attente ; la réception n’est pas encore confirmée. Vous pouvez aussi partager le lien privé.",
+    "pt": "E-mail na fila; o recebimento ainda não foi confirmado. Você também pode compartilhar o link privado."
+  },
+  "Crear invitación": {
+    "en": "Create invitation",
+    "fr": "Créer une invitation",
+    "pt": "Criar convite"
+  },
+  "Código de invitación": {
+    "en": "Invitation code",
+    "fr": "Code d’invitation",
+    "pt": "Código do convite"
+  },
+  "Dar administración": {
+    "en": "Grant administration",
+    "fr": "Accorder l’administration",
+    "pt": "Conceder administração"
+  },
+  "Descartar invitación de esta pantalla": {
+    "en": "Dismiss invitation from this screen",
+    "fr": "Retirer l’invitation de cet écran",
+    "pt": "Descartar convite desta tela"
+  },
+  "Edición": {
+    "en": "Editing",
+    "fr": "Édition",
+    "pt": "Edição"
+  },
+  "Edición de borradores": {
+    "en": "Draft editing",
+    "fr": "Édition de brouillons",
+    "pt": "Edição de rascunhos"
+  },
+  "El correo automático no está disponible. Podrás compartir un enlace privado.": {
+    "en": "Automatic email is unavailable. You can share a private link.",
+    "fr": "Le courriel automatique est indisponible. Vous pouvez partager un lien privé.",
+    "pt": "O e-mail automático está indisponível. Você pode compartilhar um link privado."
+  },
+  "El enlace sólo se conserva en esta pantalla. No se acepta automáticamente.": {
+    "en": "The link stays only on this screen. It is not accepted automatically.",
+    "fr": "Le lien reste uniquement sur cet écran. Il n’est pas accepté automatiquement.",
+    "pt": "O link fica apenas nesta tela. Ele não é aceito automaticamente."
+  },
+  "Enlace copiado. Compártelo sólo con la persona invitada.": {
+    "en": "Link copied. Share it only with the invited person.",
+    "fr": "Lien copié. Partagez-le uniquement avec la personne invitée.",
+    "pt": "Link copiado. Compartilhe apenas com a pessoa convidada."
+  },
+  "Enlace manual": {
+    "en": "Manual link",
+    "fr": "Lien manuel",
+    "pt": "Link manual"
+  },
+  "Entrega de invitación": {
+    "en": "Invitation delivery",
+    "fr": "Envoi de l’invitation",
+    "pt": "Entrega do convite"
+  },
+  "Envío cancelado": {
+    "en": "Sending cancelled",
+    "fr": "Envoi annulé",
+    "pt": "Envio cancelado"
+  },
+  "Equipos y organizaciones": {
+    "en": "Teams and organizations",
+    "fr": "Équipes et organisations",
+    "pt": "Equipes e organizações"
+  },
+  "Gestionar equipo": {
+    "en": "Manage team",
+    "fr": "Gérer l’équipe",
+    "pt": "Gerenciar equipe"
+  },
+  "Has salido de la organización.": {
+    "en": "You have left the organization.",
+    "fr": "Vous avez quitté l’organisation.",
+    "pt": "Você saiu da organização."
+  },
+  "Integrantes anteriores": {
+    "en": "Previous members",
+    "fr": "Membres précédents",
+    "pt": "Integrantes anteriores"
+  },
+  "Invitaciones anteriores": {
+    "en": "Previous invitations",
+    "fr": "Invitations précédentes",
+    "pt": "Convites anteriores"
+  },
+  "Invitaciones del equipo": {
+    "en": "Team invitations",
+    "fr": "Invitations de l’équipe",
+    "pt": "Convites da equipe"
+  },
+  "Invitación aceptada. Tu equipo ya aparece aquí.": {
+    "en": "Invitation accepted. Your team now appears here.",
+    "fr": "Invitation acceptée. Votre équipe apparaît ici.",
+    "pt": "Convite aceito. Sua equipe já aparece aqui."
+  },
+  "Invitación preparada": {
+    "en": "Invitation ready",
+    "fr": "Invitation prête",
+    "pt": "Convite preparado"
+  },
+  "Invitación revocada.": {
+    "en": "Invitation revoked.",
+    "fr": "Invitation révoquée.",
+    "pt": "Convite revogado."
+  },
+  "Invitar a una persona": {
+    "en": "Invite someone",
+    "fr": "Inviter une personne",
+    "pt": "Convidar uma pessoa"
+  },
+  "Más integrantes": {
+    "en": "More members",
+    "fr": "Plus de membres",
+    "pt": "Mais integrantes"
+  },
+  "Más invitaciones": {
+    "en": "More invitations",
+    "fr": "Plus d’invitations",
+    "pt": "Mais convites"
+  },
+  "No hay invitaciones para mostrar.": {
+    "en": "No invitations to display.",
+    "fr": "Aucune invitation à afficher.",
+    "pt": "Não há convites para mostrar."
+  },
+  "No se pudo completar. Vuelve a intentar.": {
+    "en": "Could not complete. Try again.",
+    "fr": "Impossible de terminer. Réessayez.",
+    "pt": "Não foi possível concluir. Tente novamente."
+  },
+  "No se pudo enviar el correo": {
+    "en": "Could not send email",
+    "fr": "Impossible d’envoyer le courriel",
+    "pt": "Não foi possível enviar o e-mail"
+  },
+  "Organización verificada": {
+    "en": "Verified organization",
+    "fr": "Organisation vérifiée",
+    "pt": "Organização verificada"
+  },
+  "Pendiente": {
+    "en": "Pending",
+    "fr": "En attente",
+    "pt": "Pendente"
+  },
+  "Preparar un borrador": {
+    "en": "Prepare a draft",
+    "fr": "Préparer un brouillon",
+    "pt": "Preparar um rascunho"
+  },
+  "Procesando correo": {
+    "en": "Processing email",
+    "fr": "Traitement du courriel",
+    "pt": "Processando e-mail"
+  },
+  "Revocada": {
+    "en": "Revoked",
+    "fr": "Révoquée",
+    "pt": "Revogado"
+  },
+  "Revocar acceso": {
+    "en": "Revoke access",
+    "fr": "Révoquer l’accès",
+    "pt": "Revogar acesso"
+  },
+  "Revocar esta invitación": {
+    "en": "Revoke this invitation",
+    "fr": "Révoquer cette invitation",
+    "pt": "Revogar este convite"
+  },
+  "Rol": {
+    "en": "Role",
+    "fr": "Rôle",
+    "pt": "Função"
+  },
+  "Salir de esta organización": {
+    "en": "Leave this organization",
+    "fr": "Quitter cette organisation",
+    "pt": "Sair desta organização"
+  },
+  "Se actualizó el acceso del integrante.": {
+    "en": "Member access updated.",
+    "fr": "Accès du membre mis à jour.",
+    "pt": "O acesso do integrante foi atualizado."
+  },
+  "Se modificará el acceso al equipo. La publicación editorial conserva sus permisos propios.": {
+    "en": "Team access will change. Editorial publishing keeps its own permissions.",
+    "fr": "L’accès à l’équipe sera modifié. La publication éditoriale conserve ses propres permissions.",
+    "pt": "O acesso à equipe será alterado. A publicação editorial mantém suas próprias permissões."
+  },
+  "Solicitar envío por correo": {
+    "en": "Request email delivery",
+    "fr": "Demander l’envoi par courriel",
+    "pt": "Solicitar envio por e-mail"
+  },
+  "Tengo una invitación": {
+    "en": "I have an invitation",
+    "fr": "J’ai une invitation",
+    "pt": "Tenho um convite"
+  },
+  "Trabajar en comunidad": {
+    "en": "Working together",
+    "fr": "Travailler ensemble",
+    "pt": "Trabalhar em comunidade"
+  },
+  "Tú": {
+    "en": "You",
+    "fr": "Vous",
+    "pt": "Você"
+  },
+  "Ver mi membresía": {
+    "en": "View my membership",
+    "fr": "Voir mon adhésion",
+    "pt": "Ver minha participação"
+  },
+  "Verificación pendiente": {
+    "en": "Verification pending",
+    "fr": "Vérification en attente",
+    "pt": "Verificação pendente"
+  },
+  "Volver a consultar equipos": {
+    "en": "Reload teams",
+    "fr": "Recharger les équipes",
+    "pt": "Consultar equipes novamente"
+  },
+  "Colabora con tu cuenta personal. Tu membresía permite preparar borradores de una organización; la publicación requiere revisión editorial.": {
+    "en": "Collaborate with your personal account. Membership lets you prepare an organization’s drafts; publication requires editorial review.",
+    "fr": "Collaborez avec votre compte personnel. L’adhésion permet de préparer les brouillons d’une organisation ; la publication nécessite une révision éditoriale.",
+    "pt": "Colabore com sua conta pessoal. A participação permite preparar rascunhos de uma organização; a publicação exige revisão editorial."
+  },
+  "Todavía no perteneces a un equipo. La coordinación de Radar crea y verifica las organizaciones; después pueden invitarte.": {
+    "en": "You do not belong to a team yet. Radar’s coordinators create and verify organizations; they can then invite you.",
+    "fr": "Vous ne faites pas encore partie d’une équipe. La coordination de Radar crée et vérifie les organisations ; elles peuvent ensuite vous inviter.",
+    "pt": "Você ainda não faz parte de uma equipe. A coordenação do Radar cria e verifica as organizações; depois elas podem convidar você."
+  },
+  "Las nuevas contribuciones están pausadas. Puedes consultar tus equipos, revocar accesos y salir, conservando un administrador.": {
+    "en": "New contributions are paused. You can view your teams, revoke access and leave, while keeping an administrator.",
+    "fr": "Les nouvelles contributions sont suspendues. Vous pouvez consulter vos équipes, révoquer les accès et partir, en conservant un administrateur.",
+    "pt": "Novas contribuições estão pausadas. Você pode consultar suas equipes, revogar acessos e sair, mantendo um administrador."
+  },
+  "Usa la cuenta del correo destinatario. El código sólo se conserva en esta pantalla; la aceptación es explícita.": {
+    "en": "Use the account with the recipient’s email. The code stays only on this screen; acceptance is explicit.",
+    "fr": "Utilisez le compte du courriel destinataire. Le code reste uniquement sur cet écran ; l’acceptation est explicite.",
+    "pt": "Use a conta do e-mail destinatário. O código fica apenas nesta tela; a aceitação é explícita."
+  },
+  "Administración permite invitar y gestionar integrantes. No concede permiso editorial para publicar eventos.": {
+    "en": "Administration allows inviting and managing members. It does not grant editorial permission to publish events.",
+    "fr": "L’administration permet d’inviter et de gérer les membres. Elle n’accorde pas la permission éditoriale de publier des événements.",
+    "pt": "A administração permite convidar e gerenciar integrantes. Não concede permissão editorial para publicar eventos."
+  },
+  "Sólo la administración ve estos correos. La admisión del proveedor no confirma recepción en el buzón.": {
+    "en": "Only administrators see these emails. Provider acceptance does not confirm inbox delivery.",
+    "fr": "Seule l’administration voit ces courriels. L’acceptation par le prestataire ne confirme pas la réception dans la boîte mail.",
+    "pt": "Somente a administração vê estes e-mails. A aceitação do provedor não confirma a entrega na caixa de entrada."
+  },
+  "Para salir como último administrador, da primero ese rol a otra persona. El servidor protege la continuidad del equipo.": {
+    "en": "To leave as the last administrator, first grant that role to someone else. The server protects team continuity.",
+    "fr": "Pour quitter l’équipe en tant que dernier administrateur, attribuez d’abord ce rôle à une autre personne. Le serveur protège la continuité de l’équipe.",
+    "pt": "Para sair como último administrador, conceda primeiro essa função a outra pessoa. O servidor protege a continuidade da equipe."
+  },
+  "Tienes una invitación de equipo. Entra o crea una cuenta con el correo destinatario; después podrás aceptarla.": {
+    "en": "You have a team invitation. Sign in or register with the recipient’s email; you can then accept it.",
+    "fr": "Vous avez une invitation d’équipe. Connectez-vous ou créez un compte avec le courriel destinataire ; vous pourrez ensuite l’accepter.",
+    "pt": "Você tem um convite de equipe. Entre ou crie uma conta com o e-mail destinatário; depois poderá aceitá-lo."
+  },
+  "Invitaciones de equipo": {
+    "en": "Team invitations",
+    "fr": "Invitations d’équipe",
+    "pt": "Convites de equipe"
+  },
+  "Los administradores de tu organización pueden invitarte mediante tu correo y consultar el estado de esa invitación. El enlace caduca y exige aceptar con la cuenta destinataria. Si se habilita el envío por correo, Resend recibe el destinatario y el mensaje con nombre de organización, rol, caducidad y enlace para transportarlo. No recibe tu contraseña, gustos ni guardados. Radar cifra el mensaje en cola y elimina ese contenido al terminar o cancelar los intentos; conserva la invitación y auditoría para gestionar los accesos. Un enlace revocado no permite incorporarse al equipo. El envío automático puede no estar disponible; siempre se indica si se ha preparado únicamente un enlace manual.": {
+    "en": "Your organization’s administrators can invite you using your email and view the invitation status. The link expires and requires acceptance with the recipient’s account. If email delivery is enabled, Resend receives the recipient and message containing the organization name, role, expiry and link for transport. It does not receive your password, interests or saved events. Radar encrypts the queued message and deletes its content when attempts finish or are cancelled; it keeps the invitation and audit trail to manage access. A revoked link cannot grant team membership. Automatic delivery may be unavailable; the interface always states when only a manual link has been prepared.",
+    "fr": "Les administrateurs de votre organisation peuvent vous inviter par votre courriel et consulter l’état de l’invitation. Le lien expire et exige une acceptation avec le compte destinataire. Si l’envoi par courriel est activé, Resend reçoit le destinataire et le message contenant le nom de l’organisation, le rôle, l’expiration et le lien pour le transporter. Il ne reçoit ni mot de passe, ni goûts, ni événements enregistrés. Radar chiffre le message en attente et en supprime le contenu à la fin ou à l’annulation des tentatives ; l’invitation et l’audit sont conservés pour gérer les accès. Un lien révoqué ne permet pas de rejoindre l’équipe. L’envoi automatique peut être indisponible ; l’interface précise toujours si seul un lien manuel a été préparé.",
+    "pt": "Os administradores da sua organização podem convidar você pelo e-mail e consultar o estado do convite. O link expira e exige aceitação com a conta destinatária. Se o envio por e-mail for ativado, o Resend recebe o destinatário e a mensagem com nome da organização, função, validade e link para transportá-la. Não recebe sua senha, gostos ou eventos salvos. O Radar cifra a mensagem na fila e apaga o conteúdo ao concluir ou cancelar as tentativas; mantém o convite e a auditoria para gerenciar acessos. Um link revogado não permite entrar na equipe. O envio automático pode estar indisponível; a interface sempre informa quando apenas um link manual foi preparado."
   }
 }

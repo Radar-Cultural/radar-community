@@ -169,7 +169,8 @@ class ExtendedPrivateContractTests(TestCase):
             },
         }
 
-    def test_capabilities_contract_reports_all_four_real_flags(self):
+    @override_settings(TRANSACTIONAL_EMAIL_ENABLED=False)
+    def test_capabilities_contract_reports_all_public_flags(self):
         body = self.response(
             self.public_client, 'get', '/auth/capabilities/', '/auth/capabilities/'
         )
@@ -180,6 +181,7 @@ class ExtendedPrivateContractTests(TestCase):
                 'contributions_enabled': True,
                 'proposals_enabled': True,
                 'site_integrations_enabled': True,
+                'email_delivery_enabled': False,
                 'terms_version': settings.PUBLICATION_TERMS_VERSION,
                 'privacy_version': settings.PRIVACY_NOTICE_VERSION,
                 'legal': {

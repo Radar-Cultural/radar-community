@@ -46,11 +46,31 @@ def audit(organization, actor, action, subject_id, **details):
     )
 
 
+class InvitationLimit(Exception):
+    pass
+
+
 @transaction.atomic
-def invite(slug, *, actor, email, role):
+def invite(slug, *, actor, email, role, delivery='manual'):
+    from . import mail
+
     organization = locked_organization(slug, actor, require_verified=True)
     if role not in dict(OrganizationMembership.ROLE_CHOICES):
         raise ValidationError('Rol de equipo inválido.')
+    if delivery not in ('manual', 'email'):
+        raise ValidationError('Forma de entrega inválida.')
+    if delivery == 'email' and not mail.available():
+        raise mail.MailUnavailable()
+    if (
+        OrganizationInvitation.objects.filter(
+            organization=organization,
+            revoked_at__isnull=True,
+            accepted_at__isnull=True,
+            expires_at__gt=timezone.now(),
+        ).count()
+        >= 100
+    ):
+        raise InvitationLimit()
     token = secrets.token_urlsafe(32)
     invitation = OrganizationInvitation.objects.create(
         organization=organization,
@@ -61,6 +81,8 @@ def invite(slug, *, actor, email, role):
         expires_at=timezone.now() + timedelta(days=7),
     )
     audit(organization, actor, 'invited', invitation.pk, role=role)
+    if delivery == 'email':
+        mail.queue_invitation(invitation, token)
     return invitation, token
 
 
@@ -101,6 +123,9 @@ def accept(token, *, actor):
     membership.save()
     invitation.accepted_at = timezone.now()
     invitation.save(update_fields=('accepted_at',))
+    from .mail import cancel_pending
+
+    cancel_pending(invitation)
     audit(organization, actor, 'accepted', membership.pk, role=membership.role)
     return membership
 
@@ -155,4 +180,7 @@ def revoke_invitation(slug, *, actor, invitation_id):
     )
     invitation.revoked_at = timezone.now()
     invitation.save(update_fields=('revoked_at',))
+    from .mail import cancel_pending
+
+    cancel_pending(invitation)
     audit(organization, actor, 'invitation_revoked', invitation.pk)

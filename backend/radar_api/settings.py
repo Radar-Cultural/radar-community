@@ -219,6 +219,14 @@ LOGGING = {
 # habilita CORS global ni se aceptan orígenes comodín por defecto.
 FRONTEND_ORIGIN = env('FRONTEND_ORIGIN', default='http://127.0.0.1:5173').rstrip('/')
 
+# Dedicated Radar credentials, never VITE_* or shared with another project.
+TRANSACTIONAL_EMAIL_ENABLED = env.bool('TRANSACTIONAL_EMAIL_ENABLED', default=False)
+RESEND_API_KEY = env('RESEND_API_KEY', default='')
+TRANSACTIONAL_EMAIL_FROM = env('TRANSACTIONAL_EMAIL_FROM', default='')
+TRANSACTIONAL_EMAIL_KEY = env('TRANSACTIONAL_EMAIL_KEY', default='')
+TRANSACTIONAL_EMAIL_PREVIOUS_KEYS = csv_env('TRANSACTIONAL_EMAIL_PREVIOUS_KEYS')
+TRANSACTIONAL_EMAIL_DAILY_LIMIT = env.int('TRANSACTIONAL_EMAIL_DAILY_LIMIT', default=10)
+
 # Host-only cookies isolate production and test; never share across *.radarcultural.mx.
 SESSION_COOKIE_NAME = env('SESSION_COOKIE_NAME', default='radar_sessionid')
 CSRF_COOKIE_NAME = env('CSRF_COOKIE_NAME', default='csrftoken')

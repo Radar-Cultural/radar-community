@@ -8,6 +8,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Added
 
+- Invitaciones de equipo por enlace privado, consulta paginada y revocación/salida con contribuciones pausadas; transporte opcional cifrado para Resend, desactivado hasta validación operativa.
+
 - Nueva landing con identidad de cartografía cultural, temas claro/oscuro y movimiento accesible.
 - Base de Django REST Framework con cuentas, catálogos, lugares, eventos y moderación.
 - API pública de sólo lectura versionada y contrato OpenAPI.

@@ -1653,7 +1653,7 @@ paths:
     patch:
       tags: [Organizaciones]
       operationId: changeOrganizationMember
-      summary: Promover, degradar o revocar miembros; conservar un administrador activo
+      summary: Gestionar roles; revocar también con contribuciones pausadas, conservando un administrador activo
       security: [{SessionCookie: []}]
       parameters:
         - {name: slug, in: path, required: true, schema: {type: string}}
@@ -1676,7 +1676,7 @@ paths:
     post:
       tags: [Organizaciones]
       operationId: leaveOrganization
-      summary: Salir de una organización; transferir responsabilidad antes si es el último administrador
+      summary: Salir aun con contribuciones pausadas; transferir responsabilidad antes si es el último administrador
       security: [{SessionCookie: []}]
       parameters:
         - {name: slug, in: path, required: true, schema: {type: string}}
@@ -1685,10 +1685,33 @@ paths:
         '204': {description: Membresía revocada}
         '400': {$ref: '#/components/responses/InvalidQuery'}
   /organizations/{slug}/invitations/:
+    get:
+      tags: [Organizaciones]
+      operationId: listOrganizationInvitations
+      summary: Invitaciones privadas paginadas, sólo administración; disponible con contribuciones pausadas
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: page_size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 20}}
+      responses:
+        '200':
+          description: Estados privados sin código ni hash; no demuestra entrega en buzón
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, next, previous, results]
+                properties:
+                  count: {type: integer}
+                  next: {type: [string, 'null']}
+                  previous: {type: [string, 'null']}
+                  results: {type: array, items: {$ref: '#/components/schemas/TeamInvitation'}}
+        '404': {description: Organización o permiso no disponible}
     post:
       tags: [Organizaciones]
       operationId: inviteOrganizationMember
-      summary: Crear invitación de siete días; el enlace se entrega manualmente, sin correo automático
+      summary: Crear invitación de siete días; entrega manual por defecto o correo opcional configurado
       security: [{SessionCookie: []}]
       parameters:
         - {name: slug, in: path, required: true, schema: {type: string}}
@@ -1703,6 +1726,7 @@ paths:
               properties:
                 email: {type: string, format: email}
                 role: {type: string, enum: [editor, admin]}
+                delivery: {type: string, enum: [manual, email], default: manual}
       responses:
         '201':
           description: Token privado mostrado sólo al crear; compartirlo con la persona destinataria
@@ -1712,14 +1736,18 @@ paths:
                 type: object
                 properties:
                   id: {type: string, format: uuid}
-                  token: {type: string}
+                  token: {type: string, description: Sólo esta respuesta; usar en fragmento /cuenta/#invite=TOKEN, sólo en memoria}
                   expires_at: {type: string, format: date-time}
+                  delivery_status: {type: string, enum: [manual, queued]}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '503': {description: Correo no configurado; no se crea la invitación}
+        '429': {description: Demasiadas invitaciones pendientes del equipo}
         '404': {description: Organización o permiso no disponible}
   /organizations/{slug}/invitations/{invitation_id}/:
     delete:
       tags: [Organizaciones]
       operationId: revokeOrganizationInvitation
-      summary: Revocar invitación sin borrar auditoría
+      summary: Revocar invitación sin borrar auditoría, incluso con contribuciones pausadas
       security: [{SessionCookie: []}]
       parameters:
         - {name: slug, in: path, required: true, schema: {type: string}}
@@ -1899,6 +1927,7 @@ paths:
                   contributions_enabled: {type: boolean}
                   proposals_enabled: {type: boolean}
                   site_integrations_enabled: {type: boolean}
+                  email_delivery_enabled: {type: boolean, description: Transporte configurado por operador; no acredita entrega real}
                   terms_version: {type: string, maxLength: 32}
                   privacy_version: {type: string, maxLength: 32}
                   legal:
@@ -2570,6 +2599,16 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
   schemas:
+    TeamInvitation:
+      type: object
+      required: [id, email, role, expires_at, state, delivery_status]
+      properties:
+        id: {type: string, format: uuid}
+        email: {type: string, format: email, description: Privado, sólo administración del propio equipo}
+        role: {type: string, enum: [editor, admin]}
+        expires_at: {type: string, format: date-time}
+        state: {type: string, enum: [pending, expired, accepted, revoked]}
+        delivery_status: {type: string, enum: [manual, queued, processing, accepted, failed, cancelled], description: accepted es admisión del proveedor, no entrega en buzón}
     SiteEventDraftInput:
       allOf:
       - $ref: '#/components/schemas/EventDraftInput'

@@ -1,0 +1,24 @@
+{
+  "provider": "SIMULATED configuration; no HTTP provider send, worker or real credentials",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "queued": true,
+      "revoked": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "queued": true,
+      "revoked": true,
+      "overflow": false,
+      "jsErrors": []
+    }
+  ],
+  "status": "PASS"
+}
