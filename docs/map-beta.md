@@ -63,3 +63,39 @@ proveedor sin confirmar uso comercial, atribución, cobertura global y continuid
 agotar cuota. Las alternativas basadas en OSM no eliminan OSM como fuente de datos.
 Cambiar el proveedor no es necesario para esta simplificación de controles. No se
 creó ninguna cuenta, cuota facturable o dependencia de otro servicio.
+
+## Publicación observada
+
+PR [#70](https://github.com/Radar-Cultural/radar-community/pull/70), CI verde e
+integrado como `c1cf21b078faed8c75f362600a6847a2385cdf77`. Se usó únicamente el bypass
+de revisión autorizado por Sergio; las reglas de protección no cambiaron. CI de main
+verde antes de activar producción.
+
+Release `20261208-map-beta-1224802` activa primero en TEST y luego en producción.
+Respaldo local correcto, cero migraciones/importaciones; se conservaron los 258/50
+registros, flags y configuración salvo la ruta de estáticos de cada release. Quedaron
+assets anteriores y release previa para rollback. No se tocaron otras aplicaciones,
+Nginx, Cloudflare ni unidades systemd; sólo se reinició cada servicio de Radar.
+
+Ambos dominios pasaron 1440/768/390 en claro/oscuro: mapa avanzado y compatible, filtros,
+paginación y coordenadas reales de un evento del catálogo; círculo de 500 km y widget oscuro
+con opciones contenidas dentro del mapa. Sin desborde ni errores JS/HTTP inesperados.
+API 200/no-store/Cloudflare DYNAMIC, assets 200, OG 200 PNG con agente de Facebook, TEST
+noindex y producción indexable. No se escribieron datos ni se crearon cuentas en esos
+recorridos. No equivalen a una prueba de carga, entrega push ni validación de todas las
+extensiones/configuraciones del perfil personal de Brave.
+
+Evidencia: [TEST](evidence/2026-12-08-map-beta/public/test.json),
+[producción](evidence/2026-12-08-map-beta/public/production.json),
+[HTTPS](evidence/2026-12-08-map-beta/public/https.json) y
+[build compilado](evidence/2026-12-08-map-beta/compiled.json).
+
+Artefacto SHA256: `4fc98bfe1bdeb83a8c25b323bea2cd381d48167ea65b8421880fd0049d5967c8`.
+Manifiesto SHA256: `ed7d84a40aee103303f7c787f625a145acdaf32f8ef33a6b5a3fe01b73ce440b`.
+
+
+La inspección visual posterior a esos recorridos detectó marcadores desplazados por
+la eliminación de una clase de MapLibre y encuadre entre continentes. Se corrigió
+separadamente en [#71/#72](map-viewport-fit.md). Por ello la evidencia anterior de
+mapa cargado no debe interpretarse como comprobación de posición de todos los puntos.
+La evidencia de #72 también cuenta eventos representados y detecta recortes.

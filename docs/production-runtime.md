@@ -1,44 +1,50 @@
 # Estado operativo actual: 8 de diciembre de 2026
 
-**Producción y TEST ejecutan `20261208-home-discovery-6d9760f`**, código integrado por
-[PR #67](https://github.com/Radar-Cultural/radar-community/pull/67), commit de main
-`7c533c79da49b0e6dbb00ed3d06f029eca250641`. CI de PR y main correctos. Se activó primero
-TEST y, después de validarlo por HTTPS/Cloudflare, producción. No hubo migraciones ni
-importaciones en esta actualización.
+**Producción y TEST ejecutan `20261208-map-fit-95c5a2a`**, código de main
+`63250aa0f819bf0f6d9fa0dcc24feb56b8bfbafd` integrado mediante
+[PR #72](https://github.com/Radar-Cultural/radar-community/pull/72). CI del PR y main
+verdes. TEST se validó antes de activar producción. No hubo migraciones ni importaciones.
 
-La portada prioriza Puebla y permite cercanía temporal con gustos explícitos. El carrusel
-admite arrastre, gesto táctil y teclado sin tarjetas clonadas ni avance automático.
-[Contrato y evidencia](home-discovery.md).
+La portada prioriza Puebla y permite cercanía temporal con gustos explícitos; el
+carrusel admite arrastre, tacto y teclado, sin duplicados ni avance automático
+([#67 y evidencia](home-discovery.md)). El mapa agrupa ajustes secundarios, mantiene
+cantidad de 1–100 por página y radio contextual, y ofrece modos avanzado y compatible
+([#70](map-beta.md)). Conserva las clases del motor al actualizar marcadores, calcula
+el menor intervalo longitudinal y apila mapa/lista en tablet
+([#72 y evidencia](map-viewport-fit.md)).
+
+Producción conserva **50 eventos** y TEST **258**. El descubrimiento de portada tenía
+23 funciones elegibles en producción y 115 en TEST; ambas priorizaban una de Puebla.
+El mapa cargaba 21/36 eventos y representaba por puntos/grupos sus 19/21 registros con
+coordenadas, sin marcadores recortados. Son conteos observados, no metas ni datos inventados.
+Las imágenes mantienen su procedencia, derechos y atribuciones.
 
 Cada instancia conserva base, usuarios, cookies, secretos y VAPID propios. **Registro,
-contribuciones y Web Push permanecen habilitados**; integraciones privadas, propuestas
-nativas y recolección pública conservan sus flags cerrados. Sólo cambió STATIC_ROOT
-al directorio de esta release; las demás variables permanecieron iguales.
+contribuciones y Web Push permanecen habilitados**. Integraciones privadas, propuestas
+nativas y recolección conservan sus flags cerrados. Sólo cambió STATIC_ROOT para usar
+los estáticos de cada release; las demás variables permanecieron iguales.
 
-Producción conserva **50 eventos** y TEST **258**. En el momento de la verificación, el
-nuevo descubrimiento tenía 23 funciones elegibles en producción y 115 en TEST; ambas
-priorizaban una de Puebla. Son conteos del 8 de diciembre, no metas ni programación
-inventada. El lote previo de imágenes mantiene su procedencia y atribuciones.
+Los enlaces backend son `/opt/radar-community/current` y
+`/opt/radar-community/instances/test/current`. Los frontend se sirven desde
+`/opt/radar-community/deployments/20261208-map-fit-95c5a2a-{production,test}/frontend`.
+Se conservaron assets y releases anteriores para páginas abiertas y rollback.
 
-Los enlaces backend son `/opt/radar-community/current` (producción) y
-`/opt/radar-community/instances/test/current` (TEST). Los frontend se sirven desde
-`/opt/radar-community/deployments/20261208-home-discovery-6d9760f-{production,test}/frontend`.
-Se conservaron assets con hash de la release anterior para páginas abiertas y rollback.
+Respaldo local correcto, flags y conteos comprobados antes y después. La suite del mapa
+pasó 328 pruebas SQLite y CI PostgreSQL17/Python3.12, más pruebas de geometría con Node.
+La entrega de portada también pasó 328 casos PostgreSQL18.7 local y 30 focales PG17/ARM.
+Ambos dominios pasaron seis tamaños/temas Chromium159, ambos modos, filtros, paginación,
+radio de 500 km y widget oscuro. Brave158 temporal comprobó WebGL/2D en ambos dominios.
+API no-store/DYNAMIC, assets200, OG de portada y mapa PNG200 y TEST noindex verificados.
+No se afirma una prueba de carga masiva ni una nueva recepción push en esta entrega.
 
-Se completó el respaldo local antes de activar, se comprobaron flags/conteos antes y
-después y pasaron 30 pruebas focales en PostgreSQL17/ARM aislado. Localmente: 328 casos
-SQLite/PostgreSQL18.7. CI: PostgreSQL17/Python3.12. Ambos dominios pasaron seis combinaciones
-de tamaño/tema en Chromium159; API no-store/DYNAMIC, OG PNG200 y TEST noindex verificados.
-No se afirma una prueba de carga masiva ni recepción push nueva en esta entrega.
+Artefacto: `c12a9685341de317b70aac74b4b8cf2ec66809dcdf695dcc88b2591089ddfb51`.
+Manifiesto: `9d5c94f89a9c6685d42eedb4448ca9a7a1cbb6a4ce8505bfbc8a7aebfddd92fe`.
+[Evidencia HTTPS](evidence/2026-12-08-map-fit/public/https.json).
 
-Artefacto: `972ea602e5d00411a363d36d163796c70dbc08c892105fb9e01cb01f63234b27`.
-Manifiesto: `6c3b1752b7f959168a5b9ff126df16c4f25ae5ad854977d35c4fe0c3edd39c11`.
-[Evidencia pública](evidence/2026-12-08-home-discovery/public/https.json).
-
-No se modificaron Nginx, Cloudflare, unidades systemd ni otros despliegues. Los servicios
-específicos de Radar se reiniciaron por instancia. R2 sigue aplazado y el cron Cloudflare
-de operaciones continúa pausado. El historial de idiomas, recordatorios y catálogo está
-en [la entrega anterior](notifications-languages-release.md).
+No se modificaron Nginx, Cloudflare, unidades systemd ni otros despliegues. Sólo se
+reiniciaron los servicios específicos de Radar por instancia. R2 sigue aplazado y el
+cron Cloudflare de operaciones continúa pausado. El historial de idiomas, recordatorios
+y catálogo está en [la entrega anterior](notifications-languages-release.md).
 
 ---
 
