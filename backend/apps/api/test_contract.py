@@ -73,6 +73,8 @@ class PublicContractTests(TestCase):
             (f'/events/{self.event.slug}/', '/events/{slug}/'),
             (f'/events/{self.event.slug}/occurrences/', '/events/{slug}/occurrences/'),
             ('/events/discover/', '/events/discover/'),
+            ('/events/discover/?context=home', '/events/discover/'),
+            ('/events/discover/?context=home&lat=19.04&lon=-98.2', '/events/discover/'),
             ('/categories/', '/categories/'),
             ('/audiences/', '/audiences/'),
             ('/places/', '/places/'),

@@ -543,5 +543,17 @@
   "hora local": "local time",
   "Disponible": "Available",
   "Consultar entrada ↗": "View admission ↗",
-  "Consulta las opciones de entrada en la fuente de esta función.": "Check admission options at the performance source."
+  "Consulta las opciones de entrada en la fuente de esta función.": "Check admission options at the performance source.",
+  "Ver eventos anteriores": "Previous events",
+  "Ver eventos siguientes": "Next events",
+  "Eventos públicos para descubrir. Desliza o usa las flechas.": "Public events to discover. Swipe or use the arrows.",
+  "Primero, eventos a menos de 50 km": "Events within 50 km first",
+  "Sin eventos cercanos: descubre otras zonas": "No nearby events: explore other areas",
+  "Primero Puebla, después el mundo": "Puebla first, then the world",
+  "Sin eventos vigentes en Puebla: descubre otras zonas": "No current events in Puebla: explore other areas",
+  "Tu navegador no ofrece ubicación. Puedes seguir explorando Puebla.": "Your browser cannot provide your location. You can keep exploring Puebla.",
+  "No pudimos obtener tu ubicación. Conservamos la selección anterior.": "We could not get your location. Your previous selection is unchanged.",
+  "Buscando tu ubicación…": "Finding your location…",
+  "Volver a Puebla": "Back to Puebla",
+  "Sólo para esta búsqueda. No se guarda en tu perfil.": "Only for this search. It is not saved in your profile."
 }

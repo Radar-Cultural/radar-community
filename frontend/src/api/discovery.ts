@@ -16,6 +16,8 @@ export interface DiscoveryPage {
   mode: 'random' | 'personalized'
   sampled: boolean
   next: string | null
+  area?: 'puebla' | 'selected' | null
+  local_count?: number
   results: DiscoveryEvent[]
 }
 
@@ -86,4 +88,12 @@ export function deletePreferences() {
 
 export function randomHighlights(signal?: AbortSignal) {
   return requestJson<DiscoveryPage>('/events/discover/?mode=random&page_size=8', signal, 'omit')
+}
+
+export function homeHighlights(signal?: AbortSignal, position?: { lat: number; lon: number }) {
+  return requestJson<DiscoveryPage>(
+    `/events/discover/?${params({ context: 'home', mode: 'auto', page_size: 8, ...position, ...(position ? { radius_km: 50 } : {}) })}`,
+    signal,
+    'same-origin',
+  )
 }

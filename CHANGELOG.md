@@ -18,6 +18,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Changed
 
+- Portada con prioridad para Puebla, gustos explícitos y cercanía opcional sin guardar ubicación en el perfil.
+- Carrusel de eventos desplazable por ratón, tacto y teclado, sin duplicados ni movimiento automático.
 - Arquitectura y despliegue actualizados de Vercel a Nginx con Cloudflare Tunnel dedicado.
 - Documentación y plantillas de contribución ampliadas para frontend, backend, API y migraciones.
 

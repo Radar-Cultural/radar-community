@@ -123,6 +123,13 @@ onMounted(() => {
         geolocalización. En la ficha, la distancia local se calcula en tu navegador.
       </p>
       <p>
+        La portada prioriza Puebla sin estimar tu ubicación por IP. Si eliges usar tu ubicación, se
+        redondea a dos decimales para buscar eventos en un radio de 50 km. No se conserva en tu
+        perfil ni en los recorridos temporales de descubrimiento. Estos recorridos guardan
+        identificadores y orden de eventos durante 15 minutos, sin coordenadas ni distancias. Puedes
+        volver a Puebla o salir de la página para descartar la ubicación de la pantalla.
+      </p>
+      <p>
         La sesión utiliza cookies necesarias HttpOnly y protección CSRF; el idioma, el tema y las
         preferencias de accesibilidad pueden guardarse en el navegador. No utilizamos estas
         funciones para vender perfiles ni enviar publicidad. Las páginas e imágenes se sirven por

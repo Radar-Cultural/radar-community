@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { t } from '../i18n'
-import { onMounted, onUnmounted, ref } from 'vue'
-import { listEvents, RadarApiError, type CulturalEvent } from '../api/radar'
-import { randomHighlights } from '../api/discovery'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import type { CulturalEvent } from '../api/radar'
+import { homeHighlights } from '../api/discovery'
 import HomeHero from './HomeHero.vue'
 import AudienceSection from './AudienceSection.vue'
 import RouteStory from './RouteStory.vue'
@@ -11,37 +11,102 @@ import { communityTeam as team } from '../data/community'
 
 const events = ref<CulturalEvent[]>([])
 const agendaState = ref<'loading' | 'ready' | 'error'>('loading')
-const request = new AbortController()
+const position = ref<{ lat: number; lon: number }>()
+const localCount = ref(0),
+  locating = ref(false),
+  locationError = ref('')
+let request: AbortController | undefined
+let locationRun = 0
+const selection = computed(() =>
+  position.value
+    ? t(
+        localCount.value
+          ? 'Primero, eventos a menos de 50 km'
+          : 'Sin eventos cercanos: descubre otras zonas',
+      )
+    : t(
+        localCount.value
+          ? 'Primero Puebla, después el mundo'
+          : 'Sin eventos vigentes en Puebla: descubre otras zonas',
+      ),
+)
 
 async function loadEvents() {
+  request?.abort()
+  const current = new AbortController()
+  request = current
   agendaState.value = 'loading'
   try {
-    const data = await randomHighlights(request.signal).catch((cause: unknown) => {
-      if (!(cause instanceof RadarApiError) || ![404, 405].includes(cause.status)) throw cause
-      return listEvents(
-        {
-          not_finished_at: new Date().toISOString(),
-          status: 'EventScheduled',
-          ordering: 'starts_at',
-          page_size: 8,
-        },
-        request.signal,
-      )
-    })
+    const data = await homeHighlights(current.signal, position.value)
+    if (current.signal.aborted) return
     events.value = data.results
+    localCount.value = data.local_count ?? 0
     agendaState.value = 'ready'
   } catch {
-    if (!request.signal.aborted) agendaState.value = 'error'
+    if (!current.signal.aborted) agendaState.value = 'error'
   }
 }
 
+function useLocation() {
+  locationError.value = ''
+  if (!navigator.geolocation) {
+    locationError.value = 'Tu navegador no ofrece ubicación. Puedes seguir explorando Puebla.'
+    return
+  }
+  const run = ++locationRun
+  locating.value = true
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => {
+      if (run !== locationRun) return
+      locating.value = false
+      position.value = {
+        lat: Number(coords.latitude.toFixed(2)),
+        lon: Number(coords.longitude.toFixed(2)),
+      }
+      void loadEvents()
+    },
+    () => {
+      if (run !== locationRun) return
+      locating.value = false
+      locationError.value = 'No pudimos obtener tu ubicación. Conservamos la selección anterior.'
+    },
+    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 },
+  )
+}
+
+function usePuebla() {
+  locationRun++
+  locating.value = false
+  position.value = undefined
+  locationError.value = ''
+  void loadEvents()
+}
+
 onMounted(() => void loadEvents())
-onUnmounted(() => request.abort())
+onUnmounted(() => {
+  request?.abort()
+  locationRun++
+})
 </script>
 
 <template>
   <div class="home-page">
-    <HomeHero :events="events" :state="agendaState" @retry="loadEvents" />
+    <HomeHero :events="events" :state="agendaState" :selection="selection" @retry="loadEvents">
+      <template #location>
+        <div class="page-width home-discovery">
+          <div class="home-discovery__actions">
+            <button type="button" :disabled="locating" @click="useLocation">
+              {{ t(locating ? 'Buscando tu ubicación…' : 'Usar mi ubicación') }}
+            </button>
+            <button v-if="position || locating" type="button" @click="usePuebla">
+              {{ t('Volver a Puebla') }}
+            </button>
+          </div>
+          <p>{{ t('Sólo para esta búsqueda. No se guarda en tu perfil.') }}</p>
+          <p v-if="locationError" role="status">{{ t(locationError) }}</p>
+        </div>
+      </template>
+    </HomeHero>
 
     <AudienceSection />
 

@@ -1800,10 +1800,25 @@ paths:
         Admite q, category, audience, place, parent, organizer, from, to,
         not_finished_at, has_image, status, attendance_mode y updated_since.
         Sólo funciones; no admite ordering, page, event_ids ni event_kind.
+        context=home prioriza Puebla, Puebla, México (localidad del recinto y país MX)
+        antes del muestreo y del resto del catálogo. lat y lon juntos permiten elegir
+        otra zona explícitamente, con radio entre 1 y 500 km (50 por defecto).
+        Se redondean a dos decimales y sólo se usan durante esa petición: no se guardan
+        en el perfil, snapshot, cursor ni explicación. La consulta puede figurar en logs
+        del servidor, sujetos a su política de retención. No se estima ubicación por IP.
+        Gustos y exploración se ordenan dentro de cada zona; la diversidad puede dejar
+        páginas menores para no adelantar resultados lejanos sobre locales pendientes.
+        En portada los gustos también preceden el muestreo; se reserva un quinto de
+        candidatos para explorar cuando hay alternativas de esa misma zona.
+        El modo general conserva el comportamiento anterior.
       parameters:
         - {name: cursor, in: query, schema: {type: string, maxLength: 512}}
         - {name: page_size, in: query, schema: {type: integer, minimum: 1, maximum: 50, default: 20}}
         - {name: mode, in: query, schema: {type: string, enum: [auto, random], default: auto}}
+        - {name: context, in: query, schema: {type: string, enum: [general, home], default: general}}
+        - {name: lat, in: query, description: Sólo context=home y junto con lon, schema: {type: number, minimum: -90, maximum: 90}}
+        - {name: lon, in: query, description: Sólo context=home y junto con lat, schema: {type: number, minimum: -180, maximum: 180}}
+        - {name: radius_km, in: query, description: Sólo junto con lat y lon, schema: {type: number, minimum: 1, maximum: 500, default: 50}}
       responses:
         '200':
           description: Mezcla con explicación por resultado; cursor privado si hay cuenta
@@ -1815,6 +1830,8 @@ paths:
                   count: {type: integer, maximum: 500}
                   sampled: {type: boolean}
                   mode: {type: string, enum: [random, personalized]}
+                  area: {type: [string, 'null'], enum: [puebla, selected, null], description: Zona priorizada; null en el recorrido general}
+                  local_count: {type: integer, minimum: 0, maximum: 500, description: Funciones de la zona en el snapshot, no total del catálogo}
                   next: {type: [string, 'null'], format: uri}
                   results:
                     type: array
