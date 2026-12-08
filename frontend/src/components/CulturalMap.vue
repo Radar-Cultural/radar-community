@@ -3,6 +3,7 @@
 // Copyright (c) 2025 Anmoldeep Singh, MIT. https://github.com/AnmolSaini16/mapcn
 // Native MapLibre; no React code or dependencies.
 import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { t } from '../i18n'
 import type { GeoJSONSource, Map as LibreMap, MapMouseEvent, Marker } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { useTheme } from '../composables/useTheme'
@@ -62,6 +63,7 @@ const element = ref<HTMLElement | null>(null),
   fullscreenSupported = ref(false),
   isFullscreen = ref(false)
 const fallbackRef = ref<InstanceType<typeof MapFallback> | null>(null),
+  options = ref<HTMLDetailsElement | null>(null),
   fallbackReason = ref(''),
   group = ref<MapPoint[]>([]),
   groupPanel = ref<HTMLElement | null>(null)
@@ -97,8 +99,24 @@ function css(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 }
 function motionChange() {
-  reduced.value = Boolean(media?.matches)
+  reduced.value = Boolean(
+    media?.matches || document.documentElement.hasAttribute('data-reduce-motion'),
+  )
   if (reduced.value) map?.stop()
+}
+function closeOptions() {
+  if (!options.value) return
+  options.value.open = false
+  options.value.querySelector('summary')?.focus()
+}
+function changeRenderer() {
+  closeOptions()
+  if (fallback.value) void retryMap()
+  else useFallback()
+}
+function pan(x: number, y: number) {
+  if (fallback.value) fallbackRef.value?.pan(x, y)
+  else map?.panBy([x, y], { duration: reduced.value ? 0 : 240 })
 }
 async function showGroup(points: MapPoint[]) {
   if (!points.length) return
@@ -256,9 +274,7 @@ function renderMarkers() {
     entry.button.dataset.markerKey = model.key
     entry.button.setAttribute(
       'aria-label',
-      multi
-        ? `${model.clusterId === undefined ? 'Ver' : 'Explorar grupo de'} ${model.count} eventos${model.clusterId === undefined ? ' de esta zona' : ''}`
-        : point?.label || 'Evento cultural',
+      multi ? `${t('Ver grupo de eventos')}: ${model.count}` : point?.label || t('Evento cultural'),
     )
     entry.button.setAttribute('aria-pressed', String(model.ids.includes(props.selectedId)))
     entry.button.style.setProperty(
@@ -364,7 +380,10 @@ function updateCenter() {
     if (!centerMarker) {
       const node = document.createElement('div')
       node.className = 'cultural-map__origin'
-      node.setAttribute('aria-label', 'Punto elegido para la búsqueda')
+      node.setAttribute(
+        'aria-label',
+        t('Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa.'),
+      )
       const dot = document.createElement('span')
       dot.className = 'cultural-map__origin-dot'
       node.append(dot)
@@ -423,6 +442,7 @@ function fullscreenChange() {
   isFullscreen.value = document.fullscreenElement === shell.value
 }
 async function fullscreen() {
+  closeOptions()
   try {
     if (document.fullscreenElement) await document.exitFullscreen()
     else await shell.value?.requestFullscreen()
@@ -456,6 +476,7 @@ onMounted(() => {
   media = matchMedia('(prefers-reduced-motion: reduce)')
   motionChange()
   media.addEventListener('change', motionChange)
+  window.addEventListener('radar-accessibility-change', motionChange)
   void initializeMap()
 })
 async function retryMap() {
@@ -557,6 +578,7 @@ onUnmounted(() => {
   document.removeEventListener('fullscreenchange', fullscreenChange)
   observer?.disconnect()
   media?.removeEventListener('change', motionChange)
+  window.removeEventListener('radar-accessibility-change', motionChange)
   markers.forEach((entry) => entry.marker.remove())
   centerMarker?.remove()
   map?.remove()
@@ -580,7 +602,7 @@ onUnmounted(() => {
       ref="element"
       class="cultural-map__canvas"
       role="region"
-      :aria-label="label"
+      :aria-label="t(label)"
     />
     <MapFallback
       v-if="fallback"
@@ -600,55 +622,66 @@ onUnmounted(() => {
       @group="showGroup"
     />
     <MapRadius v-else :ring="ringScreen" :origin="originScreen" :busy="busy" />
-    <button class="cultural-map__mode" type="button" @click="fallback ? retryMap() : useFallback()">
-      {{ fallback ? 'Volver al mapa avanzado' : 'Mapa compatible (2D)' }}
-    </button>
+    <details ref="options" class="cultural-map__options" @keydown.esc.stop.prevent="closeOptions">
+      <summary>{{ t('Opciones del mapa') }}</summary>
+      <div class="cultural-map__options-panel">
+        <p>{{ t(fallback ? 'Modo compatible (2D)' : 'Modo avanzado') }}</p>
+        <button type="button" @click="changeRenderer">
+          {{ t(fallback ? 'Volver al mapa avanzado' : 'Usar mapa compatible (2D)') }}
+        </button>
+        <button v-if="fullscreenSupported" type="button" @click="fullscreen">
+          {{ t(isFullscreen ? 'Salir de pantalla completa' : 'Mapa en pantalla completa') }}
+        </button>
+        <fieldset>
+          <legend>{{ t('Mover el mapa sin arrastrar') }}</legend>
+          <div class="cultural-map__pan">
+            <button type="button" :aria-label="t('Mover al oeste')" @click="pan(-150, 0)">←</button
+            ><button type="button" :aria-label="t('Mover al norte')" @click="pan(0, -150)">↑</button
+            ><button type="button" :aria-label="t('Mover al sur')" @click="pan(0, 150)">↓</button
+            ><button type="button" :aria-label="t('Mover al este')" @click="pan(150, 0)">→</button>
+          </div>
+        </fieldset>
+        <p>{{ t('Usa Ctrl y la rueda o los botones + y − para ampliar.') }}</p>
+      </div>
+    </details>
     <span v-if="center && radiusKm" class="cultural-map__radius-label"
-      >Radio: {{ radiusKm }} km</span
+      >{{ t('Radio') }}: {{ radiusKm }} km</span
     >
-    <div class="cultural-map__controls" aria-label="Controles del mapa">
-      <button type="button" aria-label="Acercar mapa" @click="zoomBy(1)">+</button
-      ><button type="button" aria-label="Alejar mapa" @click="zoomBy(-1)">−</button
-      ><button
-        v-if="fullscreenSupported"
-        type="button"
-        :aria-label="isFullscreen ? 'Salir de pantalla completa' : 'Mapa en pantalla completa'"
-        @click="fullscreen"
-      >
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
-        </svg>
+    <div class="cultural-map__controls" :aria-label="t('Controles del mapa')">
+      <button type="button" :aria-label="t('Acercar mapa')" @click="zoomBy(1)">+</button
+      ><button type="button" :aria-label="t('Alejar mapa')" @click="zoomBy(-1)">−</button>
+    </div>
+    <div v-if="picking && (ready || fallback)" class="cultural-map__choose">
+      <span>{{ t('Coloca el punto con un clic o usa el centro visible.') }}</span
+      ><button type="button" @click="chooseVisibleCenter">
+        {{ t('Buscar en el centro visible') }}
       </button>
     </div>
-    <div v-if="picking && ready" class="cultural-map__choose">
-      <span>Coloca o arrastra el punto</span
-      ><button type="button" @click="chooseVisibleCenter">Buscar en el centro visible</button>
-    </div>
-    <span v-if="fallback" class="visually-hidden" role="status">{{ fallbackReason }}</span>
+    <span v-if="fallback" class="visually-hidden" role="status">{{ t(fallbackReason) }}</span>
     <p v-else-if="tilesFailed" class="cultural-map__notice" role="status">
-      Algunas teselas no cargaron. Los puntos y la lista siguen disponibles.
+      {{ t('Algunas teselas no cargaron. Los puntos y la lista siguen disponibles.') }}
     </p>
     <div
       v-if="group.length"
       ref="groupPanel"
       class="cultural-map__group"
       role="dialog"
-      aria-label="Eventos de esta zona"
+      :aria-label="t('Eventos de esta zona')"
       @keydown.esc.stop.prevent="closeGroup"
     >
-      <button type="button" aria-label="Cerrar grupo de eventos" @click="closeGroup">
-        Cerrar ×
+      <button type="button" :aria-label="t('Cerrar grupo de eventos')" @click="closeGroup">
+        {{ t('Cerrar') }} ×
       </button>
-      <p>{{ group.length }} eventos de esta zona</p>
+      <p>{{ group.length }} {{ t('eventos de esta zona') }}</p>
       <ul>
         <li v-for="point in group" :key="point.id">
           <button type="button" @click="selectGroup(point.id)">{{ point.label }} ↗</button>
         </li>
       </ul>
     </div>
-    <span v-if="busy" class="visually-hidden" role="status"
-      >Buscando eventos alrededor del punto</span
-    >
+    <span v-if="busy" class="visually-hidden" role="status">{{
+      t('Buscando eventos alrededor del punto')
+    }}</span>
   </div>
 </template>
 <style src="../styles/map.css"></style>

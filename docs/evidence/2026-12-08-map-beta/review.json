@@ -1,0 +1,129 @@
+{
+  "browser": "159.0.8154.6",
+  "source": "Vite5178 → Django8008; 3 seed_demo_events only in isolated SQLite",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "defaultRenderer": "webgl",
+      "filtersPagination": true,
+      "clusterKeyboard": true,
+      "pointDrag": true,
+      "radius500": {
+        "width": 432.935546875,
+        "height": 433.5378723144531
+      },
+      "compatibleZoomPan": true,
+      "modalKeyboard": true,
+      "overflow": false,
+      "automaticGeolocation": false
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "defaultRenderer": "webgl",
+      "filtersPagination": true,
+      "clusterKeyboard": true,
+      "pointDrag": true,
+      "radius500": {
+        "width": 432.935546875,
+        "height": 433.5378723144531
+      },
+      "compatibleZoomPan": true,
+      "modalKeyboard": true,
+      "overflow": false,
+      "automaticGeolocation": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "defaultRenderer": "webgl",
+      "filtersPagination": true,
+      "clusterKeyboard": true,
+      "pointDrag": true,
+      "radius500": {
+        "width": 216.4677734375,
+        "height": 216.76893615722656
+      },
+      "compatibleZoomPan": true,
+      "modalKeyboard": true,
+      "overflow": false,
+      "automaticGeolocation": false
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "defaultRenderer": "webgl",
+      "filtersPagination": true,
+      "clusterKeyboard": true,
+      "pointDrag": true,
+      "radius500": {
+        "width": 216.4677734375,
+        "height": 216.76893615722656
+      },
+      "compatibleZoomPan": true,
+      "modalKeyboard": true,
+      "overflow": false,
+      "automaticGeolocation": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "defaultRenderer": "webgl",
+      "filtersPagination": true,
+      "clusterKeyboard": true,
+      "pointDrag": true,
+      "radius500": {
+        "width": 216.4677734375,
+        "height": 216.7689208984375
+      },
+      "compatibleZoomPan": true,
+      "modalKeyboard": true,
+      "overflow": false,
+      "automaticGeolocation": false
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "defaultRenderer": "webgl",
+      "filtersPagination": true,
+      "clusterKeyboard": true,
+      "pointDrag": true,
+      "radius500": {
+        "width": 216.4677734375,
+        "height": 216.7689208984375
+      },
+      "compatibleZoomPan": true,
+      "modalKeyboard": true,
+      "overflow": false,
+      "automaticGeolocation": false
+    }
+  ],
+  "flows": [
+    {
+      "noWebGL": "2d works",
+      "geolocation": "native permission with simulated Puebla; two decimals; real API200",
+      "languages": [
+        "en",
+        "fr",
+        "pt"
+      ],
+      "accessibilityMotion": true,
+      "errors": []
+    },
+    {
+      "deniedLocation": "point alternative preserved"
+    },
+    {
+      "width320": true
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

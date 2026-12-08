@@ -18,6 +18,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Changed
 
+- El mapa agrupa cantidad, fechas y orden en ajustes con aplicación conjunta; mantiene radio contextual, grupos, paginación y selección accesible. El modo 2D admite gesto horizontal, controles de movimiento y zoom; la ubicación tardía no reemplaza un punto elegido y se respeta el ajuste de movimiento reducido.
+
 - Portada con prioridad para Puebla, gustos explícitos y cercanía opcional sin guardar ubicación en el perfil.
 - Carrusel de eventos desplazable por ratón, tacto y teclado, sin duplicados ni movimiento automático.
 - Arquitectura y despliegue actualizados de Vercel a Nginx con Cloudflare Tunnel dedicado.
