@@ -1,0 +1,96 @@
+[
+  {
+    "host": "test.radarcultural.mx",
+    "/": {
+      "status": 200,
+      "cache_control": "no-cache",
+      "cf_cache_status": "DYNAMIC",
+      "x_robots_tag": "noindex, nofollow",
+      "og_image": "https://test.radarcultural.mx/backend/og/inicio.png?v=20261129-2",
+      "og_status": 200,
+      "og_content_type": "image/png"
+    },
+    "/backend/api/v1/events/?page_size=1": {
+      "status": 200,
+      "cache_control": "no-store",
+      "cf_cache_status": "DYNAMIC",
+      "x_robots_tag": "noindex, follow",
+      "count": 258
+    },
+    "/backend/api/v1/events/discover/?context=home&page_size=8": {
+      "status": 200,
+      "cache_control": "no-store",
+      "cf_cache_status": "DYNAMIC",
+      "x_robots_tag": "noindex, follow",
+      "count": 115,
+      "area": "puebla",
+      "local_count": 1
+    },
+    "/backend/api/v1/auth/capabilities/": {
+      "status": 200,
+      "cache_control": "no-store",
+      "cf_cache_status": "DYNAMIC",
+      "x_robots_tag": "noindex, nofollow",
+      "flags": {
+        "registration_enabled": true,
+        "contributions_enabled": true,
+        "site_integrations_enabled": false,
+        "proposals_enabled": false
+      }
+    },
+    "/robots.txt": {
+      "status": 200,
+      "cache_control": "max-age=14400",
+      "cf_cache_status": "MISS",
+      "x_robots_tag": "noindex, nofollow",
+      "disallow_all": true
+    }
+  },
+  {
+    "host": "radarcultural.mx",
+    "/": {
+      "status": 200,
+      "cache_control": "no-cache",
+      "cf_cache_status": "DYNAMIC",
+      "x_robots_tag": null,
+      "og_image": "https://radarcultural.mx/backend/og/inicio.png?v=20261129-2",
+      "og_status": 200,
+      "og_content_type": "image/png"
+    },
+    "/backend/api/v1/events/?page_size=1": {
+      "status": 200,
+      "cache_control": "no-store",
+      "cf_cache_status": "DYNAMIC",
+      "x_robots_tag": "noindex, follow",
+      "count": 50
+    },
+    "/backend/api/v1/events/discover/?context=home&page_size=8": {
+      "status": 200,
+      "cache_control": "no-store",
+      "cf_cache_status": "DYNAMIC",
+      "x_robots_tag": "noindex, follow",
+      "count": 23,
+      "area": "puebla",
+      "local_count": 1
+    },
+    "/backend/api/v1/auth/capabilities/": {
+      "status": 200,
+      "cache_control": "no-store",
+      "cf_cache_status": "DYNAMIC",
+      "x_robots_tag": null,
+      "flags": {
+        "registration_enabled": true,
+        "contributions_enabled": true,
+        "site_integrations_enabled": false,
+        "proposals_enabled": false
+      }
+    },
+    "/robots.txt": {
+      "status": 200,
+      "cache_control": "max-age=14400",
+      "cf_cache_status": "EXPIRED",
+      "x_robots_tag": null,
+      "disallow_all": false
+    }
+  }
+]

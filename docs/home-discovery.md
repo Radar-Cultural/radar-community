@@ -55,9 +55,17 @@ No hay tarjetas clonadas con controles duplicados ni movimiento continuo.
 - Evidencia: [resumen](evidence/2026-12-08-home-discovery/summary.json) y
   [recorridos](evidence/2026-12-08-home-discovery/browser-review.json).
 
-## Publicación pendiente
+## Publicación observada
 
-Rama feature/local-discovery-hero e issue #66. El propietario revisó y autorizó el commit
-y PR el 8 de diciembre; también autorizó desplegar cada bloque completo sin una nueva
-confirmación. La evidencia anterior corresponde a comprobaciones locales. PR/CI y
-activación coordinada se registran por separado después de observar sus resultados.
+El PR #67 fue integrado a main como 7c533c7 con CI verde y el bypass de revisión del
+propietario explícitamente autorizado, sin cambiar reglas. La release
+20261208-home-discovery-6d9760f quedó activa en TEST y producción el 8 de diciembre.
+Se preservaron los 258/50 eventos, los flags y las claves de cada instancia; no hubo migración.
+
+Ambos dominios pasaron la matriz pública 1440×900, 768×1024 y 390×844, claro/oscuro,
+arrastre, tacto, teclado y ubicación simulada. Las API respondieron200 con no-store y
+Cloudflare DYNAMIC; las imágenes OG respondieron200 PNG y TEST conservó noindex.
+[Evidencia TEST](evidence/2026-12-08-home-discovery/public/test.json),
+[producción](evidence/2026-12-08-home-discovery/public/production.json) y
+[HTTPS](evidence/2026-12-08-home-discovery/public/https.json). No se crearon cuentas ni
+se modificaron eventos mediante estas comprobaciones.

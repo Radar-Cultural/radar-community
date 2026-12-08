@@ -1,0 +1,89 @@
+{
+  "host": "radarcultural.mx",
+  "instance": "production",
+  "browser": "159.0.8154.6",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "cards": 8,
+      "totalEligible": 23,
+      "localCandidates": 1,
+      "firstSlug": "temporada-de-musica-de-camara-2026",
+      "overflow": false,
+      "drag": "PASS",
+      "unexpectedHttp": [],
+      "cacheControl": "no-store"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "cards": 8,
+      "totalEligible": 23,
+      "localCandidates": 1,
+      "firstSlug": "temporada-de-musica-de-camara-2026",
+      "overflow": false,
+      "drag": "PASS",
+      "unexpectedHttp": [],
+      "cacheControl": "no-store"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "cards": 8,
+      "totalEligible": 23,
+      "localCandidates": 1,
+      "firstSlug": "temporada-de-musica-de-camara-2026",
+      "overflow": false,
+      "drag": "PASS",
+      "unexpectedHttp": [],
+      "cacheControl": "no-store"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "cards": 8,
+      "totalEligible": 23,
+      "localCandidates": 1,
+      "firstSlug": "temporada-de-musica-de-camara-2026",
+      "overflow": false,
+      "drag": "PASS",
+      "unexpectedHttp": [],
+      "cacheControl": "no-store"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "cards": 8,
+      "totalEligible": 23,
+      "localCandidates": 1,
+      "firstSlug": "temporada-de-musica-de-camara-2026",
+      "overflow": false,
+      "drag": "PASS",
+      "unexpectedHttp": [],
+      "cacheControl": "no-store"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "cards": 8,
+      "totalEligible": 23,
+      "localCandidates": 1,
+      "firstSlug": "temporada-de-musica-de-camara-2026",
+      "overflow": false,
+      "drag": "PASS",
+      "unexpectedHttp": [],
+      "cacheControl": "no-store"
+    }
+  ],
+  "errors": [],
+  "geolocation": "Not requested automatically; later city-centre simulation only",
+  "accountWrites": false,
+  "status": "PASS"
+}
