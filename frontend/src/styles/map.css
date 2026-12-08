@@ -206,24 +206,93 @@
   opacity: 0.2;
   animation: map-scan 2400ms linear infinite;
 }
-.cultural-map__mode,
+
+.cultural-map__options {
+  position: absolute;
+  z-index: 8;
+  left: 1rem;
+  top: 1rem;
+  max-width: calc(100% - 6.5rem);
+  color: var(--text);
+  font: 650 0.75rem var(--body);
+}
+.cultural-map__options > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: fit-content;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.7rem;
+  background: var(--surface);
+  cursor: pointer;
+  list-style: none;
+}
+.cultural-map__options[open] {
+  max-height: calc(100% - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 0.7rem;
+}
+.cultural-map__options > summary::-webkit-details-marker {
+  display: none;
+}
+.cultural-map__options > summary::after {
+  content: '+';
+}
+.cultural-map__options[open] > summary::after {
+  content: '−';
+}
+.cultural-map__options-panel {
+  width: 16rem;
+  max-width: 100%;
+  max-height: min(26rem, calc(100svh - 10rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-top: 0.4rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.8rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.cultural-map__options-panel p {
+  font-weight: 400;
+  line-height: 1.5;
+}
+.cultural-map__options-panel > button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem;
+  margin-bottom: 0.4rem;
+  text-align: left;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  background: var(--canvas);
+  color: var(--text);
+  font: inherit;
+}
+.cultural-map__options fieldset {
+  margin: 0.5rem 0;
+  padding: 0;
+  border: 0;
+}
+.cultural-map__options legend {
+  padding: 0 0 0.5rem;
+  line-height: 1.5;
+}
 .cultural-map__radius-label {
   position: absolute;
   z-index: 5;
   left: 1rem;
-  top: 1rem;
-  padding: 0.65rem 0.8rem;
-  border: 1px solid var(--line-strong);
+  top: 4.3rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--line);
   border-radius: 0.7rem;
   color: var(--text);
   background: var(--surface);
-  font: 650 0.75rem var(--body);
-  min-height: 44px;
-}
-.cultural-map__radius-label {
-  top: 4.3rem;
-  font-weight: 400;
-  min-height: 0;
+  font: 400 0.75rem var(--body);
 }
 .cultural-map__cluster {
   display: grid;
@@ -320,12 +389,8 @@
   z-index: 6;
 }
 .cultural-map__pan {
-  position: absolute;
-  left: 1rem;
-  top: 7.5rem;
-  z-index: 4;
   display: grid;
-  grid-template-columns: 44px 44px;
+  grid-template-columns: repeat(4, minmax(44px, 1fr));
   gap: 3px;
 }
 .cultural-map__pan button {
@@ -390,4 +455,16 @@
 .cultural-map__fallback:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: -4px;
+}
+
+.cultural-map :is(button, summary):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.cultural-map[data-reduced='true'] .cultural-map__pin-shape,
+.cultural-map[data-reduced='true'] .cultural-map__sweep {
+  animation: none;
+}
+.cultural-map[data-reduced='true'] .cultural-map__origin-dot {
+  transition: none;
 }

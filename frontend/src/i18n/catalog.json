@@ -2723,5 +2723,480 @@
     "en": "Check admission options at the performance source.",
     "fr": "Consultez les billets à la source de cette représentation.",
     "pt": "Consulte as opções de entrada na fonte desta sessão."
+  },
+  "La cultura en el mundo": {
+    "en": "Culture around the world",
+    "fr": "La culture dans le monde",
+    "pt": "Cultura pelo mundo"
+  },
+  "Mapa cultural": {
+    "en": "Cultural map",
+    "fr": "Carte culturelle",
+    "pt": "Mapa cultural"
+  },
+  "Busca una ciudad, usa tu ubicación o elige un punto. Abre un grupo para descubrir sus eventos.": {
+    "en": "Search for a city, use your location or choose a point. Open a cluster to discover its events.",
+    "fr": "Cherchez une ville, utilisez votre position ou choisissez un point. Ouvrez un groupe pour découvrir ses événements.",
+    "pt": "Busque uma cidade, use sua localização ou escolha um ponto. Abra um grupo para descobrir seus eventos."
+  },
+  "Ciudad o recinto del catálogo": {
+    "en": "City or venue in the catalogue",
+    "fr": "Ville ou lieu du catalogue",
+    "pt": "Cidade ou espaço do catálogo"
+  },
+  "Puebla, un museo, un teatro…": {
+    "en": "Puebla, a museum, a theatre…",
+    "fr": "Puebla, un musée, un théâtre…",
+    "pt": "Puebla, um museu, um teatro…"
+  },
+  "Buscar": {
+    "en": "Search",
+    "fr": "Rechercher",
+    "pt": "Buscar"
+  },
+  "Localizando…": {
+    "en": "Locating…",
+    "fr": "Localisation…",
+    "pt": "Localizando…"
+  },
+  "Cancelar selección": {
+    "en": "Cancel selection",
+    "fr": "Annuler la sélection",
+    "pt": "Cancelar seleção"
+  },
+  "Buscando lugares…": {
+    "en": "Searching for places…",
+    "fr": "Recherche de lieux…",
+    "pt": "Buscando locais…"
+  },
+  "No pudimos buscar lugares. Vuelve a intentarlo.": {
+    "en": "We could not search for places. Please try again.",
+    "fr": "La recherche de lieux a échoué. Réessayez.",
+    "pt": "Não foi possível buscar locais. Tente novamente."
+  },
+  "No hay recintos con coordenadas para esta búsqueda.": {
+    "en": "No venues with coordinates match this search.",
+    "fr": "Aucun lieu avec des coordonnées ne correspond à cette recherche.",
+    "pt": "Nenhum espaço com coordenadas corresponde a esta busca."
+  },
+  "Buscar a menos de": {
+    "en": "Search within",
+    "fr": "Chercher dans un rayon de",
+    "pt": "Buscar em um raio de"
+  },
+  "Arrastra el punto para cambiar de zona.": {
+    "en": "Drag the point to change the search area.",
+    "fr": "Déplacez le point pour changer de zone.",
+    "pt": "Arraste o ponto para mudar de área."
+  },
+  "Quitar punto": {
+    "en": "Remove point",
+    "fr": "Retirer le point",
+    "pt": "Remover ponto"
+  },
+  "Ajustar búsqueda": {
+    "en": "Search settings",
+    "fr": "Options de recherche",
+    "pt": "Ajustar busca"
+  },
+  "días": {
+    "en": "days",
+    "fr": "jours",
+    "pt": "dias"
+  },
+  "Hasta": {
+    "en": "Up to",
+    "fr": "Jusqu’à",
+    "pt": "Até"
+  },
+  "eventos por página": {
+    "en": "events per page",
+    "fr": "événements par page",
+    "pt": "eventos por página"
+  },
+  "Cantidad máxima (1–100)": {
+    "en": "Maximum count (1–100)",
+    "fr": "Nombre maximum (1–100)",
+    "pt": "Quantidade máxima (1–100)"
+  },
+  "Próximas fechas": {
+    "en": "Upcoming dates",
+    "fr": "Dates à venir",
+    "pt": "Próximas datas"
+  },
+  "Ordenar por": {
+    "en": "Sort by",
+    "fr": "Trier par",
+    "pt": "Ordenar por"
+  },
+  "Fecha más próxima": {
+    "en": "Earliest date",
+    "fr": "Date la plus proche",
+    "pt": "Data mais próxima"
+  },
+  "Menor distancia": {
+    "en": "Nearest first",
+    "fr": "Distance la plus courte",
+    "pt": "Menor distância"
+  },
+  "Aplicar cambios": {
+    "en": "Apply changes",
+    "fr": "Appliquer les modifications",
+    "pt": "Aplicar alterações"
+  },
+  "Cancelar": {
+    "en": "Cancel",
+    "fr": "Annuler",
+    "pt": "Cancelar"
+  },
+  "Los cambios se aplican juntos. El mapa muestra los eventos cargados de esta página; los demás siguen disponibles al avanzar.": {
+    "en": "Changes apply together. The map shows events loaded on this page; use the next page to see more.",
+    "fr": "Les modifications s’appliquent ensemble. La carte montre les événements chargés sur cette page ; passez à la suivante pour en voir plus.",
+    "pt": "As alterações são aplicadas juntas. O mapa mostra os eventos carregados nesta página; avance para ver os demais."
+  },
+  "Buscar con coordenadas": {
+    "en": "Search by coordinates",
+    "fr": "Chercher par coordonnées",
+    "pt": "Buscar por coordenadas"
+  },
+  "Latitud": {
+    "en": "Latitude",
+    "fr": "Latitude",
+    "pt": "Latitude"
+  },
+  "Longitud": {
+    "en": "Longitude",
+    "fr": "Longitude",
+    "pt": "Longitude"
+  },
+  "Buscar alrededor": {
+    "en": "Search nearby",
+    "fr": "Chercher aux alentours",
+    "pt": "Buscar por perto"
+  },
+  "Alrededor de tu punto": {
+    "en": "Around your point",
+    "fr": "Autour de votre point",
+    "pt": "Ao redor do seu ponto"
+  },
+  "Sin límite de país": {
+    "en": "Across countries",
+    "fr": "Sans limite de pays",
+    "pt": "Sem limite de país"
+  },
+  "Cerca de aquí": {
+    "en": "Near here",
+    "fr": "À proximité",
+    "pt": "Por aqui"
+  },
+  "Por descubrir": {
+    "en": "To discover",
+    "fr": "À découvrir",
+    "pt": "Para descobrir"
+  },
+  "Página": {
+    "en": "Page",
+    "fr": "Page",
+    "pt": "Página"
+  },
+  "cargados": {
+    "en": "loaded",
+    "fr": "chargés",
+    "pt": "carregados"
+  },
+  "Buscando eventos publicados": {
+    "en": "Searching published events",
+    "fr": "Recherche d’événements publiés",
+    "pt": "Buscando eventos publicados"
+  },
+  "No pudimos cargar los eventos.": {
+    "en": "We could not load the events.",
+    "fr": "Le chargement des événements a échoué.",
+    "pt": "Não foi possível carregar os eventos."
+  },
+  "Reintentar": {
+    "en": "Try again",
+    "fr": "Réessayer",
+    "pt": "Tentar novamente"
+  },
+  "No hay eventos en este rango. Ajusta las fechas, amplía el radio o quita el punto.": {
+    "en": "No events in this range. Change the dates, increase the radius or remove the point.",
+    "fr": "Aucun événement dans cet intervalle. Changez les dates, élargissez le rayon ou retirez le point.",
+    "pt": "Nenhum evento neste intervalo. Ajuste as datas, aumente o raio ou remova o ponto."
+  },
+  "Sede por confirmar": {
+    "en": "Venue to be confirmed",
+    "fr": "Lieu à confirmer",
+    "pt": "Local a confirmar"
+  },
+  "evento sin punto": {
+    "en": "event without a map point",
+    "fr": "événement sans point sur la carte",
+    "pt": "evento sem ponto no mapa"
+  },
+  "eventos sin punto": {
+    "en": "events without map points",
+    "fr": "événements sans point sur la carte",
+    "pt": "eventos sem ponto no mapa"
+  },
+  "Puedes abrir sus detalles desde la lista.": {
+    "en": "You can open their details from the list.",
+    "fr": "Vous pouvez ouvrir leurs détails depuis la liste.",
+    "pt": "Você pode abrir os detalhes pela lista."
+  },
+  "Páginas de eventos": {
+    "en": "Event pages",
+    "fr": "Pages d’événements",
+    "pt": "Páginas de eventos"
+  },
+  "Anterior": {
+    "en": "Previous",
+    "fr": "Précédent",
+    "pt": "Anterior"
+  },
+  "Siguiente": {
+    "en": "Next",
+    "fr": "Suivant",
+    "pt": "Próxima"
+  },
+  "Los grupos reúnen eventos de esta página. La distancia es aproximada, en línea recta.": {
+    "en": "Clusters group events from this page. Distances are approximate, in a straight line.",
+    "fr": "Les groupes réunissent les événements de cette page. Les distances sont approximatives, à vol d’oiseau.",
+    "pt": "Os grupos reúnem eventos desta página. As distâncias são aproximadas, em linha reta."
+  },
+  "Explorar en la agenda": {
+    "en": "Explore the calendar",
+    "fr": "Explorer l’agenda",
+    "pt": "Explorar a agenda"
+  },
+  "Cerrar detalles": {
+    "en": "Close details",
+    "fr": "Fermer les détails",
+    "pt": "Fechar detalhes"
+  },
+  "Distancia aproximada": {
+    "en": "Approximate distance",
+    "fr": "Distance approximative",
+    "pt": "Distância aproximada"
+  },
+  "Ver evento completo": {
+    "en": "View full event",
+    "fr": "Voir l’événement complet",
+    "pt": "Ver evento completo"
+  },
+  "Opciones del mapa": {
+    "en": "Map options",
+    "fr": "Options de la carte",
+    "pt": "Opções do mapa"
+  },
+  "Modo compatible (2D)": {
+    "en": "Compatible mode (2D)",
+    "fr": "Mode compatible (2D)",
+    "pt": "Modo compatível (2D)"
+  },
+  "Modo avanzado": {
+    "en": "Advanced mode",
+    "fr": "Mode avancé",
+    "pt": "Modo avançado"
+  },
+  "Volver al mapa avanzado": {
+    "en": "Return to advanced map",
+    "fr": "Revenir à la carte avancée",
+    "pt": "Voltar ao mapa avançado"
+  },
+  "Usar mapa compatible (2D)": {
+    "en": "Use compatible map (2D)",
+    "fr": "Utiliser la carte compatible (2D)",
+    "pt": "Usar mapa compatível (2D)"
+  },
+  "Mapa en pantalla completa": {
+    "en": "Full-screen map",
+    "fr": "Carte en plein écran",
+    "pt": "Mapa em tela cheia"
+  },
+  "Salir de pantalla completa": {
+    "en": "Exit full screen",
+    "fr": "Quitter le plein écran",
+    "pt": "Sair da tela cheia"
+  },
+  "Mover el mapa sin arrastrar": {
+    "en": "Move the map without dragging",
+    "fr": "Déplacer la carte sans glisser",
+    "pt": "Mover o mapa sem arrastar"
+  },
+  "Mover al oeste": {
+    "en": "Move west",
+    "fr": "Déplacer vers l’ouest",
+    "pt": "Mover para oeste"
+  },
+  "Mover al norte": {
+    "en": "Move north",
+    "fr": "Déplacer vers le nord",
+    "pt": "Mover para norte"
+  },
+  "Mover al sur": {
+    "en": "Move south",
+    "fr": "Déplacer vers le sud",
+    "pt": "Mover para sul"
+  },
+  "Mover al este": {
+    "en": "Move east",
+    "fr": "Déplacer vers l’est",
+    "pt": "Mover para leste"
+  },
+  "Usa Ctrl y la rueda o los botones + y − para ampliar.": {
+    "en": "Use Ctrl and the wheel or the + and − buttons to zoom.",
+    "fr": "Utilisez Ctrl et la molette ou les boutons + et − pour zoomer.",
+    "pt": "Use Ctrl e a roda do mouse ou os botões + e − para ampliar."
+  },
+  "Radio": {
+    "en": "Radius",
+    "fr": "Rayon",
+    "pt": "Raio"
+  },
+  "Controles del mapa": {
+    "en": "Map controls",
+    "fr": "Commandes de la carte",
+    "pt": "Controles do mapa"
+  },
+  "Acercar mapa": {
+    "en": "Zoom in",
+    "fr": "Zoom avant",
+    "pt": "Ampliar mapa"
+  },
+  "Alejar mapa": {
+    "en": "Zoom out",
+    "fr": "Zoom arrière",
+    "pt": "Reduzir mapa"
+  },
+  "Coloca el punto con un clic o usa el centro visible.": {
+    "en": "Click to place the point or use the visible centre.",
+    "fr": "Cliquez pour placer le point ou utilisez le centre visible.",
+    "pt": "Clique para colocar o ponto ou use o centro visível."
+  },
+  "Buscar en el centro visible": {
+    "en": "Search at visible centre",
+    "fr": "Chercher au centre visible",
+    "pt": "Buscar no centro visível"
+  },
+  "Algunas teselas no cargaron. Los puntos y la lista siguen disponibles.": {
+    "en": "Some map tiles did not load. Points and the list are still available.",
+    "fr": "Certaines tuiles n’ont pas chargé. Les points et la liste restent disponibles.",
+    "pt": "Algumas partes do mapa não carregaram. Os pontos e a lista continuam disponíveis."
+  },
+  "Eventos de esta zona": {
+    "en": "Events in this area",
+    "fr": "Événements de cette zone",
+    "pt": "Eventos desta área"
+  },
+  "Cerrar grupo de eventos": {
+    "en": "Close event cluster",
+    "fr": "Fermer le groupe d’événements",
+    "pt": "Fechar grupo de eventos"
+  },
+  "eventos de esta zona": {
+    "en": "events in this area",
+    "fr": "événements de cette zone",
+    "pt": "eventos desta área"
+  },
+  "Buscando eventos alrededor del punto": {
+    "en": "Searching for events around the point",
+    "fr": "Recherche d’événements autour du point",
+    "pt": "Buscando eventos ao redor do ponto"
+  },
+  "Mapa 2D. Flechas para mover; más y menos o Ctrl y rueda para ampliar.": {
+    "en": "2D map. Arrow keys to move; plus and minus or Ctrl and wheel to zoom.",
+    "fr": "Carte 2D. Flèches pour déplacer ; plus et moins ou Ctrl et molette pour zoomer.",
+    "pt": "Mapa 2D. Setas para mover; mais e menos ou Ctrl e roda do mouse para ampliar."
+  },
+  "Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa.": {
+    "en": "Search point. Drag to move it; coordinates are an alternative.",
+    "fr": "Point de recherche. Déplacez-le ; les coordonnées sont une autre option.",
+    "pt": "Ponto de busca. Arraste para mudar; use as coordenadas como alternativa."
+  },
+  "Ver grupo de eventos": {
+    "en": "View event cluster",
+    "fr": "Voir le groupe d’événements",
+    "pt": "Ver grupo de eventos"
+  },
+  "No cargó parte del fondo; los puntos y la lista siguen disponibles.": {
+    "en": "Part of the background did not load; points and the list are still available.",
+    "fr": "Une partie du fond n’a pas chargé ; les points et la liste restent disponibles.",
+    "pt": "Parte do fundo não carregou; os pontos e a lista continuam disponíveis."
+  },
+  "Elige entre 1 y 100 eventos por página del mapa.": {
+    "en": "Choose between 1 and 100 events per map page.",
+    "fr": "Choisissez entre 1 et 100 événements par page de carte.",
+    "pt": "Escolha entre 1 e 100 eventos por página do mapa."
+  },
+  "Elige un punto del mapa o busca en el centro visible.": {
+    "en": "Choose a point on the map or search at the visible centre.",
+    "fr": "Choisissez un point sur la carte ou cherchez au centre visible.",
+    "pt": "Escolha um ponto no mapa ou busque no centro visível."
+  },
+  "Punto actualizado. La distancia es en línea recta, no una ruta por calles.": {
+    "en": "Point updated. Distance is in a straight line, not a street route.",
+    "fr": "Point mis à jour. La distance est à vol d’oiseau, pas un itinéraire routier.",
+    "pt": "Ponto atualizado. A distância é em linha reta, não um trajeto pelas ruas."
+  },
+  "Introduce una latitud entre −90 y 90 y una longitud entre −180 y 180.": {
+    "en": "Enter a latitude between −90 and 90 and a longitude between −180 and 180.",
+    "fr": "Saisissez une latitude entre −90 et 90 et une longitude entre −180 et 180.",
+    "pt": "Informe uma latitude entre −90 e 90 e uma longitude entre −180 e 180."
+  },
+  "Este navegador no ofrece ubicación. Puedes elegir un punto o buscar un recinto.": {
+    "en": "This browser does not provide location. Choose a point or search for a venue.",
+    "fr": "Ce navigateur ne fournit pas de position. Choisissez un point ou cherchez un lieu.",
+    "pt": "Este navegador não oferece localização. Escolha um ponto ou busque um espaço."
+  },
+  "Solicitando tu ubicación…": {
+    "en": "Requesting your location…",
+    "fr": "Demande de votre position…",
+    "pt": "Solicitando sua localização…"
+  },
+  "No pudimos acceder a tu ubicación. Puedes colocar un punto sin compartirla.": {
+    "en": "We could not access your location. You can place a point without sharing it.",
+    "fr": "Votre position est inaccessible. Vous pouvez placer un point sans la partager.",
+    "pt": "Não foi possível acessar sua localização. Você pode colocar um ponto sem compartilhá-la."
+  },
+  "Mapa 2D activo. Puedes moverlo con las flechas y ampliar con los controles.": {
+    "en": "2D map active. Use arrow keys to move and the controls to zoom.",
+    "fr": "Carte 2D active. Utilisez les flèches pour déplacer et les commandes pour zoomer.",
+    "pt": "Mapa 2D ativo. Use as setas para mover e os controles para ampliar."
+  },
+  "El mapa avanzado no respondió. Puedes continuar con el mapa 2D.": {
+    "en": "The advanced map did not respond. You can continue with the 2D map.",
+    "fr": "La carte avancée n’a pas répondu. Vous pouvez continuer avec la carte 2D.",
+    "pt": "O mapa avançado não respondeu. Você pode continuar com o mapa 2D."
+  },
+  "Se perdió la aceleración gráfica. El mapa 2D sigue disponible.": {
+    "en": "Graphics acceleration was lost. The 2D map remains available.",
+    "fr": "L’accélération graphique a été perdue. La carte 2D reste disponible.",
+    "pt": "A aceleração gráfica foi perdida. O mapa 2D continua disponível."
+  },
+  "No se pudo iniciar el mapa avanzado. El mapa 2D sigue disponible.": {
+    "en": "The advanced map could not start. The 2D map remains available.",
+    "fr": "La carte avancée n’a pas pu démarrer. La carte 2D reste disponible.",
+    "pt": "Não foi possível iniciar o mapa avançado. O mapa 2D continua disponível."
+  },
+  "No se pudo iniciar el mapa avanzado. Puedes continuar con el mapa 2D.": {
+    "en": "The advanced map could not start. You can continue with the 2D map.",
+    "fr": "La carte avancée n’a pas pu démarrer. Vous pouvez continuer avec la carte 2D.",
+    "pt": "Não foi possível iniciar o mapa avançado. Você pode continuar com o mapa 2D."
+  },
+  "No se pudo ampliar el mapa. Puedes seguir usándolo aquí.": {
+    "en": "The map could not enter full screen. You can keep using it here.",
+    "fr": "Impossible d’afficher la carte en plein écran. Vous pouvez continuer ici.",
+    "pt": "Não foi possível abrir o mapa em tela cheia. Você pode continuar aqui."
+  },
+  "Mapa interactivo de eventos": {
+    "en": "Interactive event map",
+    "fr": "Carte interactive des événements",
+    "pt": "Mapa interativo de eventos"
+  },
+  "No pudimos ampliar el grupo. Puedes abrir sus eventos desde la lista.": {
+    "en": "We could not expand the cluster. You can open events from the list.",
+    "fr": "Impossible d’agrandir le groupe. Vous pouvez ouvrir les événements depuis la liste.",
+    "pt": "Não foi possível ampliar o grupo. Você pode abrir os eventos pela lista."
   }
 }

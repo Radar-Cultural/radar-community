@@ -27,6 +27,7 @@
   flex-wrap: wrap;
   gap: 1rem;
   justify-content: space-between;
+  align-items: end;
 }
 .explore-map button,
 .explore-map input,
@@ -41,6 +42,8 @@
 .explore-map__actions button,
 .explore-map__search button,
 .explore-map__coordinates button,
+.explore-map__filter-actions button,
+.explore-map__area button,
 .explore-map__pages button,
 .explore-map__results > div > button {
   display: inline-flex;
@@ -68,11 +71,11 @@
   flex: none;
 }
 .explore-map__search {
-  display: flex;
-  gap: 0.5rem;
+  display: grid;
+  gap: 0.4rem;
   flex: 1;
-  max-width: 26rem;
-  min-width: 15rem;
+  max-width: 34rem;
+  min-width: min(100%, 18rem);
 }
 .explore-map input,
 .explore-map select {
@@ -83,6 +86,14 @@
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 0.7rem;
+}
+.explore-map__search > div {
+  display: flex;
+  gap: 0.5rem;
+}
+.explore-map__search label {
+  font-size: 0.8rem;
+  color: var(--text-soft);
 }
 .explore-map__search input {
   width: 100%;
@@ -105,8 +116,8 @@
   font-size: 0.85rem;
 }
 .explore-map__coordinates {
-  margin-left: auto;
-  align-self: end;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
 }
 .explore-map__coordinates summary {
   display: flex;
@@ -340,36 +351,103 @@
   }
 }
 
-.explore-map__quantity {
-  display: grid;
-  grid-template-columns: 5.5rem auto;
-  gap: 0.4rem 0.5rem;
-  max-width: 100%;
+.explore-map__area {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 1rem;
+  font-size: 0.85rem;
 }
-.explore-map__quantity label {
-  grid-column: 1 / -1;
-  font-size: 0.75rem;
+.explore-map__area label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.explore-map__area > span {
   color: var(--text-soft);
 }
-.explore-map__quantity input {
-  width: 100%;
-  min-width: 0;
+.explore-map__area > button {
+  margin-left: auto;
 }
-.explore-map__quantity button {
-  min-height: 44px;
-  padding: 0.5rem 0.85rem;
-  border: 1px solid var(--line);
-  border-radius: 0.75rem;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.85rem;
+.explore-map__settings {
+  border-block: 1px solid var(--line);
+  margin-block: 1.25rem;
+}
+.explore-map__settings > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  min-height: 52px;
+  padding: 0.6rem 0.3rem;
   cursor: pointer;
+  list-style: none;
 }
-.explore-map__quantity button:hover {
-  border-color: var(--accent-ink);
+.explore-map__settings > summary::-webkit-details-marker {
+  display: none;
 }
-.explore-map__quantity button:focus-visible {
+.explore-map__settings > summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 1.4rem;
+}
+.explore-map__settings[open] > summary::after {
+  content: '−';
+}
+.explore-map__settings > summary > span {
+  font-weight: 650;
+}
+.explore-map__settings small,
+.explore-map__settings-note {
+  color: var(--text-soft);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.explore-map__settings-note {
+  margin: 0 0 1rem;
+}
+.explore-map__filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.explore-map__filter-actions button[type='submit'] {
+  background: var(--text);
+  color: var(--surface);
+}
+.explore-map__filters input {
+  width: 8rem;
+  max-width: 100%;
+}
+.explore-map__message:empty {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+.explore-map__status {
+  font-weight: 650;
+}
+.explore-map :is(button, input, select, summary):focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .explore-map__actions {
+    width: 100%;
+  }
+  .explore-map__actions button {
+    flex: 1;
+    justify-content: center;
+  }
+  .explore-map__search {
+    width: 100%;
+  }
+  .explore-map__filters > label {
+    min-width: min(100%, 10rem);
+  }
+  .explore-map__area > button {
+    margin-left: 0;
+  }
 }

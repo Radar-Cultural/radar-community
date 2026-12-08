@@ -1,0 +1,26 @@
+{
+  "browser": "158.0.8127.92",
+  "profile": "isolated temporary; not Sergio personal Brave profile",
+  "flows": [
+    {
+      "nativeMap": "WebGL + worker + cluster visible"
+    },
+    {
+      "filterDraft": "no request until apply; cancel resets; Escape closes"
+    },
+    {
+      "compatible": "real Ctrl+wheel, keyboard minus, coordinates, cluster"
+    },
+    {
+      "lateGPS": "simulated delayed callback cannot overwrite manually selected point"
+    },
+    {
+      "serviceFailure": "one simulated503, visible retry, real200 recovery"
+    },
+    {
+      "touch": "horizontal swipe pans compatible map; vertical page scrolling retained"
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

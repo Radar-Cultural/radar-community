@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { t } from '../i18n'
 import type { MapPoint, MapCenter } from './CulturalMap.vue'
 import {
   fittedView,
@@ -36,7 +37,14 @@ const root = ref<HTMLElement | null>(null),
 let observer: ResizeObserver | null = null
 let movingOrigin = false
 const originPreview = ref<MapCenter | null>(null)
-let drag: { x: number; y: number; center: { x: number; y: number }; moved: boolean } | null = null
+let drag: {
+  id: number
+  touch: boolean
+  x: number
+  y: number
+  center: { x: number; y: number }
+  moved: boolean
+} | null = null
 const origin = computed(() => project(view.value, zoom.value))
 function screen(p: MapCenter) {
   const projected = project({ ...p, lon: nearLongitude(p.lon, view.value.lon) }, zoom.value)
@@ -149,6 +157,7 @@ function wheel(event: WheelEvent) {
   zoomBy(event.deltaY < 0 ? 1 : -1)
 }
 function originDown(event: PointerEvent) {
+  if (!event.isPrimary || event.button !== 0) return
   event.stopPropagation()
   event.preventDefault()
   movingOrigin = true
@@ -164,23 +173,37 @@ function pointAt(event: PointerEvent): MapCenter {
 }
 function down(event: PointerEvent) {
   if ((event.target as HTMLElement).closest('button,a')) return
-  if (event.pointerType === 'mouse') {
-    drag = { x: event.clientX, y: event.clientY, center: origin.value, moved: false }
-    root.value?.setPointerCapture(event.pointerId)
+  if (!event.isPrimary || event.button !== 0) return
+  drag = {
+    id: event.pointerId,
+    touch: event.pointerType === 'touch',
+    x: event.clientX,
+    y: event.clientY,
+    center: origin.value,
+    moved: false,
   }
+  if (!drag.touch) root.value?.setPointerCapture(event.pointerId)
 }
 function move(event: PointerEvent) {
   if (movingOrigin) {
     originPreview.value = pointAt(event)
     return
   }
-  if (!drag) return
+  if (!drag || drag.id !== event.pointerId) return
   const dx = event.clientX - drag.x,
     dy = event.clientY - drag.y
+  if (!drag.moved && drag.touch && Math.abs(dy) > Math.max(5, Math.abs(dx))) {
+    drag = null
+    return
+  }
   drag.moved ||= Math.hypot(dx, dy) > 5
-  if (drag.moved) view.value = unproject(drag.center.x - dx, drag.center.y - dy, zoom.value)
+  if (drag.moved) {
+    root.value?.setPointerCapture(event.pointerId)
+    view.value = unproject(drag.center.x - dx, drag.center.y - (drag.touch ? 0 : dy), zoom.value)
+  }
 }
 function up(event: PointerEvent) {
+  if (!event.isPrimary || event.button !== 0) return
   if (movingOrigin) {
     movingOrigin = false
     originPreview.value = null
@@ -188,7 +211,8 @@ function up(event: PointerEvent) {
     return
   }
   if ((event.target as HTMLElement).closest('button,a')) return
-  const moved = drag?.moved
+  if (!drag || drag.id !== event.pointerId) return
+  const moved = drag.moved
   drag = null
   if (props.picking && !moved) {
     const r = root.value!.getBoundingClientRect()
@@ -227,6 +251,7 @@ onMounted(() => {
 onUnmounted(() => observer?.disconnect())
 defineExpose({
   zoomBy,
+  pan,
   visibleCenter: () => view.value,
   focus: () => root.value?.focus({ preventScroll: true }),
 })
@@ -237,7 +262,7 @@ defineExpose({
     class="cultural-map__fallback"
     tabindex="0"
     role="region"
-    aria-label="Mapa 2D. Flechas para mover; más y menos o Ctrl y rueda para ampliar."
+    :aria-label="t('Mapa 2D. Flechas para mover; más y menos o Ctrl y rueda para ampliar.')"
     @keydown="key"
     @pointerdown="down"
     @pointermove="move"
@@ -277,7 +302,9 @@ defineExpose({
       class="cultural-map__fallback-origin"
       :style="{ left: `${centerScreen.x}px`, top: `${centerScreen.y}px` }"
       type="button"
-      aria-label="Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa."
+      :aria-label="
+        t('Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa.')
+      "
       @pointerdown="originDown"
     /><button
       v-for="group in groups"
@@ -288,7 +315,7 @@ defineExpose({
       :style="{ left: `${group.x}px`, top: `${group.y}px` }"
       :aria-label="
         group.members.length > 1
-          ? `Ver ${group.members.length} eventos de esta zona`
+          ? `${t('Ver grupo de eventos')}: ${group.members.length}`
           : group.members[0]!.label
       "
       :aria-pressed="group.members.some((p) => p.id === selectedId)"
@@ -299,14 +326,8 @@ defineExpose({
         ><span>{{ group.members[0]!.demo ? 'D' : '•' }}</span></span
       >
     </button>
-    <div class="cultural-map__pan" aria-label="Mover mapa 2D">
-      <button type="button" aria-label="Mover al oeste" @click="pan(-150, 0)">←</button
-      ><button type="button" aria-label="Mover al norte" @click="pan(0, -150)">↑</button
-      ><button type="button" aria-label="Mover al sur" @click="pan(0, 150)">↓</button
-      ><button type="button" aria-label="Mover al este" @click="pan(150, 0)">→</button>
-    </div>
     <p v-if="tileFailed" class="cultural-map__tile-warning" role="status">
-      No cargó parte del fondo; los puntos y la lista siguen disponibles.
+      {{ t('No cargó parte del fondo; los puntos y la lista siguen disponibles.') }}
     </p>
     <a
       class="cultural-map__attribution"
