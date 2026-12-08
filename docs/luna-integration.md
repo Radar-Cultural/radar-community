@@ -1,5 +1,9 @@
 # Integración cultural con Luna
 
+La portada de Radar incorpora un contexto local optativo descrito en
+[home-discovery.md](home-discovery.md). No transfiere a Luna coordenadas, gustos o sesión;
+los consumidores actuales conservan el descubrimiento general y la lectura pública.
+
 ## Frontera de responsabilidades
 
 Radar Cultural será la fuente canónica de categorías, públicos, lugares, organizaciones, eventos, horarios, licencias y estado editorial público. Por decisión del propietario, también será la fuente principal de preferencias culturales, favoritos, asistencia, notificaciones y recordatorios. Luna será un consumidor de esos datos y conservará únicamente funciones propias de su presentación y contexto académico. Las operaciones privadas de sesión propia existen localmente; la identidad compartida y el acceso privado de clientes externos siguen pendientes; el inventario de brechas está en [Radar como API central](radar-api-central-gap.md).

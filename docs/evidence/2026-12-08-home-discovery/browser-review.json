@@ -1,0 +1,95 @@
+{
+  "environment": "Vite 5177 → Django 8007; isolated SQLite /tmp/radar-home-review.sqlite3; three seed_demo_events records only",
+  "browser": "159.0.8154.6",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "touch": false,
+      "overflow": false,
+      "cards": 3,
+      "scrollRange": 0,
+      "drag": "all cards fit; navigation disabled",
+      "automaticGeolocation": false,
+      "unexpectedHttp": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "touch": false,
+      "overflow": false,
+      "cards": 3,
+      "scrollRange": 0,
+      "drag": "all cards fit; navigation disabled",
+      "automaticGeolocation": false,
+      "unexpectedHttp": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "touch": false,
+      "overflow": false,
+      "cards": 3,
+      "scrollRange": 201,
+      "drag": "passed",
+      "automaticGeolocation": false,
+      "unexpectedHttp": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "touch": false,
+      "overflow": false,
+      "cards": 3,
+      "scrollRange": 201,
+      "drag": "passed",
+      "automaticGeolocation": false,
+      "unexpectedHttp": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "touch": true,
+      "overflow": false,
+      "cards": 3,
+      "scrollRange": 646,
+      "drag": "passed",
+      "automaticGeolocation": false,
+      "unexpectedHttp": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "touch": true,
+      "overflow": false,
+      "cards": 3,
+      "scrollRange": 646,
+      "drag": "passed",
+      "automaticGeolocation": false,
+      "unexpectedHttp": []
+    }
+  ],
+  "flows": [
+    {
+      "selectedLocation": "native permission with simulated Paris coordinates; API real",
+      "rounding": "two decimals",
+      "resetPuebla": true,
+      "sessionPreferences": "personalized; Puebla first; matching distant event next",
+      "preferencesUnchanged": true,
+      "localStorage": "theme/accessibility only; no location or credentials",
+      "englishControls": true,
+      "unexpectedHttp": []
+    },
+    {
+      "geolocationDenied": "selection preserved, message shown"
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

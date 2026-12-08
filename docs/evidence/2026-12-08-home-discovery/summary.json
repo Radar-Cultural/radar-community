@@ -1,0 +1,63 @@
+{
+  "issue": 66,
+  "branch": "feature/local-discovery-hero",
+  "sqlite": {
+    "tests": 328,
+    "skipped": 10,
+    "status": "PASS"
+  },
+  "postgresql": {
+    "version": "18.7",
+    "tests": 328,
+    "skipped": 2,
+    "status": "PASS",
+    "isolation": "Private Unix socket and data in /tmp; no production database"
+  },
+  "frontend": {
+    "frozen_install": "PASS",
+    "format": "PASS",
+    "lint": "PASS",
+    "typecheck": "PASS",
+    "build": "PASS",
+    "warning": "Existing large MapLibre chunk"
+  },
+  "backend": {
+    "ruff_format": "PASS",
+    "ruff_check": "PASS",
+    "check": "PASS",
+    "migration_drift": "None"
+  },
+  "screenshots": {
+    "hero-1440-dark.png": "cf508997c19b5cfd59cbd9eaa94bbd2501b165bc261e767c8578de64dfa36e50",
+    "hero-1440-light.png": "bd4f3a7a42c3294a88e5da66f8b03be5e0a2b3320cebf15105ee0ce2f43c3f19",
+    "hero-390-dark.png": "0040cf9a202dfbfbca229e8e73c3557bef92e5e96a01ae3cf6e2b8678f38ef40",
+    "hero-390-light.png": "b5fdbf739fcdd1f1ae4d70313b01aac95ef282e80758b56d3f57c4070a567345",
+    "hero-768-dark.png": "adaf0e114bd23e3734ee2620b29e48e9077ecc6ec1d611e4dcde8a9ce64ce92c",
+    "hero-768-light.png": "4b09d9e11ef4e992e43414da8b1d80d4f2f78f5d2ca84b8cc28aa2cded65cf68"
+  },
+  "publication": {
+    "commit": false,
+    "push": false,
+    "ci": false,
+    "deployment": false
+  },
+  "base_commit": "88215190c8462892a37157a12cee27c40fa72026",
+  "source_sha256": {
+    "backend/apps/api/discovery.py": "386eea23f176a6ef88599610acc7e4a4423eb7eca8f2023956b8e8305cf3457c",
+    "backend/apps/api/geography.py": "1ec1098b581da35594e358ab5ec02d2c553d1f7187c5e4c0ec1e5404c4e06a6f",
+    "backend/apps/api/nearby_views.py": "b434eb8e80784535fcdf321d246c180e7cf60280d0a75c594339a1279a7a6c91",
+    "backend/apps/api/test_contract.py": "187bbe9dc2bd4fc5e01dddc7d94957df2396302f1af672fb5fa47a3610f5908f",
+    "backend/apps/api/test_discovery.py": "515f716d7f8d988feca49eea1a189ae90424d9a92d029fe4172035a1fc22fbb1",
+    "backend/openapi.yaml": "9ae1ae93996bbe65467ab4d7491a912cb68c8af693cfa7b9c0a19b215458092b",
+    "frontend/src/api/discovery.ts": "318248d39243deb746364c449448e022457a17ce3b73b0faf49187e9d19f4f48",
+    "frontend/src/components/HomeHero.vue": "57e05f945909974ac2a3d2670b19e8df26f03d4e022acc6c53bfd23e44f663b7",
+    "frontend/src/components/HomePage.vue": "410881dd13f2f5927e8046efcf45b22d3b473ef706d78fcfeffc44a47878cb06",
+    "frontend/src/components/InformationPage.vue": "258f5e910fd30c168bf3acc643d3000a4d72864482e9776686d909d4c98e02d6",
+    "frontend/src/i18n/en.json": "33c772a7023328117b8ac55093ac022fa4e20aca6153c55bd9411bae9ce48310",
+    "frontend/src/i18n/fr.json": "e40b5ef2e9235f32f5d57539b19ff6912d3d55c41b9db4bec17025a08b41259d",
+    "frontend/src/i18n/pt.json": "5e988e72ac7e3cf7c5d89c4878ff8c1e5e3ae86ac417c171075b3940e408a962",
+    "frontend/src/styles/home.css": "00c1692c644cf30474768e0a1809fe15ae71002c56fd3bcf75529ab4113668e1"
+  },
+  "browser_script_sha256": "bf0f0f78455d94b6ad459825f28f705d3487c60fb63da29ad06b7b7c97cd9863",
+  "browser_review_sha256": "fe806a60b00779e3b4d5336684e12e6e13c796795143199e4b42622df6ba5b31"
+}

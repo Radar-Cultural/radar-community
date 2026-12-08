@@ -1,3 +1,4 @@
+import json
 from datetime import timedelta
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlsplit
@@ -7,6 +8,7 @@ from django.core import signing
 from django.core.cache import cache
 from django.core.management import call_command
 from django.db import connection
+from django.db.models import Value
 from django.test import Client, TestCase
 from django.test.utils import CaptureQueriesContext
 from django.utils import timezone
@@ -310,3 +312,218 @@ class DiscoveryTests(TestCase):
 
         call_command('purge_discovery_snapshots', stdout=StringIO())
         self.assertFalse(DiscoverySnapshot.objects.exists())
+
+    def puebla_place(self):
+        return Place.objects.create(
+            name='Foro de prueba local',
+            locality='Heroica Puebla de Zaragoza',
+            country_code='MX',
+            latitude='19.040000',
+            longitude='-98.200000',
+        )
+
+    def test_home_prioritizes_puebla_and_keeps_general_mode_available(self):
+        local = self.puebla_place()
+        local_ids = [event.pk for event in self.events[:2]]
+        Event.objects.filter(pk__in=local_ids).update(place=local)
+        response = self.client.get('/api/v1/events/discover/?context=home&page_size=8')
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body['area'], 'puebla')
+        self.assertEqual(body['local_count'], 2)
+        self.assertEqual({item['id'] for item in body['results'][:2]}, set(map(str, local_ids)))
+        self.assertIn('En Puebla', body['results'][0]['recommendation_reason'])
+        self.assertIn('Más lugares', body['results'][2]['recommendation_reason'])
+        general = self.client.get('/api/v1/events/discover/?mode=random').json()
+        self.assertIsNone(general['area'])
+        self.assertEqual(general['local_count'], 0)
+        self.assertTrue(
+            all('En Puebla' not in item['recommendation_reason'] for item in general['results'])
+        )
+        self.assertEqual(response['Cache-Control'], 'no-store')
+
+    def test_home_locality_requires_mexico_and_does_not_guess_from_title(self):
+        homonym = Place.objects.create(name='Otro foro', locality='Puebla', country_code='CO')
+        Event.objects.filter(pk=self.events[0].pk).update(place=homonym, title='Puebla cultural')
+        body = self.client.get('/api/v1/events/discover/?context=home').json()
+        self.assertEqual(body['local_count'], 0)
+        self.assertEqual(body['count'], 12)
+
+    def test_home_applies_preferences_inside_local_zone_without_promoting_distant_match(self):
+        local = self.puebla_place()
+        Event.objects.filter(pk__in=[event.pk for event in self.events[:2]]).update(place=local)
+        self.events[0].categories.add(self.category)
+        preferences = DiscoveryPreferences.objects.create(user=self.user, enabled=True)
+        preferences.categories.add(self.category)
+        self.client.force_authenticate(self.user)
+        body = self.client.get('/api/v1/events/discover/?context=home&page_size=8').json()
+        self.assertEqual(body['mode'], 'personalized')
+        self.assertEqual(
+            [item['id'] for item in body['results'][:2]],
+            [str(event.pk) for event in self.events[:2]],
+        )
+        self.assertIn('categoría cultural', body['results'][0]['recommendation_reason'])
+        self.assertEqual(
+            APIClient()
+            .get(urlsplit(body['next']).path + '?' + urlsplit(body['next']).query)
+            .status_code,
+            403,
+        )
+
+    def test_home_does_not_fill_a_page_with_distant_events_ahead_of_deferred_locals(self):
+        local = self.puebla_place()
+        local_ids = {str(event.pk) for event in self.events[:5]}
+        Event.objects.filter(pk__in=local_ids).update(
+            place=local, external_organizer_name='Mismo equipo local'
+        )
+        body = self.client.get('/api/v1/events/discover/?context=home&page_size=8').json()
+        self.assertEqual(len(body['results']), 3)
+        self.assertTrue(all(item['id'] in local_ids for item in body['results']))
+        following = self.next_page(self.client, body['next']).json()
+        self.assertTrue(all(item['id'] in local_ids for item in following['results'][:2]))
+        seen = {item['id'] for item in body['results'] + following['results']}
+        self.assertEqual(len(seen), len(body['results']) + len(following['results']))
+
+    @patch('apps.api.discovery.MD5', return_value=Value('fixed'))
+    def test_home_priority_is_applied_before_sampling_more_than_500_candidates(self, _hash):
+        local = self.puebla_place()
+        local_event = Event.objects.create(
+            id=UUID(int=2**128 - 1),
+            slug='local-after-all-uuids',
+            title='Prueba local',
+            summary='Prueba',
+            description='Prueba',
+            created_by=self.user,
+            starts_at=timezone.now() + timedelta(days=10),
+            time_zone='UTC',
+            place=local,
+            external_organizer_name='Equipo local',
+            source_url='https://example.test/fuente',
+            publication_status=Event.PUBLICATION_PUBLISHED,
+        )
+        Event.objects.bulk_create(
+            [
+                Event(
+                    id=UUID(int=index + 1),
+                    slug=f'far-sample-{index}',
+                    title=f'Prueba {index}',
+                    summary='Prueba',
+                    description='Prueba',
+                    created_by=self.user,
+                    starts_at=timezone.now() + timedelta(days=10),
+                    time_zone='UTC',
+                    place=self.place,
+                    external_organizer_name=f'Equipo {index}',
+                    source_url='https://example.test/fuente',
+                    publication_status=Event.PUBLICATION_PUBLISHED,
+                    published_at=timezone.now(),
+                )
+                for index in range(501)
+            ]
+        )
+        with CaptureQueriesContext(connection) as queries:
+            body = self.client.get('/api/v1/events/discover/?context=home&page_size=8').json()
+        self.assertTrue(body['sampled'])
+        self.assertEqual(body['count'], 500)
+        self.assertEqual(body['local_count'], 1)
+        self.assertEqual(body['results'][0]['id'], str(local_event.pk))
+        self.assertLessEqual(len(queries), 30)
+
+    def test_selected_home_area_is_transient_and_withdrawals_are_rechecked(self):
+        paris = Place.objects.create(
+            name='Foro de prueba',
+            locality='Paris',
+            country_code='FR',
+            latitude='48.856600',
+            longitude='2.352200',
+        )
+        Event.objects.filter(pk=self.events[0].pk).update(place=paris)
+        response = self.client.get(
+            '/api/v1/events/discover/?context=home&lat=48.856612&lon=2.352221&radius_km=5&page_size=1'
+        )
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body['area'], 'selected')
+        self.assertEqual(body['local_count'], 1)
+        self.assertEqual(body['results'][0]['id'], str(self.events[0].pk))
+        snapshot = DiscoverySnapshot.objects.get()
+        serialized = json.dumps(snapshot.payload)
+        for private_value in (
+            '48.856612',
+            '2.352221',
+            '48.86',
+            'distance_km',
+            'latitude',
+            'longitude',
+        ):
+            self.assertNotIn(private_value, serialized)
+        for private_value in ('48.856612', '2.352221', '48.86', 'distance_km'):
+            self.assertNotIn(private_value, response.content.decode())
+        self.assertFalse(DiscoveryPreferences.objects.exists())
+        following_id = snapshot.payload['pages'][1][0]
+        Event.objects.filter(pk=following_id).update(visibility_status=Event.VISIBILITY_REMOVED)
+        self.assertEqual(self.next_page(self.client, body['next']).json()['results'], [])
+
+    def test_home_coordinates_and_context_are_validated_without_creating_snapshots(self):
+        for query in (
+            'context=other',
+            'lat=19&lon=-98',
+            'context=home&lat=19',
+            'context=home&radius_km=50',
+            'context=home&lat=nan&lon=0',
+            'context=home&lat=91&lon=0',
+            'context=home&lat=0&lon=181',
+            'context=home&lat=0&lon=0&radius_km=0',
+            'context=home&lat=0&lon=0&radius_km=500.1',
+            'context=home&lat=0&lon=0&radius_km=inf',
+        ):
+            with self.subTest(query=query):
+                self.assertEqual(
+                    self.client.get('/api/v1/events/discover/?' + query).status_code, 400
+                )
+        self.assertFalse(DiscoverySnapshot.objects.exists())
+
+    @patch('apps.api.discovery.MAX_CANDIDATES', 3)
+    @patch('apps.api.discovery.MD5', return_value=Value('fixed'))
+    def test_home_preferences_are_applied_before_candidate_cutoff(self, _hash):
+        local = self.puebla_place()
+        Event.objects.update(place=local)
+        relevant = Event.objects.create(
+            id=UUID(int=2**128 - 1),
+            slug='relevant-last-id',
+            title='Prueba de gustos',
+            summary='Prueba',
+            description='Prueba',
+            created_by=self.user,
+            starts_at=timezone.now() + timedelta(days=10),
+            time_zone='UTC',
+            place=local,
+            external_organizer_name='Otro equipo',
+            source_url='https://example.test/fuente',
+            publication_status=Event.PUBLICATION_PUBLISHED,
+        )
+        relevant.categories.add(self.category)
+        preferences = DiscoveryPreferences.objects.create(user=self.user, enabled=True)
+        preferences.categories.add(self.category)
+        self.client.force_authenticate(self.user)
+        body = self.client.get('/api/v1/events/discover/?context=home&page_size=3').json()
+        self.assertEqual(body['count'], 3)
+        self.assertTrue(body['sampled'])
+        self.assertIn(str(relevant.pk), [item['id'] for item in body['results']])
+        self.assertEqual(body['mode'], 'personalized')
+
+    @patch('apps.api.discovery.MAX_CANDIDATES', 5)
+    def test_home_sampling_reserves_exploration_when_matches_fill_the_pool(self):
+        local = self.puebla_place()
+        Event.objects.update(place=local)
+        for event in self.events[:-1]:
+            event.categories.add(self.category)
+        preferences = DiscoveryPreferences.objects.create(user=self.user, enabled=True)
+        preferences.categories.add(self.category)
+        self.client.force_authenticate(self.user)
+        body = self.client.get('/api/v1/events/discover/?context=home&page_size=5').json()
+        self.assertEqual(body['count'], 5)
+        self.assertEqual(len(body['results']), 5)
+        self.assertTrue(body['sampled'])
+        self.assertEqual(body['results'][4]['id'], str(self.events[-1].pk))
+        self.assertIn('Exploración aleatoria', body['results'][4]['recommendation_reason'])

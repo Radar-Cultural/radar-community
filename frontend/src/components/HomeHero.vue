@@ -4,107 +4,130 @@ import { computed, onMounted, onUnmounted, ref, watch, nextTick } from 'vue'
 import type { CulturalEvent } from '../api/radar'
 import EventTile from './EventTile.vue'
 import RequestLoader from './RequestLoader.vue'
-const props = defineProps<{ events: CulturalEvent[]; state: 'loading' | 'ready' | 'error' }>()
+const props = defineProps<{
+  events: CulturalEvent[]
+  state: 'loading' | 'ready' | 'error'
+  selection?: string
+}>()
 defineEmits<{ retry: [] }>()
 const viewport = ref<HTMLElement | null>(null),
-  track = ref<HTMLElement | null>(null),
   group = ref<HTMLElement | null>(null)
-const copies = ref(1),
-  focused = ref(false)
+const canPrevious = ref(false),
+  canNext = ref(false),
+  dragging = ref(false)
 const media = matchMedia('(prefers-reduced-motion: reduce)'),
   reduced = ref(media.matches || document.documentElement.hasAttribute('data-reduce-motion'))
 const cards = computed(() => props.events.slice(0, 8))
-let width = 0,
-  offset = 0,
-  frame = 0,
-  previous = 0,
-  visible = false
-let resize: ResizeObserver | undefined, observer: IntersectionObserver | undefined
+let resize: ResizeObserver | undefined
+let pointer: { id: number; x: number; y: number; scroll: number } | undefined
+let suppressClick = false
+let clickTimer: ReturnType<typeof setTimeout> | undefined
 function measure() {
-  width = group.value?.getBoundingClientRect().width || 0
-  copies.value = width ? Math.max(1, Math.ceil((viewport.value?.clientWidth || 0) / width)) : 1
-  if (width) offset %= width
-}
-function draw(now: number) {
-  if (!visible || reduced.value || document.hidden || focused.value) {
-    frame = 0
-    previous = 0
-    return
-  }
-  if (width && track.value) {
-    offset = (offset + Math.min(40, previous ? now - previous : 0) * 0.027) % width
-    track.value.style.transform = `translate3d(${-offset}px,0,0)`
-  }
-  previous = now
-  frame = requestAnimationFrame(draw)
-}
-function resume() {
-  if (!frame && !reduced.value && visible && !document.hidden && !focused.value)
-    frame = requestAnimationFrame(draw)
+  const element = viewport.value
+  canPrevious.value = !!element && element.scrollLeft > 2
+  canNext.value = !!element && element.scrollLeft + element.clientWidth < element.scrollWidth - 2
 }
 function motionChange() {
   reduced.value = media.matches || document.documentElement.hasAttribute('data-reduce-motion')
-  cancelAnimationFrame(frame)
-  frame = 0
-  previous = 0
-  offset = 0
-  if (track.value) track.value.style.transform = ''
-  resume()
 }
-function focusin(event: FocusEvent) {
-  const link = (event.target as HTMLElement).closest('a')
-  if (!link?.matches(':focus-visible') || link.closest('[data-clone]')) return
-  focused.value = true
-  const item = link.closest('li') as HTMLElement | null
-  if (item && track.value) {
-    offset = item.offsetLeft
-    track.value.style.transform = reduced.value ? '' : `translate3d(${-offset}px,0,0)`
+function move(direction: number) {
+  const element = viewport.value
+  if (!element) return
+  const card = group.value?.firstElementChild as HTMLElement | null
+  const gap = group.value ? parseFloat(getComputedStyle(group.value).columnGap) || 0 : 0
+  element.scrollBy({
+    left: direction * ((card?.offsetWidth || element.clientWidth * 0.8) + gap),
+    behavior: reduced.value ? 'instant' : 'smooth',
+  })
+}
+function keydown(event: KeyboardEvent) {
+  if (event.target !== viewport.value) return
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+  event.preventDefault()
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight')
+    move(event.key === 'ArrowLeft' ? -1 : 1)
+  else
+    viewport.value?.scrollTo({
+      left: event.key === 'Home' ? 0 : viewport.value.scrollWidth,
+      behavior: reduced.value ? 'instant' : 'smooth',
+    })
+}
+function pointerdown(event: PointerEvent) {
+  if (event.pointerType !== 'mouse' || event.button !== 0 || !viewport.value) return
+  if ((event.target as HTMLElement).closest('button, input, select, summary, textarea')) return
+  suppressClick = false
+  clearTimeout(clickTimer)
+  pointer = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    scroll: viewport.value.scrollLeft,
   }
 }
-function focusout(event: FocusEvent) {
-  if (!viewport.value?.contains(event.relatedTarget as Node)) {
-    focused.value = false
-    resume()
+function pointermove(event: PointerEvent) {
+  if (!pointer || event.pointerId !== pointer.id || !viewport.value) return
+  if (!(event.buttons & 1)) {
+    pointer = undefined
+    dragging.value = false
+    return
   }
+  const dx = event.clientX - pointer.x,
+    dy = event.clientY - pointer.y
+  if (!dragging.value && (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy))) return
+  dragging.value = true
+  if (!viewport.value.hasPointerCapture(event.pointerId))
+    viewport.value.setPointerCapture(event.pointerId)
+  event.preventDefault()
+  viewport.value.scrollLeft = pointer.scroll - dx
 }
-function visibility() {
-  if (document.hidden) {
-    cancelAnimationFrame(frame)
-    frame = 0
-    previous = 0
-  } else resume()
+function pointerleave() {
+  if (!dragging.value) pointer = undefined
+}
+function pointerup(event: PointerEvent) {
+  if (!pointer || event.pointerId !== pointer.id) return
+  pointer = undefined
+  suppressClick = dragging.value
+  dragging.value = false
+  if (viewport.value?.hasPointerCapture(event.pointerId))
+    viewport.value.releasePointerCapture(event.pointerId)
+  if (suppressClick)
+    clickTimer = setTimeout(() => {
+      suppressClick = false
+    }, 350)
+}
+function click(event: MouseEvent) {
+  if (!suppressClick) return
+  event.preventDefault()
+  event.stopImmediatePropagation()
+  suppressClick = false
 }
 watch(
-  [cards, group],
+  [cards, group, () => props.state],
   async () => {
     await nextTick()
     resize?.disconnect()
+    if (viewport.value) {
+      resize?.observe(viewport.value)
+      viewport.value.scrollLeft = 0
+    }
     if (group.value) resize?.observe(group.value)
     measure()
-    resume()
   },
   { flush: 'post' },
 )
 onMounted(() => {
   resize = new ResizeObserver(measure)
+  if (viewport.value) resize.observe(viewport.value)
   if (group.value) resize.observe(group.value)
-  observer = new IntersectionObserver(([entry]) => {
-    visible = !!entry?.isIntersecting
-    resume()
-  })
-  if (viewport.value) observer.observe(viewport.value)
   media.addEventListener('change', motionChange)
   window.addEventListener('radar-accessibility-change', motionChange)
-  document.addEventListener('visibilitychange', visibility)
   measure()
 })
 onUnmounted(() => {
-  cancelAnimationFrame(frame)
+  clearTimeout(clickTimer)
   resize?.disconnect()
-  observer?.disconnect()
   media.removeEventListener('change', motionChange)
   window.removeEventListener('radar-accessibility-change', motionChange)
-  document.removeEventListener('visibilitychange', visibility)
 })
 </script>
 
@@ -132,9 +155,32 @@ onUnmounted(() => {
     </div>
     <div class="culture-hero__showcase">
       <div class="page-width culture-hero__head">
-        <h2>{{ t('En el radar') }}</h2>
-        <span>{{ t('Eventos del catálogo público') }}</span>
+        <div class="culture-hero__heading">
+          <h2>{{ t('En el radar') }}</h2>
+          <p v-if="state === 'ready'">{{ selection || t('Eventos del catálogo público') }}</p>
+        </div>
+        <div v-if="cards.length && state === 'ready'" class="culture-hero__controls">
+          <button
+            type="button"
+            aria-controls="home-events"
+            :aria-label="t('Ver eventos anteriores')"
+            :disabled="!canPrevious"
+            @click="move(-1)"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+          <button
+            type="button"
+            aria-controls="home-events"
+            :aria-label="t('Ver eventos siguientes')"
+            :disabled="!canNext"
+            @click="move(1)"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
       </div>
+      <slot name="location"></slot>
       <div v-if="state === 'loading'" class="page-width culture-hero__state">
         <RequestLoader text="Abriendo la cartelera…" />
       </div>
@@ -153,44 +199,31 @@ onUnmounted(() => {
         <a href="/publicar/">{{ t('Compartir un evento ↗') }}</a>
       </div>
       <div
+        id="home-events"
         ref="viewport"
         class="culture-hero__viewport"
         :hidden="state !== 'ready' || !cards.length"
         :data-reduced="reduced"
-        @focusin="focusin"
-        @focusout="focusout"
+        :data-dragging="dragging"
+        tabindex="0"
+        role="region"
+        :aria-label="t('Eventos públicos para descubrir. Desliza o usa las flechas.')"
+        @scroll="measure"
+        @keydown="keydown"
+        @pointerdown="pointerdown"
+        @pointermove="pointermove"
+        @pointerleave="pointerleave"
+        @pointerup="pointerup"
+        @pointercancel="pointerup"
+        @lostpointercapture="pointerup"
+        @click.capture="click"
+        @dragstart.prevent
       >
-        <div v-if="cards.length" ref="track" class="culture-hero__track">
-          <ul
-            ref="group"
-            class="culture-hero__rail"
-            role="list"
-            :aria-label="t('Eventos públicos para descubrir')"
-          >
-            <li v-for="(event, index) in cards" :key="event.id">
-              <EventTile :event="event" :priority="index === 0" />
-            </li>
-          </ul>
-          <template v-if="!reduced">
-            <ul
-              v-for="copy in copies"
-              :key="copy"
-              class="culture-hero__rail culture-hero__clone"
-              aria-hidden="true"
-              data-clone
-            >
-              <li v-for="event in cards" :key="event.id">
-                <div inert><EventTile :event="event" /></div>
-                <a
-                  class="culture-hero__clone-link"
-                  tabindex="-1"
-                  :href="`/eventos/${encodeURIComponent(event.slug)}/`"
-                  :aria-label="event.title"
-                ></a>
-              </li>
-            </ul>
-          </template>
-        </div>
+        <ul v-if="cards.length" ref="group" class="culture-hero__rail" role="list">
+          <li v-for="(event, index) in cards" :key="event.id">
+            <EventTile :event="event" :priority="index === 0" />
+          </li>
+        </ul>
       </div>
       <div v-if="cards.length" class="page-width culture-hero__agenda">
         <a href="/agenda/">{{ t('Toda la agenda ↗') }}</a>
@@ -273,34 +306,62 @@ onUnmounted(() => {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  align-items: center;
+  align-items: end;
   margin-bottom: 1.2rem;
 }
 .culture-hero__head h2 {
   font: 600 1.15rem var(--display);
   margin: 0;
 }
-.culture-hero__head > span {
+.culture-hero__heading {
+  min-width: 0;
+}
+.culture-hero__heading p {
   font-size: 0.8rem;
   color: var(--text-soft);
+  margin: 0.5rem 0 0;
+}
+.culture-hero__controls {
+  display: flex;
+  gap: 0.4rem;
+}
+.culture-hero__controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  cursor: pointer;
+}
+.culture-hero__controls button:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 .culture-hero__viewport {
-  overflow: clip;
+  overflow-x: auto;
+  overflow-y: hidden;
   padding: 0.5rem var(--gutter) 1rem;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-soft) var(--canvas);
+  overscroll-behavior-x: contain;
+  cursor: grab;
 }
-.culture-hero__track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
+.culture-hero__viewport[data-dragging='true'] {
+  cursor: grabbing;
+  user-select: none;
 }
 .culture-hero__rail {
   position: relative;
   display: flex;
   gap: 1.25rem;
-  padding: 0 1.25rem 0 0;
+  padding: 0;
   margin: 0;
   list-style: none;
-  flex: none;
+  width: max-content;
+  min-width: 100%;
 }
 .culture-hero__rail > li {
   position: relative;
@@ -308,26 +369,11 @@ onUnmounted(() => {
   width: clamp(18rem, 29vw, 27rem);
   min-width: 0;
 }
-.culture-hero__clone li > div {
-  height: 100%;
-}
-.culture-hero__clone-link {
-  position: absolute;
-  inset: 0;
-  border-radius: 1.6rem;
-}
 .culture-hero__agenda {
   display: flex;
   justify-content: flex-end;
   margin-top: 0.75rem;
   font-size: 0.85rem;
-}
-[data-reduced='true'].culture-hero__viewport {
-  overflow-x: auto;
-}
-[data-reduced='true'] .culture-hero__track {
-  transform: none !important;
-  will-change: auto;
 }
 .culture-hero__rail :deep(.event-tile) {
   height: 100%;
@@ -367,11 +413,6 @@ onUnmounted(() => {
   .culture-hero__rail > li {
     flex-basis: 82vw;
     width: 82vw;
-  }
-
-  .culture-hero__head > span {
-    max-width: 9rem;
-    text-align: right;
   }
 }
 </style>

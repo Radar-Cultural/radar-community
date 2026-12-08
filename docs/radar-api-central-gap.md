@@ -85,6 +85,10 @@ para el corte, evidencia del dominio público.
 
 ## Contrato de preferencias y descubrimiento (#19)
 
+La ampliación de portada local (#66) se documenta en [home-discovery.md](home-discovery.md)
+y OpenAPI: Puebla por defecto, ubicación elegida temporal y gustos dentro de cada zona.
+No cambia la autoridad de preferencias ni añade identidad compartida con Luna.
+
 Radar conserva preferencias culturales explícitas y privadas: categorías, lugares,
 modalidades e idiomas. No se infieren del historial ni se trasladan a Luna. La API
 propia permite consultarlas/exportarlas, corregirlas, desactivarlas o borrarlas;

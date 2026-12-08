@@ -543,5 +543,17 @@
   "hora local": "hora local",
   "Disponible": "Disponível",
   "Consultar entrada ↗": "Consultar entrada ↗",
-  "Consulta las opciones de entrada en la fuente de esta función.": "Consulte as opções de entrada na fonte desta sessão."
+  "Consulta las opciones de entrada en la fuente de esta función.": "Consulte as opções de entrada na fonte desta sessão.",
+  "Ver eventos anteriores": "Eventos anteriores",
+  "Ver eventos siguientes": "Próximos eventos",
+  "Eventos públicos para descubrir. Desliza o usa las flechas.": "Eventos públicos para descobrir. Deslize ou use as setas.",
+  "Primero, eventos a menos de 50 km": "Primeiro, eventos a menos de 50 km",
+  "Sin eventos cercanos: descubre otras zonas": "Sem eventos próximos: descubra outras regiões",
+  "Primero Puebla, después el mundo": "Primeiro Puebla, depois o mundo",
+  "Sin eventos vigentes en Puebla: descubre otras zonas": "Sem eventos atuais em Puebla: descubra outras regiões",
+  "Tu navegador no ofrece ubicación. Puedes seguir explorando Puebla.": "Seu navegador não fornece localização. Você pode continuar explorando Puebla.",
+  "No pudimos obtener tu ubicación. Conservamos la selección anterior.": "Não foi possível obter sua localização. Mantivemos a seleção anterior.",
+  "Buscando tu ubicación…": "Buscando sua localização…",
+  "Volver a Puebla": "Voltar a Puebla",
+  "Sólo para esta búsqueda. No se guarda en tu perfil.": "Somente para esta busca. Não é salva no seu perfil."
 }

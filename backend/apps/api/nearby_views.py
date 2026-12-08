@@ -1,8 +1,7 @@
 import math
 from datetime import timedelta
 
-from django.db.models import F, FloatField, Q, Value
-from django.db.models.functions import ACos, Cast, Cos, Greatest, Least, Radians, Sin
+from django.db.models import Q
 from django.utils import timezone
 from rest_framework import permissions
 from rest_framework.exceptions import ValidationError
@@ -10,11 +9,10 @@ from rest_framework.views import APIView
 
 from apps.events.models import Event
 
+from .geography import EARTH_RADIUS_KM, distance_km_expression
 from .pagination import RadarPagination
 from .serializers import EventSerializer
 from .views import EventViewSet
-
-EARTH_RADIUS_KM = 6371.0088
 
 
 class NearbyEventsView(APIView):
@@ -113,16 +111,8 @@ class NearbyEventsView(APIView):
                         place__longitude__gte=lower_lon, place__longitude__lte=upper_lon
                     )
 
-        place_lat = Radians(Cast(F('place__latitude'), FloatField()))
-        place_lon = Radians(Cast(F('place__longitude'), FloatField()))
-        latitude = Radians(Value(lat))
-        longitude = Radians(Value(lon))
-        cosine = Cos(latitude) * Cos(place_lat) * Cos(place_lon - longitude) + Sin(latitude) * Sin(
-            place_lat
-        )
-        distance = Value(EARTH_RADIUS_KM) * ACos(Least(Value(1.0), Greatest(Value(-1.0), cosine)))
         queryset = (
-            queryset.annotate(distance_km=distance)
+            queryset.annotate(distance_km=distance_km_expression(lat, lon))
             .filter(distance_km__lte=radius)
             .order_by(
                 *(
