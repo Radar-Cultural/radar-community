@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "origin": "https://test.radarcultural.mx",
+      "map": 200,
+      "mapAsset": 200,
+      "mapNoindex": true,
+      "robotsCorrect": true,
+      "og": {
+        "url": "https://test.radarcultural.mx/backend/og/inicio.png?v=20261129-2",
+        "status": 200,
+        "type": "image/png",
+        "bytes": 8775
+      },
+      "statusApi": 200,
+      "apiCache": "no-store",
+      "apiCloudflare": "DYNAMIC",
+      "mapCloudflare": "DYNAMIC"
+    },
+    {
+      "origin": "https://radarcultural.mx",
+      "map": 200,
+      "mapAsset": 200,
+      "mapNoindex": false,
+      "robotsCorrect": true,
+      "og": {
+        "url": "https://radarcultural.mx/backend/og/inicio.png?v=20261129-2",
+        "status": 200,
+        "type": "image/png",
+        "bytes": 8775
+      },
+      "statusApi": 200,
+      "apiCache": "no-store",
+      "apiCloudflare": "DYNAMIC",
+      "mapCloudflare": "DYNAMIC"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "browser": "158.0.8127.92",
+  "profile": "temporary isolated",
+  "cases": [
+    {
+      "origin": "https://test.radarcultural.mx",
+      "expected": 21,
+      "represented": 21,
+      "webgl": true,
+      "compatible": true
+    },
+    {
+      "origin": "https://radarcultural.mx",
+      "expected": 19,
+      "represented": 19,
+      "webgl": true,
+      "compatible": true
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

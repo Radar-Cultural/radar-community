@@ -1,0 +1,146 @@
+{
+  "origin": "https://test.radarcultural.mx",
+  "browser": "159.0.8154.6",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "catalogCount": 79,
+      "loaded": 36,
+      "webGL": true,
+      "nativeFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "compatible": true,
+      "compatibleFit": null,
+      "overflow": false,
+      "unexpectedHTTP": [],
+      "apiCache": "no-store",
+      "cloudflare": "DYNAMIC"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "catalogCount": 79,
+      "loaded": 36,
+      "webGL": true,
+      "nativeFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "compatible": true,
+      "compatibleFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "overflow": false,
+      "unexpectedHTTP": [],
+      "apiCache": "no-store",
+      "cloudflare": "DYNAMIC"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "catalogCount": 79,
+      "loaded": 36,
+      "webGL": true,
+      "nativeFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "compatible": true,
+      "compatibleFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "overflow": false,
+      "unexpectedHTTP": [],
+      "apiCache": "no-store",
+      "cloudflare": "DYNAMIC"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "catalogCount": 79,
+      "loaded": 36,
+      "webGL": true,
+      "nativeFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "compatible": true,
+      "compatibleFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "overflow": false,
+      "unexpectedHTTP": [],
+      "apiCache": "no-store",
+      "cloudflare": "DYNAMIC"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "catalogCount": 79,
+      "loaded": 36,
+      "webGL": true,
+      "nativeFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "compatible": true,
+      "compatibleFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "overflow": false,
+      "unexpectedHTTP": [],
+      "apiCache": "no-store",
+      "cloudflare": "DYNAMIC"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "catalogCount": 79,
+      "loaded": 36,
+      "webGL": true,
+      "nativeFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "compatible": true,
+      "compatibleFit": {
+        "represented": 21,
+        "clipped": []
+      },
+      "overflow": false,
+      "unexpectedHTTP": [],
+      "apiCache": "no-store",
+      "cloudflare": "DYNAMIC"
+    }
+  ],
+  "flows": [
+    {
+      "filtersAndPagination": true,
+      "realEventCoordinates": true,
+      "radius500": {
+        "width": 513.28564453125,
+        "height": 514
+      },
+      "apiStatus": 200
+    },
+    {
+      "widgetMapDark": true,
+      "optionsInsideMap": true
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}
