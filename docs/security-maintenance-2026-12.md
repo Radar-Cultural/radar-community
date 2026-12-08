@@ -55,7 +55,43 @@ Notas oficiales: [Django5.2.20](https://docs.djangoproject.com/en/5.2/releases/5
 
 Los comandos generadores están en los encabezados de cada lock. Se usa Python 3.11
 como objetivo de resolución, conservando las versiones existentes salvo las indicadas.
-Las auditorías de esta revisión se ejecutaron con `pnpm audit --json` y pip-audit con
+Las auditorías de esta revisión usaron pip-audit 2.10.1 y se ejecutaron con `pnpm audit --json` y pip-audit con
 `--requirement backend/requirements-dev.txt --no-deps --disable-pip`. Este último modo
 consulta los pins del archivo y se complementó con instalación completa y `pip check`.
 Los informes temporales completos permanecen fuera de Git y no contienen credenciales.
+
+
+## Publicación observada
+
+[PR #76](https://github.com/Radar-Cultural/radar-community/pull/76) integrado con CI
+verde como `e54480c5fe82ae902e8977ea4ffda1321998507d`; CI de main también correcto
+([workflow](https://github.com/Radar-Cultural/radar-community/actions/runs/48184558119)).
+GitHub devolvió cero avisos Dependabot abiertos después de integrar, sin descartarlos
+manualmente. Es el estado observado en esta fecha, no una garantía permanente.
+
+La release `20261208-security-aed9448` está activa en TEST y producción. Antes de activarla,
+la suite completa pasó también en ARM/Python 3.13/PostgreSQL 17: 328 casos, 2 omisiones, 81 s,
+en una base aislada. El respaldo local completó correctamente. Se activó primero TEST
+y después producción; se conservaron los 258/50 registros y todos los flags. No hubo
+migración ni importación. Sólo cambió la ruta de estáticos de cada release.
+
+Ambos dominios pasaron las seis combinaciones Chromium 1440/768/390, claro/oscuro:
+mapa avanzado/2D, filtros, cantidad/paginación, puntos sin recortes, radio de 500 km y widget
+oscuro. Brave temporal también verificó WebGL/2D. Ficha canónica real: 200 y JSON-LD;
+assets compilados 200, OG de evento 200, slug ausente 404 y formulario Admin 200. API no-store,
+Cloudflare DYNAMIC, OG PNG de portada/mapa y TEST noindex se conservaron. No se crearon
+cuentas ni se modificaron eventos en los recorridos públicos.
+
+[Evidencia ARM](evidence/2026-12-08-security/arm-tests.json),
+[TEST](evidence/2026-12-08-security/public/test.json),
+[producción](evidence/2026-12-08-security/public/production.json),
+[Brave](evidence/2026-12-08-security/public/brave.json),
+[HTTPS](evidence/2026-12-08-security/public/https.json) y
+[fichas canónicas](evidence/2026-12-08-security/public/canonical.json).
+
+Artefacto SHA256: `b6ef23642f3df660f3c4dfc9be472b810ed21c1bae8c2b1eb9dc8df151b8b79f`.
+Manifiesto SHA256: `27edd1861c115016fb5582b3a64d250fe3b0618595cdfa4e1366a4454ab806f5`.
+
+No se modificaron Nginx, Cloudflare, unidades systemd ni otros despliegues; sólo se
+reinició cada servicio específico de Radar. El cron de alertas sigue pausado y R2
+aplazado. El envío transaccional de cuentas no forma parte de esta activación.

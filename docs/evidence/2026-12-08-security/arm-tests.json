@@ -1,0 +1,8 @@
+{
+  "returncode": 0,
+  "tests": 328,
+  "seconds": 80.961,
+  "skipped": 2,
+  "database": "isolated validation only",
+  "runtime": "ARM/Python3.13/PostgreSQL17"
+}

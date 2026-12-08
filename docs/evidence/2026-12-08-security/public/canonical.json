@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "result": [
+    {
+      "origin": "https://test.radarcultural.mx",
+      "slug": "temporada-de-musica-de-camara-2026",
+      "eventHTML": 200,
+      "structuredData": true,
+      "compiledAssets": true,
+      "eventOG": {
+        "status": 200,
+        "type": "image/png"
+      },
+      "unknownEvent": 404,
+      "adminLogin": 200
+    },
+    {
+      "origin": "https://radarcultural.mx",
+      "slug": "temporada-de-musica-de-camara-2026",
+      "eventHTML": 200,
+      "structuredData": true,
+      "compiledAssets": true,
+      "eventOG": {
+        "status": 200,
+        "type": "image/png"
+      },
+      "unknownEvent": 404,
+      "adminLogin": 200
+    }
+  ]
+}
