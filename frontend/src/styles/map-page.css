@@ -305,7 +305,13 @@
 }
 @media (max-width: 1000px) {
   .explore-map__layout {
-    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-columns: 1fr;
+  }
+  .explore-map__surface {
+    height: 30rem;
+  }
+  .explore-map__results {
+    max-height: none;
   }
   .explore-map__heading {
     grid-template-columns: 1fr;

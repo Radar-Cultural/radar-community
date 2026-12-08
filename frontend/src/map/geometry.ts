@@ -30,10 +30,30 @@ export function radiusRing(center: Coordinate, km: number, segments = 128): Coor
 }
 export function coordinateBounds(
   points: Coordinate[],
-  reference = points[0]?.lon || 0,
+  reference?: number,
 ): [[number, number], [number, number]] {
-  const lons = points.map((p) => nearLongitude(p.lon, reference)),
-    lats = points.map((p) => p.lat)
+  if (!points.length)
+    return [
+      [0, 0],
+      [0, 0],
+    ]
+  // Cut the world at its largest empty longitude gap. Referencing the first event
+  // can otherwise split a compact catalogue across two copies of the world.
+  const sorted = points.map((p) => ((p.lon % 360) + 360) % 360).sort((a, b) => a - b)
+  let start = sorted[0]!,
+    gap = -1
+  for (let i = 0; i < sorted.length; i++) {
+    const next = sorted[(i + 1) % sorted.length]! + (i === sorted.length - 1 ? 360 : 0)
+    if (next - sorted[i]! > gap) {
+      gap = next - sorted[i]!
+      start = next % 360
+    }
+  }
+  const lons =
+    reference === undefined
+      ? [wrapLongitude(start), wrapLongitude(start) + 360 - gap]
+      : points.map((p) => nearLongitude(p.lon, reference))
+  const lats = points.map((p) => p.lat)
   return [
     [Math.min(...lons), Math.min(...lats)],
     [Math.max(...lons), Math.max(...lats)],

@@ -1,0 +1,154 @@
+{
+  "source": "https://radarcultural.mx/backend/api/v1/events/?not_finished_at=2026-12-08T22%3A41%3A57.956Z&to=2027-01-07T22%3A41%3A57.956Z&event_kind=occurrence&page_size=36&ordering=starts_at",
+  "realPublicPayload": true,
+  "databaseWrites": false,
+  "mapped": 19,
+  "cases": [
+    {
+      "theme": "light",
+      "mode": "webgl",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 963.59375,
+      "mapHeight": 638,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "theme": "light",
+      "mode": "2d",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 963.59375,
+      "mapHeight": 638,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "theme": "dark",
+      "mode": "webgl",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 963.59375,
+      "mapHeight": 638,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "theme": "dark",
+      "mode": "2d",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 963.59375,
+      "mapHeight": 638,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "theme": "light",
+      "mode": "webgl",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 700.71875,
+      "mapHeight": 478,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "theme": "light",
+      "mode": "2d",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 700.71875,
+      "mapHeight": 478,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "theme": "dark",
+      "mode": "webgl",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 700.71875,
+      "mapHeight": 478,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "theme": "dark",
+      "mode": "2d",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 700.71875,
+      "mapHeight": 478,
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      }
+    },
+    {
+      "theme": "light",
+      "mode": "webgl",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 351.1875,
+      "mapHeight": 478,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "theme": "light",
+      "mode": "2d",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 351.1875,
+      "mapHeight": 478,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "theme": "dark",
+      "mode": "webgl",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 351.1875,
+      "mapHeight": 478,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "theme": "dark",
+      "mode": "2d",
+      "represented": 19,
+      "clipped": [],
+      "mapWidth": 351.1875,
+      "mapHeight": 478,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}
