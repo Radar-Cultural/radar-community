@@ -1,0 +1,31 @@
+{
+  "environment": "compiled frontend5180 + Vite5181 canonical detail -> Django5.2.20 on8009; isolated SQLite; three seed_demo_events only",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "home3DEMO": true,
+      "mapWebGL": true,
+      "mapCompatible": true,
+      "canonicalHTML": 200,
+      "structuredData": true,
+      "overflow": false,
+      "unexpectedHttp": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "home3DEMO": true,
+      "mapWebGL": true,
+      "mapCompatible": true,
+      "canonicalHTML": 200,
+      "structuredData": true,
+      "overflow": false,
+      "unexpectedHttp": []
+    }
+  ],
+  "errors": [],
+  "status": "PASS"
+}

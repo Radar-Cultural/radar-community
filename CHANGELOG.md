@@ -18,6 +18,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Changed
 
+- Actualiza Django dentro de la rama5.2LTS y las versiones de herramientas frontend cross-spawn/minimatch; conserva el catálogo, contratos y apariencia. Locks, auditorías y compatibilidad se verifican por separado del despliegue.
+
 - El mapa agrupa cantidad, fechas y orden en ajustes con aplicación conjunta; mantiene radio contextual, grupos, paginación y selección accesible. El modo 2D admite gesto horizontal, controles de movimiento y zoom; la ubicación tardía no reemplaza un punto elegido y se respeta el ajuste de movimiento reducido.
 
 - Portada con prioridad para Puebla, gustos explícitos y cercanía opcional sin guardar ubicación en el perfil.
