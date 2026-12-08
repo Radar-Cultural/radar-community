@@ -1,9 +1,15 @@
 # Estado operativo actual: 8 de diciembre de 2026
 
-**Producción y TEST ejecutan `20261208-map-fit-95c5a2a`**, código de main
-`63250aa0f819bf0f6d9fa0dcc24feb56b8bfbafd` integrado mediante
-[PR #72](https://github.com/Radar-Cultural/radar-community/pull/72). CI del PR y main
+**Producción y TEST ejecutan `20261208-security-aed9448`**, código de main
+`e54480c5fe82ae902e8977ea4ffda1321998507d` integrado mediante
+[PR #76](https://github.com/Radar-Cultural/radar-community/pull/76). CI del PR y main
 verdes. TEST se validó antes de activar producción. No hubo migraciones ni importaciones.
+
+El mantenimiento actual usa Django 5.2.20 y herramientas frontend corregidas. Los 91
+archivos compilados de la interfaz son idénticos a los de la release previa. Suite de
+328 casos por entorno SQLite/PostgreSQL local y ARM/PostgreSQL17; CI correcto. Las
+auditorías npm/Python y GitHub no mostraron avisos conocidos abiertos al verificar.
+[Versiones, fuentes y límites](security-maintenance-2026-12.md).
 
 La portada prioriza Puebla y permite cercanía temporal con gustos explícitos; el
 carrusel admite arrastre, tacto y teclado, sin duplicados ni avance automático
@@ -26,7 +32,7 @@ los estáticos de cada release; las demás variables permanecieron iguales.
 
 Los enlaces backend son `/opt/radar-community/current` y
 `/opt/radar-community/instances/test/current`. Los frontend se sirven desde
-`/opt/radar-community/deployments/20261208-map-fit-95c5a2a-{production,test}/frontend`.
+`/opt/radar-community/deployments/20261208-security-aed9448-{production,test}/frontend`.
 Se conservaron assets y releases anteriores para páginas abiertas y rollback.
 
 Respaldo local correcto, flags y conteos comprobados antes y después. La suite del mapa
@@ -37,9 +43,9 @@ radio de 500 km y widget oscuro. Brave158 temporal comprobó WebGL/2D en ambos d
 API no-store/DYNAMIC, assets200, OG de portada y mapa PNG200 y TEST noindex verificados.
 No se afirma una prueba de carga masiva ni una nueva recepción push en esta entrega.
 
-Artefacto: `c12a9685341de317b70aac74b4b8cf2ec66809dcdf695dcc88b2591089ddfb51`.
-Manifiesto: `9d5c94f89a9c6685d42eedb4448ca9a7a1cbb6a4ce8505bfbc8a7aebfddd92fe`.
-[Evidencia HTTPS](evidence/2026-12-08-map-fit/public/https.json).
+Artefacto: `b6ef23642f3df660f3c4dfc9be472b810ed21c1bae8c2b1eb9dc8df151b8b79f`.
+Manifiesto: `27edd1861c115016fb5582b3a64d250fe3b0618595cdfa4e1366a4454ab806f5`.
+[Evidencia HTTPS](evidence/2026-12-08-security/public/https.json).
 
 No se modificaron Nginx, Cloudflare, unidades systemd ni otros despliegues. Sólo se
 reiniciaron los servicios específicos de Radar por instancia. R2 sigue aplazado y el
