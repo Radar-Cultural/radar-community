@@ -270,7 +270,9 @@ function renderMarkers() {
     entry.marker.setLngLat([model.lon, model.lat])
     const multi = model.count > 1,
       point = props.points.find((p) => p.id === model.ids[0])
-    entry.button.className = `cultural-map__pin${multi ? ' cultural-map__cluster' : ''}`
+    // Marker owns positioning classes; replacing className moves pins into normal flow.
+    entry.button.classList.add('cultural-map__pin')
+    entry.button.classList.toggle('cultural-map__cluster', multi)
     entry.button.dataset.markerKey = model.key
     entry.button.setAttribute(
       'aria-label',
@@ -562,7 +564,7 @@ async function initializeMap() {
     })
     observer = new ResizeObserver(() => {
       map?.resize()
-      if (props.center && props.radiusKm) updateCenter()
+      if (props.fitPoints || (props.center && props.radiusKm)) updateCenter()
       scheduleMarkers()
     })
     observer.observe(element.value!)
