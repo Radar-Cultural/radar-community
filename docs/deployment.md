@@ -2,10 +2,11 @@
 
 ## Estado real
 
-Producción y pruebas publican frontend y backend desde el 29 de noviembre de 2026.
-El inventario real de servicios, bases, respaldo, verificación y límites está en
-[production-runtime.md](production-runtime.md). Las cuentas públicas siguen cerradas
-porque el responsable y los contactos legales están en trámite.
+Producción y TEST sirven la release del 8 de diciembre de 2026. El estado autoritativo de
+servicios, bases, flags y verificación está en [production-runtime.md](production-runtime.md).
+Registro y contribuciones están habilitados con aviso vigente; el valor seguro por defecto
+continúa cerrado cuando faltan datos legales. Las secciones siguientes conservan instrucciones
+de preparación y referencias del despliegue inicial, no sustituyen el inventario actual.
 
 ```text
 Cloudflare Tunnel dedicado → Nginx 127.0.0.1:8093 / :8095
