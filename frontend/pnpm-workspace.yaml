@@ -1,2 +1,6 @@
 minimumReleaseAgeExclude:
   - eslint@10.14.0
+
+# Keep development tools on the upstream fixed release until their own ranges catch up.
+overrides:
+  'minimatch@>=7.4.0 <11.0.10': 11.0.10
