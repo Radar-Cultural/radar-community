@@ -1,0 +1,279 @@
+{
+  "host": "radarcultural.mx",
+  "recordedAt": "2026-12-09T04:57:22.909Z",
+  "providerReplay": false,
+  "scope": "Anonymous public labels/closed channel/compiled assets only. Positive private mutations tested separately in isolated SQLite.",
+  "cases": [
+    {
+      "lang": "es",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "labels": true,
+      "closedChannel": true,
+      "noNativePublicQuery": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": [
+        {
+          "path": "/repos/Radar-Cultural/radar-community/releases",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/actions/runs",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/issues",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "lang": "es",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "labels": true,
+      "closedChannel": true,
+      "noNativePublicQuery": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": [
+        {
+          "path": "/repos/Radar-Cultural/radar-community/issues",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/releases",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/actions/runs",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "labels": true,
+      "closedChannel": true,
+      "noNativePublicQuery": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": []
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "labels": true,
+      "closedChannel": true,
+      "noNativePublicQuery": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": [
+        {
+          "path": "/repos/Radar-Cultural/radar-community/actions/runs",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/releases",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/issues",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "labels": true,
+      "closedChannel": true,
+      "noNativePublicQuery": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": [
+        {
+          "path": "/repos/Radar-Cultural/radar-community/actions/runs",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/issues",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/releases",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "labels": true,
+      "closedChannel": true,
+      "noNativePublicQuery": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": [
+        {
+          "path": "/repos/Radar-Cultural/radar-community",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/releases",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/actions/runs",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/issues",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "labels": true,
+      "closedChannel": true,
+      "noNativePublicQuery": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": [
+        {
+          "path": "/repos/Radar-Cultural/radar-community",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/actions/runs",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/issues",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "labels": true,
+      "closedChannel": true,
+      "noNativePublicQuery": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": [
+        {
+          "path": "/repos/Radar-Cultural/radar-community",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/actions/runs",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/releases",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/issues",
+          "status": 403
+        }
+      ]
+    },
+    {
+      "lang": "pt",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "labels": true,
+      "closedChannel": true,
+      "noNativePublicQuery": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": [
+        {
+          "path": "/repos/Radar-Cultural/radar-community/actions/runs",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/releases",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community/issues",
+          "status": 403
+        },
+        {
+          "path": "/repos/Radar-Cultural/radar-community",
+          "status": 403
+        }
+      ]
+    }
+  ],
+  "catalogCount": 50,
+  "capabilities": {
+    "proposals": false,
+    "emailSecurity": false,
+    "organizationRequests": true
+  },
+  "headers": {
+    "server": "cloudflare",
+    "cfRayPresent": true,
+    "cache": "DYNAMIC",
+    "robots": "noindex, follow"
+  },
+  "status": "PASS"
+}

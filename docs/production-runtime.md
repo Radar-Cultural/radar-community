@@ -1,12 +1,12 @@
 # Estado operativo actual: 8 de diciembre de 2026
 
-**Producción y TEST ejecutan `20261208-startup-f72bde6`**, integrado como main
-`3122cb2cdaa2d1e64307bf8afbadcbdec7bcb412` mediante
-[PR93](https://github.com/Radar-Cultural/radar-community/pull/93).
-CI del [PR48228105652](https://github.com/Radar-Cultural/radar-community/actions/runs/48228105652)
-y de [main48228446352](https://github.com/Radar-Cultural/radar-community/actions/runs/48228446352)
+**Producción y TEST ejecutan `20261208-native-i18n-f22a480`**, integrado como main
+`c652bce5ce53de6ee0bc4a8c7d5ff41d165f1313` mediante
+[PR96](https://github.com/Radar-Cultural/radar-community/pull/96).
+CI del [PR48231504111](https://github.com/Radar-Cultural/radar-community/actions/runs/48231504111)
+y de [main48231753285](https://github.com/Radar-Cultural/radar-community/actions/runs/48231753285)
 verdes: workflow correcto, SHA y ambos jobs. Backend/frontend del artefacto coinciden con
-main. ARM/Python 3.13/PostgreSQL 17: **416 pruebas en 95,370 s**, dos omisiones, base aislada;
+main. ARM/Python 3.13/PostgreSQL 17: **416 pruebas en 96,443 s**, dos omisiones, base aislada;
 rol de validación ya sin CREATEDB.
 
 ## Producto, organizaciones y controles
@@ -14,7 +14,7 @@ rol de validación ya sin CREATEDB.
 Portada, Colaborar y README presentan una plataforma cultural vigente, con historia del
 concurso conservada aparte. Navegación previa y créditos preservados; aviso de licencia
 muestra la CC BY 4.0 existente. [Alcance, pruebas y límites](startup-presentation.md).
-La cobertura de idiomas de todas las rutas/formularios continúa en #92.
+Formularios de aportaciones y sus confirmaciones en ES/EN/FR/PT: [alcance y evidencia](native-language-coverage.md). La cobertura de todas las rutas y errores continúa en #92; el canal nativo sigue cerrado.
 
 [Mi cuenta](https://radarcultural.mx/cuenta/#solicitudes-organizacion) permite a personas
 difusoras pedir alta o acceso inicial a una organización. Solicitud privada, revisión humana,
@@ -49,28 +49,32 @@ servicios y archivos de Radar; Nginx, Cloudflare y otros despliegues permanecier
 R2 aplazado y cron de operaciones Cloudflare conserva su pausa.
 
 Backend: `/opt/radar-community/current` y `/opt/radar-community/instances/test/current`.
-Frontend: `/opt/radar-community/deployments/20261208-startup-f72bde6-{production,test}/frontend`.
-Rollback de código conservado: `20261208-org-requests-ba32184`. No implica restaurar bases
+Frontend: `/opt/radar-community/deployments/20261208-native-i18n-f22a480-{production,test}/frontend`.
+Rollback de código conservado: `20261208-startup-f72bde6`. No implica restaurar bases
 ni eliminar tablas.
 
 Artefacto363 archivos SHA256:
-`6430f92e5ec3b07e36d2639765f1d1d82ed13f4cdadb049606f02cd42d37da49`.
-Manifiesto: `de2ee59c80c6c7b6c452bd4dc420ba8874d2ad950d30b20162f0a25731a51d1f`.
-[Evidencia](evidence/2026-12-08-startup-presentation/): local, ARM, activaciones y dominios
+`a007b8c6048a1be4c1f999e79e6022245ef766337c263d0cf8a1f7b7909f7eb8`.
+Manifiesto: `8ee3cae12dba367147c554947f1bd8bc0aab2b075f88686c1e58f17ee5916300`.
+[Evidencia](evidence/2026-12-08-native-contributions/): local, ARM, activaciones y dominios
 públicos separados.
 
 ## Verificación y límites
 
-416 pruebas SQLite 77,317 s / 16 omisiones y PostgreSQL 18.7 88,936 s / dos omisiones; frontend
-instalación fijada, formato, lint, tipos, tres archivos Node y build. Seis recorridos locales,
-ocho de idiomas y dos del compilado. Pruebas aisladas de recuperación de GitHub identificadas
-como tales; no sustituyen la observación del proveedor real.
+416 pruebas SQLite 76,584 s / 16 omisiones; frontend instalación fijada, formato/lint/tipos,
+nueve pruebas Node y build. 24 casos formulario, cuatro flujos reales aislados, errores/copia
+y recuperación; 24 modales y 24 casos compilados con canal apagado. Dos 429 públicos controlados
+en repetición rápida registrados explícitamente, sin reducir límites. Capturas y reportes
+separados. Servidores propios 8022/5194/5196 cerrados.
 
-Cada dominio pasa seis revisiones públicas de portada/Colaborar en tres tamaños y dos temas,
-licencia móvil inglesa, fragmentos previos, catálogo 200 y cabeceras Cloudflare/DYNAMIC.
-Sin desbordes, errores JS/HTTP inesperados o escrituras de prueba; TEST conserva noindex.
-Las consultas de GitHub y su resultado se consignan aparte. Estas lecturas no prueban correo,
-aprobación humana real, push, carga masiva ni restauración. La checklist general sigue activa.
+Cada dominio pasa nueve revisiones públicas de etiquetas/alternativas/canal cerrado: seis
+tamaños/temas ES y móvil EN/FR/PT. Sin desbordes, errores JS/HTTP inesperados, escrituras o
+consultas al canal público deshabilitado. Catálogo 200 / 258 TEST / 50 producción y cabeceras
+Cloudflare/DYNAMIC; TEST conserva noindex. Capturas estabilizadas e inspeccionadas; no se
+reproduce GitHub en público ni se demuestra por ello su disponibilidad. Las mutaciones
+privadas se verificaron sólo en la base aislada; no se crearon personas o aportaciones
+ficticias en vivo. Correo, push, aprobaciones humanas, carga masiva y restauración requieren
+sus propias evidencias. La checklist general sigue activa.
 
 ---
 
