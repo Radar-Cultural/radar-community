@@ -234,7 +234,7 @@
 .home-section-head h2,
 .home-map h2,
 .home-data h2,
-.home-coafina h2 {
+.home-community h2 {
   margin: 0;
   font-size: clamp(3.7rem, 7.2vw, 8rem);
   font-weight: 700;
@@ -516,59 +516,60 @@
   flex-wrap: wrap;
   gap: 1.5rem;
 }
-.home-coafina {
+.home-community {
+  scroll-margin-top: calc(var(--header) + 2rem);
   background: #f5ece8;
   color: var(--ink);
 }
-:root[data-theme='dark'] .home-coafina {
+:root[data-theme='dark'] .home-community {
   background: var(--dark-surface);
   color: var(--light-text);
 }
-.home-coafina .home-section-head > p {
+.home-community .home-section-head > p {
   max-width: 25rem;
   margin: 0;
   color: inherit;
   opacity: 0.75;
   line-height: 1.65;
 }
-.home-coafina__grid {
+.home-community__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(2rem, 7vw, 8rem);
 }
-.home-coafina__grid > div {
+.home-community__grid > div {
   padding-top: 1.3rem;
   border-top: 1px solid currentColor;
 }
-.home-coafina h3 {
+.home-community h3 {
   margin: 0 0 1.5rem;
   font-size: 1.5rem;
 }
-.home-coafina ol {
+.home-community ol {
   display: grid;
   gap: 1.1rem;
   padding-left: 1.4rem;
   line-height: 1.5;
 }
-.home-coafina ul {
+.home-community ul {
   padding: 0;
   list-style: none;
 }
-.home-coafina li {
+.home-community li {
   padding-block: 0.65rem;
 }
-.home-coafina ul li {
+.home-community ul li {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
   border-bottom: 1px solid rgb(127 127 127 / 0.3);
 }
-.home-coafina ul span {
+.home-community ul span {
   max-width: 45%;
   text-align: right;
   opacity: 0.75;
 }
-.home-coafina__note {
+.home-community__note {
   font-size: 0.8rem;
   line-height: 1.5;
   opacity: 0.75;
@@ -666,7 +667,7 @@
   .home-map__inner,
   .home-story__grid,
   .home-data__grid,
-  .home-coafina__grid {
+  .home-community__grid {
     grid-template-columns: 1fr;
   }
   .home-map__art {
@@ -759,7 +760,7 @@
   .home-section-head h2,
   .home-map h2,
   .home-data h2,
-  .home-coafina h2 {
+  .home-community h2 {
     font-size: clamp(3.4rem, 11vw, 5rem);
   }
   .home-agenda__list a {
@@ -780,11 +781,11 @@
   .home-map__art {
     height: 18rem;
   }
-  .home-coafina ul li {
+  .home-community ul li {
     display: grid;
     gap: 0.3rem;
   }
-  .home-coafina ul span {
+  .home-community ul span {
     max-width: none;
     text-align: left;
   }
@@ -907,4 +908,10 @@
   color: var(--text-soft);
   font-size: 0.8rem;
   margin: 0.5rem 0 0;
+}
+
+.home-community .legacy-section-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--header) + 2rem);
 }

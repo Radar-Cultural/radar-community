@@ -4,23 +4,22 @@
 
 Radar Community conecta a las personas con eventos, experiencias y espacios culturales mediante difusión gratuita y datos abiertos con procedencia. Reúne la consulta pública, la aportación de información y la revisión editorial en una plataforma que otras agendas pueden consumir.
 
-**CoAfina 2026 · Reto 09**
-
 [Repositorio público](https://github.com/Radar-Cultural/radar-community) · [Plataforma](https://radarcultural.mx) · [Instancia de pruebas](https://test.radarcultural.mx) · [Contrato OpenAPI](backend/openapi.yaml)
 
-## Guía para el jurado
+## Explorar la plataforma
 
-1. Abre la [plataforma pública](https://radarcultural.mx/agenda/): recorre los 50 eventos reales con imagen, consulta una ficha y explora el mapa. La [instancia de pruebas](https://test.radarcultural.mx) conserva el catálogo ampliado de evaluación. Cada publicación conserva su fuente y sus condiciones de reutilización.
-2. Compara las tres vías de intercambio descritas abajo: un widget integrado, datos Schema.org en una página y archivos estructurados descargables.
-3. Revisa la [matriz de requisitos CoAfina](docs/coafina-backend-requirements.md), el [perfil de modelado](docs/coafina-model-profile.md) y la [evidencia técnica](docs/backend-issue-audit-2026-11-29.md) para distinguir implementación, pruebas y despliegue.
+1. Consulta la [agenda](https://radarcultural.mx/agenda/), filtra por fecha y ubicación y abre una ficha: sus horarios, fuente, imágenes y condiciones de reutilización se conservan junto al evento. La [instancia de pruebas](https://test.radarcultural.mx) permite evaluar el catálogo ampliado.
+2. Explora el [mapa](https://radarcultural.mx/mapa/), coloca un punto o comparte tu ubicación sólo para esa búsqueda. La vista compatible 2D y la vista avanzada permiten consultar la misma información cultural.
+3. Crea una cuenta para guardar gustos y eventos. Un perfil difusor puede preparar aportaciones y [solicitar una organización](https://radarcultural.mx/cuenta/#solicitudes-organizacion), siempre con permisos y revisión humana.
+4. Configura un [widget](https://radarcultural.mx/widgets/) e integra una agenda pública en otro sitio. Comprueba las mismas fichas mediante [OpenAPI](backend/openapi.yaml), Schema.org y archivos descargables.
 
-Los dos dominios ya cuentan con Vue y backend desplegados. La revisión exacta activa y sus comprobaciones se documentan en [operación de producción](docs/production-runtime.md); disponer de una función en el código de esta entrega no identifica por sí solo la versión activa en el servidor.
+La versión activa, sus flags y las verificaciones de TEST y producción están en [estado de operación](docs/production-runtime.md). Un componente disponible en código puede seguir cerrado o pendiente de operación real.
 
-## Qué ofrece el prototipo
+## Qué ofrece Radar Community
 
 El código de `v0.2.0` incluye agenda con filtros, descubrimiento, mapa, fichas públicas y widgets configurables. Una misma publicación revisada alimenta la interfaz, la API JSON y sus representaciones Schema.org JSON-LD, microdatos HTML, RDF/XML e iCalendar.
 
-El descubrimiento anónimo es aleatorio. Una cuenta puede configurar gustos explícitos y privados, modificarlos, desactivarlos o volver temporalmente al modo aleatorio. La personalización reserva espacio para explorar eventos fuera de esos gustos.
+La portada comienza con Puebla, sin inferir ubicación por IP; puedes elegir cercanía mediante permiso de ubicación o volver a Puebla. En la agenda, la exploración anónima es aleatoria. Una cuenta puede configurar gustos explícitos y privados, modificarlos, desactivarlos o explorar temporalmente al azar. La personalización mantiene espacio para descubrir otros eventos.
 
 La edición distingue al organizador real, la organización publicadora y quien aporta la información. Los borradores personales o de equipo pasan por revisión; los permisos de una organización no conceden publicación automática. Django Admin conserva la decisión editorial sobre publicaciones y retiradas.
 
@@ -57,11 +56,7 @@ de Helsinki Linked Events, el Ministerio de Cultura de Taiwán, OpenAgenda y Lun
 atribuyen a Artsdata imágenes cuya licencia no está acreditada. Véase la
 [verificación de producción](docs/production-images-2026-11-29.md).
 
-El [guion de demostración](docs/demostracion-reto.md) contiene un recorrido de 4:40,
-URLs reales y una página técnica que simula un sitio tercero. Incluye extracción real de
-microdatos sin SQL y consulta SPARQL reproducible. La sede Palais Montcalm ya tiene
-la equivalencia editorial verificada [Wikidata Q3360900](https://www.wikidata.org/wiki/Q3360900)
-en los JSON-LD y RDF vivos de TEST; no se afirma una verificación de todas las entidades.
+La [verificación de Wikidata y datos enlazados](docs/wikidata-lod-verification.md) permite revisar identidades, procedencia y representaciones de un mismo evento. La sede Palais Montcalm tiene una equivalencia editorial verificada con [Wikidata Q3360900](https://www.wikidata.org/wiki/Q3360900) en TEST; no se presenta esa comprobación como verificación de todas las entidades.
 
 El mapa admite clusters y radio geodésico, alternativa 2D para navegadores sin WebGL,
 cantidad configurable entre 1 y 100 eventos por página, Ctrl+rueda y punto arrastrable.
@@ -116,7 +111,6 @@ Vite usa el proxy de desarrollo hacia Django. En los dominios desplegados, el cl
 
 ## Documentación del proyecto
 
-- [Reto CoAfina](docs/coafina.md) y [matriz de requisitos y evidencia](docs/coafina-backend-requirements.md).
 - [Contrato OpenAPI](backend/openapi.yaml) y [guía de API](docs/api.md).
 - [Recopilación, cuarentena y revisión de fuentes](docs/harvesting.md).
 - [Integración y fronteras con Luna](docs/luna-integration.md).
@@ -125,9 +119,13 @@ Vite usa el proxy de desarrollo hacia Django. En los dominios desplegados, el cl
 - [Desarrollo](docs/development.md), [despliegue](docs/deployment.md) y [estado de operación](docs/production-runtime.md).
 - [Contribuciones](CONTRIBUTING.md), [seguridad](SECURITY.md) y [contexto para agentes](AGENTS.md).
 
-## Video de presentación
+## Agenda para organizaciones y piloto institucional
 
-Enlace pendiente de incorporar por el equipo. La presentación de hasta cinco minutos, con audio y demostración en movimiento, queda a cargo del equipo.
+Community permite consultar perfiles públicos, gestionar equipos autorizados, proponer eventos para revisión e insertar widgets del catálogo abierto. Las solicitudes no conceden publicación automática y la organización publicadora se distingue del organizador real.
+
+Radar Institutional es una línea separada en desarrollo privado para configuración y operación de agendas institucionales. El módulo privado no es un requisito para consultar Community ni una segunda autoridad de eventos o cuentas. Su instalación, alcance comercial y piloto con organizaciones reales se validarán por separado. No se anuncia un cliente gubernamental contratado ni un servicio institucional completo por tener un widget disponible.
+
+Para preparar un piloto hacen falta una organización y personas autorizadas, fuentes y permisos de imágenes verificables, criterios de aceptación y responsables de revisión y soporte. El correo transaccional real continúa pendiente de activación; el estado de solicitudes se consulta en la cuenta. Véanse [equipos](docs/organization-teams.md) y [solicitudes de organización](docs/organization-requests.md).
 
 ## Créditos
 
@@ -136,6 +134,8 @@ Enlace pendiente de incorporar por el equipo. La presentación de hasta cinco mi
 | [Abigail Narcizo](https://github.com/Abigail0546) | Todo el frontend. |
 | [Carlos Sotelo](https://github.com/lakecg2) | Participación en el backend. |
 | [netobunobi](https://github.com/netobunobi) | Testing, DevOps y despliegues. |
+
+La coordinación técnica corresponde a Sergio Rubín. La [historia del proyecto](docs/coafina.md) conserva el contexto inicial, las referencias del concurso y sus evidencias; no sustituye el estado actual.
 
 Las atribuciones de componentes, tipografías y otros recursos de terceros se conservan en sus avisos correspondientes.
 

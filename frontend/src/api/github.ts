@@ -120,9 +120,14 @@ export function publicGithubLink(url: string, fallback = repositoryUrl) {
     return fallback
   }
 }
-export function githubDate(value: string | null) {
-  if (!value || !Number.isFinite(new Date(value).valueOf())) return 'Fecha no disponible'
-  return new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeStyle: 'short' }).format(
-    new Date(value),
-  )
+export function githubDate(
+  value: string | null,
+  locale = 'es-MX',
+  unavailable = 'Fecha no disponible',
+) {
+  if (!value || !Number.isFinite(new Date(value).valueOf())) return unavailable
+  return new Intl.DateTimeFormat(locale, {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(value))
 }

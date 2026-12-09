@@ -1,0 +1,88 @@
+{
+  "provider": "Recorded real public GitHub API responses; UI-only replay, no fabricated issues or counts.",
+  "cases": [
+    {
+      "language": "es",
+      "width": 1440,
+      "reducedMotion": true,
+      "homeAndTeamNative": true,
+      "licenseNative": true,
+      "backendPortalNative": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "es",
+      "width": 390,
+      "reducedMotion": true,
+      "homeAndTeamNative": true,
+      "licenseNative": true,
+      "backendPortalNative": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "reducedMotion": true,
+      "homeAndTeamNative": true,
+      "licenseNative": true,
+      "backendPortalNative": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "reducedMotion": true,
+      "homeAndTeamNative": true,
+      "licenseNative": true,
+      "backendPortalNative": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "fr",
+      "width": 1440,
+      "reducedMotion": true,
+      "homeAndTeamNative": true,
+      "licenseNative": true,
+      "backendPortalNative": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "reducedMotion": true,
+      "homeAndTeamNative": true,
+      "licenseNative": true,
+      "backendPortalNative": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "pt",
+      "width": 1440,
+      "reducedMotion": true,
+      "homeAndTeamNative": true,
+      "licenseNative": true,
+      "backendPortalNative": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "pt",
+      "width": 390,
+      "reducedMotion": true,
+      "homeAndTeamNative": true,
+      "licenseNative": true,
+      "backendPortalNative": true,
+      "overflow": false,
+      "jsErrors": []
+    }
+  ],
+  "legacyInitialFragments": true,
+  "githubFailureRecovery": true,
+  "status": "PASS"
+}

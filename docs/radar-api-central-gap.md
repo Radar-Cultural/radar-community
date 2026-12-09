@@ -21,14 +21,16 @@ de corrección y retirada.
 
 ## Estado actual
 
-- **Radar local:** modelos UUID de usuarios, organizaciones, eventos, catálogos y moderación;
+- **Radar implementado:** modelos UUID de usuarios, organizaciones, eventos, catálogos y moderación;
   publicación y revisión mediante Django Admin; API DRF pública paginada para eventos y
   catálogos; filtro geográfico, ficha HTML, Schema.org JSON-LD/RDF/XML e iCalendar. Sesiones de
-  navegador, preferencias privadas, descubrimiento y borradores personales/de equipo se prueban localmente. Vue consume esa API
-  en desarrollo local y ofrece mapa y widgets configurables.
-- **Radar pendiente:** identidad compartida y autenticación de clientes externos; endpoints
-  de asistencia; identidad compartida y autenticación de clientes externos;
-  reportes por API, entrega programada y registro de retiradas para consumidores. La decisión
+  navegador, preferencias privadas, guardados, recordatorios, notificaciones, descubrimiento y
+  borradores personales/de equipo están implementados. Las organizaciones tienen perfiles,
+  membresías, invitaciones y solicitudes privadas revisadas. Vue consume la API en desarrollo
+  y en las dos instancias; flags y verificación operativa se distinguen en el estado de producción.
+- **Radar pendiente:** identidad compartida y autenticación para datos personales desde clientes externos;
+  asistencia, reportes y conexiones de calendario. Las integraciones autorizadas tienen su
+  registro acotado de cambios/retiradas; no es una API pública global de sincronización. La decisión
   para cuentas de navegador, borradores, mapa y widgets se registra en
   [interacciones de Community](community-interactions.md); su implementación se comprueba por separado.
 - **Operación:** el backend está desplegado en ambos dominios; la entrega actual se activó en producción y TEST ([estado](production-runtime.md)). Los tres eventos DEMO se generan sólo en
@@ -39,15 +41,15 @@ de corrección y retirada.
 | Capacidad existente en Luna | Radar hoy | Resultado necesario en Radar |
 |---|---|---|
 | Eventos, actividades, categorías, públicos, lugares, organizadores, licencias y Schema.org | Modelos, Admin y lectura pública | Operar con publicaciones reales aprobadas y pruebas de contrato. |
-| Cuentas y perfil de gustos | Sesión local y gustos explícitos privados; registro desactivado por defecto en producción | Identidad entre agendas, consentimiento definitivo y gestión integral de cuenta. Los estilos de tarjeta quedan fuera. |
+| Cuentas y perfil de gustos | Sesión y gustos explícitos privados; registro configurable por instancia, activo con aviso vigente | Identidad entre agendas, consentimiento definitivo y gestión integral de cuenta. Los estilos de tarjeta quedan fuera. |
 | Descubrimiento por intereses y exploración general | Agenda, proximidad y feed estable de 15 minutos: aleatorio anónimo o por gustos explícitos | Integrar feed/preferencias en clientes autorizados y comprobar diversidad en operación; sin métricas personales. |
 | Eventos guardados (`EventBookmark`) | Modelo y API privada paginada, sesión/CSRF | Implementado en Radar; integración privada de clientes externos pendiente. |
 | Asistencia (`EventAttendance`) | Sin modelo ni endpoint | Estado privado por persona y evento, transiciones válidas y reglas para eventos retirados o pasados. |
 | Recordatorios | Guardados con anticipación, ledger y entregas por dispositivo | Implementado en Radar con actualización por fecha/estado; identidad entre clientes pendiente. |
 | Notificaciones (`Notification`) | Bandeja privada paginada y borrado | Implementada; no se ofrece estado de lectura compartido entre clientes. |
 | Push y Google Calendar | Web Push con consentimiento, revocación y worker por instancia | Push implementado; Google Calendar pendiente. |
-| Creación, colaboración y reportes | Borradores personales/de equipo, membresías, invitaciones y auditoría local; publicación y moderación en Admin | Reportes por API e integración de clientes; textos legales y operación de equipos antes de habilitar producción. |
-| Consumo desde otras agendas | `updated_since` sobre eventos todavía públicos | Cursor estable y registro de altas, cambios y retiradas; contrato de errores, cuotas y versión. |
+| Creación, colaboración y reportes | Borradores personales/de equipo, membresías, invitaciones, solicitudes revisadas y auditoría; publicación y moderación en Admin | Reportes por API, correcciones de publicaciones e integración privada de clientes; piloto humano y entrega real de correo. |
+| Consumo desde otras agendas | `updated_since` sobre eventos públicos; integraciones autorizadas con cursor/retiradas acotadas | Validar consumidores reales y reconciliación; no equiparar ese acceso autorizado con un feed público global. |
 
 El inventario no obliga a publicar todo en una versión. Push y Google Calendar tienen más
 dependencias de privacidad y operación que el estado personal básico. Tickets, datos académicos

@@ -1,0 +1,29 @@
+{
+  "build": "Compiled Vite preview; isolated SQLite",
+  "provider": "Recorded real public GitHub API responses; UI-only replay, no fabricated issues or counts.",
+  "cases": [
+    {
+      "lang": "es",
+      "width": 1440,
+      "theme": "light",
+      "legacyNavigation": true,
+      "localizedLicense": true,
+      "assets200": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "theme": "dark",
+      "legacyNavigation": true,
+      "localizedLicense": true,
+      "assets200": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    }
+  ],
+  "status": "PASS"
+}

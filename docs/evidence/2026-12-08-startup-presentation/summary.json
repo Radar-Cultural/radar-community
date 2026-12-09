@@ -1,0 +1,25 @@
+{
+  "sqlite": {
+    "tests": 416,
+    "seconds": 77.317,
+    "skipped": 16,
+    "status": "PASS"
+  },
+  "postgresql": {
+    "tests": 416,
+    "seconds": 88.936,
+    "skipped": 2,
+    "status": "PASS"
+  },
+  "frontend": {
+    "frozenInstall": true,
+    "format": true,
+    "lint": true,
+    "typecheck": true,
+    "nodeTestFiles": 3,
+    "build": true,
+    "existingWarning": "MapLibre chunk size"
+  },
+  "scope": "Local evidence only. UI replay uses recorded real public GitHub fields; no fabricated statistics, live GitHub availability claim or private credentials. CI/ARM/activation recorded separately after observation.",
+  "remainingI18nAudit": "#92: shared contribution forms/modals and other routes; no claim of native coverage of all states."
+}

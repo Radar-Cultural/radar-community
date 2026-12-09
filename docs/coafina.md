@@ -1,4 +1,9 @@
-# CoAfina 2026: reto 09 de Radar Cultural
+# Historia: CoAfina 2026 y el reto 09
+
+Este documento conserva el contexto de la participación en el concurso. Sus roles, metas y
+estados técnicos pertenecen a esa etapa y no describen la presentación comercial vigente.
+Consulta [Radar Community](../README.md) y el [estado operativo](production-runtime.md)
+para capacidades y controles actuales.
 
 El reto consiste en probar cómo publicar y recopilar datos abiertos de eventos entre agendas
 independientes. El reto propone comparar widgets, datos Schema.org integrados en sitios de terceros y archivos
