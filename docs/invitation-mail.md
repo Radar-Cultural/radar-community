@@ -64,7 +64,8 @@ Las claves de descifrado antiguas pueden mantenerse temporalmente en
 `manage.py deliver_transactional_mail --limit 20` exige configuración válida. No se crea
 timer ni se activa el flag hasta verificar dominio/remitente, clave dedicada, cuota,
 recepción real y manejo de fallos en TEST. El modo manual no depende del proveedor.
-Verificación de correo y recuperación de contraseña quedan para un módulo posterior.
+Verificación y recuperación están implementadas en [el módulo de cuenta](account-security.md),
+con su propio flag todavía apagado hasta validar entrega real.
 
 Fuentes primarias: [enviar mensajes](https://resend.com/docs/api-reference/emails/send-email),
 [idempotencia](https://resend.com/docs/dashboard/emails/idempotency-keys).
@@ -88,7 +89,8 @@ La migración y el código se activaron primero en TEST y después en producció
 con respaldo y sin cambios/eliminaciones de filas previas. Se conservaron 258 y 50 eventos.
 Ambos dominios pasan seis revisiones públicas de cuenta; Resend permanece apagado.
 [Estado operativo](production-runtime.md) y evidencia pública en la misma carpeta.
-La verificación de correo y recuperación se siguen en la issue #80; no se dan por terminadas.
+El código de verificación/recuperación se integró en PR83; la activación real de correo
+sigue en #80 y no se da por terminada.
 
 Al rotar la API key, mantener la misma cuenta de Resend; no cambiar de cuenta con
 mensajes pendientes. Una clave de idempotencia no deduplica entre cuentas distintas.

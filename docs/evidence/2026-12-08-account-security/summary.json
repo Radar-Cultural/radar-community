@@ -34,6 +34,51 @@
     "legacyVerification": "not backfilled"
   },
   "actualProviderDelivery": "NOT ACTIVE",
-  "armCIAndDeployment": "pending",
-  "implementationIssue": 82
+  "implementationIssue": 82,
+  "release": "20261208-account-security-0e96f56",
+  "sourceCommit": "0e96f56e8ef1cdef400ed33c5e7bd44455e198ce",
+  "mainCommit": "fd15c31c7908f9b2bf0f82b6198a7da76a0aba70",
+  "artifactSHA256": "9dcb469befbae2949dce220fb0a19fe76ff2068dd2ebdb51bce14fc5455e5987",
+  "manifestSHA256": "35fc9cbb0142d22e1556c1f36fce5ed623ab89dcf1ecafb64d51176bb3282a8e",
+  "files": 348,
+  "arm": {
+    "release": "20261208-account-security-0e96f56",
+    "status": "PASS",
+    "tests": 374,
+    "seconds": 88.215,
+    "skipped": 2,
+    "isolatedPostgreSQL": true,
+    "liveDelivery": false
+  },
+  "ci": {
+    "pullRequest": {
+      "number": 83,
+      "run": 48204704542,
+      "status": "SUCCESS"
+    },
+    "main": {
+      "run": 48205538896,
+      "status": "SUCCESS"
+    }
+  },
+  "deployment": {
+    "test": "active; public PASS",
+    "production": "active; public PASS",
+    "accountSecurityEnabled": false,
+    "emailDeliveryEnabled": false,
+    "events": {
+      "test": 258,
+      "production": 50
+    },
+    "noOtherDeploymentsChanged": true
+  },
+  "cleanup": {
+    "ownReviewPortsClosed": [
+      8012,
+      5185
+    ],
+    "isolatedActiveProofs": 0,
+    "isolatedEncryptedPayloads": 0,
+    "validationRoleCanCreateDB": false
+  }
 }

@@ -1,0 +1,24 @@
+{
+  "release": "20261208-account-security-0e96f56",
+  "instance": "production",
+  "database": "radar_community_prod",
+  "plan": {
+    "pending": [
+      "accounts.0009_account_security"
+    ],
+    "createModels": 3,
+    "addUserFields": 2,
+    "liveDelivery": false,
+    "accountSecurityEnabled": false
+  },
+  "original_tables": 56,
+  "new_tables": 3,
+  "unchanged": 748,
+  "added": 16,
+  "changed": 0,
+  "deleted": 0,
+  "status": "PASS",
+  "liveDelivery": false,
+  "backupVerified": true,
+  "accountSecurityEnabled": false
+}
