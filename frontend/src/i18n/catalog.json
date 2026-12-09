@@ -5223,5 +5223,20 @@
     "en": "Area: Community · Prepared in Radar Cultural",
     "fr": "Domaine : Communauté · Préparé dans Radar Cultural",
     "pt": "Área: Comunidade · Preparado no Radar Cultural"
+  },
+  "Cargando recordatorios…": {
+    "en": "Loading reminders…",
+    "fr": "Chargement des rappels…",
+    "pt": "Carregando lembretes…"
+  },
+  "No se pudieron cargar los recordatorios. Reintenta para consultar tus datos.": {
+    "en": "Could not load reminders. Try again to view your data.",
+    "fr": "Impossible de charger les rappels. Réessayez pour consulter vos données.",
+    "pt": "Não foi possível carregar os lembretes. Tente novamente para consultar seus dados."
+  },
+  "Tu sesión terminó. Vuelve a entrar para consultar tus recordatorios.": {
+    "en": "Your session has ended. Sign in again to view your reminders.",
+    "fr": "Votre session a expiré. Reconnectez-vous pour consulter vos rappels.",
+    "pt": "Sua sessão expirou. Entre novamente para consultar seus lembretes."
   }
 }

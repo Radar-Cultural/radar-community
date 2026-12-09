@@ -38,12 +38,14 @@ export const savedState = reactive({
 })
 let initializing: Promise<void> | null = null
 let loadVersion = 0
+let bookmarkMutationVersion = 0
 function clearSaved() {
   Object.assign(savedState, { userId: '', defaultMinutes: 60, ready: false, events: {} })
 }
 export function initializeSaved(force = false): Promise<void> {
   if (initializing && !force) return initializing
   const version = ++loadVersion
+  const mutationVersion = bookmarkMutationVersion
   initializing = (async () => {
     const user = await currentUser().catch((error: unknown) => {
       if (error instanceof RadarApiError && [401, 403].includes(error.status)) return null
@@ -67,6 +69,10 @@ export function initializeSaved(force = false): Promise<void> {
       if (version !== loadVersion) return
       for (const row of result.results) events[row.event.id] = row
       if (!result.next) break
+    }
+    if (mutationVersion !== bookmarkMutationVersion) {
+      await initializeSaved(true)
+      return
     }
     Object.assign(savedState, {
       userId: user.id,
@@ -94,6 +100,7 @@ export async function saveEvent(eventId: string, minutes: number | null) {
 }
 export async function unsaveEvent(eventId: string) {
   await mutateJson(`/me/bookmarks/${eventId}/`, 'DELETE')
+  bookmarkMutationVersion++
   delete savedState.events[eventId]
 }
 export async function disconnectThisDevice() {

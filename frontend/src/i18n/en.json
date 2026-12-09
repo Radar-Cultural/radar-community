@@ -1043,5 +1043,8 @@
   "¿Qué cambio sugieres?": "What change do you suggest?",
   "¿Qué necesitas mejorar?": "What needs to improve?",
   "¿Qué propones y a quién le ayuda?": "What do you propose and who benefits?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural",
+  "Cargando recordatorios…": "Loading reminders…",
+  "No se pudieron cargar los recordatorios. Reintenta para consultar tus datos.": "Could not load reminders. Try again to view your data.",
+  "Tu sesión terminó. Vuelve a entrar para consultar tus recordatorios.": "Your session has ended. Sign in again to view your reminders."
 }

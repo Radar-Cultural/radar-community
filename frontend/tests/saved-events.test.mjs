@@ -6,7 +6,7 @@ import { URL } from 'node:url'
 
 globalThis.window = { location: { hostname: 'localhost' } }
 register('./ts-loader.mjs', import.meta.url)
-const { initializeSaved, savedState } = await import('../src/api/notifications.ts')
+const { initializeSaved, savedState, unsaveEvent } = await import('../src/api/notifications.ts')
 
 const me = (id) => ({ id, username: id, email: `${id}@example.test` })
 const settings = (default_minutes = 60) => ({ default_minutes })
@@ -25,6 +25,8 @@ function json(status, body = {}) {
   })
 }
 
+const noContent = () => new globalThis.Response(null, { status: 204 })
+
 function deferred() {
   let resolve
   let reject
@@ -41,7 +43,7 @@ function mockFetch(handler) {
     const path =
       new URL(input, 'http://localhost').pathname + new URL(input, 'http://localhost').search
     calls.push({ path, options })
-    return handler(path, calls.length)
+    return handler(path, calls.length, options)
   }
   return calls
 }
@@ -282,4 +284,93 @@ test('late auth error from an older load cannot clear a newer account', async ()
   assert.equal(savedState.ready, true)
   assert.equal(savedState.userId, 'account-b')
   assert.deepEqual(Object.keys(savedState.events), ['event-b'])
+})
+
+test('successful DELETE during a pending bookmark page cannot resurrect that saved event', async () => {
+  resetState()
+  await seedAccount()
+  const pendingPage = deferred()
+  let bookmarkCalls = 0
+  const calls = mockFetch((path, _, options) => {
+    if (path.endsWith('/auth/me/')) return json(200, me('account-a'))
+    if (path.endsWith('/notifications/settings/')) return json(200, settings(15))
+    if (path.endsWith('/auth/csrf/')) return json(200, { csrfToken: 'fixture-csrf' })
+    if (path.endsWith('/bookmarks/event-a/')) {
+      assert.equal(options.method, 'DELETE')
+      return noContent()
+    }
+    if (path.includes('page=1')) {
+      bookmarkCalls++
+      return bookmarkCalls === 1 ? pendingPage.promise : json(200, page([]))
+    }
+    throw new Error(`Unexpected request: ${path}`)
+  })
+  const loading = initializeSaved(true)
+  await waitForCall(calls, 'page=1')
+  await unsaveEvent('event-a')
+  assert.deepEqual(savedState.events, {})
+  pendingPage.resolve(json(200, page(['event-a'])))
+  await loading
+  assert.deepEqual(savedState.events, {})
+  assert.equal(bookmarkCalls, 2)
+  assert.equal(calls.filter(({ path }) => path.endsWith('/bookmarks/event-a/')).length, 1)
+})
+
+test('successful DELETE while page two is pending discards the entire stale snapshot', async () => {
+  resetState()
+  await seedAccount()
+  const pendingPageTwo = deferred()
+  let firstPageCalls = 0
+  const calls = mockFetch((path, _, options) => {
+    if (path.endsWith('/auth/me/')) return json(200, me('account-a'))
+    if (path.endsWith('/notifications/settings/')) return json(200, settings(15))
+    if (path.endsWith('/auth/csrf/')) return json(200, { csrfToken: 'fixture-csrf' })
+    if (path.endsWith('/bookmarks/event-a/')) {
+      assert.equal(options.method, 'DELETE')
+      return noContent()
+    }
+    if (path.includes('page=1')) {
+      firstPageCalls++
+      return json(200, firstPageCalls === 1 ? page(['event-a'], 'next') : page(['event-b']))
+    }
+    if (path.includes('page=2')) return pendingPageTwo.promise
+    throw new Error(`Unexpected request: ${path}`)
+  })
+  const loading = initializeSaved(true)
+  await waitForCall(calls, 'page=2')
+  await unsaveEvent('event-a')
+  assert.deepEqual(savedState.events, {})
+  pendingPageTwo.resolve(json(200, page(['event-b'])))
+  await loading
+  assert.deepEqual(Object.keys(savedState.events), ['event-b'])
+  assert.equal(firstPageCalls, 2)
+})
+
+test('failed DELETE preserves the cache and does not invalidate a pending refresh', async () => {
+  resetState()
+  await seedAccount()
+  const pendingPage = deferred()
+  let bookmarkCalls = 0
+  const calls = mockFetch((path, _, options) => {
+    if (path.endsWith('/auth/me/')) return json(200, me('account-a'))
+    if (path.endsWith('/notifications/settings/')) return json(200, settings(15))
+    if (path.endsWith('/auth/csrf/')) return json(200, { csrfToken: 'fixture-csrf' })
+    if (path.endsWith('/bookmarks/event-a/')) {
+      assert.equal(options.method, 'DELETE')
+      return json(503, { detail: 'Unavailable' })
+    }
+    if (path.includes('page=1')) {
+      bookmarkCalls++
+      return pendingPage.promise
+    }
+    throw new Error(`Unexpected request: ${path}`)
+  })
+  const loading = initializeSaved(true)
+  await waitForCall(calls, 'page=1')
+  await assert.rejects(unsaveEvent('event-a'), (error) => error.status === 503)
+  assert.deepEqual(Object.keys(savedState.events), ['event-a'])
+  pendingPage.resolve(json(200, page(['event-a', 'event-b'])))
+  await loading
+  assert.deepEqual(Object.keys(savedState.events), ['event-a', 'event-b'])
+  assert.equal(bookmarkCalls, 1)
 })
