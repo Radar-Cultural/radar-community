@@ -1,0 +1,38 @@
+{
+  "sqlite": {
+    "tests": 433,
+    "seconds": 76.938,
+    "skipped": 16,
+    "status": "PASS"
+  },
+  "regression": {
+    "beforeTests": 7,
+    "beforeErrors": 5,
+    "reason": "Model cannot store place; no verification method",
+    "focalAfter": 14,
+    "ingestionAdditional": 3
+  },
+  "frontend": {
+    "format": true,
+    "lint": true,
+    "typecheck": true,
+    "testFiles": 3,
+    "build": true,
+    "knownWarning": "Existing MapLibre chunk size"
+  },
+  "migration": {
+    "name": "events.0009_schedule_place_verification",
+    "operations": [
+      "AddField place nullable PROTECT",
+      "AddField place_source_url blank",
+      "AddField place_verified_at nullable"
+    ],
+    "backfill": false,
+    "legacyPKandFragmentTest": true
+  },
+  "production": {
+    "deployment": false,
+    "dataMutation": false
+  },
+  "scope": "Local evidence only; PostgreSQL/CI added after observation. No Search Console report URL or Rich Results Test validation claimed."
+}

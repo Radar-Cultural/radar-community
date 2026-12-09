@@ -1,0 +1,18 @@
+{
+  "@type": "Event",
+  "@id": "http://127.0.0.1:8024/eventos/temporada-de-musica-de-camara-2026/#schedule-4",
+  "name": "Diálogos y Danzas",
+  "startDate": "2026-12-10T18:00:00-06:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "url": "http://127.0.0.1:8024/eventos/temporada-de-musica-de-camara-2026/",
+  "location": {
+    "@type": "Place",
+    "@id": "urn:uuid:b16c7c68-c605-41d8-9eaf-001a4dc94675",
+    "name": "Sala Sinfónica",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "MX"
+    }
+  }
+}

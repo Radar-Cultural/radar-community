@@ -944,6 +944,92 @@ class HarvestingTests(TestCase):
         self.assertEqual(event.schedule_items.get().pk, first_id)
         self.assertEqual(event.schedule_items.get().title, 'Otra actualización revisada')
 
+    def test_identical_source_program_preserves_editorial_place_and_changed_row_conflicts(self):
+        from .services import _program_hash
+
+        node = self.program_event('venue-preserve')
+        initial = self.revision(node)
+        self.accept(initial)
+        event = Event.objects.public().get()
+        item = event.schedule_items.get(position=0)
+        room = Place.objects.create(
+            name='FICTICIA · Sala verificada por edición', country_code='FR'
+        )
+        item.place = room
+        item.verify_place('https://example.test/venue-evidence')
+        item.save()
+        item.refresh_from_db()
+        self.assertTrue(item.has_verified_place)
+        initial.refresh_from_db()
+        original_binding = next(
+            binding for binding in initial.payload['applied_schedule'] if binding['id'] == item.pk
+        )
+        # The source-owned hash predates the venue field and must stay readable.
+        self.assertEqual(original_binding['sha256'], _program_hash(item))
+
+        same_program = copy.deepcopy(node)
+        same_program['description'] = 'Descripción fuente actualizada sin cambiar las sesiones.'
+        self.accept(self.revision(same_program))
+        item.refresh_from_db()
+        self.assertEqual(item.title, node['subEvent'][0]['name'])
+        self.assertEqual(item.place_id, room.pk)
+        self.assertEqual(item.place_source_url, 'https://example.test/venue-evidence')
+        self.assertTrue(item.has_verified_place)
+
+        changed = copy.deepcopy(same_program)
+        changed['subEvent'][0]['name'] = 'DEMO sesión cambiada por la fuente'
+        with self.assertRaises(HarvestConflict):
+            self.accept(self.revision(changed))
+        item.refresh_from_db()
+        self.assertEqual(item.title, node['subEvent'][0]['name'])
+        self.assertEqual(item.place_id, room.pk)
+        self.assertTrue(item.has_verified_place)
+
+    def test_source_cannot_silently_delete_schedule_with_verified_place(self):
+        node = self.program_event('venue-delete')
+        self.accept(self.revision(node))
+        event = Event.objects.public().get()
+        item = event.schedule_items.get(position=0)
+        room = Place.objects.create(name='FICTICIA · Sala protegida', country_code='FR')
+        item.place = room
+        item.verify_place('https://example.test/venue-evidence')
+        item.save()
+        baseline_ids = list(event.schedule_items.order_by('position').values_list('pk', flat=True))
+
+        changed = copy.deepcopy(node)
+        changed['name'] = 'DEMO cambio que debe revertirse junto con el conflicto'
+        changed['subEvent'] = changed['subEvent'][1:]
+        proposal = self.revision(changed)
+        with self.assertRaises(HarvestConflict):
+            self.accept(proposal)
+        event.refresh_from_db()
+        item.refresh_from_db()
+        self.assertEqual(event.title, node['name'])
+        self.assertEqual(
+            list(event.schedule_items.order_by('position').values_list('pk', flat=True)),
+            baseline_ids,
+        )
+        self.assertEqual(item.place_id, room.pk)
+        self.assertTrue(item.has_verified_place)
+
+    def test_source_cannot_clear_whole_program_with_verified_place(self):
+        node = self.program_event('venue-clear')
+        self.accept(self.revision(node))
+        event = Event.objects.public().get()
+        item = event.schedule_items.get(position=0)
+        room = Place.objects.create(name='FICTICIA · Sala del programa', country_code='FR')
+        item.place = room
+        item.verify_place('https://example.test/venue-evidence')
+        item.save()
+
+        changed = copy.deepcopy(node)
+        changed['subEvent'] = []
+        with self.assertRaises(HarvestConflict):
+            self.accept(self.revision(changed))
+        self.assertEqual(event.schedule_items.count(), 2)
+        item.refresh_from_db()
+        self.assertEqual(item.place_id, room.pk)
+
     def test_unrepresentable_program_is_quarantined_instead_of_losing_availability(self):
         changes = [
             {'location': {'@type': 'VirtualLocation', 'url': 'https://other.example.org/venue'}},

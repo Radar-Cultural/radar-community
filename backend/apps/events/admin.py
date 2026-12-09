@@ -1,3 +1,4 @@
+from django import forms
 from django.contrib import admin
 from django.core.exceptions import PermissionDenied
 from django.db import transaction
@@ -41,8 +42,42 @@ class EventDateChangeInline(admin.TabularInline):
         return False
 
 
+class EventScheduleForm(forms.ModelForm):
+    verify_location = forms.BooleanField(
+        required=False,
+        label='Confirmo la sede y sus datos contra la fuente',
+        help_text=(
+            'Sin confirmar, se conserva la función sin location; no cumple ese requisito de Google.'
+        ),
+    )
+
+    class Meta:
+        model = EventScheduleItem
+        fields = ('title', 'starts_at', 'ends_at', 'position', 'place', 'place_source_url')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['verify_location'].initial = self.instance.has_verified_place
+
+    def clean(self):
+        data = super().clean()
+        self.instance.place = data.get('place')
+        if data.get('verify_location'):
+            try:
+                self.instance.verify_place(data.get('place_source_url'))
+            except forms.ValidationError as error:
+                raise forms.ValidationError(
+                    'Comprueba la sede física y su URL de fuente.'
+                ) from error
+        else:
+            self.instance.place_verified_at = None
+        return data
+
+
 class EventScheduleInline(admin.TabularInline):
     model = EventScheduleItem
+    form = EventScheduleForm
+    readonly_fields = ('place_verified_at',)
     extra = 0
 
 

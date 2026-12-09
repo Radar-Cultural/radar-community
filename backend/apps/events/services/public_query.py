@@ -1,7 +1,7 @@
 from django.db.models import Prefetch
 
 from apps.catalog.models import ExternalIdentity
-from apps.events.models import Event, Performer
+from apps.events.models import Event, EventScheduleItem, Performer
 
 
 def public_event_queryset():
@@ -19,7 +19,18 @@ def public_event_queryset():
         .prefetch_related(
             'categories',
             'audiences',
-            'schedule_items',
+            Prefetch(
+                'schedule_items',
+                queryset=EventScheduleItem.objects.select_related(
+                    'place', 'place__parent'
+                ).prefetch_related(
+                    Prefetch(
+                        'place__external_identities',
+                        queryset=identities,
+                        to_attr='verified_identities',
+                    )
+                ),
+            ),
             'date_changes',
             *[
                 Prefetch(path, queryset=identities, to_attr='verified_identities')

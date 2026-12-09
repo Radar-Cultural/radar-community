@@ -218,6 +218,16 @@ def _apply_program(event, proposal):
     }
     if len(retained | set(desired)) > 100:
         raise HarvestConflict('El programa combinado superaría cien actividades.')
+    # Position is not a stable source identity. A removed/reordered source row must
+    # never take another function's editorially verified room with it.
+    for item in current:
+        if item.pk in owned and item.place_id:
+            values = desired.get(item.position)
+            if values is None or not _same_program(item, values):
+                raise HarvestConflict(
+                    'La fuente modifica una función con sede editorial; '
+                    'revísala sin sobrescribirla.'
+                )
     for item in current:
         if (
             item.pk not in owned
@@ -229,6 +239,10 @@ def _apply_program(event, proposal):
             )
     for item in current:
         if item.pk in owned and item.position not in desired:
+            if item.place_id:
+                raise HarvestConflict(
+                    'La fuente elimina una función con sede editorial; revísala sin borrarla.'
+                )
             item.delete()
     result = []
     for position, values in desired.items():

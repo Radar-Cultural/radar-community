@@ -3906,6 +3906,11 @@ components:
       type: object
       additionalProperties: false
       required: [title, starts_at, position]
+      description: >-
+        Actividad del programa interno. Conserva su identificador de fragmento, no una
+        ficha individual. La sede sólo se expone tras verificación editorial de su propio
+        Place; nunca se hereda la sede del evento padre. Las advertencias sólo cubren
+        location de Google y no certifican elegibilidad para resultados enriquecidos.
       properties:
         title:
           type: string
@@ -3918,6 +3923,17 @@ components:
         position:
           type: integer
           minimum: 0
+        place:
+          oneOf:
+            - $ref: '#/components/schemas/Place'
+            - type: 'null'
+          readOnly: true
+        structured_data_warnings:
+          type: array
+          readOnly: true
+          items:
+            type: string
+            enum: [google_location_unverified, google_location_address_missing]
     PublicEventReference:
       type: object
       required: [id, slug, title, url]

@@ -220,6 +220,11 @@ onUnmounted(() => request.abort())
             <ul class="event-page__schedule" role="list">
               <li v-for="(item, index) in event.schedule" :key="`${item.position}-${index}`">
                 <h3>{{ item.title }}</h3>
+                <p v-if="item.place">
+                  {{ item.place.name
+                  }}<span v-if="item.place.address"> · {{ item.place.address }}</span>
+                </p>
+                <p v-else>{{ t('Sede por confirmar') }}</p>
                 <time :datetime="item.starts_at">{{
                   formatEventDate(item.starts_at, event.time_zone, 'long')
                 }}</time>

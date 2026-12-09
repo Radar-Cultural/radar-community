@@ -223,6 +223,11 @@ def build_event_schema(event, request):
                 'eventStatus': f'https://schema.org/{event.event_status}',
                 'eventAttendanceMode': f'https://schema.org/{event.attendance_mode}',
                 'url': event_url,
+                **(
+                    {'location': _schedule_place_schema(item.place)}
+                    if item.has_verified_place
+                    else {}
+                ),
             }
             for item in schedule_items
         ]
@@ -245,6 +250,18 @@ def build_event_schema(event, request):
             'creditText': event.image_credit,
             'acquireLicensePage': event.image_source_url,
         }
+    return data
+
+
+def _schedule_place_schema(place):
+    # Only this room's reviewed data: no parent address/coordinates as a fallback.
+    data = _place_schema(place, '')
+    data.pop('containedInPlace', None)
+    address = {key: value for key, value in data['address'].items() if value}
+    if len(address) > 1:
+        data['address'] = address
+    else:
+        data.pop('address')
     return data
 
 

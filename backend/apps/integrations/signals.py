@@ -67,7 +67,13 @@ def changed_memberships(sender, instance, action, reverse, pk_set, using, **kwar
 
 @receiver(post_save, sender=Place)
 def changed_place(sender, instance, using, **kwargs):
-    mark_bindings(Q(place=instance) | Q(place__parent=instance), using)
+    mark_bindings(
+        Q(place=instance)
+        | Q(place__parent=instance)
+        | Q(schedule_items__place=instance)
+        | Q(schedule_items__place__parent=instance),
+        using,
+    )
 
 
 @receiver(post_save, sender=OrganizationProfile)
