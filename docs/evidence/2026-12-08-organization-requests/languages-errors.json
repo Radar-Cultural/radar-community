@@ -1,0 +1,81 @@
+{
+  "cases": [
+    {
+      "language": "es",
+      "width": 1440,
+      "nativePanel": true,
+      "nativePrivacy": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "es",
+      "width": 390,
+      "nativePanel": true,
+      "nativePrivacy": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "en",
+      "width": 1440,
+      "nativePanel": true,
+      "nativePrivacy": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "en",
+      "width": 390,
+      "nativePanel": true,
+      "nativePrivacy": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "fr",
+      "width": 1440,
+      "nativePanel": true,
+      "nativePrivacy": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "fr",
+      "width": 390,
+      "nativePanel": true,
+      "nativePrivacy": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "pt",
+      "width": 1440,
+      "nativePanel": true,
+      "nativePrivacy": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "language": "pt",
+      "width": 390,
+      "nativePanel": true,
+      "nativePrivacy": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    }
+  ],
+  "testOnly": true,
+  "claimPublicSearchEmptyThenChoose": true,
+  "claimSubmittedWithoutMembership": true,
+  "listFailureRecovery": true,
+  "status": "PASS"
+}

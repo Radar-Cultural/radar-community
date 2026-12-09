@@ -106,6 +106,7 @@ if not DEBUG and not TESTING and DATABASES['default']['ENGINE'] != 'django.db.ba
 
 AUTH_USER_MODEL = 'accounts.User'
 PUBLIC_ACCOUNTS_ENABLED = env.bool('PUBLIC_ACCOUNTS_ENABLED', default=DEBUG)
+ORGANIZATION_REQUESTS_ENABLED = env.bool('ORGANIZATION_REQUESTS_ENABLED', default=DEBUG)
 COMMUNITY_CONTRIBUTIONS_ENABLED = env.bool('COMMUNITY_CONTRIBUTIONS_ENABLED', default=DEBUG)
 SITE_INTEGRATIONS_ENABLED = env.bool('SITE_INTEGRATIONS_ENABLED', default=DEBUG)
 COMMUNITY_PROPOSALS_ENABLED = env.bool('COMMUNITY_PROPOSALS_ENABLED', default=DEBUG)
@@ -114,7 +115,7 @@ HARVESTING_ENABLED = env.bool('HARVESTING_ENABLED', default=False)
 LEGAL_CONTROLLER_NAME = env('LEGAL_CONTROLLER_NAME', default='')
 LEGAL_CONTROLLER_ADDRESS = env('LEGAL_CONTROLLER_ADDRESS', default='')
 LEGAL_CONTACT_EMAIL = env('LEGAL_CONTACT_EMAIL', default='')
-PRIVACY_NOTICE_VERSION = env('PRIVACY_NOTICE_VERSION', default='2026-11-29')
+PRIVACY_NOTICE_VERSION = env('PRIVACY_NOTICE_VERSION', default='2026-12-08-organizations')
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -269,3 +270,7 @@ USE_I18N = True
 LANGUAGES = [('es', 'Español'), ('en', 'English'), ('fr', 'Français'), ('pt', 'Português')]
 LOCALE_PATHS = [BASE_DIR / 'locale']
 LANGUAGE_COOKIE_SAMESITE = 'Lax'
+
+REST_FRAMEWORK['DEFAULT_THROTTLE_RATES']['organization_request'] = env(
+    'ORGANIZATION_REQUEST_THROTTLE_RATE', default='60/hour'
+)

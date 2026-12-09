@@ -159,3 +159,7 @@ class OrganizationAuditAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+# Registers the private request review; keeps its custom fields separate from profile editing.
+from . import organization_request_admin  # noqa: E402,F401

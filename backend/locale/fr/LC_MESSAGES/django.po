@@ -115,6 +115,9 @@ msgstr "Accès au compte"
 msgid "Acceso en línea"
 msgstr "Accès en ligne"
 
+msgid "Acceso inicial a una organización existente"
+msgstr "Accès initial à une organisation existante"
+
 msgid "Acceso público"
 msgstr "Accès public"
 
@@ -139,6 +142,9 @@ msgstr "Activez le profil diffuseur pour préparer des brouillons. Chaque envoi 
 msgid "Activa el permiso y configura tus dispositivos en"
 msgstr "Activez l’autorisation et gérez vos appareils dans"
 
+msgid "Activa tu perfil difusor para solicitar una organización."
+msgstr "Activez votre profil de diffusion pour demander une organisation."
+
 msgid "Activar perfil difusor"
 msgstr "Activer le profil diffuseur"
 
@@ -147,6 +153,9 @@ msgstr "Activité"
 
 msgid "Actualizar avisos"
 msgstr "Actualiser les avis"
+
+msgid "Actualizar solicitudes y equipos"
+msgstr "Actualiser les demandes et les équipes"
 
 msgid "Actualizar vista previa"
 msgstr "Actualiser l’aperçu"
@@ -202,6 +211,9 @@ msgstr "Certaines tuiles n’ont pas chargé. Les points et la liste restent dis
 msgid "Alrededor de tu punto"
 msgstr "Autour de votre point"
 
+msgid "Alta sin nombre"
+msgstr "Inscription sans nom"
+
 msgid "Animar puntos"
 msgstr "Animer les points"
 
@@ -210,6 +222,9 @@ msgstr "Précédent"
 
 msgid "Antes de compartir"
 msgstr "Avant de partager"
+
+msgid "Antes de enviar, comprueba el nombre, tu vínculo y las fuentes públicas."
+msgstr "Avant l’envoi, vérifiez le nom, votre lien et les sources publiques."
 
 msgid "Anticipación guardada:"
 msgstr "Délai enregistré :"
@@ -225,6 +240,9 @@ msgstr "Appliquer les filtres"
 
 msgid "Aportación:"
 msgstr "Contribution :"
+
+msgid "Aprobada"
+msgstr "Approuvée"
 
 msgid "Archivo de calendario iCalendar"
 msgstr "Fichier iCalendar"
@@ -247,6 +265,9 @@ msgstr "Comment se connecter"
 msgid "Así se verá"
 msgstr "Voici l’aperçu"
 
+msgid "Aviso de privacidad"
+msgstr "Avis de confidentialité"
+
 msgid "Ayuda a que un evento encuentre a su público"
 msgstr "Aidez un événement à trouver son public"
 
@@ -255,6 +276,9 @@ msgstr "Ajouter Radar à votre écran d’accueil"
 
 msgid "Añadir al calendario ↓"
 msgstr "Ajouter au calendrier ↓"
+
+msgid "Aún no tienes solicitudes de organización."
+msgstr "Vous n’avez pas encore de demande d’organisation."
 
 msgid "Borrador recibido"
 msgstr "Brouillon reçu"
@@ -273,6 +297,9 @@ msgstr "Recherche d’événements publiés"
 
 msgid "Buscando lugares…"
 msgstr "Recherche de lieux…"
+
+msgid "Buscando organizaciones…"
+msgstr "Recherche d’organisations…"
 
 msgid "Buscar"
 msgstr "Rechercher"
@@ -298,11 +325,17 @@ msgstr "Rechercher des événements"
 msgid "Buscar organizaciones"
 msgstr "Rechercher des organisations"
 
+msgid "Buscar organización pública"
+msgstr "Rechercher une organisation publique"
+
 msgid "Búsqueda de hasta 120 caracteres"
 msgstr "Recherche de 120 caractères maximum"
 
 msgid "Cada lugar"
 msgstr "Chaque lieu"
+
+msgid "Caduca"
+msgstr "Expire le"
 
 msgid "Caduca:"
 msgstr "Expire le :"
@@ -339,6 +372,9 @@ msgstr "Annuler la sélection"
 
 msgid "Cantidad máxima (1–100)"
 msgstr "Nombre maximum (1–100)"
+
+msgid "Cargando solicitudes…"
+msgstr "Chargement des demandes…"
 
 msgid "Categoría"
 msgstr "Catégorie"
@@ -487,6 +523,9 @@ msgstr "Confirmer auprès de la source ↗"
 msgid "Confirmar mi correo"
 msgstr "Confirmer mon courriel"
 
+msgid "Confirmo que los datos y fuentes son correctos."
+msgstr "Je confirme l’exactitude des données et des sources."
+
 msgid "Conflicto de revisión, duplicado activo o transición incompatible; consulta el estado antes de reenviar"
 msgstr "Conflit de révision, doublon actif ou transition incompatible ; vérifiez l’état avant de renvoyer"
 
@@ -507,6 +546,9 @@ msgstr "Consultez les billets et le lieu de chaque représentation."
 
 msgid "Consulta la fuente para conocer las indicaciones de quien organiza."
 msgstr "Consultez la source pour connaître les consignes de l’organisation."
+
+msgid "Consulta la programación pública de esta organización en Radar Cultural."
+msgstr "Consultez la programmation publique de cette organisation sur Radar Cultural."
 
 msgid "Consulta la respuesta real del servicio. Para consumir JSON usa"
 msgstr "Consultez la réponse réelle du service. Pour utiliser JSON, employez"
@@ -661,6 +703,9 @@ msgstr "Rendez visible l’activité de votre lieu"
 msgid "Dar administración"
 msgstr "Accorder l’administration"
 
+msgid "Dar de alta una organización"
+msgstr "Inscrire une organisation"
+
 msgid "Datos abiertos"
 msgstr "Données ouvertes"
 
@@ -706,6 +751,9 @@ msgstr "Retirer ce lien"
 msgid "Descartar invitación de esta pantalla"
 msgstr "Retirer l’invitation de cet écran"
 
+msgid "Descripción pública propuesta (opcional)"
+msgstr "Description publique proposée (facultatif)"
+
 msgid "Descubre a tu manera y comparte lo que sucede."
 msgstr "Découvrez à votre façon et partagez l’actualité."
 
@@ -726,6 +774,9 @@ msgstr "Faites défiler pour continuer"
 
 msgid "Después de verificarlo, la credencial opaca se muestra una sola vez, con scopes"
 msgstr "Après vérification, l’identifiant opaque est affiché une seule fois, avec les portées"
+
+msgid "Detalle de la solicitud"
+msgstr "Détails de la demande"
 
 msgid "Detener"
 msgstr "Arrêter"
@@ -768,6 +819,9 @@ msgstr "Édition"
 
 msgid "Edición de borradores"
 msgstr "Édition de brouillons"
+
+msgid "El acceso aprobado aparece en Tus equipos. Usa cuentas personales e invitaciones para colaborar."
+msgstr "L’accès approuvé apparaît dans Vos équipes. Utilisez des comptes personnels et des invitations pour collaborer."
 
 msgid "El contrato especifica autenticación Bearer para estos clientes servidor a servidor. No uses esta credencial desde un navegador; el panel continúa usando sesión y CSRF."
 msgstr "Le contrat spécifie une authentification Bearer pour les clients entre serveurs. N’utilisez pas cet identifiant dans un navigateur ; le panneau utilise session et CSRF."
@@ -931,6 +985,9 @@ msgstr "Envoi de l’invitation"
 msgid "Enviar borrador a revisión"
 msgstr "Envoyer le brouillon en révision"
 
+msgid "Enviar solicitud a revisión"
+msgstr "Envoyer la demande pour examen"
+
 msgid "Envío cancelado"
 msgstr "Envoi annulé"
 
@@ -1087,6 +1144,9 @@ msgstr "Source originale ↗"
 msgid "Fuente verificable"
 msgstr "Source vérifiable"
 
+msgid "Fuentes públicas (una URL por línea, máximo cinco)"
+msgstr "Sources publiques (une URL par ligne, cinq maximum)"
+
 msgid "Funciones"
 msgstr "Représentations"
 
@@ -1108,6 +1168,9 @@ msgstr "Grand"
 msgid "Gratuita"
 msgstr "Gratuit"
 
+msgid "Guarda los cambios antes de enviar."
+msgstr "Enregistrez les modifications avant l’envoi."
+
 msgid "Guarda un evento desde su tarjeta o ficha."
 msgstr "Enregistrez un événement depuis sa carte ou sa fiche."
 
@@ -1116,6 +1179,9 @@ msgstr "Enregistrement…"
 
 msgid "Guardar"
 msgstr "Enregistrer"
+
+msgid "Guardar borrador privado"
+msgstr "Enregistrer le brouillon privé"
 
 msgid "Guardar evento y recordatorio"
 msgstr "Enregistrer l’événement et le rappel"
@@ -1231,6 +1297,12 @@ msgstr "Invitation révoquée."
 msgid "Invitar a una persona"
 msgstr "Inviter une personne"
 
+msgid "Ir a mi perfil"
+msgstr "Accéder à mon profil"
+
+msgid "Ir a mis equipos"
+msgstr "Accéder à mes équipes"
+
 msgid "Ir al enlace del evento ↗"
 msgstr "Ouvrir le lien de l’événement ↗"
 
@@ -1300,6 +1372,9 @@ msgstr "La même publication approuvée peut figurer dans l’agenda, sur une ca
 msgid "La persona conserva consulta y retirada propias aunque se cierre la recepción. La moderación requiere permiso editorial explícito y una razón privada. GitHub mantiene sus issues independientes: no se crea una issue ni se sincroniza una conversación por inferencia."
 msgstr "La consultation et le retrait personnels restent possibles quand la réception ferme. La modération exige une permission éditoriale et un motif privé. Les issues GitHub restent indépendantes : aucune issue ou conversation n’est créée ou synchronisée par déduction."
 
+msgid "La recepción de solicitudes está pausada. Puedes consultar o retirar las tuyas."
+msgstr "La réception est suspendue. Vous pouvez consulter ou retirer vos demandes."
+
 msgid "La respuesta incluye"
 msgstr "La réponse inclut"
 
@@ -1323,6 +1398,9 @@ msgstr "Les fiches apparaîtront lorsque des événements seront publiés"
 
 msgid "Las nuevas contribuciones están pausadas. Puedes consultar tus equipos, revocar accesos y salir, conservando un administrador."
 msgstr "Les nouvelles contributions sont suspendues. Vous pouvez consulter vos équipes, révoquer les accès et partir, en conservant un administrateur."
+
+msgid "Las solicitudes de alta o acceso inicial de organizaciones son privadas. Tratamos tu vínculo con la organización, fuentes públicas, declaraciones, versiones del aviso y términos, y huellas de correo y credencial para evitar aprobar un envío tras un cambio de cuenta. La revisión humana separa su respuesta visible de las comprobaciones internas. No envíes documentos de identidad, secretos ni datos sensibles. Los borradores inactivos se eliminan a los 90 días; los envíos caducan a los 90 días y las solicitudes cerradas se anonimizan tras 180 días, sin borrar la organización ni su auditoría de accesos. El estado se consulta en tu cuenta; no se promete correo automático."
+msgstr "Les demandes d’inscription ou d’accès initial aux organisations sont privées. Nous traitons votre lien avec l’organisation, les sources publiques, les déclarations, les versions de l’avis et des conditions, ainsi que les empreintes du courriel et de l’identifiant pour éviter une approbation après un changement de compte. L’examen humain sépare la réponse visible des vérifications internes. N’envoyez ni pièces d’identité, secrets ou données sensibles. Les brouillons inactifs sont supprimés après 90 jours ; les envois expirent après 90 jours et les demandes closes sont anonymisées après 180 jours, sans supprimer l’organisation ni son audit d’accès. Consultez l’état dans votre compte ; aucun courriel automatique n’est promis."
 
 msgid "Latitud"
 msgstr "Latitude"
@@ -1483,6 +1561,9 @@ msgstr "Aucune représentation publique pour cette recherche et ces dates."
 msgid "No hay invitaciones para mostrar."
 msgstr "Aucune invitation à afficher."
 
+msgid "No hay organizaciones con esa búsqueda."
+msgstr "Aucune organisation ne correspond à cette recherche."
+
 msgid "No hay organizaciones para esta búsqueda"
 msgstr "Aucune organisation ne correspond à cette recherche"
 
@@ -1555,6 +1636,9 @@ msgstr "Nom d’utilisateur"
 msgid "Nombre o descripción"
 msgstr "Nom ou description"
 
+msgid "Nombre oficial de la organización"
+msgstr "Nom officiel de l’organisation"
+
 msgid "Nombre público (opcional)"
 msgstr "Nom public (facultatif)"
 
@@ -1566,6 +1650,9 @@ msgstr "Nouvelle date"
 
 msgid "Nueva fecha."
 msgstr "Nouvelle date."
+
+msgid "Nueva solicitud"
+msgstr "Nouvelle demande"
 
 msgid "Obra"
 msgstr "Œuvre"
@@ -1605,6 +1692,9 @@ msgstr "Organisations"
 
 msgid "Organizaciones culturales"
 msgstr "Organisations culturelles"
+
+msgid "Organización seleccionada"
+msgstr "Organisation sélectionnée"
 
 msgid "Organización verificada"
 msgstr "Organisation vérifiée"
@@ -1783,6 +1873,9 @@ msgstr "Page"
 msgid "Páginas de eventos"
 msgstr "Pages d’événements"
 
+msgid "Páginas de solicitudes"
+msgstr "Pages de demandes"
+
 msgid "Que nadie"
 msgstr "Que personne"
 
@@ -1803,6 +1896,9 @@ msgstr "Radar Cultural · Descubrir y conectar"
 
 msgid "Radio"
 msgstr "Rayon"
+
+msgid "Rechazada"
+msgstr "Refusée"
 
 msgid "Recordatorio"
 msgstr "Rappel"
@@ -1848,6 +1944,9 @@ msgstr "Respectez Retry-After et évitez les tentatives continues"
 
 msgid "Restablecer accesibilidad"
 msgstr "Réinitialiser l’accessibilité"
+
+msgid "Retirar solicitud"
+msgstr "Retirer la demande"
 
 msgid "Revalida las fichas antes de mostrarlas. Borradores, retiradas y contenido oculto responden como inexistentes; las retiradas deben desaparecer también de la agenda que los consume. El catálogo no concede una licencia común sobre fotografías o descripciones."
 msgstr "Revalidez les fiches avant affichage. Les brouillons, retraits et contenus masqués sont inexistants pour le public ; les retraits doivent disparaître des agendas clients. Le catalogue n’accorde pas de licence commune sur les photos ou descriptions."
@@ -1900,6 +1999,9 @@ msgstr "Aller au contenu"
 msgid "Se actualizó el acceso del integrante."
 msgstr "Accès du membre mis à jour."
 
+msgid "Se detendrá su revisión y no se concederán accesos. Podrás preparar otra solicitud."
+msgstr "L’examen sera arrêté et aucun accès ne sera accordé. Vous pourrez préparer une autre demande."
+
 msgid "Se modificará el acceso al equipo. La publicación editorial conserva sus permisos propios."
 msgstr "L’accès à l’équipe sera modifié. La publication éditoriale conserve ses propres permissions."
 
@@ -1936,8 +2038,14 @@ msgstr "Sélectionnez une case du schéma ou un modèle de la liste."
 msgid "Selecciona una caja para conocer el modelo y sus campos. El diagrama muestra la estructura de eventos, sin datos de cuentas ni registros privados."
 msgstr "Sélectionnez une case pour découvrir le modèle et ses champs. Le diagramme montre la structure des événements, sans comptes ni données privées."
 
+msgid "Selecciona una organización pública antes de guardar."
+msgstr "Sélectionnez une organisation publique avant d’enregistrer."
+
 msgid "Selecciona y copia el código completo. La vista previa y el código usan la misma configuración."
 msgstr "Sélectionnez et copiez le code complet. L’aperçu et le code utilisent la même configuration."
+
+msgid "Seleccionada"
+msgstr "Sélectionnée"
 
 msgid "Seleccionar eventos concretos"
 msgstr "Sélectionner des événements précis"
@@ -1954,6 +2062,9 @@ msgstr "Sessions et équipes"
 msgid "Sesión privada"
 msgstr "Session privée"
 
+msgid "Si el equipo ya tiene integrantes, solicita una invitación a su administración. Este trámite no transfiere ni recupera accesos revocados."
+msgstr "Si l’équipe a déjà des membres, demandez une invitation à son administration. Cette procédure ne transfère pas les accès et ne rétablit pas les accès révoqués."
+
 msgid "Siguiente"
 msgstr "Suivant"
 
@@ -1969,11 +2080,17 @@ msgstr "Sans rappel"
 msgid "Sitio oficial"
 msgstr "Site officiel"
 
+msgid "Sitio oficial (opcional)"
+msgstr "Site officiel (facultatif)"
+
 msgid "Slug del catálogo correspondiente"
 msgstr "Slug du catalogue correspondant"
 
 msgid "Sobre el evento"
 msgstr "À propos de l’événement"
+
+msgid "Solicita el alta o acceso inicial. Una revisión humana comprueba la representación antes de conceder administración; no publica eventos automáticamente."
+msgstr "Demandez une inscription ou un accès initial. Un examen humain vérifie la représentation avant d’accorder l’administration ; il ne publie pas automatiquement les événements."
 
 msgid "Solicita permiso antes de usar ubicación. Radar no necesita conservar las coordenadas para mostrar resultados."
 msgstr "Demandez l’autorisation avant d’utiliser la localisation. Radar n’a pas besoin de conserver les coordonnées pour afficher les résultats."
@@ -1993,8 +2110,20 @@ msgstr "Demander un lien ne change pas votre mot de passe et ne ferme pas vos se
 msgid "Solicitar verificación"
 msgstr "Demander la vérification"
 
+msgid "Solicitud enviada a revisión. Consulta aquí la respuesta."
+msgstr "Demande envoyée pour examen. Consultez la réponse ici."
+
+msgid "Solicitud guardada en privado. Aún no se ha enviado."
+msgstr "Demande enregistrée en privé. Elle n’a pas encore été envoyée."
+
 msgid "Solicitud recibida. Si procede, se preparará un correo; revisa tu buzón. No se confirma su recepción."
 msgstr "Demande reçue. Si elle est applicable, un courriel sera préparé ; vérifiez votre boîte mail. Sa réception n’est pas confirmée."
+
+msgid "Solicitud retirada. No se concedieron accesos."
+msgstr "Demande retirée. Aucun accès n’a été accordé."
+
+msgid "Solicitudes de organización"
+msgstr "Demandes d’organisation"
 
 msgid "Soy mayor de edad, acepto los"
 msgstr "Je suis majeur, j’accepte les"
@@ -2026,6 +2155,9 @@ msgstr "Thème clair"
 msgid "Tema oscuro"
 msgstr "Thème sombre"
 
+msgid "Tengo autorización para representar a esta organización."
+msgstr "Je suis autorisé à représenter cette organisation."
+
 msgid "Tengo una invitación"
 msgstr "J’ai une invitation"
 
@@ -2046,6 +2178,9 @@ msgstr "Vous avez une invitation d’équipe. Connectez-vous ou créez un compte
 
 msgid "Tipo de programación"
 msgstr "Type de programmation"
+
+msgid "Tipo de solicitud"
+msgstr "Type de demande"
 
 msgid "Toda la agenda ↗"
 msgstr "Tout l’agenda ↗"
@@ -2080,11 +2215,23 @@ msgstr "Votre espace culturel"
 msgid "Tu lugar en Radar Cultural"
 msgstr "Votre place dans Radar Cultural"
 
+msgid "Tu organización en Radar"
+msgstr "Votre organisation sur Radar"
+
+msgid "Tu solicitud es privada. Consulta finalidades y conservación en el aviso de privacidad; el estado se revisa aquí, sin promesa de correo automático."
+msgstr "Votre demande est privée. Consultez les finalités et la conservation dans l’avis de confidentialité ; son état est disponible ici, sans promesse de courriel automatique."
+
+msgid "Tu vínculo con la organización"
+msgstr "Votre lien avec l’organisation"
+
 msgid "Tus eventos y recordatorios"
 msgstr "Vos événements et rappels"
 
 msgid "Términos"
 msgstr "Conditions"
+
+msgid "Términos y condiciones"
+msgstr "Conditions générales"
 
 msgid "Tú"
 msgstr "Vous"
@@ -2152,6 +2299,9 @@ msgstr "Utilisez au moins huit caractères et un mot de passe qui ne soit ni cou
 msgid "Usa la cuenta del correo destinatario. El código sólo se conserva en esta pantalla; la aceptación es explícita."
 msgstr "Utilisez le compte du courriel destinataire. Le code reste uniquement sur cet écran ; l’acceptation est explicite."
 
+msgid "Usa texto plano y fuentes oficiales públicas. No incluyas documentos de identidad, contraseñas, enlaces privados o datos sensibles. La solicitud y las fuentes no se publican."
+msgstr "Utilisez du texte brut et des sources officielles publiques. N’incluez ni pièces d’identité, mots de passe, liens privés ou données sensibles. La demande et ses sources ne sont pas publiées."
+
 msgid "Usa una opción permitida por el contrato."
 msgstr "Utilisez une option autorisée par le contrat de l’API."
 
@@ -2176,11 +2326,17 @@ msgstr "Voir la carte du lieu ↗"
 msgid "Ver mi membresía"
 msgstr "Voir mon adhésion"
 
+msgid "Ver organizaciones públicas"
+msgstr "Voir les organisations publiques"
+
 msgid "Ver programación"
 msgstr "Voir la programmation"
 
 msgid "Ver respuesta JSON"
 msgstr "Voir la réponse JSON"
+
+msgid "Ver solicitud"
+msgstr "Voir la demande"
 
 msgid "Ver todos los modelos y campos en una lista"
 msgstr "Lister tous les modèles et champs"

@@ -1,0 +1,10 @@
+{
+  "mode": "open",
+  "testOnly": true,
+  "provider": "OFF; isolated real flags, no mocking of APIs",
+  "compiledPrivateDraft201": true,
+  "jsErrors": [],
+  "http5xx": [],
+  "overflow": false,
+  "status": "PASS"
+}

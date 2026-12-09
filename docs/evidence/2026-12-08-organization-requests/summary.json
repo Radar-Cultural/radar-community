@@ -1,0 +1,24 @@
+{
+  "sqlite": {
+    "tests": 416,
+    "seconds": 90.723,
+    "skipped": 16,
+    "status": "PASS"
+  },
+  "postgresql": {
+    "tests": 416,
+    "seconds": 107.522,
+    "skipped": 2,
+    "status": "PASS"
+  },
+  "frontend": {
+    "frozenInstall": true,
+    "format": true,
+    "lint": true,
+    "typecheck": true,
+    "nodeTestFiles": 3,
+    "build": true,
+    "knownWarning": "Existing MapLibre chunk size warning"
+  },
+  "scope": "Local validation only; CI, ARM, live migration and deployment pending at this point. No real email or organization approval."
+}

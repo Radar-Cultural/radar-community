@@ -1,0 +1,24 @@
+[Unit]
+Description=Radar production bounded private organization request retention
+After=network-online.target radar-community-production.service
+Wants=network-online.target
+ConditionPathExists=/opt/radar-community/current/backend/apps/accounts/management/commands/purge_organization_requests.py
+
+[Service]
+Type=oneshot
+User=radar-prod
+Group=radar-prod
+EnvironmentFile=/etc/radar-community/production.env
+Environment=DJANGO_ENV_FILE=/etc/radar-community/production.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+WorkingDirectory=/opt/radar-community/current/backend
+ExecStart=/opt/radar-community/current/venv/bin/python manage.py purge_organization_requests --limit 1000
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=192M
+CPUQuota=25%
+TimeoutStartSec=90

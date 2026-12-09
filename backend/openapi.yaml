@@ -1630,6 +1630,128 @@ paths:
       responses:
         '200': {description: Widget HTML accesible, content: {text/html: {schema: {type: string}}}}
         '400': {$ref: '#/components/responses/InvalidQuery'}
+  /me/organization-requests/:
+    get:
+      tags: [Organizaciones]
+      summary: Solicitudes privadas de alta o acceso inicial de la cuenta activa
+      operationId: listOwnOrganizationRequests
+      security: [{SessionCookie: []}]
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Página propia, también con recepción pausada; purged no se sirve.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PaginatedOrganizationRequests'}
+        '403': {description: Requiere cuenta activa}
+    post:
+      tags: [Organizaciones]
+      summary: Crear borrador privado; no crea organización o membresía
+      operationId: createOrganizationRequest
+      security: [{SessionCookie: []}]
+      parameters:
+        - {$ref: '#/components/parameters/CsrfToken'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - {$ref: '#/components/schemas/OrganizationRequestInput'}
+                - required: [kind]
+      responses:
+        '201':
+          description: Borrador propio
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OrganizationRequest'}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Requiere cuenta personal difusora, recepción y documentos habilitados}
+        '404': {description: Identidad pública objetivo no disponible}
+        '409': {description: Ya existe solicitud propia activa para esa identidad}
+        '429': {description: Cuota de solicitudes excedida}
+  /me/organization-requests/{id}/:
+    get:
+      tags: [Organizaciones]
+      summary: Consultar una solicitud propia
+      operationId: retrieveOwnOrganizationRequest
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200':
+          description: Estado y respuesta propia, sin notas o revisores internos
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OrganizationRequest'}
+        '404': {$ref: '#/components/responses/NotFound'}
+    patch:
+      tags: [Organizaciones]
+      summary: Editar únicamente un borrador propio, sin cambiar tipo u objetivo
+      operationId: updateOwnOrganizationRequest
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/CsrfToken'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/OrganizationRequestPatch'}
+      responses:
+        '200':
+          description: Borrador actualizado
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OrganizationRequest'}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Recepción o permiso no disponibles}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {description: Solicitud duplicada}
+    delete:
+      tags: [Organizaciones]
+      summary: Retirar borrador o envío propio, también con recepción pausada
+      operationId: withdrawOwnOrganizationRequest
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/CsrfToken'}
+      responses:
+        '204': {description: Retirada lógica, sin borrar organización o membresía}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '404': {$ref: '#/components/responses/NotFound'}
+  /me/organization-requests/{id}/submit/:
+    post:
+      tags: [Organizaciones]
+      summary: Enviar a revisión sin publicación o acceso automático
+      operationId: submitOwnOrganizationRequest
+      security: [{SessionCookie: []}]
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+        - {$ref: '#/components/parameters/CsrfToken'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [confirms_accuracy, confirms_authority]
+              properties:
+                confirms_accuracy: {type: boolean, const: true}
+                confirms_authority: {type: boolean, const: true}
+      responses:
+        '200':
+          description: Enviada; caduca en90d. Se consulta respuesta en la cuenta, sin correo prometido.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/OrganizationRequest'}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Recepción o permiso no disponibles}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '429': {description: Cuota de envíos excedida}
   /me/organizations/:
     get:
       tags: [Organizaciones]
@@ -1930,6 +2052,7 @@ paths:
                   site_integrations_enabled: {type: boolean}
                   email_delivery_enabled: {type: boolean, description: Transporte configurado por operador; no acredita entrega real}
                   account_security_enabled: {type: boolean, description: Verificación y recuperación habilitadas por operador; no exige envío disponible para confirmar un enlace ya entregado}
+                  organization_requests_enabled: {type: boolean, description: Recepción privada de solicitudes de organización; requiere también contribuciones y datos legales}
                   terms_version: {type: string, maxLength: 32}
                   privacy_version: {type: string, maxLength: 32}
                   legal:
@@ -3664,6 +3787,69 @@ components:
         same_as:
           type: [string, 'null']
           format: uri
+    OrganizationRequestPatch:
+      type: object
+      additionalProperties: false
+      properties:
+        name: {type: string, maxLength: 255, description: Sólo altas; puede estar vacío en borrador}
+        description: {type: string, maxLength: 5000, description: Sólo altas; texto plano opcional}
+        website: {type: string, maxLength: 200, description: Sólo altas; HTTP(S) público opcional}
+        affiliation: {type: string, maxLength: 2000, description: Vínculo declarado, privado; mínimo20 al enviar}
+        evidence_urls:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items: {type: string, format: uri, maxLength: 500}
+          description: Fuentes públicas HTTP(S); al menos una al enviar. No se descargan.
+    OrganizationRequestInput:
+      type: object
+      additionalProperties: false
+      properties:
+        kind: {type: string, enum: [create, claim]}
+        organization_id: {type: [string, 'null'], format: uuid, description: Sólo claim; identidad pública verificada}
+        name: {type: string, maxLength: 255}
+        description: {type: string, maxLength: 5000}
+        website: {type: string, maxLength: 200}
+        affiliation: {type: string, maxLength: 2000}
+        evidence_urls:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items: {type: string, format: uri, maxLength: 500}
+    OrganizationRequest:
+      type: object
+      additionalProperties: false
+      required: [id, kind, state, organization_id, name, description, website, affiliation, evidence_urls, organization, feedback, created_at, updated_at, submitted_at, expires_at, closed_at]
+      properties:
+        id: {type: string, format: uuid}
+        kind: {type: string, enum: [create, claim]}
+        state: {type: string, enum: [draft, submitted, approved, rejected, withdrawn, expired]}
+        organization_id: {type: [string, 'null'], format: uuid}
+        name: {type: string}
+        description: {type: string}
+        website: {type: string}
+        affiliation: {type: string}
+        evidence_urls: {type: array, maxItems: 5, items: {type: string, format: uri}}
+        organization:
+          oneOf:
+            - {$ref: '#/components/schemas/Organization'}
+            - {type: 'null'}
+        feedback: {type: string, description: Respuesta para esta cuenta; nunca nota interna}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+        submitted_at: {type: [string, 'null'], format: date-time}
+        expires_at: {type: [string, 'null'], format: date-time}
+        closed_at: {type: [string, 'null'], format: date-time}
+    PaginatedOrganizationRequests:
+      type: object
+      required: [count, next, previous, results]
+      properties:
+        count: {type: integer, minimum: 0}
+        next: {type: [string, 'null'], format: uri}
+        previous: {type: [string, 'null'], format: uri}
+        results:
+          type: array
+          items: {$ref: '#/components/schemas/OrganizationRequest'}
     Organization:
       type: object
       additionalProperties: false

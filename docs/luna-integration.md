@@ -175,3 +175,12 @@ paginada con papeles organizador/publicador separados y JSON-LD con identidad es
 Luna y otros clientes sólo consumen estas lecturas públicas; no reciben contactos,
 membresías, identidad personal o permisos. No sustituye la reclamación editorial ni
 activa integraciones privadas. Retirar verificación oculta todos los recursos del perfil.
+
+
+## Alta y acceso inicial a organizaciones (#88)
+
+[Decisión y privacidad](organization-requests.md): solicitudes personales privadas con
+sesión/CSRF, revisión humana y acceso inicial sin ancla heredada o membresías previas.
+Luna consume catálogo público; no recibe solicitudes, notas, cuentas o permisos. La
+aprobación no publica eventos ni comparte identidad con clientes externos. Se mantienen
+separados correo, representación institucional y permisos editoriales.

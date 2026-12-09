@@ -117,6 +117,13 @@ class PublicOrganizationTests(TestCase):
         self.base = f'/api/v1/organizations/{self.org.slug}/'
         self.page = f'/organizaciones/{self.org.slug}/'
 
+    def test_empty_biography_has_page_metadata_without_inventing_schema_description(self):
+        response = self.client.get(f'/organizaciones/{self.other.slug}/')
+        self.assertContains(response, 'Consulta la programación pública de esta organización')
+        self.assertNotContains(response, '<meta name="description" content="">')
+        schema = self.api.get(f'/api/v1/organizations/{self.other.slug}/schema/').json()
+        self.assertNotIn('description', schema)
+
     def ids(self, **query):
         response = self.api.get(self.base + 'events/', query)
         self.assertEqual(response.status_code, 200, response.content)

@@ -1,0 +1,92 @@
+{
+  "source": "FICTICIA accounts and organizations; three seed DEMO events in isolated SQLite. No provider or real approvals.",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "reducedMotion": false,
+      "sessionCSRF": true,
+      "draftAndEdit": true,
+      "explicitDeclarations": true,
+      "submitForReview": true,
+      "withdraw": false,
+      "overflow": false,
+      "jsErrors": [],
+      "http5xx": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "reducedMotion": false,
+      "sessionCSRF": true,
+      "draftAndEdit": true,
+      "explicitDeclarations": true,
+      "submitForReview": true,
+      "withdraw": true,
+      "overflow": false,
+      "jsErrors": [],
+      "http5xx": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "reducedMotion": false,
+      "sessionCSRF": true,
+      "draftAndEdit": true,
+      "explicitDeclarations": true,
+      "submitForReview": true,
+      "withdraw": true,
+      "overflow": false,
+      "jsErrors": [],
+      "http5xx": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "reducedMotion": false,
+      "sessionCSRF": true,
+      "draftAndEdit": true,
+      "explicitDeclarations": true,
+      "submitForReview": true,
+      "withdraw": true,
+      "overflow": false,
+      "jsErrors": [],
+      "http5xx": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "reducedMotion": true,
+      "sessionCSRF": true,
+      "draftAndEdit": true,
+      "explicitDeclarations": true,
+      "submitForReview": true,
+      "withdraw": true,
+      "overflow": false,
+      "jsErrors": [],
+      "http5xx": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "reducedMotion": true,
+      "sessionCSRF": true,
+      "draftAndEdit": true,
+      "explicitDeclarations": true,
+      "submitForReview": true,
+      "withdraw": true,
+      "overflow": false,
+      "jsErrors": [],
+      "http5xx": []
+    }
+  ],
+  "adminReviewLocalDouble": true,
+  "teamReloadAfterApproval": true,
+  "status": "PASS"
+}

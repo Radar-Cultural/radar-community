@@ -366,3 +366,88 @@ class AccountSecurityQuota(models.Model):
 
     def __str__(self):
         return 'Account mail quota'
+
+
+class OrganizationRequest(models.Model):
+    KIND_CHOICES = [('create', 'Alta'), ('claim', 'Acceso inicial')]
+    STATE_CHOICES = [
+        (v, v)
+        for v in ('draft', 'submitted', 'approved', 'rejected', 'withdrawn', 'expired', 'purged')
+    ]
+    ACTIVE_STATES = ('draft', 'submitted')
+    TERMINAL_STATES = ('approved', 'rejected', 'withdrawn', 'expired')
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    requester = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name='organization_requests'
+    )
+    organization = models.ForeignKey(
+        OrganizationProfile,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='access_requests',
+    )
+    kind = models.CharField(max_length=8, choices=KIND_CHOICES)
+    state = models.CharField(max_length=12, choices=STATE_CHOICES, default='draft', db_index=True)
+    name = models.CharField(max_length=255, blank=True)
+    description = models.TextField(max_length=5000, blank=True)
+    website = models.URLField(max_length=200, blank=True)
+    affiliation = models.TextField(max_length=2000, blank=True)
+    evidence_urls = models.JSONField(default=list, blank=True)
+    fingerprint = models.CharField(max_length=64, editable=False, blank=True)
+    email_stamp = models.CharField(max_length=64, editable=False, blank=True)
+    credential_stamp = models.CharField(max_length=64, editable=False, blank=True)
+    accuracy_accepted_at = models.DateTimeField(null=True, blank=True, editable=False)
+    authority_accepted_at = models.DateTimeField(null=True, blank=True, editable=False)
+    terms_version = models.CharField(max_length=32, blank=True, editable=False)
+    privacy_version = models.CharField(max_length=32, blank=True, editable=False)
+    submitted_at = models.DateTimeField(null=True, blank=True, editable=False)
+    expires_at = models.DateTimeField(null=True, blank=True, editable=False, db_index=True)
+    closed_at = models.DateTimeField(null=True, blank=True, editable=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True, db_index=True)
+
+    class Meta:
+        permissions = [('review_organizationrequest', 'Puede revisar solicitudes de organización')]
+        constraints = [
+            models.UniqueConstraint(
+                fields=('requester', 'fingerprint'),
+                condition=models.Q(state__in=('draft', 'submitted')),
+                name='unique_active_org_request',
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.pk} · {self.state}'
+
+
+class OrganizationRequestDecision(models.Model):
+    request = models.OneToOneField(
+        OrganizationRequest, on_delete=models.CASCADE, related_name='decision'
+    )
+    reviewer = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, related_name='+')
+    decision = models.CharField(
+        max_length=8, choices=[('approved', 'Aprobada'), ('rejected', 'Rechazada')]
+    )
+    feedback = models.TextField(max_length=1000)
+    method = models.CharField(
+        max_length=24,
+        blank=True,
+        choices=[
+            ('public_sources', 'Fuentes oficiales y control de cuenta'),
+            ('direct_confirmation', 'Confirmación directa de identidad y representación'),
+        ],
+    )
+    internal_note = models.TextField(max_length=2000, blank=True)
+    sources = models.JSONField(default=list, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.request_id} · {self.decision}'
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            from django.core.exceptions import ValidationError
+
+            raise ValidationError('Una decisión registrada no se modifica.')
+        return super().save(*args, **kwargs)

@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ec
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.test import TestCase, override_settings
 from django.utils import timezone
@@ -65,7 +66,7 @@ class NotificationFlowTests(TestCase):
                 'endpoint': 'https://fcm.googleapis.com/fcm/send/fixture-only',
                 'keys': self.keys,
                 'consent': True,
-                'privacy_version': '2026-11-29',
+                'privacy_version': settings.PRIVACY_NOTICE_VERSION,
             },
             format='json',
         )
@@ -247,7 +248,7 @@ class NotificationFlowTests(TestCase):
                 'endpoint': 'https://fcm.googleapis.com/fcm/send/session-fixture',
                 'keys': self.keys,
                 'consent': True,
-                'privacy_version': '2026-11-29',
+                'privacy_version': settings.PRIVACY_NOTICE_VERSION,
             },
             format='json',
         )

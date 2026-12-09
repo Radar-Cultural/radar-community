@@ -20,6 +20,11 @@ from .auth_views import (
 from .contribution_views import OwnEventsView, OwnEventView, SubmitOwnEventView
 from .export_views import PublicEventExportView
 from .nearby_views import NearbyEventsView
+from .organization_request_views import (
+    OwnOrganizationRequestsView,
+    OwnOrganizationRequestView,
+    SubmitOrganizationRequestView,
+)
 from .preference_views import OwnPreferencesView
 from .team_views import (
     AcceptInvitationView,
@@ -67,6 +72,21 @@ urlpatterns = [
     path('', include('apps.proposals.urls')),
     path('widgets/config/', WidgetConfigView.as_view(), name='widget-config'),
     path('widgets/preview/', WidgetPreviewView.as_view({'get': 'preview'}), name='widget-preview'),
+    path(
+        'me/organization-requests/',
+        OwnOrganizationRequestsView.as_view(),
+        name='own-organization-requests',
+    ),
+    path(
+        'me/organization-requests/<uuid:pk>/',
+        OwnOrganizationRequestView.as_view(),
+        name='own-organization-request',
+    ),
+    path(
+        'me/organization-requests/<uuid:pk>/submit/',
+        SubmitOrganizationRequestView.as_view(),
+        name='submit-organization-request',
+    ),
     path('me/organizations/', OwnOrganizationsView.as_view(), name='own-organizations'),
     path(
         'organizations/<slug:slug>/members/',

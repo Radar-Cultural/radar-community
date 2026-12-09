@@ -1,0 +1,12 @@
+[Unit]
+Description=Radar production hourly organization request retention
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=3m
+AccuracySec=1m
+Persistent=true
+Unit=radar-community-organization-requests-production.service
+
+[Install]
+WantedBy=timers.target

@@ -110,6 +110,14 @@ onMounted(() => {
           )
         }}
       </p>
+      <h2>{{ t('Solicitudes de organización') }}</h2>
+      <p>
+        {{
+          t(
+            'Las solicitudes de alta o acceso inicial de organizaciones son privadas. Tratamos tu vínculo con la organización, fuentes públicas, declaraciones, versiones del aviso y términos, y huellas de correo y credencial para evitar aprobar un envío tras un cambio de cuenta. La revisión humana separa su respuesta visible de las comprobaciones internas. No envíes documentos de identidad, secretos ni datos sensibles. Los borradores inactivos se eliminan a los 90 días; los envíos caducan a los 90 días y las solicitudes cerradas se anonimizan tras 180 días, sin borrar la organización ni su auditoría de accesos. El estado se consulta en tu cuenta; no se promete correo automático.',
+          )
+        }}
+      </p>
       <h2>{{ t('Invitaciones de equipo') }}</h2>
       <p>
         {{
