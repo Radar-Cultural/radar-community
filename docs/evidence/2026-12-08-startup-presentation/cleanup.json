@@ -1,0 +1,17 @@
+{
+  "servers": [
+    {
+      "port": 8020,
+      "stoppedOwnReviewServer": true
+    },
+    {
+      "port": 5190,
+      "stoppedOwnReviewServer": true
+    },
+    {
+      "port": 5192,
+      "stoppedOwnReviewServer": true
+    }
+  ],
+  "ownerPortsOperated": false
+}

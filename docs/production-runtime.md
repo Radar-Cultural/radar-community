@@ -1,84 +1,76 @@
 # Estado operativo actual: 8 de diciembre de 2026
 
-**Producción y TEST ejecutan `20261208-org-requests-ba32184`**, integrado como main
-`ed7ab06da24e12c172b2d1766b51d8b962296d16` mediante
-[PR89](https://github.com/Radar-Cultural/radar-community/pull/89).
-CI del [PR48219826698](https://github.com/Radar-Cultural/radar-community/actions/runs/48219826698)
-y de [main48220346834](https://github.com/Radar-Cultural/radar-community/actions/runs/48220346834)
-verdes. Backend/frontend del artefacto coinciden con main. ARM/Python3.13/PostgreSQL17:
-**416 pruebas en 94,290 s**, dos omisiones, sobre base aislada; rol ya sin CREATEDB.
+**Producción y TEST ejecutan `20261208-startup-f72bde6`**, integrado como main
+`3122cb2cdaa2d1e64307bf8afbadcbdec7bcb412` mediante
+[PR93](https://github.com/Radar-Cultural/radar-community/pull/93).
+CI del [PR48228105652](https://github.com/Radar-Cultural/radar-community/actions/runs/48228105652)
+y de [main48228446352](https://github.com/Radar-Cultural/radar-community/actions/runs/48228446352)
+verdes: workflow correcto, SHA y ambos jobs. Backend/frontend del artefacto coinciden con
+main. ARM/Python 3.13/PostgreSQL 17: **416 pruebas en 95,370 s**, dos omisiones, base aislada;
+rol de validación ya sin CREATEDB.
 
-## Organizaciones y controles
+## Producto, organizaciones y controles
+
+Portada, Colaborar y README presentan una plataforma cultural vigente, con historia del
+concurso conservada aparte. Navegación previa y créditos preservados; aviso de licencia
+muestra la CC BY 4.0 existente. [Alcance, pruebas y límites](startup-presentation.md).
+La cobertura de idiomas de todas las rutas/formularios continúa en #92.
 
 [Mi cuenta](https://radarcultural.mx/cuenta/#solicitudes-organizacion) permite a personas
-difusoras pedir alta o acceso inicial a una organización. La solicitud permanece privada y
-no concede acceso hasta revisión humana. Una organización con historial de integrantes usa
-invitaciones; la solicitud no transfiere ni revive accesos. Aprobación sólo con permisos
-explícitos, sin autorrevisión, fuentes revisadas y comprobación de cuenta/representación.
-Django Admin conserva publicación de eventos. [Contrato, flujo y límites](organization-requests.md).
+difusoras pedir alta o acceso inicial a una organización. Solicitud privada, revisión humana,
+sin autorrevisión ni acceso automático. Equipos con historial utilizan invitaciones.
+Django Admin conserva publicación de eventos. [Contrato y límites](organization-requests.md).
 
-Recepción de solicitudes, registro, contribuciones y Web Push habilitados. Integraciones,
-propuestas nativas y harvesting siguen cerrados. Correo real y seguridad por correo siguen
-apagados: [#80](https://github.com/Radar-Cultural/radar-community/issues/80) depende de
-la activación/recepción real de Resend. Las invitaciones manuales siguen disponibles.
-No se creó un worker de correo por haber pasado pruebas con un doble local.
+Registro, contribuciones, solicitudes y Web Push habilitados. Integraciones, propuestas
+nativas y harvesting cerrados. Correo real y seguridad por correo apagados: #80 depende de
+activación y recepción real de Resend. Invitaciones manuales disponibles. No se instaló
+un worker de envío por haber pasado pruebas con un doble local.
 
-## Migración y datos
+## Datos y migraciones
 
-Respaldo fresco antes de cada migración. `accounts0010` agrega dos tablas y una restricción
-a la nueva tabla: 59 tablas anteriores y sus 1.780 filas TEST / 766 de producción intactas,
-sin modificaciones o bajas. Doce metadatos Django nuevos por base; tablas nuevas inicialmente
-vacías. La comparación privada cubre columnas originales, incluidas credenciales y equipos.
+Esta entrega no ejecutó migraciones ni importaciones. Mantiene **258 eventos TEST y 50 en
+producción**. La migración aditiva anterior `accounts0010` y su comparación de 59 tablas
+con 1.780 filas TEST / 766 de producción intactas se documentan en
+[evidencia de solicitudes](evidence/2026-12-08-organization-requests/operations.json).
+No hubo bajas, modificaciones o entidades ficticias para poblar el catálogo en esta entrega.
+TEST conserva Luna como único perfil verificado; producción mantiene su estado vacío real.
 
-Se conservan **258 eventos TEST y 50 en producción**, sin importar ni copiar datos en esta
-entrega. TEST mantiene una organización verificada, Luna, con siete publicaciones como
-difusora y seis imágenes reales. Producción conserva cero perfiles verificados: directorio
-vacío coherente. No se inventaron organizaciones, membresías o aprobaciones para poblarlo.
-Los [perfiles públicos](organization-agenda.md), portada, mapa y atribuciones se conservaron.
+## Configuración, respaldo y operación
 
-## Configuración y operación
+Respaldo fresco antes de cada activación. TEST se activó y auditó antes de producción, con
+el mismo artefacto y bases/usuarios separados. Sólo se sustituyó STATIC_ROOT. Nueve flags,
+versión del aviso `2026-12-08-organizations`, claves, cookies y demás líneas del entorno
+se conservaron. El operador rechaza cualquier migración pendiente y revierte código/entorno
+si sus comprobaciones fallan.
 
-Se activó TEST, se auditó públicamente y después se repitió en producción. Mismo artefacto,
-bases y usuarios separados; claves/cookies preservadas. Sólo cambiaron STATIC_ROOT,
-ORGANIZATION_REQUESTS_ENABLED y PRIVACY_NOTICE_VERSION. Aviso actual:
-`2026-12-08-organizations`, antes `2026-11-29-reminders`. Las demás líneas del entorno se
-conservaron. La activación no ejecuta migraciones pendientes: éstas pasan antes por el guard.
-
-Los servicios/timers `radar-community-organization-requests-{test,production}` son exclusivos
-de Radar, comprobados con systemd, hashes de main y primera ejecución correcta. Ambos timers
-observados enabled/active; frecuencia horaria y límite de mil solicitudes por pasada. La
-limpieza funciona aun con recepción pausada. No se editaron Nginx, Cloudflare ni otros
-servicios; sólo se reiniciaron instancias Radar, ejecutó su respaldo e instalaron estas cuatro
-unidades. R2 aplazado y cron de operaciones Cloudflare conserva su pausa.
+Los timers `radar-community-organization-requests-{test,production}` siguen enabled/active,
+horarios con límite 1000. Se conservan las unidades instaladas en PR89. Sólo se operaron
+servicios y archivos de Radar; Nginx, Cloudflare y otros despliegues permanecieron intactos.
+R2 aplazado y cron de operaciones Cloudflare conserva su pausa.
 
 Backend: `/opt/radar-community/current` y `/opt/radar-community/instances/test/current`.
-Frontend: `/opt/radar-community/deployments/20261208-org-requests-ba32184-{production,test}/frontend`.
-Rollback de código conservado: `20261208-organizations-6ec8046`; no elimina las tablas ni
-revierte datos. La condición de ruta impide correr la limpieza si el código anterior carece
-del comando. Restaurar bases requiere su propia decisión y respaldo.
+Frontend: `/opt/radar-community/deployments/20261208-startup-f72bde6-{production,test}/frontend`.
+Rollback de código conservado: `20261208-org-requests-ba32184`. No implica restaurar bases
+ni eliminar tablas.
 
-Artefacto363archivos SHA256:
-`1924da42d864506d03aa859367482ca686af7f39fa19138e496c8a9229a540a5`.
-Manifiesto: `98251924a8a615baf546c9c55084bee09770771759cf0aa4f6b4cb9dd0051676`.
-[Evidencia](evidence/2026-12-08-organization-requests/): local, ARM, migraciones, timers,
-activación y público separados. Los cuatro archivos de unidades se verifican contra main
-por hashes propios, fuera del paquete backend/frontend.
+Artefacto363 archivos SHA256:
+`6430f92e5ec3b07e36d2639765f1d1d82ed13f4cdadb049606f02cd42d37da49`.
+Manifiesto: `de2ee59c80c6c7b6c452bd4dc420ba8874d2ad950d30b20162f0a25731a51d1f`.
+[Evidencia](evidence/2026-12-08-startup-presentation/): local, ARM, activaciones y dominios
+públicos separados.
 
 ## Verificación y límites
 
-416 pruebas completas SQLite (90,723 s, 16 omisiones) y PostgreSQL18.7 (107,522 s, dos
-omisiones); frontend instalación fijada, formato, lint, tipos, tres archivos Node y build.
-Seis recorridos locales, ocho de idiomas y dos del compilado comprueban declaraciones,
-borrador/envío, revisión/retirada, búsqueda y recuperación. Doble de aprobación sólo local;
-ninguna revisión pública ficticia. Sin desbordes ni errores JS. Tres servidores propios de
-revisión cerrados; no se operó sobre8000/5173 del propietario.
+416 pruebas SQLite 77,317 s / 16 omisiones y PostgreSQL 18.7 88,936 s / dos omisiones; frontend
+instalación fijada, formato, lint, tipos, tres archivos Node y build. Seis recorridos locales,
+ocho de idiomas y dos del compilado. Pruebas aisladas de recuperación de GitHub identificadas
+como tales; no sustituyen la observación del proveedor real.
 
-Cada dominio pasa seis revisiones públicas de cuenta/aviso y seis de organizaciones. API200,
-privado anónimo403/no-store, Cloudflare DYNAMIC y TEST/noindex observados. Cero escrituras
-públicas de prueba. Estas lecturas no prueban una aprobación humana real, envío de correo,
-push, carga masiva ni restauración de respaldos. El resto de la checklist sigue activo:
-piloto organizacional, perfil ampliado de eventos complejos, fuente vigente Puebla con
-derechos, módulos Institutional y continuidad.
+Cada dominio pasa seis revisiones públicas de portada/Colaborar en tres tamaños y dos temas,
+licencia móvil inglesa, fragmentos previos, catálogo 200 y cabeceras Cloudflare/DYNAMIC.
+Sin desbordes, errores JS/HTTP inesperados o escrituras de prueba; TEST conserva noindex.
+Las consultas de GitHub y su resultado se consignan aparte. Estas lecturas no prueban correo,
+aprobación humana real, push, carga masiva ni restauración. La checklist general sigue activa.
 
 ---
 
