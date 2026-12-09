@@ -69,6 +69,9 @@ def llms(request):
 ## Entradas públicas
 - [Inicio]({base}/): descubre, explora y conecta.
 - [Agenda]({base}/agenda/): eventos; confirma horarios y disponibilidad con la fuente.
+- [Organizaciones]({base}/organizaciones/): perfiles y agenda; organiza/difunde.
+- [Organizaciones JSON]({base}/backend/api/v1/organizations/):
+  sigue public_url, events_url y schema_url. Contactos e integrantes son privados.
 - [API y documentación]({base}/backend/): lectura pública paginada, sin cuenta.
 - [OpenAPI]({base}/backend/openapi.yaml): contrato autoritativo y límites de filtros.
 - [Eventos JSON]({base}/backend/api/v1/events/?page_size=20): sigue next; máximo 100 por página.

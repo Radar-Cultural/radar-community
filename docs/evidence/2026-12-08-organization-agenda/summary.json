@@ -1,0 +1,40 @@
+{
+  "issue": 85,
+  "local": {
+    "sqlite": {
+      "tests": 392,
+      "seconds": 70.061,
+      "skipped": 13,
+      "status": "PASS"
+    },
+    "pg": {
+      "tests": 392,
+      "seconds": 81.771,
+      "skipped": 2,
+      "status": "PASS"
+    },
+    "finalFocal": {
+      "tests": 20,
+      "seconds": 2.461,
+      "status": "PASS"
+    }
+  },
+  "browser": {
+    "responsiveCases": 6,
+    "nativeLocaleCases": 8,
+    "noJavaScriptCases": 2,
+    "errorRecoveryCases": 2,
+    "data": "three seed_demo_events; FICTICIA organizations only; isolated SQLite"
+  },
+  "frontend": [
+    "frozen install",
+    "format",
+    "lint",
+    "typecheck",
+    "Node tests",
+    "build"
+  ],
+  "migration": "none",
+  "imports": "none",
+  "ciARMAndDeployment": "pending"
+}

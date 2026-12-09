@@ -77,6 +77,14 @@ onMounted(() => {
     </template>
     <template v-if="page === 'privacy'">
       <h2>Qué datos tratamos y para qué</h2>
+      <p v-if="page === 'privacy'">
+        {{
+          t(
+            'Los perfiles y agendas de organizaciones son públicos. No muestran correos de contacto, integrantes, permisos o auditoría. La consulta no crea un historial en tu cuenta ni cambia tus gustos o ubicación. Las búsquedas viajan en la URL y pueden aparecer en registros técnicos de acceso.',
+          )
+        }}
+      </p>
+
       <p>
         Para crear y proteger una cuenta tratamos nombre de usuario, correo electrónico, contraseña
         protegida mediante hash y, si lo eliges, nombre público. Conservamos fecha y versión de la

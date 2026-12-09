@@ -2618,6 +2618,56 @@ paths:
                 $ref: '#/components/schemas/Organization'
         '404':
           $ref: '#/components/responses/NotFound'
+  /organizations/{slug}/events/:
+    get:
+      tags: [Organizaciones]
+      summary: Consultar programación pública según el papel de una organización verificada
+      operationId: listOrganizationEvents
+      description: Sólo funciones o agrupaciones públicas. Una ficha relacionada por ambos papeles aparece una vez. Próximos incluye actividades en curso y programa interno futuro; en agrupaciones, funciones descendientes públicas hasta tres niveles. No inventa fechas. No publica contactos, integrantes o permisos.
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+        - name: role
+          in: query
+          schema: {type: string, enum: [all, organizer, publisher], default: all}
+          description: Organiza realmente, difunde como organización publicadora o cualquiera de ambos.
+        - name: period
+          in: query
+          schema: {type: string, enum: [upcoming, past, all], default: upcoming}
+          description: Periodo relativo al instante UTC de la consulta; pasados excluye todas las funciones todavía en curso.
+        - name: event_kind
+          in: query
+          schema: {type: string, enum: [occurrence, series, festival], default: occurrence}
+        - name: q
+          in: query
+          schema: {type: string, maxLength: 120}
+          description: Texto del título, resumen o descripción.
+      responses:
+        '200':
+          description: Página de fichas canónicas aprobadas, orden estable por inicio e ID; pasados en orden descendente de inicio.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/PaginatedEvents'}
+        '400':
+          $ref: '#/components/responses/InvalidQuery'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /organizations/{slug}/schema/:
+    get:
+      tags: [Organizaciones]
+      summary: Identidad pública de organización en Schema.org JSON-LD
+      operationId: retrieveOrganizationSchema
+      parameters:
+        - {name: slug, in: path, required: true, schema: {type: string}}
+      responses:
+        '200':
+          description: Organization con URN UUID estable, URL del perfil y sameAs revisados. Sin contactos ni miembros.
+          content:
+            application/ld+json:
+              schema: {$ref: '#/components/schemas/OrganizationSchema'}
+        '404':
+          $ref: '#/components/responses/NotFound'
 components:
   securitySchemes:
     SiteBearer:
@@ -3617,7 +3667,7 @@ components:
     Organization:
       type: object
       additionalProperties: false
-      required: [id, name, slug, description, website, same_as, verified]
+      required: [id, name, slug, description, website, same_as, verified, public_url, events_url, schema_url]
       properties:
         id:
           type: string
@@ -3638,6 +3688,34 @@ components:
             format: uri
         verified:
           type: boolean
+        public_url:
+          type: string
+          format: uri
+          readOnly: true
+          description: Perfil HTML canónico, con BACKEND_PATH_PREFIX cuando corresponda.
+        events_url:
+          type: string
+          format: uri
+          readOnly: true
+          description: Agenda paginada pública; no es una descarga global ni una API privada.
+        schema_url:
+          type: string
+          format: uri
+          readOnly: true
+    OrganizationSchema:
+      type: object
+      additionalProperties: false
+      required: ['@context', '@type', '@id', name, url, sameAs]
+      properties:
+        '@context': {type: string, const: 'https://schema.org'}
+        '@type': {type: string, const: Organization}
+        '@id': {type: string, pattern: '^urn:uuid:'}
+        name: {type: string}
+        url: {type: string, format: uri}
+        description: {type: string}
+        sameAs:
+          type: array
+          items: {type: string, format: uri}
     ScheduleItem:
       type: object
       additionalProperties: false

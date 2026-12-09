@@ -23,6 +23,7 @@ import { initTheme } from './composables/useTheme'
 const CollaboratePage = page(() => import('./components/CollaboratePage.vue'))
 const AccountPage = page(() => import('./components/AccountPage.vue'))
 const AgendaPage = page(() => import('./components/AgendaPage.vue'))
+const OrganizationsPage = page(() => import('./components/OrganizationsPage.vue'))
 const ContributePage = page(() => import('./components/ContributePage.vue'))
 const EmbedWidget = page(() => import('./components/EmbedWidget.vue'))
 const EventPage = page(() => import('./components/EventPage.vue'))
@@ -36,6 +37,7 @@ const isHome = path === '/'
 const isCollaborate = path === '/colaborar/'
 const isAgenda = path === '/agenda/'
 const isMap = path === '/mapa/'
+const isOrganizations = path === '/organizaciones/'
 const isAccount = path === '/cuenta/'
 const isContribute = path === '/publicar/'
 const isWidgetStudio = path === '/widgets/'
@@ -64,6 +66,7 @@ onMounted(initTheme)
       <CollaboratePage v-else-if="isCollaborate" />
       <AgendaPage v-else-if="isAgenda" />
       <MapPage v-else-if="isMap" />
+      <OrganizationsPage v-else-if="isOrganizations" />
       <AccountPage v-else-if="isAccount" />
       <ContributePage v-else-if="isContribute" />
       <WidgetStudio v-else-if="isWidgetStudio" />

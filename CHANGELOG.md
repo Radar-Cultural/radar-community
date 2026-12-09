@@ -8,6 +8,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Added
 
+- Directorio y perfiles públicos de organizaciones verificadas con agenda por papel/periodo, JSON-LD, enlaces de identidad, OG y sitemap; conserva privacidad de integrantes y revisión editorial.
+
 - Preparación de verificación de correo y recuperación con enlaces de un uso, CSRF, cuotas privadas y revocación de sesiones/push al confirmar; envío real cerrado hasta validar proveedor.
 
 - Invitaciones de equipo por enlace privado, consulta paginada y revocación/salida con contribuciones pausadas; transporte opcional cifrado para Resend, desactivado hasta validación operativa.

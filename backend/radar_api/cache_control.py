@@ -15,6 +15,8 @@ class PublicContentCacheControlMiddleware:
         if (
             path.startswith('/api/v1/')
             or path.startswith('/eventos/')
+            or path.startswith('/organizaciones/')
+            or path.startswith(('/og/organizations/', '/og/events/'))
             or path == '/sitemap.xml'
             or (path.startswith('/sitemap-') and path.endswith('.xml'))
         ):
@@ -29,6 +31,7 @@ class PublicContentCacheControlMiddleware:
                     '/api/v1/places/',
                     '/api/v1/categories/',
                     '/api/v1/audiences/',
+                    '/api/v1/organizations/',
                 )
             )
         ):

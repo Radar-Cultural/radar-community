@@ -18,6 +18,10 @@ export default defineConfig(({ mode }) => {
           target: env.API_PROXY_TARGET || 'http://127.0.0.1:8000',
           changeOrigin: false,
         },
+        '^/organizaciones/[^/]+/': {
+          target: env.API_PROXY_TARGET || 'http://127.0.0.1:8000',
+          changeOrigin: false,
+        },
         '/eventos/': {
           target: env.API_PROXY_TARGET || 'http://127.0.0.1:8000',
           changeOrigin: false,
@@ -46,6 +50,7 @@ export default defineConfig(({ mode }) => {
           home: resolve(process.cwd(), 'index.html'),
           colaborar: resolve(process.cwd(), 'colaborar/index.html'),
           agenda: resolve(process.cwd(), 'agenda/index.html'),
+          organizaciones: resolve(process.cwd(), 'organizaciones/index.html'),
           mapa: resolve(process.cwd(), 'mapa/index.html'),
           cuenta: resolve(process.cwd(), 'cuenta/index.html'),
           publicar: resolve(process.cwd(), 'publicar/index.html'),

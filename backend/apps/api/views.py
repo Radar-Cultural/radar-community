@@ -10,7 +10,13 @@ from rest_framework.decorators import action, api_view, permission_classes, rend
 from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 
-from apps.accounts.models import OrganizationProfile
+from apps.accounts.public_organizations import (
+    OrganizationQueryError,
+    agenda_selection,
+    organization_events,
+    organization_schema,
+    verified_organizations,
+)
 from apps.catalog.models import Audience, Category, Place
 from apps.events.models import Event
 from apps.events.services.calendar import render_event_calendar
@@ -67,7 +73,9 @@ class OrganizationViewSet(PublicReadOnlyViewSet):
     lookup_field = 'slug'
 
     def get_queryset(self):
-        queryset = OrganizationProfile.objects.filter(is_verified=True).order_by('official_name')
+        queryset = verified_organizations()
+        if getattr(self, 'action', None) != 'list':
+            return queryset
         query = self.request.query_params.get('q', '').strip()
         if len(query) > 120:
             raise ValidationError({'q': 'La búsqueda no puede exceder 120 caracteres.'})
@@ -76,6 +84,28 @@ class OrganizationViewSet(PublicReadOnlyViewSet):
                 Q(official_name__icontains=query) | Q(description__icontains=query)
             )
         return queryset
+
+    @action(detail=True, methods=['get'])
+    def events(self, request, slug=None):
+        organization = self.get_object()
+        try:
+            selection = agenda_selection(request.query_params)
+        except OrganizationQueryError as error:
+            raise ValidationError(error.args[0]) from error
+        page = self.paginate_queryset(organization_events(organization, selection))
+        return self.get_paginated_response(
+            EventSerializer(page, many=True, context={'request': request}).data
+        )
+
+    @action(
+        detail=True,
+        methods=['get'],
+        renderer_classes=[JsonLdRenderer],
+        url_path='schema',
+        url_name='schema',
+    )
+    def linked_data(self, request, slug=None):
+        return Response(organization_schema(self.get_object(), request))
 
 
 class EventViewSet(PublicReadOnlyViewSet):

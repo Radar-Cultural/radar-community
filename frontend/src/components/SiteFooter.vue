@@ -36,7 +36,7 @@ import { backendPortal } from '../api/links'
       <nav :aria-label="t('Proyecto')">
         <strong>{{ t('Conecta') }}</strong
         ><a href="/colaborar/">{{ t('Colaborar') }}</a
-        ><a href="/colaborar/#coafina-2026">{{ t('CoAfina 2026') }}</a
+        ><a href="/organizaciones/">{{ t('Organizaciones') }}</a
         ><a :href="backendPortal">{{ t('API y documentación') }}</a
         ><a href="https://github.com/Radar-Cultural/radar-community">{{ t('Repositorio ↗') }}</a
         ><a href="/cuenta/">{{ t('Mi cuenta') }}</a>

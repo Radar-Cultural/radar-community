@@ -118,8 +118,20 @@ msgstr "Online access"
 msgid "Acceso público"
 msgstr "Public access"
 
+msgid "Acceso revocado"
+msgstr "Access revoked"
+
+msgid "Aceptada"
+msgstr "Accepted"
+
+msgid "Aceptar invitación"
+msgstr "Accept invitation"
+
 msgid "Acerca tu trabajo a nuevos públicos"
 msgstr "Bring your work to new audiences"
+
+msgid "Acercar mapa"
+msgstr "Zoom in"
 
 msgid "Activa el perfil difusor para preparar borradores. Cada envío pasa por revisión editorial."
 msgstr "Enable the promoter profile to prepare drafts. Every submission undergoes editorial review."
@@ -139,8 +151,20 @@ msgstr "Refresh notices"
 msgid "Actualizar vista previa"
 msgstr "Update preview"
 
+msgid "Administración"
+msgstr "Administration"
+
+msgid "Administración del equipo"
+msgstr "Team administration"
+
+msgid "Administración permite invitar y gestionar integrantes. No concede permiso editorial para publicar eventos."
+msgstr "Administration allows inviting and managing members. It does not grant editorial permission to publish events."
+
 msgid "Administrar una conexión ↗"
 msgstr "Manage a connection ↗"
+
+msgid "Admitido por el proveedor; recepción no confirmada"
+msgstr "Accepted by provider; receipt unconfirmed"
 
 msgid "Agenda"
 msgstr "Events"
@@ -154,8 +178,14 @@ msgstr "Cultural agenda · Radar"
 msgid "Agenda para tu sitio"
 msgstr "An agenda for your website"
 
+msgid "Agenda por API"
+msgstr "Events API"
+
 msgid "Agotado"
 msgstr "Sold out"
+
+msgid "Ajustar búsqueda"
+msgstr "Search settings"
 
 msgid "Al comenzar"
 msgstr "At the start"
@@ -163,8 +193,20 @@ msgstr "At the start"
 msgid "Al mostrar el mapa se consultan teselas de OpenStreetMap. Calcular tu distancia requiere tu permiso; la ubicación se procesa en tu navegador."
 msgstr "Displaying the map requests OpenStreetMap tiles. Calculating your distance requires permission; location is processed in your browser."
 
+msgid "Alejar mapa"
+msgstr "Zoom out"
+
+msgid "Algunas teselas no cargaron. Los puntos y la lista siguen disponibles."
+msgstr "Some map tiles did not load. Points and the list are still available."
+
+msgid "Alrededor de tu punto"
+msgstr "Around your point"
+
 msgid "Animar puntos"
 msgstr "Animate points"
+
+msgid "Anterior"
+msgstr "Previous"
 
 msgid "Antes de compartir"
 msgstr "Before sharing"
@@ -175,11 +217,20 @@ msgstr "Saved reminder time:"
 msgid "Anticipación por defecto"
 msgstr "Default reminder time"
 
+msgid "Aplicar cambios"
+msgstr "Apply changes"
+
+msgid "Aplicar filtros"
+msgstr "Apply filters"
+
 msgid "Aportación:"
 msgstr "Contribution:"
 
 msgid "Archivo de calendario iCalendar"
 msgstr "iCalendar file"
+
+msgid "Arrastra el punto para cambiar de zona."
+msgstr "Drag the point to change the search area."
 
 msgid "Artistas"
 msgstr "Artists"
@@ -211,8 +262,41 @@ msgstr "Draft received"
 msgid "Busca por disciplina, fechas o lugar. Con una cuenta, puedes orientar el descubrimiento con tus gustos."
 msgstr "Search by discipline, dates or place. With an account, you can shape discovery around your interests."
 
+msgid "Busca una ciudad, usa tu ubicación o elige un punto. Abre un grupo para descubrir sus eventos."
+msgstr "Search for a city, use your location or choose a point. Open a cluster to discover its events."
+
+msgid "Buscando eventos alrededor del punto"
+msgstr "Searching for events around the point"
+
+msgid "Buscando eventos publicados"
+msgstr "Searching published events"
+
+msgid "Buscando lugares…"
+msgstr "Searching for places…"
+
+msgid "Buscar"
+msgstr "Search"
+
+msgid "Buscar a menos de"
+msgstr "Search within"
+
+msgid "Buscar alrededor"
+msgstr "Search nearby"
+
+msgid "Buscar con coordenadas"
+msgstr "Search by coordinates"
+
+msgid "Buscar en el centro visible"
+msgstr "Search at visible centre"
+
+msgid "Buscar en la programación"
+msgstr "Search these events"
+
 msgid "Buscar eventos"
 msgstr "Search events"
+
+msgid "Buscar organizaciones"
+msgstr "Search organizations"
 
 msgid "Búsqueda de hasta 120 caracteres"
 msgstr "Search up to 120 characters"
@@ -220,11 +304,23 @@ msgstr "Search up to 120 characters"
 msgid "Cada lugar"
 msgstr "Every place"
 
+msgid "Caduca:"
+msgstr "Expires:"
+
+msgid "Caducada"
+msgstr "Expired"
+
+msgid "Cambiar a editor"
+msgstr "Make editor"
+
 msgid "Cambiar a modo claro"
 msgstr "Switch to light mode"
 
 msgid "Cambiar a modo oscuro"
 msgstr "Switch to dark mode"
+
+msgid "Cambiar tema"
+msgstr "Change theme"
 
 msgid "Cambios y retiradas de la propia conexión; cursor firmado, páginas acotadas y revalidación pública"
 msgstr "Changes and withdrawals for this connection only; signed cursor, bounded pages and public revalidation"
@@ -235,6 +331,15 @@ msgstr "Channel closed or service unavailable; keep the draft and offer an alter
 msgid "Cancelado"
 msgstr "Cancelled"
 
+msgid "Cancelar"
+msgstr "Cancel"
+
+msgid "Cancelar selección"
+msgstr "Cancel selection"
+
+msgid "Cantidad máxima (1–100)"
+msgstr "Maximum count (1–100)"
+
 msgid "Categoría"
 msgstr "Category"
 
@@ -244,14 +349,32 @@ msgstr "Catalog and filters"
 msgid "Catálogos"
 msgstr "Catalogs"
 
+msgid "Cerca de aquí"
+msgstr "Near here"
+
 msgid "Cerrar"
 msgstr "Close"
+
+msgid "Cerrar detalles"
+msgstr "Close details"
+
+msgid "Cerrar este enlace"
+msgstr "Close this link"
+
+msgid "Cerrar gestión del equipo"
+msgstr "Close team management"
+
+msgid "Cerrar grupo de eventos"
+msgstr "Close event cluster"
 
 msgid "Cerrar menú"
 msgstr "Close menu"
 
 msgid "Cerrar sesión"
 msgstr "Sign out"
+
+msgid "Ciudad o recinto del catálogo"
+msgstr "City or venue in the catalogue"
 
 msgid "Claro"
 msgstr "Light"
@@ -262,6 +385,12 @@ msgstr "CoAfina 2026"
 msgid "CoAfina 2026 · Reto 09"
 msgstr "CoAfina 2026 · Reto 09"
 
+msgid "Colabora con tu cuenta personal. Tu membresía permite preparar borradores de una organización; la publicación requiere revisión editorial."
+msgstr "Collaborate with your personal account. Membership lets you prepare an organization’s drafts; publication requires editorial review."
+
+msgid "Colabora con un equipo"
+msgstr "Work with a team"
+
 msgid "Colaborar"
 msgstr "Contribute"
 
@@ -271,6 +400,12 @@ msgstr "Contribute to the project"
 msgid "Colectivos"
 msgstr "Collectives"
 
+msgid "Coloca el punto con un clic o usa el centro visible."
+msgstr "Click to place the point or use the visible centre."
+
+msgid "Comparte el enlace por un canal privado. No se envió ningún correo."
+msgstr "Share the link privately. No email was sent."
+
 msgid "Comparte la cultura"
 msgstr "Share culture"
 
@@ -279,6 +414,9 @@ msgstr "Share encounters that build community"
 
 msgid "Compartir"
 msgstr "Share"
+
+msgid "Compartir enlace privado"
+msgstr "Share a private link"
 
 msgid "Compartir un evento"
 msgstr "Share an event"
@@ -297,6 +435,9 @@ msgstr "Check your connection and try the service again."
 
 msgid "Comprueba tu conexión. Si estabas guardando algo, revisa su estado antes de volver a enviarlo."
 msgstr "Check your connection. If you were saving something, check its status before submitting again."
+
+msgid "Con JavaScript, las fechas se ajustan a la zona de tu dispositivo. Sin JavaScript, conservan su zona de origen."
+msgstr "With JavaScript, dates use your device’s time zone. Without JavaScript, they retain their original time zone."
 
 msgid "Con costo"
 msgstr "Paid admission"
@@ -334,11 +475,23 @@ msgstr "Configure reminders in Radar"
 msgid "Configurar un widget ↗"
 msgstr "Configure a widget ↗"
 
+msgid "Confirmar"
+msgstr "Confirm"
+
+msgid "Confirmar contraseña nueva"
+msgstr "Confirm new password"
+
 msgid "Confirmar en la fuente ↗"
 msgstr "Confirm with source ↗"
 
+msgid "Confirmar mi correo"
+msgstr "Confirm my email"
+
 msgid "Conflicto de revisión, duplicado activo o transición incompatible; consulta el estado antes de reenviar"
 msgstr "Revision conflict, active duplicate or incompatible transition; check status before resubmitting"
+
+msgid "Conoce organizaciones verificadas y consulta la programación que organizan o difunden en Radar Cultural."
+msgstr "Meet verified organizations and explore the events they organize or share on Radar Cultural."
 
 msgid "Conocer la API ↗"
 msgstr "Explore the API ↗"
@@ -367,6 +520,21 @@ msgstr "Check options at the source."
 msgid "Consulta los datos estructurados de esta ficha y conserva su fuente al reutilizarlos."
 msgstr "View this entry’s structured data and preserve its source when reusing it."
 
+msgid "Consulta quién organiza cada evento y quién comparte su información."
+msgstr "See who organizes each event and who shares its information."
+
+msgid "Consultando integrantes…"
+msgstr "Loading members…"
+
+msgid "Consultando invitaciones…"
+msgstr "Loading invitations…"
+
+msgid "Consultando organizaciones…"
+msgstr "Loading organizations…"
+
+msgid "Consultando tus equipos…"
+msgstr "Loading your teams…"
+
 msgid "Consultar datos abiertos"
 msgstr "View open data"
 
@@ -388,6 +556,9 @@ msgstr "View the event source ↗"
 msgid "Consultar todas las funciones"
 msgstr "View all performances"
 
+msgid "Contacto para recuperar el acceso:"
+msgstr "Contact for account recovery:"
+
 msgid "Continuar después del recorrido"
 msgstr "Continue after the journey"
 
@@ -400,6 +571,12 @@ msgstr "Continue ↓"
 msgid "Contraseña"
 msgstr "Password"
 
+msgid "Contraseña actualizada. Inicia sesión de nuevo en la cuenta recuperada."
+msgstr "Password updated. Sign in again to the recovered account."
+
+msgid "Contraseña nueva"
+msgstr "New password"
+
 msgid "Contraste reforzado"
 msgstr "Higher contrast"
 
@@ -409,17 +586,50 @@ msgstr "OpenAPI contract ↗"
 msgid "Contribuir requiere identidad y revisión"
 msgstr "Contributing requires identity and review"
 
+msgid "Controles del mapa"
+msgstr "Map controls"
+
+msgid "Copia el enlace manualmente"
+msgstr "Copy the link manually"
+
 msgid "Copiar comando"
 msgstr "Copy command"
+
+msgid "Copiar enlace de invitación"
+msgstr "Copy invitation link"
+
+msgid "Correo de acceso declarado. La verificación todavía no está disponible; tus funciones actuales se conservan."
+msgstr "Declared sign-in email. Verification is not available yet; your existing features are preserved."
 
 msgid "Correo de la cuenta"
 msgstr "Account email"
 
+msgid "Correo de la persona"
+msgstr "Recipient’s email"
+
+msgid "Correo de tu cuenta"
+msgstr "Your account email"
+
 msgid "Correo electrónico"
 msgstr "Email address"
 
+msgid "Correo en cola"
+msgstr "Email queued"
+
+msgid "Correo en cola; todavía no se confirma su recepción. También puedes compartir el enlace privado."
+msgstr "Email queued; receipt is not yet confirmed. You can also share the private link."
+
+msgid "Correo verificado para esta cuenta."
+msgstr "Email verified for this account."
+
+msgid "Correo y acceso"
+msgstr "Email and access"
+
 msgid "Crear cuenta"
 msgstr "Create account"
+
+msgid "Crear invitación"
+msgstr "Create invitation"
 
 msgid "Crear un widget"
 msgstr "Create a widget"
@@ -427,11 +637,17 @@ msgstr "Create a widget"
 msgid "Crear un widget · Radar Cultural"
 msgstr "Create a widget · Radar Cultural"
 
+msgid "Cuando se habilita el correo de seguridad, puedes verificar tu dirección y solicitar recuperación de contraseña. Resend recibe el destinatario y el mensaje con un enlace privado; nunca recibe tu contraseña. Las solicitudes no informan si un correo tiene cuenta. Los desafíos y metadatos se conservan hasta siete días, las cuotas hasta 48 horas y el mensaje cifrado se vacía al resolver, cancelar o caducar. Confirmar una recuperación invalida las sesiones anteriores, pausa notificaciones y revoca dispositivos push; conserva gustos, guardados y membresías. No marca automáticamente el correo como verificado. Las funciones pueden permanecer desactivadas mientras se verifica su operación."
+msgstr "When security email is enabled, you can verify your address and request password recovery. Resend receives the recipient and a message with a private link; it never receives your password. Requests do not reveal whether an email has an account. Challenges and metadata are kept for up to seven days, quotas for 48 hours, and encrypted message content is cleared upon resolution, cancellation or expiry. Confirming recovery invalidates previous sessions, pauses notifications and revokes push devices; interests, saved events and memberships are preserved. It does not automatically verify the email. These features may remain disabled while their operation is validated."
+
 msgid "Cuándo"
 msgstr "When"
 
 msgid "Código de conducta"
 msgstr "Code of conduct"
+
+msgid "Código de invitación"
+msgstr "Invitation code"
 
 msgid "Código para insertar en tu sitio"
 msgstr "Code to embed on your website"
@@ -441,6 +657,9 @@ msgstr "DEMO"
 
 msgid "Da visibilidad a lo que sucede en tu espacio"
 msgstr "Show what’s happening in your venue"
+
+msgid "Dar administración"
+msgstr "Grant administration"
 
 msgid "Datos abiertos"
 msgstr "Open data"
@@ -481,6 +700,12 @@ msgstr "Download OpenAPI"
 msgid "Descargar contrato OpenAPI ↗"
 msgstr "Download OpenAPI contract ↗"
 
+msgid "Descartar este enlace"
+msgstr "Dismiss this link"
+
+msgid "Descartar invitación de esta pantalla"
+msgstr "Dismiss invitation from this screen"
+
 msgid "Descubre a tu manera y comparte lo que sucede."
 msgstr "Discover your way and share what’s happening."
 
@@ -505,6 +730,9 @@ msgstr "After verification, the opaque credential is shown only once, with scope
 msgid "Detener"
 msgstr "Stop"
 
+msgid "Difunde"
+msgstr "Shares"
+
 msgid "Difusores"
 msgstr "Event promoters"
 
@@ -526,20 +754,53 @@ msgstr "Device revoked."
 msgid "Dispositivos conectados"
 msgstr "Connected devices"
 
+msgid "Distancia aproximada"
+msgstr "Approximate distance"
+
 msgid "Documentación"
 msgstr "Documentation"
 
 msgid "Dónde"
 msgstr "Where"
 
+msgid "Edición"
+msgstr "Editing"
+
+msgid "Edición de borradores"
+msgstr "Draft editing"
+
 msgid "El contrato especifica autenticación Bearer para estos clientes servidor a servidor. No uses esta credencial desde un navegador; el panel continúa usando sesión y CSRF."
 msgstr "The contract specifies Bearer authentication for server-to-server clients. Do not use this credential in a browser; the panel uses session and CSRF."
+
+msgid "El correo automático no está disponible. Podrás compartir un enlace privado."
+msgstr "Automatic email is unavailable. You can share a private link."
+
+msgid "El correo de seguridad aún no está disponible en esta instancia. Puedes seguir usando tu contraseña actual."
+msgstr "Security email is not available on this instance yet. You can still use your current password."
+
+msgid "El enlace caducó, ya se usó o no está disponible para esta cuenta."
+msgstr "The link has expired, has already been used or is unavailable for this account."
+
+msgid "El enlace sólo se conserva en esta pantalla. Al confirmar se cerrarán las sesiones anteriores y se revocarán tus dispositivos push. Tus gustos, guardados y equipos se conservan."
+msgstr "The link stays only on this screen. Confirming closes previous sessions and revokes your push devices. Your interests, saved events and teams are preserved."
+
+msgid "El enlace sólo se conserva en esta pantalla. No se acepta automáticamente."
+msgstr "The link stays only on this screen. It is not accepted automatically."
+
+msgid "El envío de correo está temporalmente desactivado. Un enlace ya recibido se puede confirmar si sigue vigente."
+msgstr "Email sending is temporarily disabled. A link already received can be confirmed if it is still valid."
 
 msgid "El equipo comprueba la información y el acceso público. Sólo después de aprobarse aparece en la agenda."
 msgstr "The team checks the information and public access. Only approved events appear in the agenda."
 
+msgid "El identificador es estable. Sólo se muestran vínculos externos revisados; las fotografías y textos conservan sus propios derechos."
+msgstr "The identifier is stable. Only reviewed external links are shown; photos and texts retain their own rights."
+
 msgid "El lugar del encuentro"
 msgstr "The meeting place"
+
+msgid "El mapa avanzado no respondió. Puedes continuar con el mapa 2D."
+msgstr "The advanced map did not respond. You can continue with the 2D map."
 
 msgid "El mapa interactivo estará disponible cuando se genere el build del frontend."
 msgstr "The interactive map will be available after the frontend is built."
@@ -577,8 +838,17 @@ msgstr "Choose a point"
 msgid "Elige el aspecto y los eventos. La agenda conserva sus fuentes y se actualiza cada vez que se carga."
 msgstr "Choose the appearance and events. The agenda preserves its sources and updates each time it loads."
 
+msgid "Elige entre 1 y 100 eventos por página del mapa."
+msgstr "Choose between 1 and 100 events per map page."
+
 msgid "Elige eventos, filtros y aspecto. Copia el widget y conserva el acceso a las fuentes y a cada ficha completa."
 msgstr "Choose events, filters and appearance. Copy the widget while keeping access to sources and full event pages."
+
+msgid "Elige un punto del mapa o busca en el centro visible."
+msgstr "Choose a point on the map or search at the visible centre."
+
+msgid "Elige una contraseña nueva"
+msgstr "Choose a new password"
 
 msgid "Empezar a integrar"
 msgstr "Start integrating"
@@ -610,6 +880,9 @@ msgstr "In your time zone"
 msgid "Encontrar"
 msgstr "Find"
 
+msgid "Encuentra su sitio oficial y consulta las fuentes de su programación."
+msgstr "Find its official website and explore the sources behind its events."
+
 msgid "Encuentra tu próximo evento"
 msgstr "Find your next event"
 
@@ -624,6 +897,12 @@ msgstr "English"
 
 msgid "Enlace con BUAP y Hackatón ARPA"
 msgstr "BUAP and ARPA Hackathon liaison"
+
+msgid "Enlace copiado. Compártelo sólo con la persona invitada."
+msgstr "Link copied. Share it only with the invited person."
+
+msgid "Enlace manual"
+msgstr "Manual link"
 
 msgid "Entender relaciones e identidad externa ↗"
 msgstr "Understand relationships and external identity ↗"
@@ -646,14 +925,23 @@ msgstr "Sign in"
 msgid "Entre otros encuentros culturales"
 msgstr "Among other cultural encounters"
 
+msgid "Entrega de invitación"
+msgstr "Invitation delivery"
+
 msgid "Enviar borrador a revisión"
 msgstr "Submit draft for review"
+
+msgid "Envío cancelado"
+msgstr "Sending cancelled"
 
 msgid "Equipo documentado"
 msgstr "Documented team"
 
 msgid "Equipos"
 msgstr "Teams"
+
+msgid "Equipos y organizaciones"
+msgstr "Teams and organizations"
 
 msgid "Errores y límites"
 msgstr "Errors and limits"
@@ -685,8 +973,14 @@ msgstr "This performance was rescheduled. Check its new date and status above."
 msgid "Estas preferencias se guardan sólo en este navegador. Los títulos y textos de los eventos conservan su idioma original."
 msgstr "These preferences are saved only in this browser. Event titles and descriptions keep their original language."
 
+msgid "Este enlace sólo confirma el correo de la cuenta que lo solicitó. Usa esa cuenta y confirma explícitamente."
+msgstr "This link only verifies the email of the account that requested it. Use that account and confirm explicitly."
+
 msgid "Este navegador no ofrece Web Push. En iPhone o iPad instala Radar en la pantalla de inicio y ábrelo desde allí. Puedes seguir usando tus eventos guardados."
 msgstr "This browser does not offer Web Push. On iPhone or iPad, install Radar on the home screen and open it from there. You can still use saved events."
+
+msgid "Este navegador no ofrece ubicación. Puedes elegir un punto o buscar un recinto."
+msgstr "This browser does not provide location. Choose a point or search for a venue."
 
 msgid "Evento"
 msgstr "Event"
@@ -705,6 +999,9 @@ msgstr "Event saved"
 
 msgid "Evento pospuesto."
 msgstr "Event postponed."
+
+msgid "Eventos de esta zona"
+msgstr "Events in this area"
 
 msgid "Eventos del catálogo público"
 msgstr "Events from the public catalog"
@@ -733,6 +1030,9 @@ msgstr "Explore the schema ↗"
 msgid "Explorar el mapa"
 msgstr "Explore the map"
 
+msgid "Explorar en la agenda"
+msgstr "Explore the calendar"
+
 msgid "Explorar es libre y no requiere una cuenta. Las aportaciones pasan por revisión antes de publicarse."
 msgstr "Exploring is free and requires no account. Contributions are reviewed before publication."
 
@@ -748,6 +1048,9 @@ msgstr "Explore events ↗"
 msgid "Explorar la información de una ficha"
 msgstr "Explore an event’s information"
 
+msgid "Fecha más próxima"
+msgstr "Earliest date"
+
 msgid "Fechas ISO 8601 con zona explícita"
 msgstr "ISO 8601 dates with explicit time zone"
 
@@ -756,6 +1059,9 @@ msgstr "Previous dates"
 
 msgid "Fechas y funciones"
 msgstr "Dates and performances"
+
+msgid "Festivales"
+msgstr "Festivals"
 
 msgid "Ficha inexistente o no pública; deja de mostrarla"
 msgstr "Entry missing or not public; stop displaying it"
@@ -787,8 +1093,14 @@ msgstr "Performances"
 msgid "Funciones públicas descendientes, paginadas"
 msgstr "Paginated public child performances"
 
+msgid "Funciones y actividades"
+msgstr "Performances and activities"
+
 msgid "Generador Django ↗"
 msgstr "Django builder ↗"
+
+msgid "Gestionar equipo"
+msgstr "Manage team"
 
 msgid "Grande"
 msgstr "Large"
@@ -816,6 +1128,12 @@ msgstr "Saving a draft does not publish it"
 
 msgid "Gustos, tiempo y distancia"
 msgstr "Interests, time and distance"
+
+msgid "Has salido de la organización."
+msgstr "You have left the organization."
+
+msgid "Hasta"
+msgstr "Up to"
 
 msgid "Hasta 150 caracteres. Letras, números y los signos @ . + - _"
 msgstr "Up to 150 characters. Letters, numbers and @ . + - _"
@@ -886,6 +1204,33 @@ msgstr "Quick start"
 msgid "Instalar Radar Cultural"
 msgstr "Install Radar Cultural"
 
+msgid "Integrantes anteriores"
+msgstr "Previous members"
+
+msgid "Introduce una latitud entre −90 y 90 y una longitud entre −180 y 180."
+msgstr "Enter a latitude between −90 and 90 and a longitude between −180 and 180."
+
+msgid "Invitaciones anteriores"
+msgstr "Previous invitations"
+
+msgid "Invitaciones de equipo"
+msgstr "Team invitations"
+
+msgid "Invitaciones del equipo"
+msgstr "Team invitations"
+
+msgid "Invitación aceptada. Tu equipo ya aparece aquí."
+msgstr "Invitation accepted. Your team now appears here."
+
+msgid "Invitación preparada"
+msgstr "Invitation ready"
+
+msgid "Invitación revocada."
+msgstr "Invitation revoked."
+
+msgid "Invitar a una persona"
+msgstr "Invite someone"
+
 msgid "Ir al enlace del evento ↗"
 msgstr "Open event link ↗"
 
@@ -901,11 +1246,17 @@ msgstr "The request runs only when you ask."
 msgid "La cuenta no está disponible"
 msgstr "Account unavailable"
 
+msgid "La cultura en el mundo"
+msgstr "Culture around the world"
+
 msgid "La cultura está"
 msgstr "Culture is"
 
 msgid "La cultura está sucediendo"
 msgstr "Culture is happening"
+
+msgid "La cultura se construye en comunidad"
+msgstr "Culture grows through community"
 
 msgid "La cultura se encuentra entre personas"
 msgstr "Culture brings people together"
@@ -958,11 +1309,23 @@ msgstr "The simulation is illustrative and does not change data."
 msgid "La solicitud contiene parámetros inválidos."
 msgstr "The request contains invalid parameters."
 
+msgid "La verificación o recuperación no está disponible en esta instancia."
+msgstr "Verification or recovery is unavailable on this instance."
+
+msgid "Las contraseñas deben coincidir."
+msgstr "Passwords must match."
+
 msgid "Las contribuciones están temporalmente desactivadas mientras se completan los textos legales."
 msgstr "Contributions are temporarily disabled while legal notices are completed."
 
 msgid "Las fichas aparecerán cuando haya eventos publicados"
 msgstr "Entries will appear once events are published"
+
+msgid "Las nuevas contribuciones están pausadas. Puedes consultar tus equipos, revocar accesos y salir, conservando un administrador."
+msgstr "New contributions are paused. You can view your teams, revoke access and leave, while keeping an administrator."
+
+msgid "Latitud"
+msgstr "Latitude"
 
 msgid "Lectura sin cuenta"
 msgstr "Read without an account"
@@ -973,8 +1336,26 @@ msgstr "Read the first page"
 msgid "Licencia de la imagen ↗"
 msgstr "Image license ↗"
 
+msgid "Limpiar búsqueda"
+msgstr "Clear search"
+
+msgid "Limpiar filtros"
+msgstr "Clear filters"
+
 msgid "Lo esencial"
 msgstr "The essentials"
+
+msgid "Localizando…"
+msgstr "Locating…"
+
+msgid "Longitud"
+msgstr "Longitude"
+
+msgid "Los administradores de tu organización pueden invitarte mediante tu correo y consultar el estado de esa invitación. El enlace caduca y exige aceptar con la cuenta destinataria. Si se habilita el envío por correo, Resend recibe el destinatario y el mensaje con nombre de organización, rol, caducidad y enlace para transportarlo. No recibe tu contraseña, gustos ni guardados. Radar cifra el mensaje en cola y elimina ese contenido al terminar o cancelar los intentos; conserva la invitación y auditoría para gestionar los accesos. Un enlace revocado no permite incorporarse al equipo. El envío automático puede no estar disponible; siempre se indica si se ha preparado únicamente un enlace manual."
+msgstr "Your organization’s administrators can invite you using your email and view the invitation status. The link expires and requires acceptance with the recipient’s account. If email delivery is enabled, Resend receives the recipient and message containing the organization name, role, expiry and link for transport. It does not receive your password, interests or saved events. Radar encrypts the queued message and deletes its content when attempts finish or are cancelled; it keeps the invitation and audit trail to manage access. A revoked link cannot grant team membership. Automatic delivery may be unavailable; the interface always states when only a manual link has been prepared."
+
+msgid "Los cambios se aplican juntos. El mapa muestra los eventos cargados de esta página; los demás siguen disponibles al avanzar."
+msgstr "Changes apply together. The map shows events loaded on this page; use the next page to see more."
 
 msgid "Los datos entran como borradores, pasan por revisión editorial y sólo entonces se exponen en la API. Cada función puede tener sede, entradas y estado propios."
 msgstr "Data arrives as drafts, undergoes editorial review and only then appears in the API. Each performance may have its own venue, admission and status."
@@ -985,8 +1366,14 @@ msgstr "Examples run on this server. They do not represent another domain’s st
 msgid "Los eventos retirados desaparecen en la siguiente carga. No se solicita una cuenta a quienes consultan el widget."
 msgstr "Withdrawn events disappear on the next load. Widget visitors do not need an account."
 
+msgid "Los grupos reúnen eventos de esta página. La distancia es aproximada, en línea recta."
+msgstr "Clusters group events from this page. Distances are approximate, in a straight line."
+
 msgid "Los guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean."
 msgstr "Saved events and notices are private. Each device needs your permission. Radar cannot guarantee delivery if the browser or system blocks it."
+
+msgid "Los perfiles y agendas de organizaciones son públicos. No muestran correos de contacto, integrantes, permisos o auditoría. La consulta no crea un historial en tu cuenta ni cambia tus gustos o ubicación. Las búsquedas viajan en la URL y pueden aparecer en registros técnicos de acceso."
+msgstr "Organization profiles and event lists are public. They do not show contact emails, members, permissions or audit records. Viewing them does not create a history in your account or change your preferences or location. Searches travel in the URL and may appear in technical access logs."
 
 msgid "Lugar"
 msgstr "Place"
@@ -999,6 +1386,24 @@ msgstr "Work areas"
 
 msgid "Mapa"
 msgstr "Map"
+
+msgid "Mapa 2D activo. Puedes moverlo con las flechas y ampliar con los controles."
+msgstr "2D map active. Use arrow keys to move and the controls to zoom."
+
+msgid "Mapa 2D. Flechas para mover; más y menos o Ctrl y rueda para ampliar."
+msgstr "2D map. Arrow keys to move; plus and minus or Ctrl and wheel to zoom."
+
+msgid "Mapa cultural"
+msgstr "Cultural map"
+
+msgid "Mapa en pantalla completa"
+msgstr "Full-screen map"
+
+msgid "Mapa interactivo de eventos"
+msgstr "Interactive event map"
+
+msgid "Menor distancia"
+msgstr "Nearest first"
 
 msgid "Mi cuenta"
 msgstr "My account"
@@ -1015,11 +1420,35 @@ msgstr "Attendance mode"
 msgid "Modelo seleccionado"
 msgstr "Selected model"
 
+msgid "Modo avanzado"
+msgstr "Advanced mode"
+
+msgid "Modo compatible (2D)"
+msgstr "Compatible mode (2D)"
+
+msgid "Mostrar contraseñas"
+msgstr "Show passwords"
+
 msgid "Mostrar imágenes reutilizables con sus créditos"
 msgstr "Show reusable images with credits"
 
 msgid "Mostrar mapa interactivo"
 msgstr "Show interactive map"
+
+msgid "Mover al este"
+msgstr "Move east"
+
+msgid "Mover al norte"
+msgstr "Move north"
+
+msgid "Mover al oeste"
+msgstr "Move west"
+
+msgid "Mover al sur"
+msgstr "Move south"
+
+msgid "Mover el mapa sin arrastrar"
+msgstr "Move the map without dragging"
 
 msgid "Muy grande"
 msgstr "Extra large"
@@ -1027,11 +1456,23 @@ msgstr "Extra large"
 msgid "Más información"
 msgstr "More information"
 
+msgid "Más integrantes"
+msgstr "More members"
+
+msgid "Más invitaciones"
+msgstr "More invitations"
+
 msgid "Máximo de eventos"
 msgstr "Maximum events"
 
+msgid "No cargó parte del fondo; los puntos y la lista siguen disponibles."
+msgstr "Part of the background did not load; points and the list are still available."
+
 msgid "No hay dispositivos conectados."
 msgstr "No connected devices."
+
+msgid "No hay eventos en este rango. Ajusta las fechas, amplía el radio o quita el punto."
+msgstr "No events in this range. Change the dates, increase the radius or remove the point."
 
 msgid "No hay eventos publicados para estos filtros."
 msgstr "No published events match these filters."
@@ -1039,11 +1480,38 @@ msgstr "No published events match these filters."
 msgid "No hay funciones públicas para esta búsqueda y ventana de fechas."
 msgstr "No public performances match this search and date range."
 
+msgid "No hay invitaciones para mostrar."
+msgstr "No invitations to display."
+
+msgid "No hay organizaciones para esta búsqueda"
+msgstr "No organizations match this search"
+
+msgid "No hay programación para estos filtros"
+msgstr "No events match these filters"
+
+msgid "No hay recintos con coordenadas para esta búsqueda."
+msgstr "No venues with coordinates match this search."
+
 msgid "No precargues el catálogo entero ni consultes en cada pulsación. Conserva paginación, cancela peticiones anteriores y ofrece reintento. El contrato descargable especifica campos, enumeraciones, validaciones y respuestas de cada recurso."
 msgstr "Do not preload the full catalog or request on every keystroke. Preserve pagination, cancel previous requests and offer retry. The downloadable contract defines fields, enums, validation and responses."
 
 msgid "No pudimos abrir la cartelera"
 msgstr "We couldn’t load the events"
+
+msgid "No pudimos acceder a tu ubicación. Puedes colocar un punto sin compartirla."
+msgstr "We could not access your location. You can place a point without sharing it."
+
+msgid "No pudimos ampliar el grupo. Puedes abrir sus eventos desde la lista."
+msgstr "We could not expand the cluster. You can open events from the list."
+
+msgid "No pudimos buscar lugares. Vuelve a intentarlo."
+msgstr "We could not search for places. Please try again."
+
+msgid "No pudimos cargar los eventos."
+msgstr "We could not load the events."
+
+msgid "No pudimos consultar las organizaciones."
+msgstr "We could not load the organizations."
 
 msgid "No se pudieron cargar los recordatorios."
 msgstr "Could not load reminders."
@@ -1057,17 +1525,35 @@ msgstr "Couldn’t open this view"
 msgid "No se pudo abrir la ficha"
 msgstr "Couldn’t open the event"
 
+msgid "No se pudo ampliar el mapa. Puedes seguir usándolo aquí."
+msgstr "The map could not enter full screen. You can keep using it here."
+
+msgid "No se pudo completar. Vuelve a intentar."
+msgstr "Could not complete. Try again."
+
 msgid "No se pudo conectar el dispositivo."
 msgstr "Could not connect the device."
 
 msgid "No se pudo eliminar."
 msgstr "Could not remove."
 
+msgid "No se pudo enviar el correo"
+msgstr "Could not send email"
+
 msgid "No se pudo guardar."
 msgstr "Could not save."
 
+msgid "No se pudo iniciar el mapa avanzado. El mapa 2D sigue disponible."
+msgstr "The advanced map could not start. The 2D map remains available."
+
+msgid "No se pudo iniciar el mapa avanzado. Puedes continuar con el mapa 2D."
+msgstr "The advanced map could not start. You can continue with the 2D map."
+
 msgid "Nombre de usuario"
 msgstr "Username"
+
+msgid "Nombre o descripción"
+msgstr "Name or description"
 
 msgid "Nombre público (opcional)"
 msgstr "Public name (optional)"
@@ -1084,14 +1570,44 @@ msgstr "New date."
 msgid "Obra"
 msgstr "Work"
 
+msgid "Ocultar contraseñas"
+msgstr "Hide passwords"
+
+msgid "Olvidé mi contraseña"
+msgstr "I forgot my password"
+
 msgid "Opcional, hasta 12. Sin selección se muestra la agenda por filtros. Usa la búsqueda para encontrar otras funciones."
 msgstr "Optional, up to 12. Without a selection, filters determine the agenda. Use search to find other performances."
 
 msgid "Opciones de entrada"
 msgstr "Admission options"
 
+msgid "Opciones del mapa"
+msgstr "Map options"
+
+msgid "Ordenar por"
+msgstr "Sort by"
+
+msgid "Organiza"
+msgstr "Organizes"
+
+msgid "Organiza identifica al responsable del evento. Difunde identifica a quien publica la información en Radar."
+msgstr "Organizes identifies who is responsible for the event. Shares identifies who publishes the information on Radar."
+
+msgid "Organiza o difunde"
+msgstr "Organizes or shares"
+
 msgid "Organiza:"
 msgstr "Organized by:"
+
+msgid "Organizaciones"
+msgstr "Organizations"
+
+msgid "Organizaciones culturales"
+msgstr "Cultural organizations"
+
+msgid "Organización verificada"
+msgstr "Verified organization"
 
 msgid "Oscuro"
 msgstr "Dark"
@@ -1099,8 +1615,17 @@ msgstr "Dark"
 msgid "Otra persona abre el mapa, elige un punto y encuentra el evento publicado."
 msgstr "Someone else opens the map, chooses a point and finds the published event."
 
+msgid "Paginación de organizaciones"
+msgstr "Organization pages"
+
+msgid "Paginación de programación"
+msgstr "Event pages"
+
 msgid "Paginación; tamaño máximo 100"
 msgstr "Pagination; maximum page size 100"
+
+msgid "Papel de la organización"
+msgstr "Organization’s role"
 
 msgid "Para desarrolladores: JSON, JSON-LD, RDF e iCalendar. Revalida las fichas y respeta sus licencias y retiradas."
 msgstr "For developers: JSON, JSON-LD, RDF and iCalendar. Revalidate entries and respect their licenses and withdrawals."
@@ -1117,11 +1642,23 @@ msgstr "Plan your visit"
 msgid "Para quién:"
 msgstr "For whom:"
 
+msgid "Para salir como último administrador, da primero ese rol a otra persona. El servidor protege la continuidad del equipo."
+msgstr "To leave as the last administrator, first grant that role to someone else. The server protects team continuity."
+
 msgid "Participación"
 msgstr "Participation"
 
+msgid "Pasados"
+msgstr "Past"
+
 msgid "Pasos del recorrido"
 msgstr "Journey steps"
+
+msgid "Pendiente"
+msgstr "Pending"
+
+msgid "Periodo"
+msgstr "Period"
 
 msgid "Permiso registrado; consulta las condiciones de la fuente."
 msgstr "Permission recorded; check the source terms."
@@ -1135,6 +1672,9 @@ msgstr "Allow reminders for my events"
 msgid "Personas curiosas"
 msgstr "Curious people"
 
+msgid "Por descubrir"
+msgstr "To discover"
+
 msgid "Português"
 msgstr "Português"
 
@@ -1143,6 +1683,9 @@ msgstr "Postponed"
 
 msgid "Preferencias guardadas."
 msgstr "Preferences saved."
+
+msgid "Preparar un borrador"
+msgstr "Prepare a draft"
 
 msgid "Preparar y revisar mis eventos ↗"
 msgstr "Prepare and review my events ↗"
@@ -1168,11 +1711,17 @@ msgstr "Test widgets and open formats."
 msgid "Procedencia de la publicación"
 msgstr "Publication provenance"
 
+msgid "Procesando correo"
+msgstr "Processing email"
+
 msgid "Producto"
 msgstr "Product"
 
 msgid "Programa"
 msgstr "Program"
+
+msgid "Programación"
+msgstr "Events"
 
 msgid "Programado"
 msgstr "Scheduled"
@@ -1192,14 +1741,47 @@ msgstr "Project"
 msgid "Prueba en cola. Puede tardar hasta un minuto; el sistema operativo debe permitir notificaciones."
 msgstr "Test queued. It may take up to a minute; your operating system must allow notifications."
 
+msgid "Prueba otro nombre. Sólo se muestran perfiles verificados."
+msgstr "Try another name. Only verified profiles are shown."
+
+msgid "Prueba otro periodo o papel. Un resultado vacío no significa que la organización haya dejado de tener actividad."
+msgstr "Try another period or role. An empty result does not mean the organization has stopped its activities."
+
+msgid "Próximas fechas"
+msgstr "Upcoming dates"
+
 msgid "Próximos días"
 msgstr "Coming days"
+
+msgid "Próximos y en curso"
+msgstr "Upcoming and ongoing"
+
+msgid "Publica:"
+msgstr "Published by:"
 
 msgid "Publicar"
 msgstr "Publish"
 
 msgid "Publicar eventos con información verificable."
 msgstr "Publish events with verifiable information."
+
+msgid "Puebla, un museo, un teatro…"
+msgstr "Puebla, a museum, a theatre…"
+
+msgid "Puedes abrir sus detalles desde la lista."
+msgstr "You can open their details from the list."
+
+msgid "Punto actualizado. La distancia es en línea recta, no una ruta por calles."
+msgstr "Point updated. Distance is in a straight line, not a street route."
+
+msgid "Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa."
+msgstr "Search point. Drag to move it; coordinates are an alternative."
+
+msgid "Página"
+msgstr "Page"
+
+msgid "Páginas de eventos"
+msgstr "Event pages"
 
 msgid "Que nadie"
 msgstr "Let nobody"
@@ -1210,17 +1792,29 @@ msgstr "Remove"
 msgid "Quitar de guardados"
 msgstr "Remove saved event"
 
+msgid "Quitar punto"
+msgstr "Remove point"
+
 msgid "Qué me mueve"
 msgstr "My interests"
 
 msgid "Radar Cultural · Descubrir y conectar"
 msgstr "Radar Cultural · Descubrir y conectar"
 
+msgid "Radio"
+msgstr "Radius"
+
 msgid "Recordatorio"
 msgstr "Reminder"
 
 msgid "Recorrido ilustrativo · No publica datos ni calcula rutas reales"
 msgstr "Illustrative journey · Does not publish data or calculate actual routes"
+
+msgid "Recupera tu acceso"
+msgstr "Recover your access"
+
+msgid "Recuperar contraseña"
+msgstr "Recover password"
 
 msgid "Recursos públicos"
 msgstr "Public resources"
@@ -1230,6 +1824,12 @@ msgstr "Reduce motion"
 
 msgid "Reintenta el mismo payload/revisión; una base obsoleta o contenido incompatible devuelve 409"
 msgstr "Retry the same payload/revision; a stale base or incompatible content returns 409"
+
+msgid "Reintentar"
+msgstr "Try again"
+
+msgid "Repite la contraseña nueva"
+msgstr "Repeat the new password"
 
 msgid "Repositorio ↗"
 msgstr "Repository ↗"
@@ -1267,8 +1867,20 @@ msgstr "Review"
 msgid "Revisión editorial"
 msgstr "Editorial review"
 
+msgid "Revocada"
+msgstr "Revoked"
+
 msgid "Revocar"
 msgstr "Revoke"
+
+msgid "Revocar acceso"
+msgstr "Revoke access"
+
+msgid "Revocar esta invitación"
+msgstr "Revoke this invitation"
+
+msgid "Rol"
+msgstr "Role"
 
 msgid "Roles documentados en la coordinación; la asesoría de mercadotecnia figura como provisional."
 msgstr "Roles documented by coordination; marketing advice is listed as provisional."
@@ -1276,17 +1888,41 @@ msgstr "Roles documented by coordination; marketing advice is listed as provisio
 msgid "Ruta · De compartir a encontrarse"
 msgstr "Journey · From sharing to meeting"
 
+msgid "Salir de esta organización"
+msgstr "Leave this organization"
+
+msgid "Salir de pantalla completa"
+msgstr "Exit full screen"
+
 msgid "Saltar al contenido"
 msgstr "Skip to content"
 
+msgid "Se actualizó el acceso del integrante."
+msgstr "Member access updated."
+
+msgid "Se modificará el acceso al equipo. La publicación editorial conserva sus permisos propios."
+msgstr "Team access will change. Editorial publishing keeps its own permissions."
+
+msgid "Se perdió la aceleración gráfica. El mapa 2D sigue disponible."
+msgstr "Graphics acceleration was lost. The 2D map remains available."
+
 msgid "Secciones de mi cuenta"
 msgstr "Account sections"
+
+msgid "Sede por confirmar"
+msgstr "Venue to be confirmed"
 
 msgid "Sede, horario y detalles"
 msgstr "Venue, time and details"
 
 msgid "Seguir explorando la agenda ↗"
 msgstr "Keep exploring events ↗"
+
+msgid "Seguridad de tu cuenta"
+msgstr "Account security"
+
+msgid "Seguridad del correo y acceso"
+msgstr "Email and access security"
 
 msgid "Selecciona un dato para ver cómo aparece en una publicación real del catálogo."
 msgstr "Select a detail to see it in a real catalog entry."
@@ -1309,17 +1945,29 @@ msgstr "Select specific events"
 msgid "Serie · festival · función"
 msgstr "Series · festival · performance"
 
+msgid "Series"
+msgstr "Series"
+
 msgid "Sesiones y equipos"
 msgstr "Sessions and teams"
 
 msgid "Sesión privada"
 msgstr "Private session"
 
+msgid "Siguiente"
+msgstr "Next"
+
 msgid "Simular un recorrido"
 msgstr "Simulate a journey"
 
+msgid "Sin límite de país"
+msgstr "Across countries"
+
 msgid "Sin recordatorio"
 msgstr "No reminder"
+
+msgid "Sitio oficial"
+msgstr "Official website"
 
 msgid "Slug del catálogo correspondiente"
 msgstr "Corresponding catalog slug"
@@ -1329,6 +1977,24 @@ msgstr "About the event"
 
 msgid "Solicita permiso antes de usar ubicación. Radar no necesita conservar las coordenadas para mostrar resultados."
 msgstr "Ask permission before using location. Radar does not need to retain coordinates to display results."
+
+msgid "Solicitando tu ubicación…"
+msgstr "Requesting your location…"
+
+msgid "Solicitar enlace de recuperación"
+msgstr "Request recovery link"
+
+msgid "Solicitar envío por correo"
+msgstr "Request email delivery"
+
+msgid "Solicitar un enlace no cambia la contraseña ni cierra tus sesiones. Tú confirmas el cambio."
+msgstr "Requesting a link does not change your password or close your sessions. You confirm the change."
+
+msgid "Solicitar verificación"
+msgstr "Request verification"
+
+msgid "Solicitud recibida. Si procede, se preparará un correo; revisa tu buzón. No se confirma su recepción."
+msgstr "Request received. If applicable, an email will be prepared; check your inbox. Receipt is not confirmed."
 
 msgid "Soy mayor de edad, acepto los"
 msgstr "I am an adult, I accept the"
@@ -1341,6 +2007,9 @@ msgstr "Underline links"
 
 msgid "Sólo en línea"
 msgstr "Online only"
+
+msgid "Sólo la administración ve estos correos. La admisión del proveedor no confirma recepción en el buzón."
+msgstr "Only administrators see these emails. Provider acceptance does not confirm inbox delivery."
 
 msgid "Sólo presencial"
 msgstr "In person only"
@@ -1357,6 +2026,9 @@ msgstr "Light theme"
 msgid "Tema oscuro"
 msgstr "Dark theme"
 
+msgid "Tengo una invitación"
+msgstr "I have an invitation"
+
 msgid "Termina"
 msgstr "Ends"
 
@@ -1366,11 +2038,23 @@ msgstr "Terminal · GET"
 msgid "Texto:"
 msgstr "Text:"
 
+msgid "Tienes un enlace para verificar tu correo. Entra con la cuenta que lo solicitó; después podrás confirmarlo."
+msgstr "You have an email verification link. Sign in with the account that requested it; you can then confirm it."
+
+msgid "Tienes una invitación de equipo. Entra o crea una cuenta con el correo destinatario; después podrás aceptarla."
+msgstr "You have a team invitation. Sign in or register with the recipient’s email; you can then accept it."
+
+msgid "Tipo de programación"
+msgstr "Event type"
+
 msgid "Toda la agenda ↗"
 msgstr "All events ↗"
 
 msgid "Todas"
 msgstr "All"
+
+msgid "Todavía no perteneces a un equipo. La coordinación de Radar crea y verifica las organizaciones; después pueden invitarte."
+msgstr "You do not belong to a team yet. Radar’s coordinators create and verify organizations; they can then invite you."
 
 msgid "Todavía no tienes avisos."
 msgstr "You have no notices yet."
@@ -1378,8 +2062,14 @@ msgstr "You have no notices yet."
 msgid "Todos"
 msgstr "All"
 
+msgid "Trabajar en comunidad"
+msgstr "Working together"
+
 msgid "Trata cada estado de forma explícita"
 msgstr "Handle each status explicitly"
+
+msgid "Tu correo todavía no está verificado. Verificarlo demuestra que controlas ese buzón."
+msgstr "Your email is not verified yet. Verification shows that you control that inbox."
 
 msgid "Tu correo y tu sesión son privados. Consulta el"
 msgstr "Your email and session are private. Read the"
@@ -1395,6 +2085,9 @@ msgstr "Your events and reminders"
 
 msgid "Términos"
 msgstr "Terms"
+
+msgid "Tú"
+msgstr "You"
 
 msgid "UUID del recinto o slug de la organización"
 msgstr "Venue UUID or organization slug"
@@ -1435,6 +2128,9 @@ msgstr "One canonical record, many ways to connect"
 msgid "Una ficha en Radar"
 msgstr "An event page in Radar"
 
+msgid "Una ficha, distintos papeles"
+msgstr "One listing, different roles"
+
 msgid "Una ficha, varios formatos"
 msgstr "One record, several formats"
 
@@ -1447,11 +2143,41 @@ msgstr "An event promoter prepares the place, time and source and submits the dr
 msgid "Una representación, varias salidas"
 msgstr "One representation, multiple outputs"
 
+msgid "Usa Ctrl y la rueda o los botones + y − para ampliar."
+msgstr "Use Ctrl and the wheel or the + and − buttons to zoom."
+
+msgid "Usa al menos ocho caracteres y una contraseña que no sea común ni se parezca a tus datos personales."
+msgstr "Use at least eight characters and a password that is not common or similar to your personal details."
+
+msgid "Usa la cuenta del correo destinatario. El código sólo se conserva en esta pantalla; la aceptación es explícita."
+msgstr "Use the account with the recipient’s email. The code stays only on this screen; acceptance is explicit."
+
+msgid "Usa una opción permitida por el contrato."
+msgstr "Use an option allowed by the API contract."
+
+msgid "Usar mapa compatible (2D)"
+msgstr "Use compatible map (2D)"
+
+msgid "Usar otra cuenta"
+msgstr "Use another account"
+
+msgid "Ver evento completo"
+msgstr "View full event"
+
 msgid "Ver eventos alrededor ↗"
 msgstr "See nearby events ↗"
 
+msgid "Ver grupo de eventos"
+msgstr "View event cluster"
+
 msgid "Ver mapa del lugar ↗"
 msgstr "View venue map ↗"
+
+msgid "Ver mi membresía"
+msgstr "View my membership"
+
+msgid "Ver programación"
+msgstr "View events"
 
 msgid "Ver respuesta JSON"
 msgstr "View JSON response"
@@ -1461,6 +2187,9 @@ msgstr "List all models and fields"
 
 msgid "Ver ubicación"
 msgstr "View location"
+
+msgid "Verificación pendiente"
+msgstr "Verification pending"
 
 msgid "Vincular una identidad externa"
 msgstr "Link an external identity"
@@ -1477,11 +2206,23 @@ msgstr "Check session again"
 msgid "Volver a consultar"
 msgstr "Try again"
 
+msgid "Volver a consultar equipos"
+msgstr "Reload teams"
+
 msgid "Volver a intentar"
 msgstr "Try again"
 
 msgid "Volver a la agenda ↗"
 msgstr "Back to events ↗"
+
+msgid "Volver a mi cuenta"
+msgstr "Back to my account"
+
+msgid "Volver a organizaciones"
+msgstr "Back to organizations"
+
+msgid "Volver al mapa avanzado"
+msgstr "Return to advanced map"
 
 msgid "Volver arriba ↑"
 msgstr "Back to top ↑"
@@ -1510,6 +2251,9 @@ msgstr "privacy notice"
 msgid "buen contexto"
 msgstr "the right context"
 
+msgid "cargados"
+msgstr "loaded"
+
 msgid "con"
 msgstr "with"
 
@@ -1528,11 +2272,26 @@ msgstr "defines the vocabulary Radar uses to publish events."
 msgid "draft → submitted → public; withdrawn deja de ser público"
 msgstr "draft → submitted → public; withdrawn is no longer public"
 
+msgid "días"
+msgstr "days"
+
 msgid "en capabilities."
 msgstr "in capabilities."
 
 msgid "en todas partes"
 msgstr "everywhere"
+
+msgid "evento sin punto"
+msgstr "event without a map point"
+
+msgid "eventos de esta zona"
+msgstr "events in this area"
+
+msgid "eventos por página"
+msgstr "events per page"
+
+msgid "eventos sin punto"
+msgstr "events without map points"
 
 msgid "hasta"
 msgstr "until"
@@ -1576,6 +2335,12 @@ msgstr "offers discovery with a stable ordering seed. Without a session it uses 
 msgid "ordena por distancia;"
 msgstr "sorts by distance;"
 
+msgid "organizaciones verificadas"
+msgstr "verified organizations"
+
+msgid "organización verificada"
+msgstr "verified organization"
+
 msgid "para cada escritura."
 msgstr "for every write."
 
@@ -1587,6 +2352,12 @@ msgstr "allows temporary random exploration without changing preferences. The re
 
 msgid "prioriza fecha. Son filtros independientes. La distancia es geodésica, no una ruta de transporte."
 msgstr "prioritizes date. These are independent filters. Distance is geodesic, not a transport route."
+
+msgid "resultado"
+msgstr "result"
+
+msgid "resultados"
+msgstr "results"
 
 msgid "se la pierda"
 msgstr "miss out"

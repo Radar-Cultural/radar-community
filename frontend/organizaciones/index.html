@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#171c1b" media="(prefers-color-scheme: dark)" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta
+      name="description"
+      content="Conoce organizaciones verificadas y consulta la programación que organizan o difunden en Radar Cultural."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Radar Cultural" />
+    <meta property="og:title" content="Organizaciones culturales | Radar Cultural" />
+    <meta
+      property="og:description"
+      content="Conoce organizaciones verificadas y consulta la programación que organizan o difunden en Radar Cultural."
+    />
+    <meta property="og:url" content="https://radarcultural.mx/organizaciones/" />
+    <link rel="canonical" href="https://radarcultural.mx/organizaciones/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      ;(() => {
+        try {
+          let saved = null
+          try {
+            saved = localStorage.getItem('radar-theme')
+          } catch {
+            /* Storage is optional. */
+          }
+          const theme = saved === 'light' || saved === 'dark' ? saved : 'light'
+          document.documentElement.dataset.theme = theme
+          document.documentElement.style.colorScheme = theme
+        } catch (_) {}
+      })()
+    </script>
+    <title>Organizaciones culturales | Radar Cultural</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts" fetchpriority="high"></script>
+  </body>
+</html>
