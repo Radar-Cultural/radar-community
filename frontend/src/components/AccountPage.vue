@@ -331,7 +331,9 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation
             <OrganizationRequestPanel
               :enabled="!!capabilities?.organization_requests_enabled"
               :diffusor="user.account_type === 'person' && user.is_organizer"
+              :user-id="user.id"
               @refresh-teams="teamPanel?.reload()"
+              @session-changed="load"
             />
           </div>
           <div class="flow-panel">

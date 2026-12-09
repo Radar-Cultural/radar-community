@@ -5223,5 +5223,25 @@
     "en": "Area: Community · Prepared in Radar Cultural",
     "fr": "Domaine : Communauté · Préparé dans Radar Cultural",
     "pt": "Área: Comunidade · Preparado no Radar Cultural"
+  },
+  "Descartar cambios sin guardar": {
+    "en": "Discard unsaved changes",
+    "fr": "Abandonner les modifications non enregistrées",
+    "pt": "Descartar alterações não salvas"
+  },
+  "Se perderán los cambios que aún no guardaste en esta solicitud.": {
+    "en": "Changes you have not saved in this request will be lost.",
+    "fr": "Les modifications non enregistrées de cette demande seront perdues.",
+    "pt": "As alterações ainda não salvas nesta solicitação serão perdidas."
+  },
+  "Descartar cambios": {
+    "en": "Discard changes",
+    "fr": "Abandonner les modifications",
+    "pt": "Descartar alterações"
+  },
+  "Tu sesión cambió. Vuelve a consultar tu cuenta.": {
+    "en": "Your session changed. Check your account again.",
+    "fr": "Votre session a changé. Consultez à nouveau votre compte.",
+    "pt": "Sua sessão mudou. Consulte sua conta novamente."
   }
 }
