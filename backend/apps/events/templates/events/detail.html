@@ -1,4 +1,4 @@
-{% load i18n %}{% load static radar_ui %}<!doctype html>
+{% load i18n l10n %}{% load static radar_ui %}<!doctype html>
 <html lang="{{ LANGUAGE_CODE }}">
   <head>
     <meta charset="utf-8">
@@ -178,13 +178,13 @@
         </div>
         {% if event.place and event.place.latitude != None and event.place.longitude != None %}
           <section class="detail-map" aria-labelledby="detail-map-title">
-            <div class="detail-map__heading"><div><p class="eyebrow"> {% translate "El lugar del encuentro" %} </p><h2 id="detail-map-title"> {% translate "Ubicación en el mapa" %} </h2><p>{{ event.place.name }}{% if event.place.locality %}, {{ event.place.locality }}{% endif %}</p></div><a href="/mapa/?lat={{ event.place.latitude }}&amp;lon={{ event.place.longitude }}"> {% translate "Ver eventos alrededor ↗" %} </a></div>
+            <div class="detail-map__heading"><div><p class="eyebrow"> {% translate "El lugar del encuentro" %} </p><h2 id="detail-map-title"> {% translate "Ubicación en el mapa" %} </h2><p>{{ event.place.name }}{% if event.place.locality %}, {{ event.place.locality }}{% endif %}</p></div><a href="/mapa/?lat={{ event.place.latitude|unlocalize }}&amp;lon={{ event.place.longitude|unlocalize }}"> {% translate "Ver eventos alrededor ↗" %} </a></div>
             <p class="detail-map__privacy"> {% translate "Al mostrar el mapa se consultan teselas de OpenStreetMap. Calcular tu distancia requiere tu permiso; la ubicación se procesa en tu navegador." %} </p>
             {% if detail_map_assets %}
               <button id="load-detail-map" type="button" data-script="{{ detail_map_assets.script }}" data-styles="{{ detail_map_assets.styles|join:',' }}"> {% translate "Mostrar mapa interactivo" %} <span aria-hidden="true">↗</span></button>
-              <div data-event-location-map data-lat="{{ event.place.latitude }}" data-lon="{{ event.place.longitude }}" data-label="{{ event.title }}" data-demo="{% if event.title|slice:':4' == 'DEMO' %}true{% else %}false{% endif %}"></div>
+              <div data-event-location-map data-lat="{{ event.place.latitude|unlocalize }}" data-lon="{{ event.place.longitude|unlocalize }}" data-label="{{ event.title }}" data-demo="{% if event.title|slice:':4' == 'DEMO' %}true{% else %}false{% endif %}"></div>
               <p id="detail-map-status" role="status"></p>
-            {% else %}<p> {% translate "El mapa interactivo estará disponible cuando se genere el build del frontend." %} <a href="/mapa/?lat={{ event.place.latitude }}&amp;lon={{ event.place.longitude }}"> {% translate "Abrir el mapa de eventos" %} </a></p>{% endif %}
+            {% else %}<p> {% translate "El mapa interactivo estará disponible cuando se genere el build del frontend." %} <a href="/mapa/?lat={{ event.place.latitude|unlocalize }}&amp;lon={{ event.place.longitude|unlocalize }}"> {% translate "Abrir el mapa de eventos" %} </a></p>{% endif %}
           </section>
         {% endif %}
       </article>
@@ -253,7 +253,7 @@
         const script = document.createElement('script');
         script.type = 'module'; script.src = button.dataset.script;
         script.onload = () => { status.textContent = ''; button.remove(); document.querySelector('[data-event-location-map] button')?.focus(); };
-        script.onerror = () => { status.textContent = 'No pudimos cargar el mapa. Puedes usar el enlace a eventos alrededor.'; button.disabled = false; script.remove(); };
+        script.onerror = () => { status.textContent = 'No pudimos cargar el mapa. Puedes usar el enlace a eventos alrededor.'; button.disabled = false; script.remove(); button.focus(); };
         document.body.append(script);
       });
     </script>
