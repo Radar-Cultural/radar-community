@@ -6,6 +6,13 @@ los consumidores actuales conservan el descubrimiento general y la lectura públ
 
 ## Frontera de responsabilidades
 
+La navegación institucional opcional (#127) no cambia esta frontera. La capacidad
+pública `institutional_enabled` sólo informa de disponibilidad de la instancia; no
+concede a Luna ni a otro cliente identidad compartida o acceso a agendas privadas.
+La persona entra al módulo mediante su sesión propia de Radar y éste revalida correo
+y membresías. Las integraciones culturales y el widget público siguen siendo canales
+separados. Véase [acceso a agendas institucionales](institutional-navigation.md).
+
 Radar Cultural será la fuente canónica de categorías, públicos, lugares, organizaciones, eventos, horarios, licencias y estado editorial público. Por decisión del propietario, también será la fuente principal de preferencias culturales, favoritos, asistencia, notificaciones y recordatorios. Luna será un consumidor de esos datos y conservará únicamente funciones propias de su presentación y contexto académico. Las operaciones privadas de sesión propia existen localmente; la identidad compartida y el acceso privado de clientes externos siguen pendientes; el inventario de brechas está en [Radar como API central](radar-api-central-gap.md).
 
 No se copia a Radar la personalización visual de tarjetas ni se trasladan tokens OAuth, suscripciones push o historiales personales desde la base de Luna. Si Radar ofrece esos canales en el futuro, necesitará consentimiento y conexiones propias. Tampoco se importan automáticamente eventos actuales: cada publicación necesita fuente y revisión.

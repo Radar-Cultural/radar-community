@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '../i18n'
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   accountCapabilities,
   currentUser,
@@ -25,6 +25,7 @@ import { takeInvitation } from '../api/invitationLink'
 import { takeSecurityProof, type SecurityProof } from '../api/securityLink'
 import AccountRecovery from './AccountRecovery.vue'
 import EmailSecurityPanel from './EmailSecurityPanel.vue'
+import InstitutionalAccess from './InstitutionalAccess.vue'
 function stripSecurityProof(kind: SecurityProof['kind']) {
   history.replaceState(
     history.state,
@@ -43,6 +44,9 @@ const pendingInvitation = ref(
 const user = ref<CurrentUser | null>(null),
   capabilities = ref<AccountCapabilities | null>(null),
   view = ref<'login' | 'register'>('login')
+const showInstitutional = computed(
+  () => !!capabilities.value?.institutional_enabled && user.value?.account_type === 'person',
+)
 const loadFailed = ref(false)
 const loading = ref(true),
   saving = ref(false),
@@ -147,9 +151,14 @@ async function closeSession() {
 watch(user, async (value) => {
   if (
     value &&
-    ['#gustos', '#equipos', '#conectar-sitio', '#perfil', '#solicitudes-organizacion'].includes(
-      location.hash,
-    )
+    [
+      '#gustos',
+      '#equipos',
+      '#conectar-sitio',
+      '#perfil',
+      '#solicitudes-organizacion',
+      '#agendas-organizacion',
+    ].includes(location.hash)
   ) {
     await nextTick()
     document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' })
@@ -245,6 +254,8 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation
           <a href="#perfil">{{ t('Mi perfil') }}<span aria-hidden="true">↘</span></a
           ><a href="#gustos">{{ t('Qué me mueve') }}<span aria-hidden="true">↘</span></a
           ><a href="#equipos">{{ t('Equipos') }}<span aria-hidden="true">↘</span></a
+          ><a v-if="showInstitutional" href="#agendas-organizacion"
+            >{{ t('Agendas de organización') }}<span aria-hidden="true">↘</span></a
           ><a href="#conectar-sitio"
             >{{ t('Mi sitio y Radar') }}<span aria-hidden="true">↘</span></a
           >
@@ -344,6 +355,7 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation
               @clear-invitation="pendingInvitation = ''"
             />
           </div>
+          <InstitutionalAccess v-if="showInstitutional" :verified="!!user.email_verified" />
           <SiteConnectionPanel :enabled="!!capabilities?.site_integrations_enabled" />
         </div>
       </div>

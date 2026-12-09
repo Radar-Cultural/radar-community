@@ -184,6 +184,7 @@ class ExtendedPrivateContractTests(TestCase):
                 'email_delivery_enabled': False,
                 'account_security_enabled': False,
                 'organization_requests_enabled': True,
+                'institutional_enabled': settings.RADAR_INSTITUTIONAL_ENABLED,
                 'terms_version': settings.PUBLICATION_TERMS_VERSION,
                 'privacy_version': settings.PRIVACY_NOTICE_VERSION,
                 'legal': {

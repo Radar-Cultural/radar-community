@@ -111,6 +111,7 @@ class CapabilitiesView(APIView):
                 'email_delivery_enabled': email_available(),
                 'account_security_enabled': settings.ACCOUNT_SECURITY_ENABLED,
                 'organization_requests_enabled': organization_requests_available(),
+                'institutional_enabled': settings.RADAR_INSTITUTIONAL_ENABLED,
                 'terms_version': settings.PUBLICATION_TERMS_VERSION,
                 'privacy_version': settings.PRIVACY_NOTICE_VERSION,
                 'legal': legal,

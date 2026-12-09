@@ -2063,6 +2063,9 @@ paths:
                   email_delivery_enabled: {type: boolean, description: Transporte configurado por operador; no acredita entrega real}
                   account_security_enabled: {type: boolean, description: Verificación y recuperación habilitadas por operador; no exige envío disponible para confirmar un enlace ya entregado}
                   organization_requests_enabled: {type: boolean, description: Recepción privada de solicitudes de organización; requiere también contribuciones y datos legales}
+                  institutional_enabled:
+                    type: boolean
+                    description: Disponibilidad del módulo institucional opcional en esta instancia. No acredita acceso, membresía, instalación asignada ni contratación de una persona. Ausente en servidores anteriores equivale a falso para navegación. La interfaz institucional mantiene la verificación canónica de identidad, correo y permisos; su contrato separado no forma parte de esta API.
                   terms_version: {type: string, maxLength: 32}
                   privacy_version: {type: string, maxLength: 32}
                   legal:

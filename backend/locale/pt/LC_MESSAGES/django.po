@@ -3135,3 +3135,15 @@ msgstr "Últimos avisos"
 
 msgid "← Volver a la agenda"
 msgstr "← Voltar à agenda"
+
+msgid "Módulo opcional"
+msgstr "Módulo opcional"
+
+msgid "Portal institucional"
+msgstr "Portal institucional"
+
+msgid "Abrir portal institucional ↗"
+msgstr "Abrir portal institucional ↗"
+
+msgid "El módulo institucional está disponible en esta instancia. Su disponibilidad no concede acceso: para consultar o gestionar instalaciones se requiere identidad verificada y una membresía activa con los permisos correspondientes."
+msgstr "O módulo institucional está disponível nesta instância. A sua disponibilidade não concede acesso: consultar ou gerir instalações exige uma identidade verificada e uma associação ativa com as permissões correspondentes."

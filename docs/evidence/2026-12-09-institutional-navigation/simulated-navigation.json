@@ -1,0 +1,141 @@
+{
+  "passed": 14,
+  "results": [
+    {
+      "case": "capability-absent",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "capability-off",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "legacy-organization",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "capability-failed",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "identity-failed",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "unverified-person",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "verified-1440-light",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "verified-1440-dark",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "verified-768-light",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "verified-768-dark",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "verified-390-light",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "verified-390-dark",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "keyboard-320",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/me/"
+      ]
+    },
+    {
+      "case": "guest-login-logout",
+      "pass": true,
+      "calls": [
+        "GET /auth/capabilities/",
+        "GET /auth/me/",
+        "GET /auth/csrf/",
+        "POST /auth/login/",
+        "GET /auth/me/",
+        "GET /auth/csrf/",
+        "POST /auth/logout/"
+      ]
+    }
+  ],
+  "viewportMatrix": [
+    "1440×900",
+    "768×1024",
+    "390×844",
+    "320×768 keyboard"
+  ],
+  "fixture": "FICTICIA; API intercepted; no backend accounts or installations"
+}

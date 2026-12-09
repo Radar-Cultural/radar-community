@@ -1,0 +1,97 @@
+[
+  {
+    "role": "admin-a",
+    "localRoundTrip": true,
+    "editorReadOnly": false,
+    "errors": []
+  },
+  {
+    "role": "editor-a",
+    "localRoundTrip": true,
+    "editorReadOnly": true,
+    "errors": []
+  },
+  {
+    "role": "admin-b",
+    "localRoundTrip": true,
+    "editorReadOnly": false,
+    "errors": []
+  },
+  {
+    "role": "unverified",
+    "verifyNavigation": true,
+    "errors": []
+  },
+  {
+    "case": "responsive",
+    "theme": "light",
+    "width": 320,
+    "size": [
+      320,
+      320
+    ]
+  },
+  {
+    "case": "responsive",
+    "theme": "light",
+    "width": 390,
+    "size": [
+      390,
+      390
+    ]
+  },
+  {
+    "case": "responsive",
+    "theme": "light",
+    "width": 768,
+    "size": [
+      768,
+      768
+    ]
+  },
+  {
+    "case": "responsive",
+    "theme": "light",
+    "width": 1440,
+    "size": [
+      1440,
+      1440
+    ]
+  },
+  {
+    "case": "responsive",
+    "theme": "dark",
+    "width": 320,
+    "size": [
+      320,
+      320
+    ]
+  },
+  {
+    "case": "responsive",
+    "theme": "dark",
+    "width": 390,
+    "size": [
+      390,
+      390
+    ]
+  },
+  {
+    "case": "responsive",
+    "theme": "dark",
+    "width": 768,
+    "size": [
+      768,
+      768
+    ]
+  },
+  {
+    "case": "responsive",
+    "theme": "dark",
+    "width": 1440,
+    "size": [
+      1440,
+      1440
+    ]
+  }
+]

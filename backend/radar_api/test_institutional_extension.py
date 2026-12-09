@@ -48,10 +48,12 @@ class InstitutionalExtensionTests(SimpleTestCase):
                     "    name = 'radar_institutional'\n"
                 )
                 (package / 'urls.py').write_text(
-                    'from django.http import JsonResponse\n'
+                    'from django.http import HttpResponse, JsonResponse\n'
                     'from django.urls import path\n'
                     "app_name = 'radar_institutional'\n"
-                    "urlpatterns = [path('ping/', "
+                    "urlpatterns = [path('', "
+                    "lambda request: HttpResponse('FICTITIOUS PRIVATE HOME'), name='home'), "
+                    "path('ping/', "
                     "lambda request: JsonResponse({'stub': True}), name='ping')]\n"
                 )
                 (package / 'middleware.py').write_text(
@@ -175,3 +177,66 @@ print(json.dumps({
                         'api': 'event-list',
                     },
                 )
+
+    def test_public_navigation_exposes_only_global_availability_and_fixed_home_link(self):
+        code = """
+import importlib.util, json, sys
+from django.conf import settings
+if not settings.RADAR_INSTITUTIONAL_ENABLED:
+    original = importlib.util.find_spec
+    def forbidden(name, *args, **kwargs):
+        if name == 'radar_institutional':
+            raise AssertionError('disabled navigation probed private package')
+        return original(name, *args, **kwargs)
+    importlib.util.find_spec = forbidden
+import django
+django.setup()
+from django.test import Client
+from django.urls import reverse
+home = reverse('backend-home')
+portal = Client().get(home)
+capabilities = Client().get(reverse('auth-capabilities'))
+private_home = reverse('radar_institutional:home') if settings.RADAR_INSTITUTIONAL_ENABLED else None
+print(json.dumps({
+    'portal_status': portal.status_code,
+    'capabilities_status': capabilities.status_code,
+    'institutional_enabled': capabilities.json()['institutional_enabled'],
+    'private_fields': sorted(set(capabilities.json()) & {
+        'user', 'user_id', 'email', 'organization', 'organization_id',
+        'installation', 'installations', 'membership', 'role',
+    }),
+    'link': private_home is not None and f'href="{private_home}"' in portal.content.decode(),
+    'portal_explains_authorization': (
+        'Su disponibilidad no concede acceso' in portal.content.decode()
+    ),
+    'portal_mentions_module': 'Portal institucional' in portal.content.decode(),
+    'localized_explanations': [
+        phrase in Client().get(home, HTTP_ACCEPT_LANGUAGE=language).content.decode()
+        for language, phrase in (
+            ('en', 'Availability does not grant access'),
+            ('fr', 'Sa disponibilité ne donne pas accès'),
+            ('pt', 'A sua disponibilidade não concede acesso'),
+        )
+    ],
+    'private_imported': any(name.startswith('radar_institutional') for name in sys.modules),
+}))
+"""
+        for enabled in (False, True):
+            for prefix in ('', '/backend'):
+                with self.subTest(enabled=enabled, prefix=prefix):
+                    result = self.probe(code, enabled=enabled, stub=True, prefix=prefix)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(
+                        json.loads(result.stdout),
+                        {
+                            'portal_status': 200,
+                            'capabilities_status': 200,
+                            'institutional_enabled': enabled,
+                            'private_fields': [],
+                            'link': enabled,
+                            'portal_explains_authorization': enabled,
+                            'portal_mentions_module': enabled,
+                            'localized_explanations': [enabled, enabled, enabled],
+                            'private_imported': enabled,
+                        },
+                    )
