@@ -344,7 +344,10 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation
               @clear-invitation="pendingInvitation = ''"
             />
           </div>
-          <SiteConnectionPanel :enabled="!!capabilities?.site_integrations_enabled" />
+          <SiteConnectionPanel
+            :enabled="!!capabilities?.site_integrations_enabled"
+            :user-id="user.id"
+          />
         </div>
       </div>
     </div>

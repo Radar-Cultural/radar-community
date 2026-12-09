@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { ownOrganizations, type Membership } from '../api/teams'
+import { RadarApiError } from '../api/radar'
+import { t } from '../i18n'
 import {
   siteIntegrations,
   createSite,
@@ -19,7 +21,9 @@ import {
 import { backendPortal } from '../api/links'
 import RequestLoader from './RequestLoader.vue'
 import ConfirmAction from './ConfirmAction.vue'
-const props = defineProps<{ enabled: boolean }>()
+const props = defineProps<{ enabled: boolean; userId: string }>()
+const panel = ref<HTMLElement | null>(null),
+  heading = ref<HTMLElement | null>(null)
 const groups = ref<Membership[]>([]),
   groupPage = ref(1),
   groupNext = ref(false),
@@ -84,7 +88,26 @@ const exchangeLabels: Record<string, string> = {
 }
 const exchangeLabel = (value: string) => exchangeLabels[value] || value
 let alive = true,
-  version = 0
+  contextVersion = 0,
+  groupsVersion = 0,
+  sitesVersion = 0,
+  detailVersion = 0,
+  activityVersion = 0,
+  mutationVersion = 0
+const denied = (cause: unknown) =>
+  cause instanceof RadarApiError && [401, 403, 404].includes(cause.status)
+function context(id?: string) {
+  return { version: contextVersion, userId: props.userId, slug: slug.value, id }
+}
+function current(snapshot: ReturnType<typeof context>) {
+  return (
+    alive &&
+    snapshot.version === contextVersion &&
+    snapshot.userId === props.userId &&
+    snapshot.slug === slug.value &&
+    (!snapshot.id || snapshot.id === selected.value?.id)
+  )
+}
 const message = (cause: unknown) =>
   cause instanceof Error ? cause.message : 'No se pudo completar la solicitud.'
 const date = (value: string | null) =>
@@ -94,121 +117,245 @@ const date = (value: string | null) =>
       )
     : 'Sin registro'
 function clearSecret() {
+  const focused = document.activeElement
+  const removed =
+    focused instanceof HTMLElement &&
+    panel.value?.contains(focused) &&
+    !!focused.closest('.connection-secret')
   secret.value = ''
   reveal.value = false
   copied.value = false
   copyError.value = false
+  if (removed) void restoreFocus(focused as HTMLElement, 'detail')
+}
+async function restoreFocus(previous: HTMLElement, target: 'panel' | 'detail' = 'panel') {
+  await nextTick()
+  const dialog = previous.closest('dialog')
+  if (dialog?.open)
+    await new Promise<void>((resolve) =>
+      dialog.addEventListener('close', () => resolve(), { once: true }),
+    )
+  if (!alive) return
+  const focused = document.activeElement
+  if (
+    (!previous.isConnected || !!previous.closest('dialog:not([open])')) &&
+    (focused === previous || focused === document.body || !focused?.isConnected)
+  )
+    (target === 'detail' && selected.value
+      ? document.getElementById('connection-detail-title')
+      : heading.value
+    )?.focus()
 }
 function hideSecret() {
   clearSecret()
   document.getElementById('connection-detail-title')?.focus()
 }
+function clearSelection(preserveBusy = false) {
+  const focused = document.activeElement
+  const restore =
+    focused instanceof HTMLElement &&
+    panel.value?.contains(focused) &&
+    !!focused.closest('.connection-detail, dialog')
+  detailVersion++
+  activityVersion++
+  clearSecret()
+  pending.value = null
+  dialogError.value = ''
+  selected.value = null
+  activity.value = []
+  activityError.value = ''
+  activityLoading.value = false
+  if (!preserveBusy) busy.value = false
+  if (restore && focused instanceof HTMLElement) void restoreFocus(focused)
+}
+function clearPrivate() {
+  const focused = document.activeElement
+  const restore =
+    focused instanceof HTMLElement &&
+    panel.value?.contains(focused) &&
+    !!focused.closest('.connection-list, .connection-actions')
+  contextVersion++
+  sitesVersion++
+  mutationVersion++
+  clearSelection()
+  sites.value = []
+  sitePage.value = 1
+  siteNext.value = false
+  sitesLoading.value = false
+  notice.value = ''
+  if (restore && focused instanceof HTMLElement) void restoreFocus(focused)
+}
+async function reconcileAccess() {
+  clearPrivate()
+  groups.value = []
+  slug.value = ''
+  groupPage.value = 1
+  groupNext.value = false
+  await loadGroups()
+}
 async function loadGroups(page = 1) {
+  const request = ++groupsVersion
+  const userId = props.userId
+  const latest = () => alive && userId === props.userId && request === groupsVersion
+  const focused = document.activeElement
   loading.value = true
   error.value = ''
+  if (
+    focused instanceof HTMLElement &&
+    panel.value?.contains(focused) &&
+    !!focused.closest('.connection-list, .connection-actions')
+  )
+    void restoreFocus(focused)
   try {
     const data = await ownOrganizations(page)
-    if (!alive) return
+    if (!latest()) return
     const admins = data.results.filter(
       (item) => item.active && item.role === 'admin' && item.organization.verified,
     )
     groups.value = page === 1 ? admins : [...groups.value, ...admins]
     groupPage.value = page
     groupNext.value = !!data.next
+    if (slug.value && !groups.value.some((item) => item.organization.slug === slug.value)) {
+      clearPrivate()
+      slug.value = ''
+    }
     if (!slug.value && groups.value[0]) {
       slug.value = groups.value[0].organization.slug
       await loadSites()
     }
   } catch (cause) {
-    if (alive) error.value = message(cause)
+    if (latest()) error.value = message(cause)
   } finally {
-    if (alive) loading.value = false
+    if (latest()) loading.value = false
   }
 }
 async function loadSites(page = 1) {
-  const request = ++version
-  clearSecret()
-  selected.value = null
-  activity.value = []
+  const request = ++sitesVersion
+  const snapshot = context()
+  clearSelection(busy.value)
   sitesLoading.value = true
   error.value = ''
   try {
-    const data = await siteIntegrations(slug.value, page)
-    if (!alive || request !== version) return
+    const data = await siteIntegrations(snapshot.slug, page)
+    if (!current(snapshot) || request !== sitesVersion) return
     sites.value = data.results
     sitePage.value = page
     siteNext.value = !!data.next
   } catch (cause) {
-    if (alive && request === version) {
+    if (current(snapshot) && request === sitesVersion) {
+      if (denied(cause)) return reconcileAccess()
       sites.value = []
       error.value = message(cause)
     }
   } finally {
-    if (alive && request === version) sitesLoading.value = false
+    if (current(snapshot) && request === sitesVersion) sitesLoading.value = false
   }
 }
+function switchGroup() {
+  groupsVersion++
+  loading.value = false
+  clearPrivate()
+  void loadSites()
+}
 async function choose(id: string) {
-  const request = ++version
-  clearSecret()
+  clearSelection()
+  const request = ++detailVersion
+  const snapshot = context()
   error.value = ''
   busy.value = true
-  selected.value = null
-  activity.value = []
   try {
-    const data = await getSite(slug.value, id)
-    if (!alive || request !== version) return
+    const data = await getSite(snapshot.slug, id)
+    if (!current(snapshot) || request !== detailVersion) return
     selected.value = data
     await loadActivity()
   } catch (cause) {
-    if (alive && request === version) error.value = message(cause)
+    if (current(snapshot) && request === detailVersion) {
+      if (denied(cause)) return reconcileAccess()
+      error.value = message(cause)
+    }
   } finally {
-    if (alive && request === version) busy.value = false
+    if (current(snapshot) && request === detailVersion) busy.value = false
   }
 }
 async function loadActivity(page = 1) {
   if (!selected.value) return
-  const id = selected.value.id
+  const snapshot = context(selected.value.id)
+  const request = ++activityVersion
   activityLoading.value = true
   activityError.value = ''
   try {
-    const data = await siteActivity(slug.value, id, page)
-    if (!alive || selected.value?.id !== id) return
+    const data = await siteActivity(snapshot.slug, snapshot.id!, page)
+    if (!current(snapshot) || request !== activityVersion) return
     activity.value = data.results
     activityPage.value = page
     activityNext.value = !!data.next
   } catch (cause) {
-    if (alive && selected.value?.id === id) activityError.value = message(cause)
+    if (current(snapshot) && request === activityVersion) {
+      if (denied(cause)) return reconcileAccess()
+      activityError.value = message(cause)
+    }
   } finally {
-    if (alive && selected.value?.id === id) activityLoading.value = false
+    if (current(snapshot) && request === activityVersion) activityLoading.value = false
+  }
+}
+function startMutation(id?: string) {
+  const snapshot = context(id)
+  const request = ++mutationVersion
+  busy.value = true
+  error.value = ''
+  notice.value = ''
+  return {
+    snapshot,
+    latest: () => current(snapshot) && request === mutationVersion,
+  }
+}
+async function refreshSelected(snapshot: ReturnType<typeof context>, preserveError = false) {
+  if (!snapshot.id || !current(snapshot)) return false
+  try {
+    const data = await getSite(snapshot.slug, snapshot.id)
+    if (!current(snapshot)) return false
+    selected.value = data
+    await loadActivity()
+    return current(snapshot)
+  } catch (cause) {
+    if (!current(snapshot)) return false
+    if (denied(cause)) {
+      await reconcileAccess()
+      return false
+    }
+    if (!preserveError) error.value = message(cause)
+    return false
   }
 }
 async function create() {
-  if (!props.enabled) return
-  busy.value = true
-  error.value = ''
-  notice.value = ''
+  if (!props.enabled || busy.value || !slug.value) return
+  const { snapshot, latest } = startMutation()
   try {
-    const data = await createSite(slug.value, siteName.value.trim(), domain.value.trim())
-    if (!alive) return
+    const data = await createSite(snapshot.slug, siteName.value.trim(), domain.value.trim())
+    if (!latest()) return
     siteName.value = ''
     domain.value = ''
     await loadSites()
+    if (!latest()) return
     await choose(data.id)
-    notice.value = 'Conexión creada. Añade el registro TXT para verificar tu dominio.'
+    if (!latest()) return
+    notice.value = t(
+      selected.value?.id === data.id
+        ? 'Conexión creada. Añade el registro TXT para verificar tu dominio.'
+        : 'La conexión se creó, pero no se pudo consultar. Revisa tu acceso antes de intentarlo de nuevo.',
+    )
   } catch (cause) {
-    if (alive) error.value = message(cause)
+    if (latest()) error.value = message(cause)
   } finally {
-    if (alive) busy.value = false
+    if (latest()) busy.value = false
   }
 }
 async function verify() {
-  if (!selected.value) return
-  busy.value = true
-  error.value = ''
-  notice.value = ''
+  if (!selected.value || !props.enabled || busy.value) return
+  const { snapshot, latest } = startMutation(selected.value.id)
   try {
-    const data = await verifySite(slug.value, selected.value.id)
-    if (!alive) return
+    const data = await verifySite(snapshot.slug, snapshot.id!)
+    if (!latest()) return
     selected.value = data
     notice.value =
       data.status === 'active'
@@ -216,9 +363,12 @@ async function verify() {
         : 'Consulta el estado de verificación del dominio.'
     await loadActivity()
   } catch (cause) {
-    if (alive) error.value = message(cause)
+    if (latest()) {
+      error.value = message(cause)
+      if (denied(cause)) await refreshSelected(snapshot, true)
+    }
   } finally {
-    if (alive) busy.value = false
+    if (latest()) busy.value = false
   }
 }
 function credentialInput(scopes?: SiteScope[]) {
@@ -233,89 +383,170 @@ function credentialInput(scopes?: SiteScope[]) {
   return { scopes: selectedScopes, expires_in_days: days }
 }
 async function issue() {
-  if (!selected.value || !canIssue.value) return
-  busy.value = true
-  error.value = ''
+  if (!selected.value || !canIssue.value || busy.value) return
+  const { snapshot, latest } = startMutation(selected.value.id)
   clearSecret()
   try {
     const input = credentialInput()
-    const result = await issueCredential(slug.value, selected.value.id, input)
-    if (!alive) return
-    secret.value = result.token
-    selected.value = await getSite(slug.value, selected.value.id)
+    const result = await issueCredential(snapshot.slug, snapshot.id!, input)
+    if (!latest()) return
+    if (props.enabled) secret.value = result.token
+    notice.value = t(
+      props.enabled
+        ? 'Credencial emitida. Guarda el secreto mostrado una sola vez.'
+        : 'La credencial se emitió, pero el intercambio se desactivó. Consulta o revócala si aún tienes acceso.',
+    )
+    await refreshSelected(snapshot)
+    if (!latest() || !secret.value) return
     await nextTick()
-    document.getElementById('site-secret')?.focus()
-    await loadActivity()
+    if (latest()) document.getElementById('site-secret')?.focus()
   } catch (cause) {
-    if (alive) error.value = message(cause)
+    if (latest()) {
+      error.value = message(cause)
+      if (denied(cause)) await refreshSelected(snapshot, true)
+    }
   } finally {
-    if (alive) busy.value = false
+    if (latest()) busy.value = false
   }
 }
 async function confirm() {
-  if (!selected.value || !pending.value) return
-  busy.value = true
+  if (!selected.value || !pending.value || busy.value) return
+  const action = pending.value
+  if (action.action === 'rotate' && !canIssue.value) {
+    pending.value = null
+    return
+  }
+  const { snapshot, latest } = startMutation(selected.value.id)
   dialogError.value = ''
   clearSecret()
   try {
-    const action = pending.value
-    const id = selected.value.id
-    if (action.action === 'site') await revokeSite(slug.value, id)
+    if (action.action === 'site') await revokeSite(snapshot.slug, snapshot.id!)
     else if (action.action === 'credential' && action.credential)
-      await revokeCredential(slug.value, id, action.credential.id)
+      await revokeCredential(snapshot.slug, snapshot.id!, action.credential.id)
     else if (action.action === 'rotate' && action.credential) {
       const result = await rotateCredential(
-        slug.value,
-        id,
+        snapshot.slug,
+        snapshot.id!,
         action.credential.id,
         credentialInput(action.credential.scopes),
       )
-      if (alive) secret.value = result.token
+      if (!latest()) return
+      if (props.enabled) secret.value = result.token
     }
-    if (!alive) return
-    selected.value = await getSite(slug.value, id)
+    if (!latest()) return
     pending.value = null
-    notice.value =
+    notice.value = t(
       action.action === 'rotate'
-        ? 'Credencial rotada. La anterior ha sido revocada.'
-        : 'Revocación registrada.'
-    await loadActivity()
+        ? props.enabled
+          ? 'Credencial rotada. La anterior ha sido revocada. Guarda el secreto mostrado una sola vez.'
+          : 'La credencial se rotó, pero el intercambio se desactivó. Consulta o revoca la nueva si aún tienes acceso.'
+        : 'Revocación registrada.',
+    )
+    if (action.action === 'site' && selected.value) {
+      selected.value = {
+        ...selected.value,
+        status: 'revoked',
+        credentials: selected.value.credentials.map((item) => ({
+          ...item,
+          revoked_at: item.revoked_at || new Date().toISOString(),
+        })),
+      }
+    } else if (action.action === 'credential' && action.credential && selected.value) {
+      selected.value = {
+        ...selected.value,
+        credentials: selected.value.credentials.map((item) =>
+          item.id === action.credential?.id
+            ? { ...item, revoked_at: new Date().toISOString() }
+            : item,
+        ),
+      }
+    }
+    await refreshSelected(snapshot)
+    if (!latest()) return
     await nextTick()
-    document.getElementById(secret.value ? 'site-secret' : 'connection-detail-title')?.focus()
+    if (latest())
+      document.getElementById(secret.value ? 'site-secret' : 'connection-detail-title')?.focus()
   } catch (cause) {
-    if (alive) dialogError.value = message(cause)
+    if (latest()) {
+      dialogError.value = message(cause)
+      if (denied(cause)) await refreshSelected(snapshot, true)
+    }
   } finally {
-    if (alive) busy.value = false
+    if (latest()) busy.value = false
   }
 }
 function ask(action: 'site' | 'credential' | 'rotate', credential?: SiteCredential) {
+  if (busy.value || (action === 'rotate' && !canIssue.value)) return
   pending.value = { action, credential }
   dialogError.value = ''
 }
 async function copySecret() {
+  if (!secret.value) return
+  const value = secret.value
+  const snapshot = context(selected.value?.id)
   try {
-    await navigator.clipboard.writeText(secret.value)
+    await navigator.clipboard.writeText(value)
+    if (!current(snapshot) || secret.value !== value) return
     copied.value = true
     copyError.value = false
   } catch {
+    if (!current(snapshot) || secret.value !== value) return
     copyError.value = true
     document.getElementById('site-secret')?.focus()
   }
 }
+watch(
+  () => props.userId,
+  () => {
+    groupsVersion++
+    clearPrivate()
+    groups.value = []
+    slug.value = ''
+    groupPage.value = 1
+    groupNext.value = false
+    void loadGroups()
+  },
+  { flush: 'sync' },
+)
+watch(
+  () => props.enabled,
+  (enabled) => {
+    if (!enabled) {
+      const hadSecret = !!secret.value
+      clearSecret()
+      if (hadSecret)
+        notice.value = t(
+          'El intercambio se desactivó. Consulta o revoca las credenciales emitidas si aún tienes acceso.',
+        )
+      if (pending.value?.action === 'rotate') pending.value = null
+    }
+  },
+  { flush: 'sync' },
+)
 onMounted(() => void loadGroups())
 onUnmounted(() => {
   alive = false
-  version++
+  contextVersion++
+  groupsVersion++
+  sitesVersion++
+  detailVersion++
+  activityVersion++
+  mutationVersion++
   clearSecret()
 })
 </script>
 <template>
-  <section id="conectar-sitio" class="site-connection" aria-labelledby="connection-title">
+  <section
+    id="conectar-sitio"
+    ref="panel"
+    class="site-connection"
+    aria-labelledby="connection-title"
+  >
     <div class="site-connection__head">
       <p class="flow-kicker">Mi sitio y Radar</p>
       <span>{{ enabled ? 'Gestión por organización' : 'Intercambio desactivado' }}</span>
     </div>
-    <h2 id="connection-title">Un catálogo que puede viajar</h2>
+    <h2 id="connection-title" ref="heading" tabindex="-1">Un catálogo que puede viajar</h2>
     <p>
       Muestra eventos aprobados con un widget. Para proponer información desde un servidor propio,
       administra una conexión de una organización verificada; cada cambio pasa por revisión.
@@ -354,7 +585,7 @@ onUnmounted(() => {
         id="integration-organization"
         v-model="slug"
         :disabled="busy || sitesLoading"
-        @change="loadSites()"
+        @change="switchGroup"
       >
         <option v-for="group in groups" :key="group.id" :value="group.organization.slug">
           {{ group.organization.name }}
@@ -833,6 +1064,16 @@ onUnmounted(() => {
 .site-connection .connection-credentials > li {
   display: grid;
   gap: 0.4rem;
+}
+.site-connection .connection-credentials > li > span {
+  display: inline;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border-radius: 0;
+  color: var(--text-soft);
+  background: transparent;
 }
 .connection-activity {
   margin-block: 1.5rem;
