@@ -512,6 +512,21 @@ class EventScheduleItem(models.Model):
     starts_at = models.DateTimeField(db_index=True)
     ends_at = models.DateTimeField(null=True, blank=True)
     position = models.PositiveSmallIntegerField(default=0)
+    place = models.ForeignKey(
+        Place,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name='schedule_items',
+        verbose_name='sede propia de la función',
+    )
+    place_source_url = models.URLField(
+        max_length=500,
+        blank=True,
+        verbose_name='fuente de la sede verificada',
+        help_text='Fuente revisada que confirma esta sala y sus datos; no heredar los del padre.',
+    )
+    place_verified_at = models.DateTimeField(null=True, blank=True, editable=False)
 
     class Meta:
         ordering = ('starts_at', 'position', 'pk')
@@ -527,10 +542,89 @@ class EventScheduleItem(models.Model):
 
     @serialized_catalog_write
     def save(self, *args, **kwargs):
-        return super().save(*args, **kwargs)
+        using = kwargs.get('using') or self._state.db or 'default'
+        if (
+            getattr(self, '_verified_place_id', None) == self.place_id
+            and self.place_id
+            and kwargs.get('update_fields') is not None
+        ):
+            kwargs['update_fields'] = set(kwargs['update_fields']) | {
+                'place',
+                'place_source_url',
+                'place_verified_at',
+            }
+        previous = (
+            type(self)
+            .objects.using(using)
+            .select_for_update()
+            .filter(pk=self.pk)
+            .values_list('place_id', flat=True)
+            .first()
+            if self.pk and not self._state.adding
+            else None
+        )
+        if (
+            not self._state.adding
+            and previous != self.place_id
+            and getattr(self, '_verified_place_id', None) != self.place_id
+        ):
+            self.place_verified_at = None
+            self.place_source_url = ''
+            if kwargs.get('update_fields') is not None:
+                kwargs['update_fields'] = set(kwargs['update_fields']) | {
+                    'place_verified_at',
+                    'place_source_url',
+                }
+        result = super().save(*args, **kwargs)
+        self.__dict__.pop('_verified_place_id', None)
+        return result
+
+    def verify_place(self, source_url):
+        """An editorial acknowledgement, never an automatic lookup or inherited venue."""
+        if (
+            not self.place_id
+            or not self.place.updated_at
+            or not self.place.is_active
+            or self.place.kind == Place.KIND_ONLINE
+        ):
+            raise ValidationError(
+                {'place': 'Selecciona una sede física activa antes de verificarla.'}
+            )
+        source_url = str(source_url or '').strip()
+        URLValidator(schemes=['https', 'http'])(source_url)
+        if len(source_url) > 500:
+            raise ValidationError(
+                {'place_source_url': 'La fuente no puede superar 500 caracteres.'}
+            )
+        self.place_source_url = source_url
+        self.place_verified_at = timezone.now()
+        self._verified_place_id = self.place_id
+
+    @property
+    def has_verified_place(self):
+        return bool(
+            self.place_id
+            and self.place_source_url
+            and self.place_verified_at
+            and self.place.is_active
+            and self.place.kind != Place.KIND_ONLINE
+            and self.place.updated_at <= self.place_verified_at <= timezone.now()
+        )
+
+    @property
+    def structured_data_warnings(self):
+        if not self.has_verified_place:
+            return ['google_location_unverified']
+        if not self.place.address.strip():
+            return ['google_location_address_missing']
+        return []
 
     def clean(self):
         errors = {}
+        if (self.place_source_url or self.place_verified_at) and not self.place_id:
+            errors['place'] = 'La verificación requiere una sede propia.'
+        if self.place_verified_at and not self.place_source_url:
+            errors['place_source_url'] = 'La verificación requiere una fuente revisada.'
         if self.ends_at and self.ends_at < self.starts_at:
             errors['ends_at'] = 'El término no puede ser anterior al inicio.'
         if self.event_id and self.starts_at < self.event.starts_at:

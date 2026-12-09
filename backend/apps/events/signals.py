@@ -108,7 +108,12 @@ def touch_events_after_audience_edit(sender, instance, using, **kwargs):
 def touch_events_after_place_edit(sender, instance, using, **kwargs):
     event_ids = (
         Event.objects.using(using)
-        .filter(Q(place_id=instance.pk) | Q(place__parent_id=instance.pk))
+        .filter(
+            Q(place_id=instance.pk)
+            | Q(place__parent_id=instance.pk)
+            | Q(schedule_items__place_id=instance.pk)
+            | Q(schedule_items__place__parent_id=instance.pk)
+        )
         .values_list('pk', flat=True)
     )
     _touch_events(event_ids, using)
@@ -147,7 +152,12 @@ def touch_events_after_performer_edit(sender, instance, using, **kwargs):
 
 IDENTITY_EVENT_PATHS = {
     'event_id': ('pk',),
-    'place_id': ('place_id', 'place__parent_id'),
+    'place_id': (
+        'place_id',
+        'place__parent_id',
+        'schedule_items__place_id',
+        'schedule_items__place__parent_id',
+    ),
     'organization_id': ('organizer_id', 'publisher_id'),
     'work_id': ('work_id',),
     'performer_id': ('performers__pk',),

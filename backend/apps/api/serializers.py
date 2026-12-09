@@ -100,9 +100,19 @@ class OrganizationSerializer(serializers.ModelSerializer):
 
 
 class EventScheduleItemSerializer(serializers.ModelSerializer):
+    place = serializers.SerializerMethodField()
+    structured_data_warnings = serializers.ListField(child=serializers.CharField(), read_only=True)
+
+    def get_place(self, obj):
+        return (
+            PlaceSerializer(obj.place, context=self.context).data
+            if obj.has_verified_place
+            else None
+        )
+
     class Meta:
         model = EventScheduleItem
-        fields = ('title', 'starts_at', 'ends_at', 'position')
+        fields = ('title', 'starts_at', 'ends_at', 'position', 'place', 'structured_data_warnings')
 
 
 class CreativeWorkSerializer(serializers.ModelSerializer):

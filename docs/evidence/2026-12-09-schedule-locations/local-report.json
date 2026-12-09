@@ -1,0 +1,58 @@
+{
+  "scope": "local isolated SQLite and 127.0.0.1:8024 only",
+  "before": {
+    "schema_status": 200,
+    "subevents": 4,
+    "locations": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "after": {
+    "schema_status": 200,
+    "html_status": 200,
+    "subevents": 4,
+    "target_location_name": "Sala Sinfónica",
+    "country": "MX",
+    "streetAddress": null,
+    "geo_present": false,
+    "warnings": [
+      [
+        "google_location_unverified"
+      ],
+      [
+        "google_location_unverified"
+      ],
+      [
+        "google_location_unverified"
+      ],
+      [
+        "google_location_address_missing"
+      ]
+    ],
+    "html_microdata_sub_events": 4,
+    "html_microdata_location_ids": [
+      "http://127.0.0.1:8024/eventos/temporada-de-musica-de-camara-2026/#schedule-4"
+    ]
+  },
+  "unchanged": {
+    "parent_id": true,
+    "parent_url": true,
+    "parent_location": true,
+    "subevent_ids_and_times": true,
+    "only_target_jsonld_location_changed": true,
+    "catalog_count": 50,
+    "catalog_ids": true,
+    "html_fragment_ids_match_jsonld": true
+  },
+  "files": {
+    "local-before.json": "f59e8faaea9c6ea674c5afa4daab761b8e45b7eb38efdcc80537c66ffeafec22",
+    "local-after.json": "be4eacab084856cc316b1e431559d09dcb8b927b583ab5db2179bec00171cafb",
+    "local-after.html": "633e5e5d49fe25fbe507df1a41ac4ceb37bddce174301f4424b6cdab8bc78ab5",
+    "local-before-detail.json": "501aad4b3fdf017d3b3cec8564c811c9e4d0a38b00062685fac827b42a675857",
+    "local-after-detail.json": "cca1631a8baa688537fd9327cb05d257eb6799f29c2c9cd05204965a718b7bd4"
+  },
+  "limits": "The local source URL was recorded from the user-reported case; live TLS fetch failed. Address and coordinates remain unknown. This is not a production editorial approval."
+}

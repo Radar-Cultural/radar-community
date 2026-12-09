@@ -44,6 +44,8 @@ export interface EventScheduleItem {
   starts_at: string
   ends_at: string | null
   position: number
+  place?: CulturalPlace | null
+  structured_data_warnings?: Array<'google_location_unverified' | 'google_location_address_missing'>
 }
 
 export interface CulturalEvent {

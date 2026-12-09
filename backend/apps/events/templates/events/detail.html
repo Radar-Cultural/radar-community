@@ -116,6 +116,7 @@
                       <strong>{{ item.title }}</strong>
                       <time class="localized-time" datetime="{{ item.starts_at|date:'c' }}">{{ item.starts_at|date:'j F Y, H:i T' }}</time>
                       {% if item.ends_at %}<span> {% translate "hasta" %} <time class="localized-time" datetime="{{ item.ends_at|date:'c' }}">{{ item.ends_at|date:'j F Y, H:i T' }}</time></span>{% endif %}
+                      {% if item.has_verified_place %}<p>{{ item.place.name }}{% if item.place.address %} · {{ item.place.address }}{% endif %}</p>{% else %}<p>{% translate "Sede por confirmar" %}</p>{% endif %}
                     </li>
                   {% endfor %}
                 </ol>
