@@ -18,6 +18,12 @@ import {
   type OwnEvent,
 } from '../api/radar'
 import { setPageMeta } from '../api/pageMeta'
+import {
+  captureDraftInstants,
+  resolveDraftInstants,
+  resolveDraftStart,
+  type DraftInstantSnapshot,
+} from '../api/draftInstants'
 import { ownOrganizations, type Membership } from '../api/teams'
 import RequestLoader from './RequestLoader.vue'
 import ConfirmAction from './ConfirmAction.vue'
@@ -111,6 +117,7 @@ const events = ref<OwnEvent[]>([])
 const categories = ref<CulturalCategory[]>([])
 const form = ref<FormState>(emptyForm())
 const editingId = ref<string | null>(null)
+const instantSnapshot = ref<DraftInstantSnapshot | null>(null)
 const loading = ref(true)
 const saving = ref(false)
 const error = ref('')
@@ -127,9 +134,20 @@ const hasOnline = computed(
 )
 const preview = computed(() => {
   if (!form.value.localStart || !form.value.timeZone) return ''
-  const instant = DateTime.fromISO(form.value.localStart, { zone: form.value.timeZone })
-  if (!instant.isValid) return ''
-  return `En tu zona: ${instant.toLocal().setLocale('es').toLocaleString(DateTime.DATETIME_FULL)}`
+  try {
+    const start = resolveDraftStart(
+      {
+        eventId: editingId.value,
+        localStart: form.value.localStart,
+        localEnd: form.value.localEnd,
+        timeZone: form.value.timeZone,
+      },
+      instantSnapshot.value,
+    )
+    return `En tu zona: ${DateTime.fromISO(start).toLocal().setLocale('es').toLocaleString(DateTime.DATETIME_FULL)}`
+  } catch {
+    return ''
+  }
 })
 
 async function load(page = ownPage.value) {
@@ -181,16 +199,6 @@ async function activate() {
   }
 }
 
-function instant(local: string, zone: string): string {
-  const value = DateTime.fromISO(local, { zone })
-  if (!value.isValid || value.toFormat("yyyy-MM-dd'T'HH:mm") !== local) {
-    throw new Error('Revisa la fecha, la hora y la zona horaria del evento.')
-  }
-  const iso = value.toUTC().toISO()
-  if (!iso) throw new Error('No se pudo convertir el horario.')
-  return iso
-}
-
 function draftInput(): EventDraftInput {
   const data = form.value
   if (
@@ -211,8 +219,15 @@ function draftInput(): EventDraftInput {
     title: data.title.trim(),
     summary: data.summary.trim(),
     description: data.description.trim(),
-    starts_at: instant(data.localStart, data.timeZone),
-    ends_at: data.localEnd ? instant(data.localEnd, data.timeZone) : null,
+    ...resolveDraftInstants(
+      {
+        eventId: editingId.value,
+        localStart: data.localStart,
+        localEnd: data.localEnd,
+        timeZone: data.timeZone,
+      },
+      instantSnapshot.value,
+    ),
     time_zone: data.timeZone,
     attendance_mode: data.attendanceMode,
     place: isPhysical.value
@@ -254,6 +269,7 @@ async function save() {
     else await createDraft(payload)
     notice.value = 'Borrador guardado. Revísalo antes de enviarlo.'
     editingId.value = null
+    instantSnapshot.value = null
     form.value = emptyForm()
     await load(1)
   } catch (cause) {
@@ -264,7 +280,9 @@ async function save() {
 }
 
 function edit(event: OwnEvent) {
+  const snapshot = captureDraftInstants(event)
   editingId.value = event.id
+  instantSnapshot.value = snapshot
   form.value = {
     eventKind: event.event_kind || 'occurrence',
     parentId: event.parent_id || '',
@@ -277,12 +295,8 @@ function edit(event: OwnEvent) {
     title: event.title,
     summary: event.summary,
     description: event.description,
-    localStart: DateTime.fromISO(event.starts_at)
-      .setZone(event.time_zone)
-      .toFormat("yyyy-MM-dd'T'HH:mm"),
-    localEnd: event.ends_at
-      ? DateTime.fromISO(event.ends_at).setZone(event.time_zone).toFormat("yyyy-MM-dd'T'HH:mm")
-      : '',
+    localStart: snapshot.localStart,
+    localEnd: snapshot.localEnd,
     timeZone: event.time_zone,
     attendanceMode: event.attendance_mode,
     placeName: event.place?.name || '',
@@ -310,6 +324,7 @@ function edit(event: OwnEvent) {
 
 function cancelEdit() {
   editingId.value = null
+  instantSnapshot.value = null
   form.value = emptyForm()
 }
 
