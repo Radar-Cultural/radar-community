@@ -1,0 +1,133 @@
+{
+  "environment": "Vue real con API y cuentas ficticias; sólo localhost",
+  "matrix": [
+    {
+      "case": "layout-dirty-focus",
+      "width": 320,
+      "theme": "light",
+      "focus": "suggestion-own-proposals-title",
+      "dims": [
+        320,
+        320
+      ],
+      "errors": []
+    },
+    {
+      "case": "layout-dirty-focus",
+      "width": 390,
+      "theme": "light",
+      "focus": "suggestion-own-proposals-title",
+      "dims": [
+        390,
+        390
+      ],
+      "errors": []
+    },
+    {
+      "case": "layout-dirty-focus",
+      "width": 768,
+      "theme": "light",
+      "focus": "suggestion-own-proposals-title",
+      "dims": [
+        768,
+        768
+      ],
+      "errors": []
+    },
+    {
+      "case": "layout-dirty-focus",
+      "width": 1440,
+      "theme": "light",
+      "focus": "suggestion-own-proposals-title",
+      "dims": [
+        1440,
+        1440
+      ],
+      "errors": []
+    },
+    {
+      "case": "layout-dirty-focus",
+      "width": 320,
+      "theme": "dark",
+      "focus": "suggestion-own-proposals-title",
+      "dims": [
+        320,
+        320
+      ],
+      "errors": []
+    },
+    {
+      "case": "layout-dirty-focus",
+      "width": 390,
+      "theme": "dark",
+      "focus": "suggestion-own-proposals-title",
+      "dims": [
+        390,
+        390
+      ],
+      "errors": []
+    },
+    {
+      "case": "layout-dirty-focus",
+      "width": 768,
+      "theme": "dark",
+      "focus": "suggestion-own-proposals-title",
+      "dims": [
+        768,
+        768
+      ],
+      "errors": []
+    },
+    {
+      "case": "layout-dirty-focus",
+      "width": 1440,
+      "theme": "dark",
+      "focus": "suggestion-own-proposals-title",
+      "dims": [
+        1440,
+        1440
+      ],
+      "errors": []
+    },
+    {
+      "case": "failure-retry-submit",
+      "ok": true
+    },
+    {
+      "case": "observed-identity",
+      "ok": true
+    },
+    {
+      "case": "logout-modal",
+      "ok": true
+    },
+    {
+      "case": "403-clears",
+      "ok": true
+    },
+    {
+      "case": "closed-withdraw",
+      "ok": true
+    },
+    {
+      "case": "late-public",
+      "ok": true
+    }
+  ],
+  "races": [
+    "stale-own",
+    "late-ack-old-context",
+    "external-focus",
+    "closed-preserves-edit"
+  ],
+  "composer": [
+    "identity-clears-composer",
+    "late-create-ack-ignored"
+  ],
+  "switch_focus": "pass",
+  "limits": [
+    "No backend ni autenticación reales",
+    "No lectores de pantalla reales",
+    "No detección inmediata entre pestañas"
+  ]
+}
