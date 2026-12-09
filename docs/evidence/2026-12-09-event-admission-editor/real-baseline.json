@@ -1,0 +1,34 @@
+{
+  "before": [
+    {
+      "name": "FICTICIA · General",
+      "price": "12.50",
+      "price_currency": "EUR",
+      "url": "https://example.test/general",
+      "availability": "InStock"
+    },
+    {
+      "name": "FICTICIA · Reducida",
+      "price": "70.00",
+      "price_currency": "MXN",
+      "url": "https://example.test/reducida",
+      "availability": "LimitedAvailability"
+    }
+  ],
+  "after": [
+    {
+      "name": "Entrada general",
+      "price": "12.50",
+      "price_currency": "EUR"
+    }
+  ],
+  "patchStatus": 200,
+  "titleChanged": true,
+  "mutations": [
+    {
+      "method": "PATCH",
+      "path": "/api/v1/me/events/a2193a8c-8c72-4ebe-96b4-1b8af707ffb2/"
+    }
+  ],
+  "errors": []
+}

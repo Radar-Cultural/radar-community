@@ -1043,5 +1043,19 @@
   "¿Qué cambio sugieres?": "What change do you suggest?",
   "¿Qué necesitas mejorar?": "What needs to improve?",
   "¿Qué propones y a quién le ayuda?": "What do you propose and who benefits?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural",
+  "Tarifas": "Admission options",
+  "Añadir tarifa": "Add admission option",
+  "Quitar tarifa": "Remove admission option",
+  "Deshacer eliminación": "Undo removal",
+  "Nombre de la tarifa": "Admission option name",
+  "Precio": "Price",
+  "Moneda ISO": "ISO currency",
+  "Detalles de la tarifa": "Admission option details",
+  "Enlace de compra o reserva (opcional)": "Purchase or reservation link (optional)",
+  "Disponibilidad (opcional)": "Availability (optional)",
+  "Sin especificar": "Not specified",
+  "Máximo 20 tarifas por evento.": "Up to 20 admission options per event.",
+  "Tarifa eliminada.": "Admission option removed.",
+  "Completa nombre, precio y moneda ISO de tres letras en cada tarifa.": "Complete the name, price and three-letter ISO currency for each admission option."
 }

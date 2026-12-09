@@ -5223,5 +5223,75 @@
     "en": "Area: Community · Prepared in Radar Cultural",
     "fr": "Domaine : Communauté · Préparé dans Radar Cultural",
     "pt": "Área: Comunidade · Preparado no Radar Cultural"
+  },
+  "Tarifas": {
+    "en": "Admission options",
+    "fr": "Tarifs",
+    "pt": "Tarifas"
+  },
+  "Añadir tarifa": {
+    "en": "Add admission option",
+    "fr": "Ajouter un tarif",
+    "pt": "Adicionar tarifa"
+  },
+  "Quitar tarifa": {
+    "en": "Remove admission option",
+    "fr": "Retirer ce tarif",
+    "pt": "Remover tarifa"
+  },
+  "Deshacer eliminación": {
+    "en": "Undo removal",
+    "fr": "Annuler la suppression",
+    "pt": "Desfazer remoção"
+  },
+  "Nombre de la tarifa": {
+    "en": "Admission option name",
+    "fr": "Nom du tarif",
+    "pt": "Nome da tarifa"
+  },
+  "Precio": {
+    "en": "Price",
+    "fr": "Prix",
+    "pt": "Preço"
+  },
+  "Moneda ISO": {
+    "en": "ISO currency",
+    "fr": "Devise ISO",
+    "pt": "Moeda ISO"
+  },
+  "Detalles de la tarifa": {
+    "en": "Admission option details",
+    "fr": "Détails du tarif",
+    "pt": "Detalhes da tarifa"
+  },
+  "Enlace de compra o reserva (opcional)": {
+    "en": "Purchase or reservation link (optional)",
+    "fr": "Lien d’achat ou de réservation (facultatif)",
+    "pt": "Link de compra ou reserva (opcional)"
+  },
+  "Disponibilidad (opcional)": {
+    "en": "Availability (optional)",
+    "fr": "Disponibilité (facultative)",
+    "pt": "Disponibilidade (opcional)"
+  },
+  "Sin especificar": {
+    "en": "Not specified",
+    "fr": "Non précisée",
+    "pt": "Não especificada"
+  },
+  "Máximo 20 tarifas por evento.": {
+    "en": "Up to 20 admission options per event.",
+    "fr": "Jusqu’à 20 tarifs par événement.",
+    "pt": "No máximo 20 tarifas por evento."
+  },
+  "Tarifa eliminada.": {
+    "en": "Admission option removed.",
+    "fr": "Tarif retiré.",
+    "pt": "Tarifa removida."
+  },
+  "Completa nombre, precio y moneda ISO de tres letras en cada tarifa.": {
+    "en": "Complete the name, price and three-letter ISO currency for each admission option.",
+    "fr": "Indiquez le nom, le prix et le code de devise ISO à trois lettres pour chaque tarif.",
+    "pt": "Preencha nome, preço e moeda ISO de três letras em cada tarifa."
   }
 }
