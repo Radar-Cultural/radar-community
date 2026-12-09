@@ -8,6 +8,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 
 ### Added
 
+- Preparación de verificación de correo y recuperación con enlaces de un uso, CSRF, cuotas privadas y revocación de sesiones/push al confirmar; envío real cerrado hasta validar proveedor.
+
 - Invitaciones de equipo por enlace privado, consulta paginada y revocación/salida con contribuciones pausadas; transporte opcional cifrado para Resend, desactivado hasta validación operativa.
 
 - Nueva landing con identidad de cartografía cultural, temas claro/oscuro y movimiento accesible.

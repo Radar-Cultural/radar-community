@@ -1,0 +1,30 @@
+{
+  "provider": "disabled locally; no sends",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "existingLogin": true,
+      "verificationDisabled": true,
+      "recoveryRequestDisabled": true,
+      "confirmationDisabled": true,
+      "noSecurityWrites": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "existingLogin": true,
+      "verificationDisabled": true,
+      "recoveryRequestDisabled": true,
+      "confirmationDisabled": true,
+      "noSecurityWrites": true,
+      "overflow": false,
+      "jsErrors": []
+    }
+  ],
+  "status": "PASS"
+}

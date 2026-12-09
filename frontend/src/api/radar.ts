@@ -129,6 +129,7 @@ export interface CurrentUser {
   public_name: string
   account_type: 'person' | 'organization'
   is_organizer: boolean
+  email_verified?: boolean
 }
 
 export interface PublicLegalProfile {
@@ -146,6 +147,7 @@ export interface AccountCapabilities {
   site_integrations_enabled?: boolean
   proposals_enabled?: boolean
   email_delivery_enabled?: boolean
+  account_security_enabled?: boolean
 }
 
 export interface DraftPlace {

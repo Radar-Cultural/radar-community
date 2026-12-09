@@ -1,9 +1,11 @@
+import hashlib
 import uuid
 
 from django.contrib.auth.models import AbstractUser
-from django.db import models
+from django.db import models, transaction
 from django.db.models.functions import Lower
 from django.utils import timezone
+from django.utils.crypto import constant_time_compare
 
 from apps.events.write_protocol import serialized_catalog_write
 from radar_api.identifiers import unique_slug
@@ -35,6 +37,9 @@ class User(AbstractUser):
     privacy_acknowledged_at = models.DateTimeField(null=True, blank=True, editable=False)
     terms_accepted_at = models.DateTimeField(null=True, blank=True, editable=False)
 
+    email_verified_at = models.DateTimeField(null=True, blank=True, editable=False)
+    verified_email_digest = models.CharField(max_length=64, blank=True, editable=False)
+
     REQUIRED_FIELDS = ['email']
 
     class Meta:
@@ -49,7 +54,38 @@ class User(AbstractUser):
         self.email = self.email.strip().casefold()
         if self.is_organizer and not self.organizer_enabled_at:
             self.organizer_enabled_at = timezone.now()
-        super().save(*args, **kwargs)
+        fields = kwargs.get('update_fields')
+        if self._state.adding or (fields is not None and 'email' not in fields):
+            return super().save(*args, **kwargs)
+        with transaction.atomic():
+            previous = (
+                type(self)
+                .objects.select_for_update()
+                .filter(pk=self.pk)
+                .values_list('email', flat=True)
+                .first()
+            )
+            changed = previous is not None and previous != self.email
+            if changed:
+                self.email_verified_at = None
+                self.verified_email_digest = ''
+                if fields is not None:
+                    kwargs['update_fields'] = set(fields) | {
+                        'email_verified_at',
+                        'verified_email_digest',
+                    }
+            super().save(*args, **kwargs)
+            if changed:
+                from .services.account_security import invalidate_challenges
+
+                invalidate_challenges(self)
+
+    @property
+    def email_verified(self):
+        digest = hashlib.sha256(self.email.strip().casefold().encode()).hexdigest()
+        return bool(
+            self.email_verified_at and constant_time_compare(self.verified_email_digest, digest)
+        )
 
     @property
     def display_name(self):
@@ -238,13 +274,10 @@ class OrganizationAudit(models.Model):
         return f'{self.organization_id} · {self.action} · {self.created_at}'
 
 
-class InvitationDelivery(models.Model):
-    """Private encrypted outbox. No admin registration or public serializer."""
+class EmailDeliveryBase(models.Model):
+    """Shared delivery state; concrete tables remain independent and private."""
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
-    invitation = models.OneToOneField(
-        OrganizationInvitation, on_delete=models.CASCADE, related_name='delivery'
-    )
     state = models.CharField(
         max_length=12,
         choices=[(v, v) for v in ('queued', 'processing', 'accepted', 'failed', 'cancelled')],
@@ -262,12 +295,21 @@ class InvitationDelivery(models.Model):
     finished_at = models.DateTimeField(null=True, editable=False)
 
     class Meta:
-        indexes = [
-            models.Index(fields=['state', 'next_attempt_at'], name='invitation_delivery_due')
-        ]
+        abstract = True
 
     def __str__(self):
         return f'{self.pk} · {self.state}'
+
+
+class InvitationDelivery(EmailDeliveryBase):
+    invitation = models.OneToOneField(
+        OrganizationInvitation, on_delete=models.CASCADE, related_name='delivery'
+    )
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['state', 'next_attempt_at'], name='invitation_delivery_due')
+        ]
 
 
 class MailDailyBudget(models.Model):
@@ -276,3 +318,51 @@ class MailDailyBudget(models.Model):
 
     def __str__(self):
         return str(self.day)
+
+
+class AccountChallenge(models.Model):
+    PURPOSE_CHOICES = [('verify', 'verify'), ('reset', 'reset')]
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        User, null=True, on_delete=models.CASCADE, related_name='security_challenges'
+    )
+    purpose = models.CharField(max_length=8, choices=PURPOSE_CHOICES)
+    token_hash = models.CharField(max_length=64, unique=True, editable=False)
+    email_fingerprint = models.CharField(max_length=64, editable=False)
+    credential_fingerprint = models.CharField(max_length=64, editable=False)
+    language = models.CharField(max_length=2, default='es')
+    expires_at = models.DateTimeField(db_index=True)
+    consumed_at = models.DateTimeField(null=True, editable=False)
+    revoked_at = models.DateTimeField(null=True, editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.pk} · {self.purpose}'
+
+
+class AccountDelivery(EmailDeliveryBase):
+    challenge = models.ForeignKey(
+        AccountChallenge, on_delete=models.CASCADE, related_name='deliveries'
+    )
+    kind = models.CharField(
+        max_length=24,
+        choices=[('link', 'link'), ('password_changed', 'password_changed')],
+        default='link',
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['challenge', 'kind'], name='one_account_challenge_mail_kind'
+            )
+        ]
+        indexes = [models.Index(fields=['state', 'next_attempt_at'], name='account_delivery_due')]
+
+
+class AccountSecurityQuota(models.Model):
+    key = models.CharField(max_length=64, primary_key=True)
+    used = models.PositiveIntegerField(default=0)
+    expires_at = models.DateTimeField(db_index=True)
+
+    def __str__(self):
+        return 'Account mail quota'

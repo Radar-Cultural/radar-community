@@ -94,6 +94,14 @@ onMounted(() => {
         inferimos gustos de tu historial ni compartimos cuentas con Luna o Wikimedia. La consulta
         anónima usa descubrimiento aleatorio.
       </p>
+      <h2>{{ t('Seguridad del correo y acceso') }}</h2>
+      <p>
+        {{
+          t(
+            'Cuando se habilita el correo de seguridad, puedes verificar tu dirección y solicitar recuperación de contraseña. Resend recibe el destinatario y el mensaje con un enlace privado; nunca recibe tu contraseña. Las solicitudes no informan si un correo tiene cuenta. Los desafíos y metadatos se conservan hasta siete días, las cuotas hasta 48 horas y el mensaje cifrado se vacía al resolver, cancelar o caducar. Confirmar una recuperación invalida las sesiones anteriores, pausa notificaciones y revoca dispositivos push; conserva gustos, guardados y membresías. No marca automáticamente el correo como verificado. Las funciones pueden permanecer desactivadas mientras se verifica su operación.',
+          )
+        }}
+      </p>
       <h2>{{ t('Invitaciones de equipo') }}</h2>
       <p>
         {{

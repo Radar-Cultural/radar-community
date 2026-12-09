@@ -226,6 +226,13 @@ TRANSACTIONAL_EMAIL_FROM = env('TRANSACTIONAL_EMAIL_FROM', default='')
 TRANSACTIONAL_EMAIL_KEY = env('TRANSACTIONAL_EMAIL_KEY', default='')
 TRANSACTIONAL_EMAIL_PREVIOUS_KEYS = csv_env('TRANSACTIONAL_EMAIL_PREVIOUS_KEYS')
 TRANSACTIONAL_EMAIL_DAILY_LIMIT = env.int('TRANSACTIONAL_EMAIL_DAILY_LIMIT', default=10)
+ACCOUNT_SECURITY_ENABLED = env.bool('ACCOUNT_SECURITY_ENABLED', default=False)
+REST_FRAMEWORK['DEFAULT_THROTTLE_RATES'].update(
+    {
+        'account_recovery': env('API_ACCOUNT_RECOVERY_RATE', default='10/hour'),
+        'account_confirmation': env('API_ACCOUNT_CONFIRMATION_RATE', default='20/hour'),
+    }
+)
 
 # Host-only cookies isolate production and test; never share across *.radarcultural.mx.
 SESSION_COOKIE_NAME = env('SESSION_COOKIE_NAME', default='radar_sessionid')
