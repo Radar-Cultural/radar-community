@@ -9,7 +9,11 @@ function mount(component: Component, selector: string, props?: Record<string, un
   if (element) createApp(component, props).mount(element)
 }
 initAccessibility()
-await initLanguage()
+const localeLoaded = await initLanguage(document.documentElement.lang)
+if (!localeLoaded) {
+  document.querySelector('[data-save-event-id]')?.setAttribute('lang', 'es')
+  document.querySelector('[data-display-preferences]')?.setAttribute('lang', 'es')
+}
 const save = document.querySelector<HTMLElement>('[data-save-event-id]')
 if (save?.dataset.saveEventId)
   mount(EventSaveControl, '[data-save-event-id]', { eventId: save.dataset.saveEventId })

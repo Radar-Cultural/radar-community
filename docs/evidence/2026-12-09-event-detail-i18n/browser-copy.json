@@ -1,0 +1,8 @@
+{
+  "geolocationError": "We could not access your location. The event address is still available.",
+  "moduleFailure": {
+    "status": "We couldn't load the map. You can use the link to nearby events.",
+    "focus": "load-detail-map",
+    "disabled": false
+  }
+}

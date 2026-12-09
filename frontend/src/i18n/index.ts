@@ -26,13 +26,32 @@ export async function setLanguage(value: string) {
   document.cookie = `django_language=${value}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`
   window.dispatchEvent(new Event('radar-language-change'))
 }
-export async function initLanguage() {
-  await setLanguage(language.value)
+let initialization: Promise<boolean> | null = null
+export function initLanguage(initial: string = selected): Promise<boolean> {
+  if (initialization) return initialization
+  initialization = initialize(initial)
+  return initialization
+}
+async function initialize(initial: string): Promise<boolean> {
+  const normalized = initial.toLowerCase().split('-')[0] ?? ''
+  let loaded = true
+  try {
+    await setLanguage(valid(normalized) ? normalized : selected)
+  } catch {
+    // Keep the page usable with Spanish source strings if a locale chunk fails.
+    messages = {}
+    language.value = 'es'
+    loaded = false
+  }
   document.addEventListener('change', async (event) => {
     const target = event.target
     if (target instanceof HTMLSelectElement && target.name === 'language') {
-      await setLanguage(target.value)
-      location.reload()
+      try {
+        await setLanguage(target.value)
+        location.reload()
+      } catch {
+        target.value = language.value
+      }
     }
   })
   document.addEventListener(
@@ -43,4 +62,5 @@ export async function initLanguage() {
     },
     true,
   )
+  return loaded
 }

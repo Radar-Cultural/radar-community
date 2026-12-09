@@ -1,0 +1,17 @@
+{
+  "url": "http://127.0.0.1:8026/eventos/temporada-de-musica-de-camara-2026/",
+  "module": "http://127.0.0.1:5178/src/detailMap.ts",
+  "result": {
+    "language": "es",
+    "lat": "19.019740",
+    "lon": "-98.239483",
+    "mapVisible": true,
+    "renderer": "2d",
+    "pins": 1,
+    "loaderPresent": false,
+    "focused": "<button data-v-84811894=\"\" type=\"button\">Calcular distancia desde mi ubicación<span data-v-84811894=\"\" aria-hidden=\"true",
+    "scrollWidth": 390,
+    "innerWidth": 390
+  },
+  "errors": []
+}

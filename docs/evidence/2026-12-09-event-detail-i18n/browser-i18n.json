@@ -1,0 +1,67 @@
+{
+  "rows": [
+    {
+      "locale": "es-MX",
+      "lang": "es",
+      "trigger": "Idioma y accesibilidad",
+      "theme": "Cambiar a modo oscuro",
+      "visitor": "Tu hora local (America/Mexico_City). ",
+      "button": "Calcular distancia desde mi ubicación",
+      "noteTranslated": true,
+      "distance": "104.5 km\n104.5 kilómetros\nen línea recta · no es una ruta por calles",
+      "renderer": "2d",
+      "pins": 1,
+      "pageErrors": 0
+    },
+    {
+      "locale": "en-US",
+      "lang": "en",
+      "trigger": "Language and accessibility",
+      "theme": "Switch to dark mode",
+      "visitor": "Your local time (America/Mexico_City). ",
+      "button": "Calculate distance from my location",
+      "noteTranslated": true,
+      "distance": "104.5 km\n104.5 kilometers\nstraight line · not a street route",
+      "renderer": "2d",
+      "pins": 1,
+      "pageErrors": 0
+    },
+    {
+      "locale": "fr-FR",
+      "lang": "fr",
+      "trigger": "Langue et accessibilité",
+      "theme": "Passer au mode sombre",
+      "visitor": "Votre heure locale (America/Mexico_City). ",
+      "button": "Calculer la distance depuis ma position",
+      "noteTranslated": true,
+      "distance": "104,5 km\n104,5 kilomètres\nà vol d’oiseau · ce n’est pas un itinéraire routier",
+      "renderer": "2d",
+      "pins": 1,
+      "pageErrors": 0
+    },
+    {
+      "locale": "pt-BR",
+      "lang": "pt",
+      "trigger": "Idioma e acessibilidade",
+      "theme": "Mudar para modo escuro",
+      "visitor": "Seu horário local (America/Mexico_City). ",
+      "button": "Calcular distância da minha localização",
+      "noteTranslated": true,
+      "distance": "104,5 km\n104,5 quilômetros\nem linha reta · não é uma rota pelas ruas",
+      "renderer": "2d",
+      "pins": 1,
+      "pageErrors": 0
+    }
+  ],
+  "fallback": {
+    "blocked": 1,
+    "fallback": {
+      "documentLang": "en",
+      "triggerLang": "es",
+      "mapLang": "es",
+      "mapButton": "Calcular distancia desde mi ubicación↗",
+      "link": "http://127.0.0.1:5184/mapa/?lat=19.019740&lon=-98.239483"
+    },
+    "pageErrors": 0
+  }
+}

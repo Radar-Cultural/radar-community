@@ -3135,3 +3135,30 @@ msgstr "Últimos avisos"
 
 msgid "← Volver a la agenda"
 msgstr "← Voltar à agenda"
+
+msgid "Radar Cultural, inicio"
+msgstr "Radar Cultural, início"
+
+msgid "En esta ficha"
+msgstr "Nesta página"
+
+msgid "Categorías"
+msgstr "Categorias"
+
+msgid "Tu hora local"
+msgstr "Seu horário local"
+
+msgid "Cargando mapa interactivo…"
+msgstr "Carregando mapa interativo…"
+
+msgid "No pudimos cargar el mapa. Puedes usar el enlace a eventos alrededor."
+msgstr "Não foi possível carregar o mapa. Você pode usar o link para eventos próximos."
+
+msgid "Aporta información pública"
+msgstr "Fornece informações públicas"
+
+msgid "Organiza el evento"
+msgstr "Organiza o evento"
+
+msgid "Presencial"
+msgstr "Presencial"
