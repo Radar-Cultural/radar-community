@@ -1,0 +1,97 @@
+{
+  "release": "20261208-organizations-6ec8046",
+  "arm": {
+    "release": "20261208-organizations-6ec8046",
+    "status": "PASS",
+    "tests": 392,
+    "seconds": 93.152,
+    "skipped": 2,
+    "isolatedPostgreSQL": true,
+    "liveDelivery": false
+  },
+  "activations": {
+    "test": {
+      "phase": "active",
+      "main_commit": "436c4e7eefef8941077d0dab915e27ee59cfb49d",
+      "before": {
+        "database": "radar_community_test",
+        "port": 55433,
+        "events": 258,
+        "public": 258,
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false
+        }
+      },
+      "after": {
+        "database": "radar_community_test",
+        "port": 55433,
+        "events": 258,
+        "public": 258,
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false
+        }
+      },
+      "home_count": 115,
+      "local_count": 1,
+      "environment_preserved_except_static": true,
+      "archive_sha256": "fb5c6c0899bc92262b61cacbe1b12bc3c8eaf7de263a8d6d1f816f430a1bc445"
+    },
+    "production": {
+      "phase": "active",
+      "main_commit": "436c4e7eefef8941077d0dab915e27ee59cfb49d",
+      "before": {
+        "database": "radar_community_prod",
+        "port": 55433,
+        "events": 50,
+        "public": 50,
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false
+        }
+      },
+      "after": {
+        "database": "radar_community_prod",
+        "port": 55433,
+        "events": 50,
+        "public": 50,
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false
+        }
+      },
+      "home_count": 23,
+      "local_count": 1,
+      "environment_preserved_except_static": true,
+      "archive_sha256": "fb5c6c0899bc92262b61cacbe1b12bc3c8eaf7de263a8d6d1f816f430a1bc445"
+    }
+  },
+  "migrationsPerformed": false,
+  "importsPerformed": false,
+  "validationRoleCanCreateDB": false
+}

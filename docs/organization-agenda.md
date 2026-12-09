@@ -63,7 +63,33 @@ Sólo tres eventos `seed_demo_events` y organizaciones FICTICIAS en SQLite aisla
 Se recompilaron los catálogos Django desde el catálogo fuente vigente, incluidas entradas
 previas que aún no estaban en los archivos generados. Los informes JSON están en
 [la carpeta de revisión](evidence/2026-12-08-organization-agenda/).
-CI, ARM y despliegue siguen pendientes; un build local no los acredita.
+
+## Despliegue verificado
+
+PR #86 integrado como main `436c4e7`, con CI verde de PR y main. El candidato inmutable
+`20261208-organizations-6ec8046` pasó 392 pruebas en ARM/Python 3.13/PostgreSQL 17
+(93,152 s, dos omisiones). Tras respaldo fresco se activó TEST, se auditó por HTTPS y
+se repitió el proceso en producción. Sin migraciones ni importaciones; 258/50 eventos y
+banderas conservados. No se modificaron Nginx, Cloudflare, unidades ni otros despliegues.
+
+Cada dominio pasó seis tamaños/temas sin desbordes, errores JS o HTTP inesperados.
+TEST mostró el perfil real de Luna: siete publicaciones como difusora, cero atribuidas
+como organizadora y seis imágenes originales cargadas y decodificadas al entrar en el
+viewport. Se inspeccionaron capturas después de activar la carga diferida; dimensiones
+entre 1000 y 1560 px de ancho. El perfil y la navegación también funcionan sin JS.
+Producción tiene cero organizaciones verificadas: se comprobó su estado vacío, no una
+ficha poblada inexistente. El alta y la reclamación siguen pendientes bajo #18.
+
+API200/no-store/DYNAMIC y los 404 sin caché fueron observados por Cloudflare; esquema,
+OG, sitemap y prefijo correctos. Registro/contribuciones/push continúan activos, correo y
+seguridad de cuenta apagados. Se retiró CREATEDB al rol aislado de validación. Los informes
+públicos y de operación están en la carpeta de evidencia anterior.
+
+Se cerraron sólo los servidores propios de revisión en8013/5186; la copia y los procesos
+locales del propietario permanecieron intactos.
+
+El código activo y sus límites se documentan en [operación](production-runtime.md).
+
 
 Fuentes: [Organization](https://schema.org/Organization) y
 [CollectionPage](https://schema.org/CollectionPage).

@@ -1,78 +1,74 @@
 # Estado operativo actual: 8 de diciembre de 2026
 
-**Producción y TEST ejecutan `20261208-account-security-0e96f56`**, código de main
-`fd15c31c7908f9b2bf0f82b6198a7da76a0aba70` integrado mediante
-[PR #83](https://github.com/Radar-Cultural/radar-community/pull/83). CI del PR
-[48204704542](https://github.com/Radar-Cultural/radar-community/actions/runs/48204704542)
-y de main [48205538896](https://github.com/Radar-Cultural/radar-community/actions/runs/48205538896)
-verdes. El código del snapshot coincide con main. La suite aislada en
-ARM/Python 3.13/PostgreSQL 17 pasó **374 pruebas en 88,215 s**, dos omisiones.
-TEST se migró, activó y verificó públicamente antes de producción.
+**Producción y TEST ejecutan `20261208-organizations-6ec8046`**, integrado como
+main `436c4e7eefef8941077d0dab915e27ee59cfb49d` mediante
+[PR #86](https://github.com/Radar-Cultural/radar-community/pull/86).
+CI del PR [48210702777](https://github.com/Radar-Cultural/radar-community/actions/runs/48210702777)
+y de main [48211290856](https://github.com/Radar-Cultural/radar-community/actions/runs/48211290856)
+verdes. El runtime del artefacto coincide con main. ARM/Python 3.13/PostgreSQL 17:
+**392 pruebas en 93,152 s**, dos omisiones.
 
-## Cuentas, invitaciones y correo preparado
+## Organizaciones y datos conservados
 
-Las invitaciones manuales de [#79](invitation-mail.md) siguen disponibles: enlace privado,
-acceso y aceptación explícita con la cuenta destinataria, sin publicación editorial por
-pertenencia. La verificación y recuperación de [#83](account-security.md) tienen backend,
-UI ES/EN/FR/PT y cola cifrada compartida. No se verificaron cuentas heredadas por inferencia.
-Confirmar recuperación invalida sesiones y dispositivos push; conserva gustos, guardados
-y equipos. Los enlaces se retiran de URL y sólo permanecen en memoria.
+El [directorio](https://radarcultural.mx/organizaciones/) y los
+[perfiles y agendas](organization-agenda.md) distinguen quién organiza y quién difunde.
+Ofrecen HTML canónico sin JS, filtros paginados, identidad JSON-LD, OG y sitemap, con
+contactos, miembros y auditoría privados. Retirada y errores respetan no-store/404.
+La consulta pública no amplía permisos según sesión o pertenencia.
 
-**El correo real y las operaciones de verificación/recuperación permanecen desactivados**
-(`email_delivery_enabled=false`, `account_security_enabled=false`). No se creó cuenta,
-verificó dominio ni conectó credencial real de Resend; no hay timer de correo. La interfaz
-indica disponibilidad y contacto reales, sin prometer entrega. Registro y login existentes
-siguen habilitados. [#80](https://github.com/Radar-Cultural/radar-community/issues/80)
-permanece abierta para conexión, recepción y activación verificadas; #82 cierra sólo la
-implementación técnica. Un proveedor SIMULATED no acredita recepción en buzón.
+TEST conserva **258 eventos** y una organización verificada, Luna. La auditoría pública
+observó siete publicaciones como difusora, cero atribuidas como organizadora y seis
+imágenes reales cargadas al entrar en el viewport. Producción conserva **50 eventos** y
+cero perfiles verificados; su directorio vacío es consistente con los datos. No se inventaron
+organizaciones ni se trasladaron cuentas. Alta/reclamación y completar atribuciones
+productivas siguen pendientes bajo #18.
 
-`accounts.0009_account_security` agregó tres tablas y dos campos privados del usuario.
-Tras respaldo fresco, se compararon las 56 tablas anteriores por hashes privados de sus
-columnas originales: **1.764 filas de TEST y 748 de producción intactas**, cero cambiadas o
-eliminadas. Cada base añadió 16 filas de metadatos Django. Nuevas tablas vacías y ninguna
-cuenta histórica marcada como verificada. No hubo importaciones. Los ledgers, entornos,
-credenciales y logs privados permanecen fuera de Git.
+Esta actualización no ejecutó migraciones ni importó datos. TEST se preparó y activó tras
+respaldo fresco, se verificó públicamente y luego se repitió en producción. El operador
+confirmó catálogo y flags antes/después. Se conservaron entornos byte por byte excepto
+STATIC_ROOT, claves, cookies y bases separadas. El rol de validación ya no tiene CREATEDB.
 
-## Datos, pruebas e infraestructura
+Registro, contribuciones y Web Push siguen habilitados. Integraciones, propuestas nativas
+y recolección permanecen cerradas. Las [invitaciones manuales](invitation-mail.md) siguen
+operativas. El código de [verificación y recuperación](account-security.md) está preparado,
+pero **correo real y seguridad de cuenta siguen desactivados**. No se conectó Resend ni
+se creó timer; #80 permanece abierta para recepción y activación reales.
 
-Producción conserva **50 eventos** y TEST **258**. Registro, contribuciones y Web Push
-siguen habilitados; integraciones privadas, propuestas nativas y recolección siguen cerradas.
-Bases, usuarios, cookies, claves y VAPID continúan separados. Sólo STATIC_ROOT cambió en los
-entornos; las demás variables conservaron sus bytes originales. Se retiró CREATEDB al rol
-creado para esta validación aislada.
+La migración anterior `accounts0009` añadió tres tablas y dos campos: preservó 1.764 filas
+TEST y 748 de producción y dejó sin verificar las cuentas heredadas. Su evidencia está en
+[el módulo anterior](evidence/2026-12-08-account-security/); no es una comparación nueva
+de todas las filas durante esta actualización de código.
 
-La portada y mapa conservan [#67](home-discovery.md), [#70](map-beta.md) y
-[#72](map-viewport-fit.md): Puebla, gustos y cercanía autorizada, carrusel manual, controles
-progresivos, cantidad1–100 por página, avanzado/2D, radio y encuadre. Se mantienen Django
-5.2.20 y [parches de herramientas](security-maintenance-2026-12.md). No se repite la
-matriz de cartografía como si fuera una prueba nueva de esta entrega.
+## Pruebas, navegador e infraestructura
 
-374 pruebas completas SQLite (68,647 s, 13 omisiones) y PostgreSQL18.7 (76,486 s, dos
-omisiones). Instalación fijada, formato, lint, tipos, pruebas Node y build correctos.
-Seis flujos locales completos, ocho casos de idiomas/teclado y dos con flags realmente
-apagados. La revisión pública nueva pasó seis tamaños/temas por dominio, sin desbordes,
-errores JS o HTTP inesperados, sin cuentas ni escrituras de seguridad en vivo. Códigos
-inexistentes de prueba retirados de URL, ausentes de DOM/storage y solicitudes observadas,
-incluidos diagnósticos RUM. Se inspeccionaron capturas de escritorio, tableta y móvil.
-API por Cloudflare200/no-store/DYNAMIC; TEST conserva noindex. Se cerraron sólo los
-puertos de revisión8012/5185 y revocaron las pruebas ficticias pendientes en SQLite aislada;
-los procesos y bases locales del propietario no se modificaron.
+392 pruebas completas SQLite (70,061 s, 13 omisiones) y PostgreSQL18.7 (81,771 s, dos
+omisiones), más 20 focales finales. Frontend pasa instalación fijada, formato, lint, tipos,
+Node y build. Seis recorridos locales, ocho casos de idiomas/movimiento reducido, dos sin
+JS y dos de fallo/recuperación; sólo tres seed DEMO y organizaciones FICTICIAS aisladas.
+Catálogos nativos recompilados desde la fuente vigente, sin traducción remota.
 
-Enlaces backend: `/opt/radar-community/current` y
-`/opt/radar-community/instances/test/current`. Frontend:
-`/opt/radar-community/deployments/20261208-account-security-0e96f56-{production,test}/frontend`.
-Se conservaron assets/releases anteriores. Rollback de código vuelve a
-`20261208-invitation-mail-8e94d6d`, manteniendo las adiciones; no borrar ni deshacer datos.
+Ambos dominios pasan seis revisiones públicas en claro/oscuro, sin desbordes, errores JS
+o HTTP inesperados. Ficha poblada y fotos se verificaron en TEST; estado vacío en producción.
+No hubo cuentas ni escrituras de API en vivo. API/Cloudflare200/no-store/DYNAMIC, TEST/noindex,
+esquema/OG/sitemap y 404 sin caché verificados. No equivale a prueba de carga masiva, entrega
+push o recepción de correo. La [portada](home-discovery.md), [mapa](map-viewport-fit.md) y
+[parches](security-maintenance-2026-12.md) anteriores se conservaron; su matriz no se presenta
+como una auditoría nueva de esta entrega.
 
-Artefacto: `9dcb469befbae2949dce220fb0a19fe76ff2068dd2ebdb51bce14fc5455e5987`.
-Manifiesto: `35fc9cbb0142d22e1556c1f36fce5ed623ab89dcf1ecafb64d51176bb3282a8e`.
-[Evidencia de pruebas, migración, operación y navegador](evidence/2026-12-08-account-security/).
+Backend: `/opt/radar-community/current` y `/opt/radar-community/instances/test/current`.
+Frontend: `/opt/radar-community/deployments/20261208-organizations-6ec8046-{production,test}/frontend`.
+Se conservaron assets y releases anteriores. Rollback de código:
+`20261208-account-security-0e96f56`, sin deshacer tablas ni borrar datos.
 
-No se cambiaron Nginx, Cloudflare, unidades systemd ni otros despliegues. Sólo servicios
-Radar y su respaldo existente. R2 aplazado y cron Cloudflare de operaciones pausado.
-No se afirma prueba nueva de carga masiva, entrega push o correo real. Quedan pendientes
-el resto de la checklist, perfil ampliado de eventos, operaciones institucionales y datos
-locales con derechos. Historial de notificaciones en [la entrega anterior](notifications-languages-release.md).
+Artefacto: `fb5c6c0899bc92262b61cacbe1b12bc3c8eaf7de263a8d6d1f816f430a1bc445`.
+Manifiesto: `44c3aafac5a2f8059b8650a33af96b032cfa98fe7672a9ba1fac28e8ac9298d6`.
+[Evidencia separada de pruebas, ARM, operación y público](evidence/2026-12-08-organization-agenda/).
+
+No se modificaron Nginx, Cloudflare, unidades systemd ni otros despliegues. Sólo se
+reiniciaron servicios Radar y ejecutó su respaldo. R2 aplazado y cron Cloudflare de
+operaciones pausado. Continúa el resto de la checklist: organizaciones privadas/piloto,
+perfil ampliado de eventos complejos, catálogo vigente de Puebla con derechos verificables,
+módulos institucionales y continuidad. Historial en [notificaciones e idiomas](notifications-languages-release.md).
 
 ---
 
