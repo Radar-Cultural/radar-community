@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t, language } from '../i18n'
-import { nextTick, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import {
   publicProposals,
   ownProposals,
@@ -13,6 +13,7 @@ import {
   type OwnProposal,
 } from '../api/proposals'
 import { publicGithubLink } from '../api/github'
+import { currentUser, RadarApiError } from '../api/radar'
 import RequestLoader from './RequestLoader.vue'
 import ConfirmAction from './ConfirmAction.vue'
 const props = defineProps<{
@@ -20,8 +21,10 @@ const props = defineProps<{
   available: boolean
   enabled: boolean
   signedIn: boolean
+  userId?: string | null
   revision: number
 }>()
+const emit = defineEmits<{ identityObserved: [userId: string] }>()
 const published = ref<PublicProposal[]>([]),
   own = ref<OwnProposal[]>([])
 const publicPage = ref(1),
@@ -38,12 +41,22 @@ const editing = ref<OwnProposal | null>(null),
   editBody = ref(''),
   editLinks = ref('')
 const pending = ref<{ item: OwnProposal; action: 'submit' | 'withdraw' | 'discard' } | null>(null)
+const editChoice = ref<{ item: OwnProposal | null; trigger: Element | null } | null>(null)
+const board = ref<HTMLElement | null>(null)
+const dirty = computed(
+  () =>
+    !!editing.value &&
+    (editTitle.value !== editing.value.title ||
+      editBody.value !== editing.value.body ||
+      editLinks.value !== editing.value.links.join('\n')),
+)
 const publication = ref(false),
   conduct = ref(false),
   dialogError = ref('')
 let alive = true,
   publicRequest = 0,
-  ownRequest = 0
+  ownRequest = 0,
+  context = 0
 const labels = {
   draft: 'Borrador',
   submitted: 'En revisión',
@@ -57,8 +70,8 @@ const date = (value: string) =>
 const message = (cause: unknown) =>
   cause instanceof Error ? cause.message : 'No se pudo completar la solicitud.'
 async function loadPublic(page = 1) {
-  if (!props.available) return
-  if (!props.enabled) {
+  if (!props.available || !props.enabled) {
+    publicRequest++
     published.value = []
     publicState.value = 'disabled'
     return
@@ -77,28 +90,81 @@ async function loadPublic(page = 1) {
   }
 }
 async function loadOwn(page = 1) {
-  if (!props.available || !props.signedIn) return
+  if (!props.available || !props.signedIn) {
+    ownRequest++
+    return
+  }
   const version = ++ownRequest
   ownState.value = 'loading'
   try {
     const data = await ownProposals(props.kind, page)
     if (!alive || version !== ownRequest) return
+    const user = await currentUser()
+    if (!alive || version !== ownRequest) return
+    if (props.userId && user.id !== props.userId) {
+      clearPrivate()
+      ownState.value = 'error'
+      emit('identityObserved', user.id)
+      return
+    }
     own.value = data.results
     ownPage.value = page
     ownNext.value = !!data.next
     ownState.value = 'ready'
-  } catch {
-    if (alive && version === ownRequest) ownState.value = 'error'
+  } catch (cause) {
+    if (alive && version === ownRequest) {
+      if (cause instanceof RadarApiError && [401, 403].includes(cause.status)) {
+        clearPrivate()
+      }
+      ownState.value = 'error'
+    }
   }
 }
+function clearPrivate() {
+  const active = document.activeElement
+  const wasInside = !!active && !!board.value?.contains(active)
+  context++
+  ownRequest++
+  own.value = []
+  editing.value = null
+  editTitle.value = ''
+  editBody.value = ''
+  editLinks.value = ''
+  editChoice.value = null
+  pending.value = null
+  error.value = ''
+  notice.value = ''
+  busy.value = false
+  if (wasInside) void restoreFocus(active, `${props.kind}-own-proposals-title`)
+}
 function ask(item: OwnProposal, action: 'submit' | 'withdraw' | 'discard') {
+  if (busy.value || !props.signedIn || !props.available || (action === 'submit' && !props.enabled))
+    return
+  if (
+    (action === 'submit' || action === 'discard') &&
+    editing.value?.id === item.id &&
+    dirty.value
+  ) {
+    error.value = 'Guarda o cancela los cambios antes de continuar.'
+    return
+  }
   pending.value = { item, action }
   publication.value = false
   conduct.value = false
   dialogError.value = ''
 }
 async function confirm() {
-  if (!pending.value) return
+  if (
+    !pending.value ||
+    busy.value ||
+    !props.signedIn ||
+    !props.available ||
+    (pending.value.action === 'submit' &&
+      (!props.enabled || (editing.value?.id === pending.value.item.id && dirty.value)))
+  )
+    return
+  const version = context
+  const previousFocus = document.activeElement
   if (pending.value.action === 'submit' && (!publication.value || !conduct.value)) {
     dialogError.value = 'Confirma ambas declaraciones para enviar a revisión.'
     return
@@ -112,7 +178,8 @@ async function confirm() {
     if (action === 'submit') await submitProposal(item.id)
     else if (action === 'withdraw') await withdrawProposal(item.id)
     else await discardProposal(item.id)
-    if (!alive) return
+    if (!alive || version !== context) return
+    if (editing.value?.id === item.id) editing.value = null
     pending.value = null
     notice.value =
       action === 'submit'
@@ -122,25 +189,80 @@ async function confirm() {
           : 'Borrador descartado.'
     published.value = published.value.filter((value) => value.id !== item.id)
     await Promise.all([loadOwn(), loadPublic()])
-    await nextTick()
-    document.getElementById(`${props.kind}-own-proposals-title`)?.focus()
+    if (!alive || version !== context) return
+    await restoreFocus(previousFocus, `${props.kind}-own-proposals-title`)
   } catch (cause) {
-    if (alive) dialogError.value = message(cause)
+    if (alive && version === context) dialogError.value = message(cause)
   } finally {
-    if (alive) busy.value = false
+    if (alive && version === context) busy.value = false
   }
 }
 async function startEdit(item: OwnProposal) {
+  if (busy.value || !props.enabled || !props.signedIn) return
+  if (editing.value && dirty.value && editing.value.id !== item.id) {
+    editChoice.value = { item, trigger: document.activeElement }
+    return
+  }
+  if (editing.value?.id === item.id) return
+  await openEdit(item)
+}
+async function openEdit(item: OwnProposal, focus = true) {
   editing.value = item
   editTitle.value = item.title
   editBody.value = item.body
   editLinks.value = item.links.join('\n')
   error.value = ''
   await nextTick()
-  document.getElementById(`${props.kind}-native-title`)?.focus()
+  if (focus) document.getElementById(`${props.kind}-native-title`)?.focus()
+}
+async function restoreFocus(
+  previous: Element | null,
+  target: string,
+  trigger: Element | null = null,
+) {
+  const dialog = previous?.closest('dialog')
+  await nextTick()
+  if (dialog?.open)
+    await new Promise<void>((resolve) =>
+      dialog.addEventListener('close', () => resolve(), { once: true }),
+    )
+  const active = document.activeElement
+  if (
+    active === document.body ||
+    active === previous ||
+    active === trigger ||
+    (dialog && dialog.contains(active)) ||
+    !active?.isConnected
+  ) {
+    document.getElementById(target)?.focus()
+    return true
+  }
+  return false
+}
+function requestCloseEdit() {
+  if (busy.value) return
+  if (dirty.value) editChoice.value = { item: null, trigger: document.activeElement }
+  else {
+    const previous = document.activeElement
+    editing.value = null
+    void restoreFocus(previous, `${props.kind}-own-proposals-title`)
+  }
+}
+async function discardLocalEdit() {
+  const previous = document.activeElement
+  const next = editChoice.value?.item ?? null
+  const trigger = editChoice.value?.trigger ?? null
+  editChoice.value = null
+  editing.value = null
+  if (next) {
+    const shouldFocus = await restoreFocus(previous, `${props.kind}-own-proposals-title`, trigger)
+    if (props.enabled && props.signedIn) await openEdit(next, shouldFocus)
+  } else await restoreFocus(previous, `${props.kind}-own-proposals-title`, trigger)
 }
 async function saveEdit() {
-  if (!editing.value) return
+  if (!editing.value || busy.value || !props.enabled || !props.signedIn || !props.available) return
+  const version = context
+  const previousFocus = document.activeElement
   const links = editLinks.value
     .split('\n')
     .map((item) => item.trim())
@@ -157,26 +279,64 @@ async function saveEdit() {
       body: editBody.value.trim(),
       links,
     })
-    if (!alive) return
+    if (!alive || version !== context) return
     editing.value = null
     notice.value = 'Cambios guardados en tu borrador.'
     await loadOwn(ownPage.value)
-    await nextTick()
-    document.getElementById(`${props.kind}-own-proposals-title`)?.focus()
+    if (!alive || version !== context) return
+    await restoreFocus(previousFocus, `${props.kind}-own-proposals-title`)
   } catch (cause) {
-    if (alive) error.value = message(cause)
+    if (alive && version === context) error.value = message(cause)
   } finally {
-    if (alive) busy.value = false
+    if (alive && version === context) busy.value = false
   }
 }
 watch(
-  () => [props.available, props.enabled, props.signedIn, props.kind, props.revision],
+  () => [props.available, props.signedIn, props.userId, props.kind] as const,
+  (value, previous) => {
+    if (previous && value.some((part, index) => part !== previous[index])) {
+      const active = document.activeElement
+      const wasInside = !!active && !!board.value?.contains(active)
+      context++
+      ownRequest++
+      own.value = []
+      ownState.value = 'idle'
+      editing.value = null
+      editTitle.value = ''
+      editBody.value = ''
+      editLinks.value = ''
+      editChoice.value = null
+      pending.value = null
+      error.value = ''
+      notice.value = ''
+      busy.value = false
+      if (wasInside) void restoreFocus(active, `${props.kind}-native-board-title`)
+    }
+  },
+  { flush: 'sync' },
+)
+watch(
+  () => [props.available, props.enabled, props.signedIn, props.userId, props.kind, props.revision],
   () => {
     void loadPublic()
     void loadOwn()
-    if (!props.signedIn) own.value = []
   },
   { immediate: true },
+)
+watch(
+  () => props.enabled,
+  (enabled) => {
+    if (!enabled) {
+      context++
+      const active = document.activeElement
+      const wasInside = !!active && !!board.value?.contains(active)
+      editChoice.value = null
+      if (pending.value?.action === 'submit') pending.value = null
+      busy.value = false
+      if (wasInside) void restoreFocus(active, `${props.kind}-own-proposals-title`)
+    }
+  },
+  { flush: 'sync' },
 )
 onUnmounted(() => {
   alive = false
@@ -187,6 +347,7 @@ onUnmounted(() => {
 <template>
   <section
     v-if="available"
+    ref="board"
     class="native-board"
     :aria-label="t(kind === 'suggestion' ? 'Sugerencias en Radar' : 'Propuestas en Radar')"
   >
@@ -333,7 +494,7 @@ onUnmounted(() => {
           {{ t('Siguiente') }}
         </button>
       </nav>
-      <form v-if="editing" class="native-board__edit" @submit.prevent="saveEdit">
+      <form v-if="editing && enabled" class="native-board__edit" @submit.prevent="saveEdit">
         <h4>{{ t('Editar mi borrador') }}</h4>
         <label :for="`${kind}-native-title`">{{ t('Título') }}</label
         ><input :id="`${kind}-native-title`" v-model="editTitle" required maxlength="180" /><label
@@ -351,7 +512,7 @@ onUnmounted(() => {
         ><textarea :id="`${kind}-native-links`" v-model="editLinks" maxlength="2504" rows="3" />
         <div class="native-board__actions">
           <button type="submit" :disabled="busy">{{ t('Guardar cambios') }}</button
-          ><button type="button" :disabled="busy" @click="editing = null">
+          ><button type="button" :disabled="busy" @click="requestCloseEdit">
             {{ t('Cancelar edición') }}
           </button>
         </div>
@@ -361,6 +522,14 @@ onUnmounted(() => {
       <a href="/cuenta/">{{ t('Entra en tu cuenta') }}</a>
       {{ t('para guardar y enviar una aportación a revisión.') }}
     </p>
+    <ConfirmAction
+      :open="!!editChoice"
+      :title="t('Descartar cambios sin guardar')"
+      :description="t('Los cambios de esta edición se perderán.')"
+      :action="t('Descartar cambios')"
+      @cancel="editChoice = null"
+      @confirm="discardLocalEdit"
+    />
     <ConfirmAction
       :open="!!pending"
       :title="

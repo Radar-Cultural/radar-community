@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '../i18n'
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import { repositoryUrl } from '../api/github'
 import { createProposal } from '../api/proposals'
 import NativeProposalBoard from './NativeProposalBoard.vue'
@@ -9,7 +9,9 @@ const props = defineProps<{
   nativeAvailable?: boolean
   nativeEnabled?: boolean
   signedIn?: boolean
+  userId?: string | null
 }>()
+const emit = defineEmits<{ identityObserved: [userId: string] }>()
 const savingNative = ref(false),
   nativeError = ref(''),
   nativeNotice = ref(''),
@@ -22,6 +24,53 @@ const title = ref(''),
   copied = ref(false),
   copyError = ref(false)
 const reviewHeading = ref<HTMLHeadingElement | null>(null)
+let context = 0
+let alive = true
+function clearAuthenticatedDraft() {
+  context++
+  savingNative.value = false
+  nativeNotice.value = ''
+  nativeError.value = ''
+  title.value = ''
+  problem.value = ''
+  proposal.value = ''
+  alternatives.value = ''
+  prepared.value = false
+}
+function identityObserved(userId: string) {
+  if (props.userId === userId) return
+  clearAuthenticatedDraft()
+  emit('identityObserved', userId)
+}
+watch(
+  () => [props.signedIn, props.userId] as const,
+  (value, previous) => {
+    if (!previous || (value[0] === previous[0] && value[1] === previous[1])) return
+    if (previous[0] && (!value[0] || value[1] !== previous[1])) {
+      clearAuthenticatedDraft()
+    } else {
+      context++
+      savingNative.value = false
+      nativeNotice.value = ''
+      nativeError.value = ''
+    }
+  },
+  { flush: 'sync' },
+)
+watch(
+  () => props.nativeEnabled,
+  (enabled) => {
+    if (!enabled) {
+      context++
+      savingNative.value = false
+    }
+  },
+  { flush: 'sync' },
+)
+onUnmounted(() => {
+  alive = false
+  context++
+})
 const prefix = computed(() => t(props.kind === 'suggestion' ? 'Sugerencia' : 'Propuesta'))
 const fullTitle = computed(() => `${prefix.value}: ${title.value.trim()}`)
 const draft = computed(
@@ -71,6 +120,8 @@ async function copy() {
 }
 async function saveNative() {
   if (!props.nativeEnabled || !props.signedIn || savingNative.value) return
+  const version = context
+  const previousFocus = document.activeElement
   savingNative.value = true
   nativeError.value = ''
   nativeNotice.value = ''
@@ -87,6 +138,7 @@ async function saveNative() {
       ].join('\n\n'),
       links: [],
     })
+    if (!alive || version !== context) return
     nativeNotice.value =
       'Borrador guardado en Radar. Revisa el texto en Mis aportaciones y confirma su envío a revisión.'
     nativeRevision.value++
@@ -96,11 +148,13 @@ async function saveNative() {
     proposal.value = ''
     alternatives.value = ''
     await nextTick()
-    document.getElementById(`${props.kind}-native-board-title`)?.focus()
+    if (document.activeElement === document.body || document.activeElement === previousFocus)
+      document.getElementById(`${props.kind}-native-board-title`)?.focus()
   } catch (cause) {
-    nativeError.value = cause instanceof Error ? cause.message : 'No se pudo guardar el borrador.'
+    if (alive && version === context)
+      nativeError.value = cause instanceof Error ? cause.message : 'No se pudo guardar el borrador.'
   } finally {
-    savingNative.value = false
+    if (alive && version === context) savingNative.value = false
   }
 }
 </script>
@@ -223,7 +277,9 @@ async function saveNative() {
       :available="!!nativeAvailable"
       :enabled="!!nativeEnabled"
       :signed-in="!!signedIn"
+      :user-id="userId"
       :revision="nativeRevision"
+      @identity-observed="identityObserved"
     />
   </div>
 </template>

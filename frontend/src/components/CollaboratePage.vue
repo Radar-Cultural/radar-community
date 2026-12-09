@@ -22,20 +22,35 @@ import {
 } from '../api/radar'
 const capabilities = ref<AccountCapabilities | null>(null),
   signedIn = ref(false),
+  userId = ref<string | null>(null),
+  sessionRequest = ref(0),
   communityError = ref('')
 async function loadCommunity() {
+  const request = ++sessionRequest.value
   communityError.value = ''
   const [features, session] = await Promise.allSettled([accountCapabilities(), currentUser()])
+  if (request !== sessionRequest.value) return
   if (features.status === 'fulfilled') capabilities.value = features.value
   else
     communityError.value =
       'No se pudo consultar la disponibilidad de aportaciones en Radar. Puedes continuar en GitHub.'
-  if (session.status === 'fulfilled') signedIn.value = true
-  else if (session.reason instanceof RadarApiError && [401, 403].includes(session.reason.status))
+  if (session.status === 'fulfilled') {
+    userId.value = session.value.id
+    signedIn.value = true
+  } else if (
+    session.reason instanceof RadarApiError &&
+    [401, 403].includes(session.reason.status)
+  ) {
     signedIn.value = false
-  else
+    userId.value = null
+  } else
     communityError.value =
       'No se pudo comprobar tu sesión para las aportaciones en Radar. Puedes reintentar o continuar en GitHub.'
+}
+function identityObserved(id: string) {
+  if (!signedIn.value || userId.value === id) return
+  userId.value = id
+  void loadCommunity()
 }
 const {
   issues,
@@ -380,6 +395,8 @@ onMounted(() => {
           :native-available="typeof capabilities?.proposals_enabled === 'boolean'"
           :native-enabled="!!capabilities?.proposals_enabled"
           :signed-in="signedIn"
+          :user-id="userId"
+          @identity-observed="identityObserved"
         />
       </div>
       <div v-if="communityError" class="page-width collaborate__note" role="alert">
@@ -439,6 +456,8 @@ onMounted(() => {
           :native-available="typeof capabilities?.proposals_enabled === 'boolean'"
           :native-enabled="!!capabilities?.proposals_enabled"
           :signed-in="signedIn"
+          :user-id="userId"
+          @identity-observed="identityObserved"
         />
       </div>
     </section>

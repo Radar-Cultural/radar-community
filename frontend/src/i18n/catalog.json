@@ -5223,5 +5223,25 @@
     "en": "Area: Community · Prepared in Radar Cultural",
     "fr": "Domaine : Communauté · Préparé dans Radar Cultural",
     "pt": "Área: Comunidade · Preparado no Radar Cultural"
+  },
+  "Descartar cambios sin guardar": {
+    "en": "Discard unsaved changes",
+    "fr": "Abandonner les modifications non enregistrées",
+    "pt": "Descartar alterações não salvas"
+  },
+  "Los cambios de esta edición se perderán.": {
+    "en": "Changes in this edit will be lost.",
+    "fr": "Les modifications de cette édition seront perdues.",
+    "pt": "As alterações desta edição serão perdidas."
+  },
+  "Descartar cambios": {
+    "en": "Discard changes",
+    "fr": "Abandonner les modifications",
+    "pt": "Descartar alterações"
+  },
+  "Guarda o cancela los cambios antes de continuar.": {
+    "en": "Save or cancel your changes before continuing.",
+    "fr": "Enregistrez ou annulez vos modifications avant de continuer.",
+    "pt": "Salve ou cancele as alterações antes de continuar."
   }
 }
