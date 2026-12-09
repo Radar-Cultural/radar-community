@@ -1,0 +1,26 @@
+[
+  {
+    "mode": "guest",
+    "scope": "LOCAL; failure routes are explicit read-only doubles",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "login": 1,
+    "retry": 0,
+    "summary": 0
+  },
+  {
+    "mode": "session-unavailable",
+    "scope": "LOCAL; failure routes are explicit read-only doubles",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "login": 1,
+    "retry": 0,
+    "summary": 0
+  },
+  {
+    "mode": "settings-unavailable",
+    "scope": "LOCAL; failure routes are explicit read-only doubles",
+    "text": "Guardar evento y recordatorio\n\nNo se pudieron consultar tus eventos guardados.",
+    "login": 0,
+    "retry": 0,
+    "summary": 1
+  }
+]

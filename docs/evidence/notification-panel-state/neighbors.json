@@ -1,0 +1,30 @@
+[
+  {
+    "removed": "primera",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Quitar",
+      "row": "FICTICIO · Segundo evento · 15 min Quitar"
+    },
+    "writes": [
+      {
+        "path": "/api/v1/me/bookmarks/event-demo/",
+        "method": "DELETE"
+      }
+    ]
+  },
+  {
+    "removed": "última",
+    "focus": {
+      "tag": "BUTTON",
+      "text": "Quitar",
+      "row": "FICTICIO · Evento de prueba · 60 min Quitar"
+    },
+    "writes": [
+      {
+        "path": "/api/v1/me/bookmarks/event-second/",
+        "method": "DELETE"
+      }
+    ]
+  }
+]

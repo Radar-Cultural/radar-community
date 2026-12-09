@@ -1,6 +1,7 @@
 import { reactive } from 'vue'
 import {
   currentUser,
+  RadarApiError,
   mutateJson,
   requestJson,
   type CulturalEvent,
@@ -36,25 +37,51 @@ export const savedState = reactive({
   events: {} as Record<string, SavedEvent>,
 })
 let initializing: Promise<void> | null = null
+let loadVersion = 0
+let bookmarkMutationVersion = 0
+function clearSaved() {
+  Object.assign(savedState, { userId: '', defaultMinutes: 60, ready: false, events: {} })
+}
 export function initializeSaved(force = false): Promise<void> {
   if (initializing && !force) return initializing
+  const version = ++loadVersion
+  const mutationVersion = bookmarkMutationVersion
   initializing = (async () => {
-    const user = await currentUser().catch(() => null)
-    savedState.userId = user?.id || ''
-    savedState.events = {}
-    if (user) {
-      savedState.defaultMinutes = (await notificationSettings()).default_minutes
-      for (let page = 1; page <= 5; page++) {
-        const result = await requestJson<PaginatedResponse<SavedEvent>>(
-          `/me/bookmarks/?page_size=100&page=${page}`,
-        )
-        for (const row of result.results) savedState.events[row.event.id] = row
-        if (!result.next) break
-      }
+    const user = await currentUser().catch((error: unknown) => {
+      if (error instanceof RadarApiError && [401, 403].includes(error.status)) return null
+      if (version === loadVersion) clearSaved()
+      throw error
+    })
+    if (version !== loadVersion) return
+    if (!user) {
+      clearSaved()
+      savedState.ready = true
+      return
     }
-    savedState.ready = true
+    if (savedState.userId !== user.id) clearSaved()
+    const settings = await notificationSettings()
+    if (version !== loadVersion) return
+    const events: Record<string, SavedEvent> = {}
+    for (let page = 1; page <= 5; page++) {
+      const result = await requestJson<PaginatedResponse<SavedEvent>>(
+        `/me/bookmarks/?page_size=100&page=${page}`,
+      )
+      if (version !== loadVersion) return
+      for (const row of result.results) events[row.event.id] = row
+      if (!result.next) break
+    }
+    if (mutationVersion !== bookmarkMutationVersion) {
+      await initializeSaved(true)
+      return
+    }
+    Object.assign(savedState, {
+      userId: user.id,
+      defaultMinutes: settings.default_minutes,
+      events,
+      ready: true,
+    })
   })().finally(() => {
-    initializing = null
+    if (version === loadVersion) initializing = null
   })
   return initializing
 }
@@ -73,6 +100,7 @@ export async function saveEvent(eventId: string, minutes: number | null) {
 }
 export async function unsaveEvent(eventId: string) {
   await mutateJson(`/me/bookmarks/${eventId}/`, 'DELETE')
+  bookmarkMutationVersion++
   delete savedState.events[eventId]
 }
 export async function disconnectThisDevice() {

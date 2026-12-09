@@ -1,0 +1,143 @@
+[
+  {
+    "kind": "delete-bookmark",
+    "moved": false,
+    "during": {
+      "ariaDisabled": "true",
+      "focused": true
+    },
+    "movedInfo": null,
+    "after": {
+      "tag": "BUTTON",
+      "text": "Actualizar avisos",
+      "same": false
+    },
+    "writes": [
+      {
+        "path": "/api/v1/me/bookmarks/event-demo/",
+        "method": "DELETE"
+      }
+    ],
+    "unsafe": [],
+    "errors": []
+  },
+  {
+    "kind": "delete-bookmark",
+    "moved": true,
+    "during": {
+      "ariaDisabled": "true",
+      "focused": true
+    },
+    "movedInfo": {
+      "tag": "A",
+      "text": "FICTICIO · Aviso: Aviso de prueba"
+    },
+    "after": {
+      "tag": "A",
+      "text": "FICTICIO · Aviso: Aviso de prueba",
+      "same": true
+    },
+    "writes": [
+      {
+        "path": "/api/v1/me/bookmarks/event-demo/",
+        "method": "DELETE"
+      }
+    ],
+    "unsafe": [],
+    "errors": []
+  },
+  {
+    "kind": "patch-settings",
+    "moved": false,
+    "during": {
+      "ariaDisabled": "true",
+      "focused": true
+    },
+    "movedInfo": null,
+    "after": {
+      "tag": "BUTTON",
+      "text": "Guardar preferencias",
+      "same": false
+    },
+    "writes": [
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "PATCH"
+      }
+    ],
+    "unsafe": [],
+    "errors": []
+  },
+  {
+    "kind": "patch-settings",
+    "moved": true,
+    "during": {
+      "ariaDisabled": "true",
+      "focused": true
+    },
+    "movedInfo": {
+      "tag": "BUTTON",
+      "text": "Permitir notificaciones en este dispositivo"
+    },
+    "after": {
+      "tag": "BUTTON",
+      "text": "Permitir notificaciones en este dispositivo",
+      "same": true
+    },
+    "writes": [
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "PATCH"
+      }
+    ],
+    "unsafe": [],
+    "errors": []
+  },
+  {
+    "kind": "delete-device",
+    "moved": false,
+    "during": {
+      "ariaDisabled": "true",
+      "focused": true
+    },
+    "movedInfo": null,
+    "after": {
+      "tag": "BUTTON",
+      "text": "Actualizar avisos",
+      "same": false
+    },
+    "writes": [
+      {
+        "path": "/api/v1/me/notifications/subscriptions/device-demo/",
+        "method": "DELETE"
+      }
+    ],
+    "unsafe": [],
+    "errors": []
+  },
+  {
+    "kind": "delete-device",
+    "moved": true,
+    "during": {
+      "ariaDisabled": "true",
+      "focused": true
+    },
+    "movedInfo": {
+      "tag": "A",
+      "text": "FICTICIO · Evento de prueba"
+    },
+    "after": {
+      "tag": "A",
+      "text": "FICTICIO · Evento de prueba",
+      "same": true
+    },
+    "writes": [
+      {
+        "path": "/api/v1/me/notifications/subscriptions/device-demo/",
+        "method": "DELETE"
+      }
+    ],
+    "unsafe": [],
+    "errors": []
+  }
+]

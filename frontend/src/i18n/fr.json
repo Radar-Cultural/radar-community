@@ -1043,5 +1043,8 @@
   "¿Qué cambio sugieres?": "Quel changement suggérez-vous ?",
   "¿Qué necesitas mejorar?": "Que faut-il améliorer ?",
   "¿Qué propones y a quién le ayuda?": "Que proposez-vous et à qui cela profite-t-il ?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Domaine : Communauté · Préparé dans Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Domaine : Communauté · Préparé dans Radar Cultural",
+  "Cargando recordatorios…": "Chargement des rappels…",
+  "No se pudieron cargar los recordatorios. Reintenta para consultar tus datos.": "Impossible de charger les rappels. Réessayez pour consulter vos données.",
+  "Tu sesión terminó. Vuelve a entrar para consultar tus recordatorios.": "Votre session a expiré. Reconnectez-vous pour consulter vos rappels."
 }
