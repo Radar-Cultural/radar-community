@@ -82,7 +82,18 @@ function usePuebla() {
   void loadEvents()
 }
 
-onMounted(() => void loadEvents())
+onMounted(() => {
+  void loadEvents()
+  if (location.hash === '#coafina') {
+    requestAnimationFrame(() => {
+      if (location.hash === '#coafina') {
+        document
+          .getElementById('comunidad')
+          ?.scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
+    })
+  }
+})
 onUnmounted(() => {
   request?.abort()
   locationRun++
@@ -114,22 +125,27 @@ onUnmounted(() => {
 
     <ValueScenes :events="events" :state="agendaState" @retry="loadEvents" />
 
-    <section id="coafina" class="home-coafina home-section" aria-labelledby="home-coafina-title">
+    <section
+      id="comunidad"
+      class="home-community home-section"
+      aria-labelledby="home-community-title"
+    >
+      <span id="coafina" class="legacy-section-anchor" aria-hidden="true"></span>
       <div class="page-width">
         <div class="home-section-head">
           <div>
-            <p>{{ t('CoAfina 2026 · Reto 09') }}</p>
-            <h2 id="home-coafina-title">{{ t('Una agenda') }} <br />{{ t('muchas manos') }}</h2>
+            <p>{{ t('Radar Cultural · Comunidad') }}</p>
+            <h2 id="home-community-title">{{ t('Una agenda') }} <br />{{ t('muchas manos') }}</h2>
           </div>
           <p>
             {{
               t(
-                'El reto explora cómo publicar y compartir datos culturales entre agendas independientes. Colaboradores pueden trabajar en publicación, intercambio de datos y experiencias de descubrimiento.',
+                'Radar Cultural reúne eventos con fuentes revisadas y los comparte mediante agendas, mapas y formatos abiertos. Puedes aportar información y colaborar en su desarrollo.',
               )
             }}
           </p>
         </div>
-        <div class="home-coafina__grid">
+        <div class="home-community__grid">
           <div>
             <h3>{{ t('Líneas de trabajo') }}</h3>
             <ol>
@@ -149,12 +165,8 @@ onUnmounted(() => {
                 ><span>{{ t(person.role) }}</span>
               </li>
             </ul>
-            <p class="home-coafina__note">
-              {{
-                t(
-                  'Roles documentados en la coordinación; la asesoría de mercadotecnia figura como provisional.',
-                )
-              }}
+            <p class="home-community__note">
+              {{ t('Roles de coordinación del proyecto; cada colaboración conserva su crédito.') }}
             </p>
           </div>
         </div>

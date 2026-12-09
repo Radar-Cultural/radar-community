@@ -522,3 +522,13 @@
     flex-wrap: wrap;
   }
 }
+
+.collaborate .legacy-section-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--header) + 2rem);
+}
+
+#trabajo-abierto {
+  scroll-margin-top: calc(var(--header) + 2rem);
+}

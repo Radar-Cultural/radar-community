@@ -25,13 +25,19 @@ descubrimiento, asistencia, recordatorios y notificaciones de las personas usuar
 próximas agendas serán clientes; no deben crear una segunda autoridad para esos datos. La
 personalización visual de tarjetas de Luna no se traslada a Radar.
 
-Radar implementa localmente lecturas públicas, sesiones de navegador, preferencias privadas,
-descubrimiento y borradores personales/de equipo enviados a revisión; Django Admin conserva la
-publicación. La identidad compartida y el resto del estado personal centralizado siguen como
-**decisión de arquitectura pendiente**. En producción, registro y contribuciones están desactivados
-por defecto mientras faltan aviso integral y términos. Quedan pendientes autenticación de clientes,
-favoritos, asistencia, recordatorios, notificaciones y sincronización de retiradas. El inventario está
-en `docs/radar-api-central-gap.md`; `docs/luna-integration.md` describe el puente de consumo.
+Radar implementa lecturas públicas, sesiones de navegador, preferencias privadas,
+descubrimiento, guardados, recordatorios, notificaciones y borradores personales/de equipo
+sometidos a revisión; Django Admin conserva la publicación. Organizaciones tienen perfiles
+públicos, membresías, invitaciones y solicitudes privadas revisadas de alta/acceso inicial.
+Registro y contribuciones se habilitan por instancia con aviso y términos configurados;
+fuera de desarrollo sus valores seguros por defecto permanecen cerrados. La disponibilidad
+real viene de capabilities y `docs/production-runtime.md`. Correo real, verificación y
+recuperación siguen apagados hasta verificar su operación; código preparado no equivale a
+entrega activada. Identidad compartida, autenticación para datos personales de otros clientes,
+asistencia y conexiones externas de calendario conservan su ADR pendiente.
+El inventario está en `docs/radar-api-central-gap.md`; `docs/luna-integration.md` describe
+el puente de consumo y las retiradas de integraciones autorizadas, sin convertirlo en un
+feed público global ni compartir identidad personal.
 Actualiza ambos documentos, `backend/openapi.yaml`, las pruebas y la documentación de privacidad
 antes de implementar cada capacidad. No copies cuentas,
 credenciales, tokens OAuth, suscripciones push ni datos personales de Luna.

@@ -659,11 +659,6 @@
     "fr": "plusieurs mains",
     "pt": "muitas mãos"
   },
-  "El reto explora cómo publicar y compartir datos culturales entre agendas independientes. Colaboradores pueden trabajar en publicación, intercambio de datos y experiencias de descubrimiento.": {
-    "en": "The challenge explores how to publish and share cultural data between independent agendas. Contributors can work on publishing, data exchange and discovery experiences.",
-    "fr": "Le défi explore la publication et le partage de données culturelles entre agendas indépendants. Les contributeurs peuvent travailler sur la publication, l’échange et la découverte.",
-    "pt": "O desafio explora como publicar e compartilhar dados culturais entre agendas independentes. Colaboradores podem trabalhar na publicação, troca de dados e experiências de descoberta."
-  },
   "Líneas de trabajo": {
     "en": "Work areas",
     "fr": "Axes de travail",
@@ -694,11 +689,6 @@
     "fr": "Équipe documentée",
     "pt": "Equipe documentada"
   },
-  "Roles documentados en la coordinación; la asesoría de mercadotecnia figura como provisional.": {
-    "en": "Roles documented by coordination; marketing advice is listed as provisional.",
-    "fr": "Rôles documentés par la coordination ; le conseil en marketing est provisoire.",
-    "pt": "Funções documentadas pela coordenação; a consultoria de marketing é provisória."
-  },
   "La cultura está sucediendo": {
     "en": "Culture is happening",
     "fr": "La culture est en mouvement",
@@ -718,16 +708,6 @@
     "en": "Technical development",
     "fr": "Développement technique",
     "pt": "Desenvolvimento técnico"
-  },
-  "Enlace con BUAP y Hackatón ARPA": {
-    "en": "BUAP and ARPA Hackathon liaison",
-    "fr": "Liaison BUAP et hackathon ARPA",
-    "pt": "Articulação com BUAP e Hackathon ARPA"
-  },
-  "Asesoría de mercadotecnia, provisional": {
-    "en": "Marketing advice, provisional",
-    "fr": "Conseil en marketing, provisoire",
-    "pt": "Consultoria de marketing, provisória"
   },
   "Instalar Radar Cultural": {
     "en": "Install Radar Cultural",
@@ -2379,11 +2359,6 @@
     "fr": "Historique privé paginé sans secrets ni contenus ; consultation et révocation restent disponibles quand l’échange est fermé",
     "pt": "Histórico privado paginado sem segredos nem conteúdo; consulta e revogação continuam com a troca fechada"
   },
-  "La identidad compartida entre productos, favoritos, asistencia, recordatorios y notificaciones siguen pendientes de arquitectura. No generes claves permanentes ni reutilices cuentas de otro sistema.": {
-    "en": "Shared identity between products remains pending. Radar manages private saved events and reminders locally. Do not generate permanent keys or reuse accounts from another system.",
-    "fr": "L’identité partagée entre produits reste en attente. Radar gère localement les favoris et rappels privés. Ne générez pas de clés permanentes et ne réutilisez pas les comptes d’un autre système.",
-    "pt": "A identidade compartilhada entre produtos continua pendente. O Radar gerencia localmente eventos salvos e lembretes privados. Não gere chaves permanentes nem reutilize contas de outro sistema."
-  },
   "La persona conserva consulta y retirada propias aunque se cierre la recepción. La moderación requiere permiso editorial explícito y una razón privada. GitHub mantiene sus issues independientes: no se crea una issue ni se sincroniza una conversación por inferencia.": {
     "en": "Users retain access to their own submissions and withdrawals when reception closes. Moderation requires explicit editorial permission and a private reason. GitHub issues remain independent: no issue or conversation is created or synchronized by inference.",
     "fr": "La consultation et le retrait personnels restent possibles quand la réception ferme. La modération exige une permission éditoriale et un motif privé. Les issues GitHub restent indépendantes : aucune issue ou conversation n’est créée ou synchronisée par déduction.",
@@ -2398,11 +2373,6 @@
     "en": "Retry the same payload/revision; a stale base or incompatible content returns 409",
     "fr": "Réessayez le même contenu/révision ; une base obsolète ou un contenu incompatible renvoie 409",
     "pt": "Repita o mesmo conteúdo/revisão; base obsoleta ou conteúdo incompatível retorna 409"
-  },
-  "antes de ofrecer registro o contribuciones: en producción están desactivados por defecto mientras faltan términos y aviso integral. La sesión usa cookies y CSRF. Obtén": {
-    "en": "before offering registration or contributions; availability depends on deployment settings. Sessions use cookies and CSRF. Obtain",
-    "fr": "avant de proposer inscription ou contribution ; la disponibilité dépend du déploiement. La session utilise des cookies et CSRF. Obtenez",
-    "pt": "antes de oferecer cadastro ou contribuições; a disponibilidade depende do ambiente. A sessão usa cookies e CSRF. Obtenha"
   },
   "aporta identidades externas que pueden enlazarse tras revisar la correspondencia. Los UUID de Radar mantienen la identidad de las fichas.": {
     "en": "provides external identities that can be linked after reviewing the match. Radar UUIDs preserve record identity.",
@@ -2453,11 +2423,6 @@
     "en": "allows personal drafts and",
     "fr": "permet les brouillons personnels et",
     "pt": "permite rascunhos próprios e"
-  },
-  "; invitaciones y roles requieren permisos del equipo. La publicación y las cuentas de organización se gestionan en Django Admin.": {
-    "en": "; invitations and roles require team permissions. Publication and organization accounts are managed in Django Admin.",
-    "fr": "; invitations et rôles exigent des permissions d’équipe. La publication et les comptes d’organisation se gèrent dans Django Admin.",
-    "pt": "; convites e funções exigem permissões da equipe. Publicação e contas de organização são gerenciadas no Django Admin."
   },
   "y envía su token en": {
     "en": "and send its token in",
@@ -2638,16 +2603,6 @@
     "en": "Could not remove.",
     "fr": "Impossible de supprimer.",
     "pt": "Não foi possível remover."
-  },
-  "CoAfina 2026 · Reto 09": {
-    "en": "CoAfina 2026 · Reto 09",
-    "fr": "CoAfina 2026 · Reto 09",
-    "pt": "CoAfina 2026 · Reto 09"
-  },
-  "CoAfina 2026": {
-    "en": "CoAfina 2026",
-    "fr": "CoAfina 2026",
-    "pt": "CoAfina 2026"
   },
   "Aa": {
     "en": "Aa",
@@ -4268,5 +4223,605 @@
     "en": "Organization registration and initial access requests are private. We process your affiliation, public sources, declarations, notice and terms versions, and email and credential fingerprints to prevent approval after an account change. Human review keeps the response you see separate from internal checks. Do not send identity documents, secrets or sensitive data. Inactive drafts are deleted after 90 days; submissions expire after 90 days and closed requests are anonymized after 180 days, without deleting the organization or its access audit. Check the status in your account; automatic email is not promised.",
     "fr": "Les demandes d’inscription ou d’accès initial aux organisations sont privées. Nous traitons votre lien avec l’organisation, les sources publiques, les déclarations, les versions de l’avis et des conditions, ainsi que les empreintes du courriel et de l’identifiant pour éviter une approbation après un changement de compte. L’examen humain sépare la réponse visible des vérifications internes. N’envoyez ni pièces d’identité, secrets ou données sensibles. Les brouillons inactifs sont supprimés après 90 jours ; les envois expirent après 90 jours et les demandes closes sont anonymisées après 180 jours, sans supprimer l’organisation ni son audit d’accès. Consultez l’état dans votre compte ; aucun courriel automatique n’est promis.",
     "pt": "As solicitações de cadastro ou acesso inicial a organizações são privadas. Tratamos seu vínculo, fontes públicas, declarações, versões do aviso e dos termos e impressões do e-mail e da credencial para impedir aprovação após mudança de conta. A análise humana separa a resposta visível das verificações internas. Não envie documentos de identidade, segredos ou dados sensíveis. Rascunhos inativos são excluídos após 90 dias; envios expiram após 90 dias e solicitações encerradas são anonimizadas após 180 dias, sem excluir a organização nem sua auditoria de acessos. Consulte o estado em sua conta; não há promessa de e-mail automático."
+  },
+  "Radar Cultural · Comunidad": {
+    "en": "Radar Cultural · Community",
+    "fr": "Radar Cultural · Communauté",
+    "pt": "Radar Cultural · Comunidade"
+  },
+  "Radar Cultural reúne eventos con fuentes revisadas y los comparte mediante agendas, mapas y formatos abiertos. Puedes aportar información y colaborar en su desarrollo.": {
+    "en": "Radar Cultural brings together events with reviewed sources and shares them through agendas, maps and open formats. You can contribute information and help develop the platform.",
+    "fr": "Radar Cultural rassemble des événements aux sources vérifiées et les partage dans des agendas, des cartes et des formats ouverts. Vous pouvez apporter des informations et participer à son développement.",
+    "pt": "O Radar Cultural reúne eventos com fontes revisadas e os compartilha por agendas, mapas e formatos abertos. Você pode contribuir com informações e participar do desenvolvimento."
+  },
+  "Radar Cultural conecta información cultural revisada con las personas y las agendas que la difunden. Puedes aportar eventos, probar integraciones o mejorar la experiencia de descubrimiento.": {
+    "en": "Radar Cultural connects reviewed cultural information with people and the agendas that share it. You can contribute events, test integrations or improve discovery.",
+    "fr": "Radar Cultural relie les informations culturelles vérifiées aux personnes et aux agendas qui les diffusent. Vous pouvez proposer des événements, tester des intégrations ou améliorer la découverte.",
+    "pt": "O Radar Cultural conecta informações culturais revisadas às pessoas e às agendas que as divulgam. Você pode contribuir com eventos, testar integrações ou melhorar a descoberta."
+  },
+  "Construir Radar Cultural": {
+    "en": "Build Radar Cultural",
+    "fr": "Construire Radar Cultural",
+    "pt": "Construir o Radar Cultural"
+  },
+  "Participa en Radar Cultural: aporta eventos para revisión, comparte ideas y colabora en la plataforma.": {
+    "en": "Participate in Radar Cultural: submit events for review, share ideas and contribute to the platform.",
+    "fr": "Participez à Radar Cultural : proposez des événements à examiner, partagez vos idées et contribuez à la plateforme.",
+    "pt": "Participe do Radar Cultural: proponha eventos para análise, compartilhe ideias e contribua com a plataforma."
+  },
+  "Roles de coordinación del proyecto; cada colaboración conserva su crédito.": {
+    "en": "Project coordination roles; each contribution retains its credit.",
+    "fr": "Rôles de coordination du projet ; chaque contribution conserve son crédit.",
+    "pt": "Funções de coordenação do projeto; cada contribuição mantém seu crédito."
+  },
+  "Coordinación técnica": {
+    "en": "Technical coordination",
+    "fr": "Coordination technique",
+    "pt": "Coordenação técnica"
+  },
+  "Enlace con BUAP": {
+    "en": "BUAP liaison",
+    "fr": "Liaison avec la BUAP",
+    "pt": "Articulação com a BUAP"
+  },
+  "Coordinación de mercadotecnia": {
+    "en": "Marketing coordination",
+    "fr": "Coordination marketing",
+    "pt": "Coordenação de marketing"
+  },
+  "El código y la documentación propios de Radar Community se publican bajo CC BY 4.0. Las dependencias, los datos y las imágenes conservan sus licencias y permisos de origen.": {
+    "en": "Radar Community’s own code and documentation are published under CC BY 4.0. Dependencies, data and images retain their original licenses and permissions.",
+    "fr": "Le code et la documentation propres à Radar Community sont publiés sous CC BY 4.0. Les dépendances, données et images conservent leurs licences et autorisations d’origine.",
+    "pt": "O código e a documentação próprios do Radar Community são publicados sob CC BY 4.0. Dependências, dados e imagens mantêm suas licenças e permissões de origem."
+  },
+  "Consultar licencia CC BY 4.0": {
+    "en": "Read the CC BY 4.0 license",
+    "fr": "Consulter la licence CC BY 4.0",
+    "pt": "Consultar a licença CC BY 4.0"
+  },
+  "antes de ofrecer registro o contribuciones: su disponibilidad depende de los flags y documentos vigentes de cada instancia. La sesión usa cookies y CSRF. Obtén": {
+    "en": "before offering registration or contributions: availability depends on each instance’s flags and current documents. Sessions use cookies and CSRF. Obtain",
+    "fr": "avant de proposer l’inscription ou les contributions : leur disponibilité dépend des options et des documents en vigueur dans chaque instance. La session utilise des cookies et CSRF. Obtenez",
+    "pt": "antes de oferecer cadastro ou contribuições: a disponibilidade depende das opções e dos documentos vigentes de cada instância. A sessão usa cookies e CSRF. Obtenha"
+  },
+  "; invitaciones y roles requieren permisos del equipo. Las solicitudes de alta o acceso inicial se preparan en me/organization-requests/ y requieren revisión humana. Django Admin conserva verificación y publicación.": {
+    "en": "; invitations and roles require team permissions. Registration or initial access requests are prepared at me/organization-requests/ and require human review. Django Admin retains verification and publication.",
+    "fr": "; les invitations et les rôles nécessitent les permissions de l’équipe. Les demandes d’inscription ou d’accès initial se préparent dans me/organization-requests/ et nécessitent un examen humain. Django Admin conserve la vérification et la publication.",
+    "pt": "; convites e funções exigem permissões da equipe. Solicitações de cadastro ou acesso inicial são preparadas em me/organization-requests/ e exigem análise humana. O Django Admin mantém a verificação e a publicação."
+  },
+  "Radar conserva gustos, guardados, recordatorios y notificaciones propios. La identidad compartida entre clientes, la asistencia y las conexiones externas de calendario siguen pendientes de arquitectura. No reutilices cuentas ni credenciales de otro sistema.": {
+    "en": "Radar maintains its own preferences, saved events, reminders and notifications. Shared identity between clients, attendance and external calendar connections still require an architecture decision. Do not reuse accounts or credentials from another system.",
+    "fr": "Radar conserve ses propres préférences, événements enregistrés, rappels et notifications. L’identité partagée entre clients, la participation et les connexions aux calendriers externes nécessitent encore une décision d’architecture. Ne réutilisez pas les comptes ni les identifiants d’un autre système.",
+    "pt": "O Radar mantém seus próprios gostos, eventos salvos, lembretes e notificações. Identidade compartilhada entre clientes, presença e conexões com calendários externos ainda exigem uma decisão de arquitetura. Não reutilize contas ou credenciais de outro sistema."
+  },
+  "Colaborar · Radar Community": {
+    "en": "Contribute · Radar Community",
+    "fr": "Contribuer · Radar Community",
+    "pt": "Colaborar · Radar Community"
+  },
+  "Una invitación a crear, probar y mejorar cómo compartimos la cultura. Encuentra una tarea o trae una idea.": {
+    "en": "An invitation to create, test and improve how we share culture. Find a task or bring an idea.",
+    "fr": "Une invitation à créer, tester et améliorer le partage de la culture. Choisissez une tâche ou proposez une idée.",
+    "pt": "Um convite para criar, testar e melhorar como compartilhamos a cultura. Encontre uma tarefa ou traga uma ideia."
+  },
+  "Secciones de Colaborar": {
+    "en": "Contribution sections",
+    "fr": "Sections de contribution",
+    "pt": "Seções de colaboração"
+  },
+  "Sugerencias": {
+    "en": "Suggestions",
+    "fr": "Suggestions",
+    "pt": "Sugestões"
+  },
+  "Propuestas": {
+    "en": "Proposals",
+    "fr": "Propositions",
+    "pt": "Propostas"
+  },
+  "Repo Abierto": {
+    "en": "Open repository",
+    "fr": "Dépôt ouvert",
+    "pt": "Repositório aberto"
+  },
+  "Conectar agendas": {
+    "en": "Connect agendas",
+    "fr": "Relier les agendas",
+    "pt": "Conectar agendas"
+  },
+  "construir en comunidad": {
+    "en": "build together",
+    "fr": "construire ensemble",
+    "pt": "construir em comunidade"
+  },
+  "Publicación verificable": {
+    "en": "Verifiable publication",
+    "fr": "Publication vérifiable",
+    "pt": "Publicação verificável"
+  },
+  "Información, fuentes y revisión para eventos públicos.": {
+    "en": "Information, sources and review for public events.",
+    "fr": "Informations, sources et examen des événements publics.",
+    "pt": "Informações, fontes e análise de eventos públicos."
+  },
+  "Datos que viajan": {
+    "en": "Data that travels",
+    "fr": "Des données qui circulent",
+    "pt": "Dados que circulam"
+  },
+  "Widgets, formatos abiertos y consumo de la API.": {
+    "en": "Widgets, open formats and API access.",
+    "fr": "Widgets, formats ouverts et accès à l’API.",
+    "pt": "Widgets, formatos abertos e acesso à API."
+  },
+  "Experiencias de descubrimiento": {
+    "en": "Discovery experiences",
+    "fr": "Expériences de découverte",
+    "pt": "Experiências de descoberta"
+  },
+  "Agenda, mapa y accesibilidad en cada dispositivo.": {
+    "en": "Agenda, map and accessibility on every device.",
+    "fr": "Agenda, carte et accessibilité sur chaque appareil.",
+    "pt": "Agenda, mapa e acessibilidade em cada dispositivo."
+  },
+  "Trabajo abierto": {
+    "en": "Open work",
+    "fr": "Travail ouvert",
+    "pt": "Trabalho aberto"
+  },
+  "Tareas reales de GitHub": {
+    "en": "Real GitHub issues",
+    "fr": "Tâches réelles sur GitHub",
+    "pt": "Tarefas reais do GitHub"
+  },
+  "Actualizar tareas": {
+    "en": "Refresh issues",
+    "fr": "Actualiser les tâches",
+    "pt": "Atualizar tarefas"
+  },
+  "Actualizar automáticamente": {
+    "en": "Refresh automatically",
+    "fr": "Actualiser automatiquement",
+    "pt": "Atualizar automaticamente"
+  },
+  "Consulta directa a GitHub cada dos minutos mientras esta página está visible.": {
+    "en": "Direct GitHub requests every two minutes while this page is visible.",
+    "fr": "Consultation directe de GitHub toutes les deux minutes lorsque cette page est visible.",
+    "pt": "Consulta direta ao GitHub a cada dois minutos enquanto esta página estiver visível."
+  },
+  "Última consulta:": {
+    "en": "Last checked:",
+    "fr": "Dernière consultation :",
+    "pt": "Última consulta:"
+  },
+  "Estado": {
+    "en": "Status",
+    "fr": "État",
+    "pt": "Estado"
+  },
+  "Abiertas": {
+    "en": "Open",
+    "fr": "Ouvertes",
+    "pt": "Abertas"
+  },
+  "Cerradas": {
+    "en": "Closed",
+    "fr": "Fermées",
+    "pt": "Fechadas"
+  },
+  "Etiqueta de esta página": {
+    "en": "Label on this page",
+    "fr": "Étiquette de cette page",
+    "pt": "Etiqueta desta página"
+  },
+  "Todas las etiquetas": {
+    "en": "All labels",
+    "fr": "Toutes les étiquettes",
+    "pt": "Todas as etiquetas"
+  },
+  "Buscar en esta página": {
+    "en": "Search this page",
+    "fr": "Rechercher sur cette page",
+    "pt": "Buscar nesta página"
+  },
+  "Consultando tareas de GitHub": {
+    "en": "Loading GitHub issues",
+    "fr": "Chargement des tâches GitHub",
+    "pt": "Consultando tarefas do GitHub"
+  },
+  "Próxima consulta disponible:": {
+    "en": "Next request available:",
+    "fr": "Prochaine consultation disponible :",
+    "pt": "Próxima consulta disponível:"
+  },
+  "Consultar tareas en GitHub ↗": {
+    "en": "View issues on GitHub ↗",
+    "fr": "Consulter les tâches sur GitHub ↗",
+    "pt": "Consultar tarefas no GitHub ↗"
+  },
+  "Etiquetas": {
+    "en": "Labels",
+    "fr": "Étiquettes",
+    "pt": "Etiquetas"
+  },
+  "Actualizada:": {
+    "en": "Updated:",
+    "fr": "Mise à jour :",
+    "pt": "Atualizada:"
+  },
+  "Quitar filtros de esta página": {
+    "en": "Clear this page’s filters",
+    "fr": "Effacer les filtres de cette page",
+    "pt": "Limpar os filtros desta página"
+  },
+  "Páginas de tareas": {
+    "en": "Issue pages",
+    "fr": "Pages de tâches",
+    "pt": "Páginas de tarefas"
+  },
+  "tareas visibles · Página": {
+    "en": "visible issues · Page",
+    "fr": "tâches visibles · Page",
+    "pt": "tarefas visíveis · Página"
+  },
+  "Equipo documentado en la coordinación": {
+    "en": "Documented coordination team",
+    "fr": "Équipe de coordination documentée",
+    "pt": "Equipe de coordenação documentada"
+  },
+  "Comparte": {
+    "en": "Share",
+    "fr": "Partagez",
+    "pt": "Compartilhe"
+  },
+  "una sugerencia": {
+    "en": "a suggestion",
+    "fr": "une suggestion",
+    "pt": "uma sugestão"
+  },
+  "Cuenta qué se puede mejorar en la agenda, el mapa o la experiencia. Revisa el texto y elige dónde compartirlo.": {
+    "en": "Describe what could improve in the agenda, map or experience. Review your text and choose where to share it.",
+    "fr": "Décrivez les améliorations possibles de l’agenda, de la carte ou de l’expérience. Relisez le texte et choisissez où le partager.",
+    "pt": "Conte o que pode melhorar na agenda, no mapa ou na experiência. Revise o texto e escolha onde compartilhá-lo."
+  },
+  "Las tareas de GitHub conservan sus etiquetas y seguimiento. Las aportaciones guardadas en Radar pasan por revisión editorial antes de publicarse.": {
+    "en": "GitHub issues keep their labels and tracking. Contributions saved in Radar undergo editorial review before publication.",
+    "fr": "Les tâches GitHub conservent leurs étiquettes et leur suivi. Les contributions enregistrées dans Radar passent par un examen éditorial avant publication.",
+    "pt": "As tarefas do GitHub mantêm suas etiquetas e acompanhamento. Contribuições salvas no Radar passam por análise editorial antes da publicação."
+  },
+  "Sugerencias de la página consultada": {
+    "en": "Suggestions on this page",
+    "fr": "Suggestions de cette page",
+    "pt": "Sugestões desta página"
+  },
+  "La página actual de GitHub no incluye tareas tituladas como sugerencias. Puedes preparar una con el formulario.": {
+    "en": "This GitHub page has no issues titled as suggestions. You can prepare one using the form.",
+    "fr": "Cette page GitHub ne contient pas de tâches intitulées comme des suggestions. Vous pouvez en préparer une avec le formulaire.",
+    "pt": "Esta página do GitHub não contém tarefas com título de sugestão. Você pode preparar uma pelo formulário."
+  },
+  "Reintentar consulta de Radar": {
+    "en": "Retry Radar request",
+    "fr": "Réessayer la consultation de Radar",
+    "pt": "Tentar consultar o Radar novamente"
+  },
+  "Prepara": {
+    "en": "Prepare",
+    "fr": "Préparez",
+    "pt": "Prepare"
+  },
+  "una propuesta": {
+    "en": "a proposal",
+    "fr": "une proposition",
+    "pt": "uma proposta"
+  },
+  "Describe la necesidad, el resultado que buscas y las alternativas. Puedes enviarla a revisión en Radar cuando esté habilitado o continuar la conversación en GitHub.": {
+    "en": "Describe the need, desired result and alternatives. Submit it for review in Radar when enabled, or continue the discussion on GitHub.",
+    "fr": "Décrivez le besoin, le résultat souhaité et les alternatives. Envoyez la proposition pour examen dans Radar lorsque le canal est ouvert, ou poursuivez sur GitHub.",
+    "pt": "Descreva a necessidade, o resultado desejado e as alternativas. Envie para análise no Radar quando o canal estiver habilitado ou continue a conversa no GitHub."
+  },
+  "Para un reporte de seguridad, consulta": {
+    "en": "For a security report, read",
+    "fr": "Pour signaler un problème de sécurité, consultez",
+    "pt": "Para um relato de segurança, consulte"
+  },
+  "la política de seguridad del repositorio": {
+    "en": "the repository’s security policy",
+    "fr": "la politique de sécurité du dépôt",
+    "pt": "a política de segurança do repositório"
+  },
+  "y su canal privado.": {
+    "en": "and its private channel.",
+    "fr": "et son canal privé.",
+    "pt": "e seu canal privado."
+  },
+  "Los reportes de seguridad usan el canal privado indicado en la política del repositorio.": {
+    "en": "Security reports use the private channel in the repository’s security policy.",
+    "fr": "Les signalements de sécurité utilisent le canal privé indiqué dans la politique du dépôt.",
+    "pt": "Relatos de segurança usam o canal privado indicado na política do repositório."
+  },
+  "Consultar política de seguridad": {
+    "en": "Read the security policy",
+    "fr": "Consulter la politique de sécurité",
+    "pt": "Consultar a política de segurança"
+  },
+  "Propuestas de la página consultada": {
+    "en": "Proposals on this page",
+    "fr": "Propositions de cette page",
+    "pt": "Propostas desta página"
+  },
+  "La página actual de GitHub no incluye tareas tituladas como propuestas. También puedes explorar todas las tareas abiertas.": {
+    "en": "This GitHub page has no issues titled as proposals. You can also explore all open issues.",
+    "fr": "Cette page GitHub ne contient pas de tâches intitulées comme des propositions. Vous pouvez aussi consulter toutes les tâches ouvertes.",
+    "pt": "Esta página do GitHub não contém tarefas com título de proposta. Você também pode explorar todas as tarefas abertas."
+  },
+  "El proyecto": {
+    "en": "The project",
+    "fr": "Le projet",
+    "pt": "O projeto"
+  },
+  "a la vista": {
+    "en": "in the open",
+    "fr": "au grand jour",
+    "pt": "à vista"
+  },
+  "Actividad, versiones y verificaciones obtenidas de GitHub. Puedes explorar el código y las conversaciones del proyecto.": {
+    "en": "Activity, releases and checks from GitHub. Explore the project’s code and discussions.",
+    "fr": "Activité, versions et vérifications provenant de GitHub. Explorez le code et les échanges du projet.",
+    "pt": "Atividade, versões e verificações obtidas do GitHub. Explore o código e as conversas do projeto."
+  },
+  "Actualizar repositorio": {
+    "en": "Refresh repository",
+    "fr": "Actualiser le dépôt",
+    "pt": "Atualizar repositório"
+  },
+  "Consultando el repositorio": {
+    "en": "Loading the repository",
+    "fr": "Consultation du dépôt",
+    "pt": "Consultando o repositório"
+  },
+  "Abrir repositorio en GitHub ↗": {
+    "en": "Open repository on GitHub ↗",
+    "fr": "Ouvrir le dépôt sur GitHub ↗",
+    "pt": "Abrir repositório no GitHub ↗"
+  },
+  "Explorar el código en GitHub ↗": {
+    "en": "Explore the code on GitHub ↗",
+    "fr": "Explorer le code sur GitHub ↗",
+    "pt": "Explorar o código no GitHub ↗"
+  },
+  "Rama principal": {
+    "en": "Default branch",
+    "fr": "Branche principale",
+    "pt": "Branch principal"
+  },
+  "Estrellas": {
+    "en": "Stars",
+    "fr": "Étoiles",
+    "pt": "Estrelas"
+  },
+  "Forks": {
+    "en": "Forks",
+    "fr": "Forks",
+    "pt": "Forks"
+  },
+  "Issues y PR abiertos": {
+    "en": "Open issues and PRs",
+    "fr": "Issues et PR ouvertes",
+    "pt": "Issues e PRs abertas"
+  },
+  "Último envío de cambios": {
+    "en": "Last push",
+    "fr": "Dernier envoi de modifications",
+    "pt": "Último envio de alterações"
+  },
+  "Última consulta del repositorio:": {
+    "en": "Repository last checked:",
+    "fr": "Dernière consultation du dépôt :",
+    "pt": "Última consulta do repositório:"
+  },
+  ". Se actualiza cada diez minutos con las actualizaciones automáticas activas.": {
+    "en": ". Refreshes every ten minutes when automatic updates are enabled.",
+    "fr": ". Actualisation toutes les dix minutes lorsque les mises à jour automatiques sont activées.",
+    "pt": ". Atualiza a cada dez minutos quando as atualizações automáticas estão ativas."
+  },
+  "Última consulta: {date}.": {
+    "en": "Last checked: {date}.",
+    "fr": "Dernière consultation : {date}.",
+    "pt": "Última consulta: {date}."
+  },
+  "Última consulta del repositorio: {date}. Se actualiza cada diez minutos con las actualizaciones automáticas activas.": {
+    "en": "Repository last checked: {date}. Refreshes every ten minutes when automatic updates are enabled.",
+    "fr": "Dernière consultation du dépôt : {date}. Actualisation toutes les dix minutes lorsque les mises à jour automatiques sont activées.",
+    "pt": "Última consulta do repositório: {date}. Atualiza a cada dez minutos quando as atualizações automáticas estão ativas."
+  },
+  "Tareas visibles: {count} · Página {page}": {
+    "en": "Visible issues: {count} · Page {page}",
+    "fr": "Tâches visibles : {count} · Page {page}",
+    "pt": "Tarefas visíveis: {count} · Página {page}"
+  },
+  "Versiones publicadas": {
+    "en": "Published releases",
+    "fr": "Versions publiées",
+    "pt": "Versões publicadas"
+  },
+  "Consultando versiones…": {
+    "en": "Loading releases…",
+    "fr": "Consultation des versions…",
+    "pt": "Consultando versões…"
+  },
+  "No se pudieron consultar las versiones. Usa Actualizar repositorio para reintentar.": {
+    "en": "Unable to load releases. Select Refresh repository to try again.",
+    "fr": "Impossible de consulter les versions. Sélectionnez Actualiser le dépôt pour réessayer.",
+    "pt": "Não foi possível consultar as versões. Use Atualizar repositório para tentar novamente."
+  },
+  "No hay releases publicadas en GitHub.": {
+    "en": "No published releases on GitHub.",
+    "fr": "Aucune version publiée sur GitHub.",
+    "pt": "Não há versões publicadas no GitHub."
+  },
+  "Última verificación registrada": {
+    "en": "Latest recorded check",
+    "fr": "Dernière vérification enregistrée",
+    "pt": "Última verificação registrada"
+  },
+  "Consultando verificaciones…": {
+    "en": "Loading checks…",
+    "fr": "Consultation des vérifications…",
+    "pt": "Consultando verificações…"
+  },
+  "GitHub no permitió consultar esta información. Puedes abrir las verificaciones en el repositorio.": {
+    "en": "GitHub did not provide this information. Open the repository’s checks to continue.",
+    "fr": "GitHub n’a pas fourni ces informations. Vous pouvez ouvrir les vérifications du dépôt.",
+    "pt": "O GitHub não forneceu essas informações. Você pode abrir as verificações no repositório."
+  },
+  "· Es el estado de esa ejecución; no acredita estos cambios locales.": {
+    "en": "· This is that run’s status; it does not validate these local changes.",
+    "fr": "· Cet état concerne cette exécution ; il ne valide pas ces modifications locales.",
+    "pt": "· Este é o estado daquela execução; ele não valida estas alterações locais."
+  },
+  "No hay ejecuciones publicadas para mostrar.": {
+    "en": "No published runs to display.",
+    "fr": "Aucune exécution publiée à afficher.",
+    "pt": "Não há execuções publicadas para exibir."
+  },
+  "Ver verificaciones en GitHub ↗": {
+    "en": "View checks on GitHub ↗",
+    "fr": "Voir les vérifications sur GitHub ↗",
+    "pt": "Ver verificações no GitHub ↗"
+  },
+  "Clonar el repositorio público": {
+    "en": "Clone the public repository",
+    "fr": "Cloner le dépôt public",
+    "pt": "Clonar o repositório público"
+  },
+  "No se pudo copiar. El comando está seleccionado: cópialo manualmente.": {
+    "en": "Unable to copy. The command is selected: copy it manually.",
+    "fr": "Impossible de copier. La commande est sélectionnée : copiez-la manuellement.",
+    "pt": "Não foi possível copiar. O comando está selecionado: copie-o manualmente."
+  },
+  "Abierta": {
+    "en": "Open",
+    "fr": "Ouverte",
+    "pt": "Aberta"
+  },
+  "Cerrada": {
+    "en": "Closed",
+    "fr": "Fermée",
+    "pt": "Fechada"
+  },
+  "No hay tareas en esta página con esos filtros.": {
+    "en": "No issues on this page match those filters.",
+    "fr": "Aucune tâche de cette page ne correspond aux filtres.",
+    "pt": "Nenhuma tarefa desta página corresponde aos filtros."
+  },
+  "No hay tareas para este estado en la página consultada.": {
+    "en": "No issues with this status on this page.",
+    "fr": "Aucune tâche dans cet état sur cette page.",
+    "pt": "Não há tarefas com este estado nesta página."
+  },
+  "Archivado": {
+    "en": "Archived",
+    "fr": "Archivé",
+    "pt": "Arquivado"
+  },
+  "Privado": {
+    "en": "Private",
+    "fr": "Privé",
+    "pt": "Privado"
+  },
+  "Repositorio público": {
+    "en": "Public repository",
+    "fr": "Dépôt public",
+    "pt": "Repositório público"
+  },
+  "Previa": {
+    "en": "Prerelease",
+    "fr": "Préversion",
+    "pt": "Prévia"
+  },
+  "Release": {
+    "en": "Release",
+    "fr": "Version",
+    "pt": "Versão"
+  },
+  "Comando copiado": {
+    "en": "Command copied",
+    "fr": "Commande copiée",
+    "pt": "Comando copiado"
+  },
+  "Fecha no disponible": {
+    "en": "Date unavailable",
+    "fr": "Date indisponible",
+    "pt": "Data indisponível"
+  },
+  "Sin ejecuciones publicadas": {
+    "en": "No published runs",
+    "fr": "Aucune exécution publiée",
+    "pt": "Nenhuma execução publicada"
+  },
+  "Correcta": {
+    "en": "Passed",
+    "fr": "Réussie",
+    "pt": "Concluída"
+  },
+  "Con errores": {
+    "en": "Failed",
+    "fr": "En échec",
+    "pt": "Com erros"
+  },
+  "Cancelada": {
+    "en": "Cancelled",
+    "fr": "Annulée",
+    "pt": "Cancelada"
+  },
+  "Omitida": {
+    "en": "Skipped",
+    "fr": "Ignorée",
+    "pt": "Ignorada"
+  },
+  "Tiempo agotado": {
+    "en": "Timed out",
+    "fr": "Délai dépassé",
+    "pt": "Tempo esgotado"
+  },
+  "Neutral": {
+    "en": "Neutral",
+    "fr": "Neutre",
+    "pt": "Neutra"
+  },
+  "Requiere atención": {
+    "en": "Action required",
+    "fr": "Action requise",
+    "pt": "Requer atenção"
+  },
+  "En curso": {
+    "en": "In progress",
+    "fr": "En cours",
+    "pt": "Em andamento"
+  },
+  "En cola": {
+    "en": "Queued",
+    "fr": "En attente",
+    "pt": "Na fila"
+  },
+  "GitHub ha limitado las consultas. Espera antes de actualizar.": {
+    "en": "GitHub has limited requests. Wait before refreshing.",
+    "fr": "GitHub a limité les requêtes. Patientez avant d’actualiser.",
+    "pt": "O GitHub limitou as consultas. Aguarde antes de atualizar."
+  },
+  "No se pudo consultar GitHub. Revisa la conexión e inténtalo de nuevo.": {
+    "en": "Unable to load GitHub. Check your connection and try again.",
+    "fr": "Impossible de consulter GitHub. Vérifiez la connexion et réessayez.",
+    "pt": "Não foi possível consultar o GitHub. Verifique a conexão e tente novamente."
+  },
+  "No se pudo consultar la disponibilidad de aportaciones en Radar. Puedes continuar en GitHub.": {
+    "en": "Unable to check Radar’s contribution availability. You can continue on GitHub.",
+    "fr": "Impossible de vérifier la disponibilité des contributions dans Radar. Vous pouvez continuer sur GitHub.",
+    "pt": "Não foi possível consultar a disponibilidade de contribuições no Radar. Você pode continuar no GitHub."
+  },
+  "No se pudo comprobar tu sesión para las aportaciones en Radar. Puedes reintentar o continuar en GitHub.": {
+    "en": "Unable to check your Radar contribution session. Retry or continue on GitHub.",
+    "fr": "Impossible de vérifier votre session de contribution dans Radar. Réessayez ou continuez sur GitHub.",
+    "pt": "Não foi possível verificar sua sessão de contribuições no Radar. Tente novamente ou continue no GitHub."
   }
 }

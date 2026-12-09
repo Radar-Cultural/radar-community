@@ -13,6 +13,9 @@ msgstr ". O envio fica em revisão, sem publicação automática."
 msgid ". El radio admite 1–500 km y la ventana temporal hasta 90 días."
 msgstr ". O raio permite 1–500 km e o período até 90 dias."
 
+msgid ". Se actualiza cada diez minutos con las actualizaciones automáticas activas."
+msgstr ". Atualiza a cada dez minutos quando as atualizações automáticas estão ativas."
+
 msgid ". Sigue la página siguiente conservando los filtros; comprueba el origen de la URL antes de usar credenciales. Las horas de la API incluyen zona: muestra la hora del visitante con"
 msgstr ". Siga a próxima página preservando filtros; confira a origem da URL antes de usar credenciais. Os horários da API incluem fuso: mostre a hora do visitante com"
 
@@ -55,8 +58,8 @@ msgstr "15 minutos antes"
 msgid "; cada función conserva su fecha, sede y entradas. Una agrupación no sustituye a sus funciones."
 msgstr "; cada sessão mantém sua data, local e entradas. Um agrupamento não substitui suas sessões."
 
-msgid "; invitaciones y roles requieren permisos del equipo. La publicación y las cuentas de organización se gestionan en Django Admin."
-msgstr "; convites e funções exigem permissões da equipe. Publicação e contas de organização são gerenciadas no Django Admin."
+msgid "; invitaciones y roles requieren permisos del equipo. Las solicitudes de alta o acceso inicial se preparan en me/organization-requests/ y requieren revisión humana. Django Admin conserva verificación y publicación."
+msgstr "; convites e funções exigem permissões da equipe. Solicitações de cadastro ou acesso inicial são preparadas em me/organization-requests/ e exigem análise humana. O Django Admin mantém a verificação e a publicação."
 
 msgid "API y datos abiertos ↗"
 msgstr "API e dados abertos ↗"
@@ -66,6 +69,12 @@ msgstr "API e documentação"
 
 msgid "Aa"
 msgstr "Aa"
+
+msgid "Abierta"
+msgstr "Aberta"
+
+msgid "Abiertas"
+msgstr "Abertas"
 
 msgid "Abre tu cuenta"
 msgstr "Crie sua conta"
@@ -105,6 +114,9 @@ msgstr "Abrir menu"
 
 msgid "Abrir mi cuenta"
 msgstr "Abrir minha conta"
+
+msgid "Abrir repositorio en GitHub ↗"
+msgstr "Abrir repositório no GitHub ↗"
 
 msgid "Accesibilidad"
 msgstr "Acessibilidade"
@@ -151,11 +163,26 @@ msgstr "Ativar perfil divulgador"
 msgid "Actividad"
 msgstr "Atividade"
 
+msgid "Actividad, versiones y verificaciones obtenidas de GitHub. Puedes explorar el código y las conversaciones del proyecto."
+msgstr "Atividade, versões e verificações obtidas do GitHub. Explore o código e as conversas do projeto."
+
+msgid "Actualizada:"
+msgstr "Atualizada:"
+
+msgid "Actualizar automáticamente"
+msgstr "Atualizar automaticamente"
+
 msgid "Actualizar avisos"
 msgstr "Atualizar avisos"
 
+msgid "Actualizar repositorio"
+msgstr "Atualizar repositório"
+
 msgid "Actualizar solicitudes y equipos"
 msgstr "Atualizar solicitações e equipes"
+
+msgid "Actualizar tareas"
+msgstr "Atualizar tarefas"
 
 msgid "Actualizar vista previa"
 msgstr "Atualizar prévia"
@@ -189,6 +216,9 @@ msgstr "Uma agenda para seu site"
 
 msgid "Agenda por API"
 msgstr "Agenda pela API"
+
+msgid "Agenda, mapa y accesibilidad en cada dispositivo."
+msgstr "Agenda, mapa e acessibilidade em cada dispositivo."
 
 msgid "Agotado"
 msgstr "Esgotado"
@@ -244,6 +274,9 @@ msgstr "Contribuição:"
 msgid "Aprobada"
 msgstr "Aprovada"
 
+msgid "Archivado"
+msgstr "Arquivado"
+
 msgid "Archivo de calendario iCalendar"
 msgstr "Arquivo iCalendar"
 
@@ -255,9 +288,6 @@ msgstr "Artistas"
 
 msgid "Artistas y creadores"
 msgstr "Artistas e criadores"
-
-msgid "Asesoría de mercadotecnia, provisional"
-msgstr "Consultoria de marketing, provisória"
 
 msgid "Así se conecta"
 msgstr "Como se conecta"
@@ -316,6 +346,9 @@ msgstr "Buscar por coordenadas"
 msgid "Buscar en el centro visible"
 msgstr "Buscar no centro visível"
 
+msgid "Buscar en esta página"
+msgstr "Buscar nesta página"
+
 msgid "Buscar en la programación"
 msgstr "Buscar na programação"
 
@@ -361,6 +394,9 @@ msgstr "Alterações e retiradas da própria conexão; cursor assinado, páginas
 msgid "Canal cerrado o servicio no disponible; conserva el borrador y ofrece alternativa"
 msgstr "Canal fechado ou serviço indisponível; preserve o rascunho e ofereça alternativa"
 
+msgid "Cancelada"
+msgstr "Cancelada"
+
 msgid "Cancelado"
 msgstr "Cancelado"
 
@@ -387,6 +423,12 @@ msgstr "Catálogos"
 
 msgid "Cerca de aquí"
 msgstr "Por aqui"
+
+msgid "Cerrada"
+msgstr "Fechada"
+
+msgid "Cerradas"
+msgstr "Fechadas"
 
 msgid "Cerrar"
 msgstr "Fechar"
@@ -415,11 +457,8 @@ msgstr "Cidade ou espaço do catálogo"
 msgid "Claro"
 msgstr "Claro"
 
-msgid "CoAfina 2026"
-msgstr "CoAfina 2026"
-
-msgid "CoAfina 2026 · Reto 09"
-msgstr "CoAfina 2026 · Reto 09"
+msgid "Clonar el repositorio público"
+msgstr "Clonar o repositório público"
 
 msgid "Colabora con tu cuenta personal. Tu membresía permite preparar borradores de una organización; la publicación requiere revisión editorial."
 msgstr "Colabore com sua conta pessoal. A participação permite preparar rascunhos de uma organização; a publicação exige revisão editorial."
@@ -433,11 +472,20 @@ msgstr "Colaborar"
 msgid "Colaborar en el proyecto"
 msgstr "Colaborar no projeto"
 
+msgid "Colaborar · Radar Community"
+msgstr "Colaborar · Radar Community"
+
 msgid "Colectivos"
 msgstr "Coletivos"
 
 msgid "Coloca el punto con un clic o usa el centro visible."
 msgstr "Clique para colocar o ponto ou use o centro visível."
+
+msgid "Comando copiado"
+msgstr "Comando copiado"
+
+msgid "Comparte"
+msgstr "Compartilhe"
 
 msgid "Comparte el enlace por un canal privado. No se envió ningún correo."
 msgstr "Compartilhe o link por um canal privado. Nenhum e-mail foi enviado."
@@ -478,6 +526,9 @@ msgstr "Com JavaScript, as datas usam o fuso horário do seu dispositivo. Sem Ja
 msgid "Con costo"
 msgstr "Entrada paga"
 
+msgid "Con errores"
+msgstr "Com erros"
+
 msgid "Con identidad y procedencia"
 msgstr "Com identidade e procedência"
 
@@ -495,6 +546,9 @@ msgstr "Conecte uma agenda com dados culturais abertos"
 
 msgid "Conectar"
 msgstr "Conectar"
+
+msgid "Conectar agendas"
+msgstr "Conectar agendas"
 
 msgid "Conexiones de sitios"
 msgstr "Conexões de sites"
@@ -535,8 +589,14 @@ msgstr "Conheça organizações verificadas e consulte os eventos que organizam 
 msgid "Conocer la API ↗"
 msgstr "Conhecer a API ↗"
 
+msgid "Construir Radar Cultural"
+msgstr "Construir o Radar Cultural"
+
 msgid "Consulta"
 msgstr "Consulte"
+
+msgid "Consulta directa a GitHub cada dos minutos mientras esta página está visible."
+msgstr "Consulta direta ao GitHub a cada dois minutos enquanto esta página estiver visível."
 
 msgid "Consulta eventos públicos, conserva su procedencia y conecta tu agenda. Los borradores pasan por revisión antes de formar parte del catálogo."
 msgstr "Consulte eventos públicos, preserve sua procedência e conecte sua agenda. Os rascunhos passam por revisão antes de entrar no catálogo."
@@ -565,6 +625,9 @@ msgstr "Consulte os dados estruturados desta ficha e preserve sua fonte ao reuti
 msgid "Consulta quién organiza cada evento y quién comparte su información."
 msgstr "Consulte quem organiza cada evento e quem compartilha suas informações."
 
+msgid "Consultando el repositorio"
+msgstr "Consultando o repositório"
+
 msgid "Consultando integrantes…"
 msgstr "Carregando integrantes…"
 
@@ -574,8 +637,17 @@ msgstr "Carregando convites…"
 msgid "Consultando organizaciones…"
 msgstr "Consultando organizações…"
 
+msgid "Consultando tareas de GitHub"
+msgstr "Consultando tarefas do GitHub"
+
 msgid "Consultando tus equipos…"
 msgstr "Carregando suas equipes…"
+
+msgid "Consultando verificaciones…"
+msgstr "Consultando verificações…"
+
+msgid "Consultando versiones…"
+msgstr "Consultando versões…"
 
 msgid "Consultar datos abiertos"
 msgstr "Consultar dados abertos"
@@ -594,6 +666,15 @@ msgstr "Consultar fonte original ↗"
 
 msgid "Consultar la fuente del evento ↗"
 msgstr "Consultar fonte do evento ↗"
+
+msgid "Consultar licencia CC BY 4.0"
+msgstr "Consultar a licença CC BY 4.0"
+
+msgid "Consultar política de seguridad"
+msgstr "Consultar a política de segurança"
+
+msgid "Consultar tareas en GitHub ↗"
+msgstr "Consultar tarefas no GitHub ↗"
 
 msgid "Consultar todas las funciones"
 msgstr "Consultar todas as sessões"
@@ -631,6 +712,12 @@ msgstr "Contribuir exige identidade e revisão"
 msgid "Controles del mapa"
 msgstr "Controles do mapa"
 
+msgid "Coordinación de mercadotecnia"
+msgstr "Coordenação de marketing"
+
+msgid "Coordinación técnica"
+msgstr "Coordenação técnica"
+
 msgid "Copia el enlace manualmente"
 msgstr "Copie o link manualmente"
 
@@ -639,6 +726,9 @@ msgstr "Copiar comando"
 
 msgid "Copiar enlace de invitación"
 msgstr "Copiar link do convite"
+
+msgid "Correcta"
+msgstr "Concluída"
 
 msgid "Correo de acceso declarado. La verificación todavía no está disponible; tus funciones actuales se conservan."
 msgstr "E-mail de acesso declarado. A verificação ainda não está disponível; suas funções atuais são mantidas."
@@ -682,6 +772,9 @@ msgstr "Criar um widget · Radar Cultural"
 msgid "Cuando se habilita el correo de seguridad, puedes verificar tu dirección y solicitar recuperación de contraseña. Resend recibe el destinatario y el mensaje con un enlace privado; nunca recibe tu contraseña. Las solicitudes no informan si un correo tiene cuenta. Los desafíos y metadatos se conservan hasta siete días, las cuotas hasta 48 horas y el mensaje cifrado se vacía al resolver, cancelar o caducar. Confirmar una recuperación invalida las sesiones anteriores, pausa notificaciones y revoca dispositivos push; conserva gustos, guardados y membresías. No marca automáticamente el correo como verificado. Las funciones pueden permanecer desactivadas mientras se verifica su operación."
 msgstr "Quando o e-mail de segurança estiver ativado, você poderá verificar seu endereço e solicitar recuperação de senha. O Resend recebe o destinatário e uma mensagem com link privado; nunca recebe sua senha. As solicitações não revelam se um e-mail possui conta. Desafios e metadados são mantidos por até sete dias, cotas por 48 horas, e o conteúdo cifrado é apagado ao resolver, cancelar ou expirar. Confirmar a recuperação invalida sessões anteriores, pausa notificações e revoga dispositivos push; gostos, eventos salvos e participações são mantidos. O e-mail não é verificado automaticamente. Essas funções podem permanecer desativadas durante a validação da operação."
 
+msgid "Cuenta qué se puede mejorar en la agenda, el mapa o la experiencia. Revisa el texto y elige dónde compartirlo."
+msgstr "Conte o que pode melhorar na agenda, no mapa ou na experiência. Revise o texto e escolha onde compartilhá-lo."
+
 msgid "Cuándo"
 msgstr "Quando"
 
@@ -714,6 +807,9 @@ msgstr "Dados de eventos publicados e revisados no Radar Cultural."
 
 msgid "Datos públicos"
 msgstr "Dados públicos"
+
+msgid "Datos que viajan"
+msgstr "Dados que circulam"
 
 msgid "Datos y procedencia"
 msgstr "Dados e procedência"
@@ -750,6 +846,9 @@ msgstr "Descartar este link"
 
 msgid "Descartar invitación de esta pantalla"
 msgstr "Descartar convite desta tela"
+
+msgid "Describe la necesidad, el resultado que buscas y las alternativas. Puedes enviarla a revisión en Radar cuando esté habilitado o continuar la conversación en GitHub."
+msgstr "Descreva a necessidade, o resultado desejado e as alternativas. Envie para análise no Radar quando o canal estiver habilitado ou continue a conversa no GitHub."
 
 msgid "Descripción pública propuesta (opcional)"
 msgstr "Descrição pública proposta (opcional)"
@@ -832,6 +931,9 @@ msgstr "O e-mail automático está indisponível. Você pode compartilhar um lin
 msgid "El correo de seguridad aún no está disponible en esta instancia. Puedes seguir usando tu contraseña actual."
 msgstr "O e-mail de segurança ainda não está disponível nesta instância. Você pode continuar usando sua senha atual."
 
+msgid "El código y la documentación propios de Radar Community se publican bajo CC BY 4.0. Las dependencias, los datos y las imágenes conservan sus licencias y permisos de origen."
+msgstr "O código e a documentação próprios do Radar Community são publicados sob CC BY 4.0. Dependências, dados e imagens mantêm suas licenças e permissões de origem."
+
 msgid "El enlace caducó, ya se usó o no está disponible para esta cuenta."
 msgstr "O link expirou, já foi usado ou não está disponível para esta conta."
 
@@ -868,14 +970,14 @@ msgstr "A permissão está bloqueada. Altere as configurações de notificaçõe
 msgid "El plan empieza"
 msgstr "O programa começa"
 
+msgid "El proyecto"
+msgstr "O projeto"
+
 msgid "El próximo encuentro está por llegar. Los eventos aparecerán cuando estén verificados."
 msgstr "Seu próximo encontro está chegando. Os eventos aparecerão após a verificação."
 
 msgid "El registro público abrirá cuando se publiquen el aviso integral de privacidad y los términos definitivos. Las cuentas existentes pueden entrar."
 msgstr "O cadastro público abrirá após a publicação do aviso completo de privacidade e dos termos definitivos. Contas existentes podem entrar."
-
-msgid "El reto explora cómo publicar y compartir datos culturales entre agendas independientes. Colaboradores pueden trabajar en publicación, intercambio de datos y experiencias de descubrimiento."
-msgstr "O desafio explora como publicar e compartilhar dados culturais entre agendas independentes. Colaboradores podem trabalhar na publicação, troca de dados e experiências de descoberta."
 
 msgid "El servicio no está disponible. Vuelve a intentar en unos momentos."
 msgstr "O serviço está indisponível. Tente novamente em instantes."
@@ -906,6 +1008,12 @@ msgstr "Escolha uma nova senha"
 
 msgid "Empezar a integrar"
 msgstr "Começar a integrar"
+
+msgid "En cola"
+msgstr "Na fila"
+
+msgid "En curso"
+msgstr "Em andamento"
 
 msgid "En el mapa"
 msgstr "No mapa"
@@ -949,8 +1057,8 @@ msgstr "Encontre um concerto, uma exposição ou uma nova perspectiva. Eventos p
 msgid "English"
 msgstr "English"
 
-msgid "Enlace con BUAP y Hackatón ARPA"
-msgstr "Articulação com BUAP e Hackathon ARPA"
+msgid "Enlace con BUAP"
+msgstr "Articulação com a BUAP"
 
 msgid "Enlace copiado. Compártelo sólo con la persona invitada."
 msgstr "Link copiado. Compartilhe apenas com a pessoa convidada."
@@ -994,6 +1102,9 @@ msgstr "Envio cancelado"
 msgid "Equipo documentado"
 msgstr "Equipe documentada"
 
+msgid "Equipo documentado en la coordinación"
+msgstr "Equipe de coordenação documentada"
+
 msgid "Equipos"
 msgstr "Equipes"
 
@@ -1027,6 +1138,9 @@ msgstr "Esta ficha mostra o horário atualizado; as datas anteriores são preser
 msgid "Esta función se reprogramó. Consulta arriba su nueva fecha y estado."
 msgstr "Esta sessão foi remarcada. Consulte acima a nova data e o estado."
 
+msgid "Estado"
+msgstr "Estado"
+
 msgid "Estas preferencias se guardan sólo en este navegador. Los títulos y textos de los eventos conservan su idioma original."
 msgstr "Estas preferências são salvas apenas neste navegador. Os títulos e textos dos eventos mantêm seu idioma original."
 
@@ -1038,6 +1152,15 @@ msgstr "Este navegador não oferece Web Push. No iPhone ou iPad, instale o Radar
 
 msgid "Este navegador no ofrece ubicación. Puedes elegir un punto o buscar un recinto."
 msgstr "Este navegador não oferece localização. Escolha um ponto ou busque um espaço."
+
+msgid "Estrellas"
+msgstr "Estrelas"
+
+msgid "Etiqueta de esta página"
+msgstr "Etiqueta desta página"
+
+msgid "Etiquetas"
+msgstr "Etiquetas"
 
 msgid "Evento"
 msgstr "Evento"
@@ -1072,6 +1195,9 @@ msgstr "Eventos públicos para descobrir"
 msgid "Eventos, experiencias y espacios culturales. Difusión gratuita y datos abiertos."
 msgstr "Eventos, experiências e espaços culturais. Divulgação gratuita e dados abertos."
 
+msgid "Experiencias de descubrimiento"
+msgstr "Experiências de descoberta"
+
 msgid "Explora"
 msgstr "Explore"
 
@@ -1080,6 +1206,9 @@ msgstr "Explore sem conta. Entre para salvar seus gostos ou preparar eventos com
 
 msgid "Explorar"
 msgstr "Explorar"
+
+msgid "Explorar el código en GitHub ↗"
+msgstr "Explorar o código no GitHub ↗"
 
 msgid "Explorar el esquema ↗"
 msgstr "Explorar o esquema ↗"
@@ -1108,6 +1237,9 @@ msgstr "Explorar as informações de uma ficha"
 msgid "Fecha más próxima"
 msgstr "Data mais próxima"
 
+msgid "Fecha no disponible"
+msgstr "Data indisponível"
+
 msgid "Fechas ISO 8601 con zona explícita"
 msgstr "Datas ISO 8601 com fuso explícito"
 
@@ -1125,6 +1257,9 @@ msgstr "Ficha inexistente ou não pública; pare de mostrá-la"
 
 msgid "Filtra sin perder el contexto"
 msgstr "Filtre sem perder o contexto"
+
+msgid "Forks"
+msgstr "Forks"
 
 msgid "Formatos y sincronización"
 msgstr "Formatos e sincronização"
@@ -1161,6 +1296,12 @@ msgstr "Gerador Django ↗"
 
 msgid "Gestionar equipo"
 msgstr "Gerenciar equipe"
+
+msgid "GitHub ha limitado las consultas. Espera antes de actualizar."
+msgstr "O GitHub limitou as consultas. Aguarde antes de atualizar."
+
+msgid "GitHub no permitió consultar esta información. Puedes abrir las verificaciones en el repositorio."
+msgstr "O GitHub não forneceu essas informações. Você pode abrir as verificações no repositório."
 
 msgid "Grande"
 msgstr "Grande"
@@ -1261,6 +1402,9 @@ msgstr "Informações para revisar"
 msgid "Información publicada por:"
 msgstr "Informação publicada por:"
 
+msgid "Información, fuentes y revisión para eventos públicos."
+msgstr "Informações, fontes e análise de eventos públicos."
+
 msgid "Iniciar simulación"
 msgstr "Iniciar simulação"
 
@@ -1309,6 +1453,9 @@ msgstr "Abrir link do evento ↗"
 msgid "Ir al inicio"
 msgstr "Ir para o início"
 
+msgid "Issues y PR abiertos"
+msgstr "Issues e PRs abertas"
+
 msgid "JSON-LD con vocabulario Schema.org"
 msgstr "JSON-LD com vocabulário Schema.org"
 
@@ -1354,9 +1501,6 @@ msgstr "A ficha reúne local, horário e detalhes para planejar a visita. A rota
 msgid "La identidad canónica es el UUID. El slug lleva a la ficha legible; cada función tiene fuente y condiciones de reutilización de sus textos e imágenes."
 msgstr "A identidade canônica é o UUID. O slug leva à ficha legível; cada sessão tem fonte e condições de reutilização de textos e imagens."
 
-msgid "La identidad compartida entre productos, favoritos, asistencia, recordatorios y notificaciones siguen pendientes de arquitectura. No generes claves permanentes ni reutilices cuentas de otro sistema."
-msgstr "A identidade compartilhada entre produtos continua pendente. O Radar gerencia localmente eventos salvos e lembretes privados. Não gere chaves permanentes nem reutilize contas de outro sistema."
-
 msgid "La información conecta"
 msgstr "A informação conecta"
 
@@ -1371,6 +1515,12 @@ msgstr "A mesma publicação aprovada pode estar na agenda, no mapa ou no seu si
 
 msgid "La persona conserva consulta y retirada propias aunque se cierre la recepción. La moderación requiere permiso editorial explícito y una razón privada. GitHub mantiene sus issues independientes: no se crea una issue ni se sincroniza una conversación por inferencia."
 msgstr "O usuário mantém consulta e retirada próprias quando a recepção fecha. A moderação exige permissão editorial e motivo privado. As issues do GitHub são independentes: nenhuma issue ou conversa é criada ou sincronizada por inferência."
+
+msgid "La página actual de GitHub no incluye tareas tituladas como propuestas. También puedes explorar todas las tareas abiertas."
+msgstr "Esta página do GitHub não contém tarefas com título de proposta. Você também pode explorar todas as tarefas abertas."
+
+msgid "La página actual de GitHub no incluye tareas tituladas como sugerencias. Puedes preparar una con el formulario."
+msgstr "Esta página do GitHub não contém tarefas com título de sugestão. Você pode preparar uma pelo formulário."
 
 msgid "La recepción de solicitudes está pausada. Puedes consultar o retirar las tuyas."
 msgstr "O recebimento está pausado. Você pode consultar ou retirar suas solicitações."
@@ -1401,6 +1551,9 @@ msgstr "Novas contribuições estão pausadas. Você pode consultar suas equipes
 
 msgid "Las solicitudes de alta o acceso inicial de organizaciones son privadas. Tratamos tu vínculo con la organización, fuentes públicas, declaraciones, versiones del aviso y términos, y huellas de correo y credencial para evitar aprobar un envío tras un cambio de cuenta. La revisión humana separa su respuesta visible de las comprobaciones internas. No envíes documentos de identidad, secretos ni datos sensibles. Los borradores inactivos se eliminan a los 90 días; los envíos caducan a los 90 días y las solicitudes cerradas se anonimizan tras 180 días, sin borrar la organización ni su auditoría de accesos. El estado se consulta en tu cuenta; no se promete correo automático."
 msgstr "As solicitações de cadastro ou acesso inicial a organizações são privadas. Tratamos seu vínculo, fontes públicas, declarações, versões do aviso e dos termos e impressões do e-mail e da credencial para impedir aprovação após mudança de conta. A análise humana separa a resposta visível das verificações internas. Não envie documentos de identidade, segredos ou dados sensíveis. Rascunhos inativos são excluídos após 90 dias; envios expiram após 90 dias e solicitações encerradas são anonimizadas após 180 dias, sem excluir a organização nem sua auditoria de acessos. Consulte o estado em sua conta; não há promessa de e-mail automático."
+
+msgid "Las tareas de GitHub conservan sus etiquetas y seguimiento. Las aportaciones guardadas en Radar pasan por revisión editorial antes de publicarse."
+msgstr "As tarefas do GitHub mantêm suas etiquetas e acompanhamento. Contribuições salvas no Radar passam por análise editorial antes da publicação."
 
 msgid "Latitud"
 msgstr "Latitude"
@@ -1452,6 +1605,9 @@ msgstr "Os eventos salvos e avisos são privados. Cada dispositivo precisa da su
 
 msgid "Los perfiles y agendas de organizaciones son públicos. No muestran correos de contacto, integrantes, permisos o auditoría. La consulta no crea un historial en tu cuenta ni cambia tus gustos o ubicación. Las búsquedas viajan en la URL y pueden aparecer en registros técnicos de acceso."
 msgstr "Os perfis e agendas das organizações são públicos. Não exibem e-mails de contato, integrantes, permissões ou auditoria. A consulta não cria histórico na sua conta nem altera suas preferências ou localização. As buscas viajam na URL e podem aparecer em registros técnicos de acesso."
+
+msgid "Los reportes de seguridad usan el canal privado indicado en la política del repositorio."
+msgstr "Relatos de segurança usam o canal privado indicado na política do repositório."
 
 msgid "Lugar"
 msgstr "Lugar"
@@ -1543,11 +1699,17 @@ msgstr "Mais convites"
 msgid "Máximo de eventos"
 msgstr "Máximo de eventos"
 
+msgid "Neutral"
+msgstr "Neutra"
+
 msgid "No cargó parte del fondo; los puntos y la lista siguen disponibles."
 msgstr "Parte do fundo não carregou; os pontos e a lista continuam disponíveis."
 
 msgid "No hay dispositivos conectados."
 msgstr "Não há dispositivos conectados."
+
+msgid "No hay ejecuciones publicadas para mostrar."
+msgstr "Não há execuções publicadas para exibir."
 
 msgid "No hay eventos en este rango. Ajusta las fechas, amplía el radio o quita el punto."
 msgstr "Nenhum evento neste intervalo. Ajuste as datas, aumente o raio ou remova o ponto."
@@ -1573,6 +1735,15 @@ msgstr "Nenhum evento corresponde a estes filtros"
 msgid "No hay recintos con coordenadas para esta búsqueda."
 msgstr "Nenhum espaço com coordenadas corresponde a esta busca."
 
+msgid "No hay releases publicadas en GitHub."
+msgstr "Não há versões publicadas no GitHub."
+
+msgid "No hay tareas en esta página con esos filtros."
+msgstr "Nenhuma tarefa desta página corresponde aos filtros."
+
+msgid "No hay tareas para este estado en la página consultada."
+msgstr "Não há tarefas com este estado nesta página."
+
 msgid "No precargues el catálogo entero ni consultes en cada pulsación. Conserva paginación, cancela peticiones anteriores y ofrece reintento. El contrato descargable especifica campos, enumeraciones, validaciones y respuestas de cada recurso."
 msgstr "Não pré-carregue o catálogo inteiro nem consulte a cada tecla. Preserve a paginação, cancele consultas anteriores e ofereça nova tentativa. O contrato define campos, enumerações, validações e respostas."
 
@@ -1597,6 +1768,9 @@ msgstr "Não foi possível consultar as organizações."
 msgid "No se pudieron cargar los recordatorios."
 msgstr "Não foi possível carregar os lembretes."
 
+msgid "No se pudieron consultar las versiones. Usa Actualizar repositorio para reintentar."
+msgstr "Não foi possível consultar as versões. Use Atualizar repositório para tentar novamente."
+
 msgid "No se pudieron consultar tus eventos guardados."
 msgstr "Não foi possível consultar seus eventos salvos."
 
@@ -1612,8 +1786,20 @@ msgstr "Não foi possível abrir o mapa em tela cheia. Você pode continuar aqui
 msgid "No se pudo completar. Vuelve a intentar."
 msgstr "Não foi possível concluir. Tente novamente."
 
+msgid "No se pudo comprobar tu sesión para las aportaciones en Radar. Puedes reintentar o continuar en GitHub."
+msgstr "Não foi possível verificar sua sessão de contribuições no Radar. Tente novamente ou continue no GitHub."
+
 msgid "No se pudo conectar el dispositivo."
 msgstr "Não foi possível conectar o dispositivo."
+
+msgid "No se pudo consultar GitHub. Revisa la conexión e inténtalo de nuevo."
+msgstr "Não foi possível consultar o GitHub. Verifique a conexão e tente novamente."
+
+msgid "No se pudo consultar la disponibilidad de aportaciones en Radar. Puedes continuar en GitHub."
+msgstr "Não foi possível consultar a disponibilidade de contribuições no Radar. Você pode continuar no GitHub."
+
+msgid "No se pudo copiar. El comando está seleccionado: cópialo manualmente."
+msgstr "Não foi possível copiar. O comando está selecionado: copie-o manualmente."
 
 msgid "No se pudo eliminar."
 msgstr "Não foi possível remover."
@@ -1662,6 +1848,9 @@ msgstr "Ocultar senhas"
 
 msgid "Olvidé mi contraseña"
 msgstr "Esqueci minha senha"
+
+msgid "Omitida"
+msgstr "Ignorada"
 
 msgid "Opcional, hasta 12. Sin selección se muestra la agenda por filtros. Usa la búsqueda para encontrar otras funciones."
 msgstr "Opcional, até 12. Sem seleção, os filtros determinam a agenda. Use a busca para encontrar outras sessões."
@@ -1735,6 +1924,12 @@ msgstr "Para quem:"
 msgid "Para salir como último administrador, da primero ese rol a otra persona. El servidor protege la continuidad del equipo."
 msgstr "Para sair como último administrador, conceda primeiro essa função a outra pessoa. O servidor protege a continuidade da equipe."
 
+msgid "Para un reporte de seguridad, consulta"
+msgstr "Para um relato de segurança, consulte"
+
+msgid "Participa en Radar Cultural: aporta eventos para revisión, comparte ideas y colabora en la plataforma."
+msgstr "Participe do Radar Cultural: proponha eventos para análise, compartilhe ideias e contribua com a plataforma."
+
 msgid "Participación"
 msgstr "Participação"
 
@@ -1774,6 +1969,9 @@ msgstr "Adiado"
 msgid "Preferencias guardadas."
 msgstr "Preferências salvas."
 
+msgid "Prepara"
+msgstr "Prepare"
+
 msgid "Preparar un borrador"
 msgstr "Preparar um rascunho"
 
@@ -1783,11 +1981,17 @@ msgstr "Preparar e revisar meus eventos ↗"
 msgid "Presentación"
 msgstr "Apresentação"
 
+msgid "Previa"
+msgstr "Prévia"
+
 msgid "Principal"
 msgstr "Principal"
 
 msgid "Privacidad"
 msgstr "Privacidade"
+
+msgid "Privado"
+msgstr "Privado"
 
 msgid "Probar lectura pública"
 msgstr "Testar leitura pública"
@@ -1819,6 +2023,12 @@ msgstr "Programado"
 msgid "Propone una versión con origin_id, revision y base_radar_revision; nunca publica por sí sola"
 msgstr "Propõe uma versão com origin_id, revision e base_radar_revision; nunca publica sozinha"
 
+msgid "Propuestas"
+msgstr "Propostas"
+
+msgid "Propuestas de la página consultada"
+msgstr "Propostas desta página"
+
 msgid "Propuestas moderadas"
 msgstr "Propostas moderadas"
 
@@ -1837,6 +2047,9 @@ msgstr "Tente outro nome. Apenas perfis verificados são exibidos."
 msgid "Prueba otro periodo o papel. Un resultado vacío no significa que la organización haya dejado de tener actividad."
 msgstr "Tente outro período ou papel. Um resultado vazio não significa que a organização tenha encerrado suas atividades."
 
+msgid "Próxima consulta disponible:"
+msgstr "Próxima consulta disponível:"
+
 msgid "Próximas fechas"
 msgstr "Próximas datas"
 
@@ -1848,6 +2061,9 @@ msgstr "Próximos e em andamento"
 
 msgid "Publica:"
 msgstr "Publicado por:"
+
+msgid "Publicación verificable"
+msgstr "Publicação verificável"
 
 msgid "Publicar"
 msgstr "Publicar"
@@ -1876,6 +2092,9 @@ msgstr "Páginas de eventos"
 msgid "Páginas de solicitudes"
 msgstr "Páginas de solicitações"
 
+msgid "Páginas de tareas"
+msgstr "Páginas de tarefas"
+
 msgid "Que nadie"
 msgstr "Que ninguém"
 
@@ -1885,17 +2104,35 @@ msgstr "Remover"
 msgid "Quitar de guardados"
 msgstr "Remover dos salvos"
 
+msgid "Quitar filtros de esta página"
+msgstr "Limpar os filtros desta página"
+
 msgid "Quitar punto"
 msgstr "Remover ponto"
 
 msgid "Qué me mueve"
 msgstr "Meus interesses"
 
+msgid "Radar Cultural conecta información cultural revisada con las personas y las agendas que la difunden. Puedes aportar eventos, probar integraciones o mejorar la experiencia de descubrimiento."
+msgstr "O Radar Cultural conecta informações culturais revisadas às pessoas e às agendas que as divulgam. Você pode contribuir com eventos, testar integrações ou melhorar a descoberta."
+
+msgid "Radar Cultural reúne eventos con fuentes revisadas y los comparte mediante agendas, mapas y formatos abiertos. Puedes aportar información y colaborar en su desarrollo."
+msgstr "O Radar Cultural reúne eventos com fontes revisadas e os compartilha por agendas, mapas e formatos abertos. Você pode contribuir com informações e participar do desenvolvimento."
+
+msgid "Radar Cultural · Comunidad"
+msgstr "Radar Cultural · Comunidade"
+
 msgid "Radar Cultural · Descubrir y conectar"
 msgstr "Radar Cultural · Descubrir y conectar"
 
+msgid "Radar conserva gustos, guardados, recordatorios y notificaciones propios. La identidad compartida entre clientes, la asistencia y las conexiones externas de calendario siguen pendientes de arquitectura. No reutilices cuentas ni credenciales de otro sistema."
+msgstr "O Radar mantém seus próprios gostos, eventos salvos, lembretes e notificações. Identidade compartilhada entre clientes, presença e conexões com calendários externos ainda exigem uma decisão de arquitetura. Não reutilize contas ou credenciais de outro sistema."
+
 msgid "Radio"
 msgstr "Raio"
+
+msgid "Rama principal"
+msgstr "Branch principal"
 
 msgid "Rechazada"
 msgstr "Recusada"
@@ -1924,8 +2161,20 @@ msgstr "Repita o mesmo conteúdo/revisão; base obsoleta ou conteúdo incompatí
 msgid "Reintentar"
 msgstr "Tentar novamente"
 
+msgid "Reintentar consulta de Radar"
+msgstr "Tentar consultar o Radar novamente"
+
+msgid "Release"
+msgstr "Versão"
+
 msgid "Repite la contraseña nueva"
 msgstr "Repita a nova senha"
+
+msgid "Repo Abierto"
+msgstr "Repositório aberto"
+
+msgid "Repositorio público"
+msgstr "Repositório público"
 
 msgid "Repositorio ↗"
 msgstr "Repositório ↗"
@@ -1935,6 +2184,9 @@ msgstr "Representação RDF"
 
 msgid "Reprogramado"
 msgstr "Remarcado"
+
+msgid "Requiere atención"
+msgstr "Requer atenção"
 
 msgid "Reserva anticipada"
 msgstr "Reserva antecipada"
@@ -1981,8 +2233,8 @@ msgstr "Revogar este convite"
 msgid "Rol"
 msgstr "Função"
 
-msgid "Roles documentados en la coordinación; la asesoría de mercadotecnia figura como provisional."
-msgstr "Funções documentadas pela coordenação; a consultoria de marketing é provisória."
+msgid "Roles de coordinación del proyecto; cada colaboración conserva su crédito."
+msgstr "Funções de coordenação do projeto; cada contribuição mantém seu crédito."
 
 msgid "Ruta · De compartir a encontrarse"
 msgstr "Percurso · De compartilhar a se encontrar"
@@ -2007,6 +2259,9 @@ msgstr "O acesso à equipe será alterado. A publicação editorial mantém suas
 
 msgid "Se perdió la aceleración gráfica. El mapa 2D sigue disponible."
 msgstr "A aceleração gráfica foi perdida. O mapa 2D continua disponível."
+
+msgid "Secciones de Colaborar"
+msgstr "Seções de colaboração"
 
 msgid "Secciones de mi cuenta"
 msgstr "Seções da minha conta"
@@ -2071,6 +2326,9 @@ msgstr "Próxima"
 msgid "Simular un recorrido"
 msgstr "Simular um percurso"
 
+msgid "Sin ejecuciones publicadas"
+msgstr "Nenhuma execução publicada"
+
 msgid "Sin límite de país"
 msgstr "Sem limite de país"
 
@@ -2134,6 +2392,12 @@ msgstr "Enviar informações de um evento"
 msgid "Subrayar enlaces"
 msgstr "Sublinhar links"
 
+msgid "Sugerencias"
+msgstr "Sugestões"
+
+msgid "Sugerencias de la página consultada"
+msgstr "Sugestões desta página"
+
 msgid "Sólo en línea"
 msgstr "Somente online"
 
@@ -2145,6 +2409,12 @@ msgstr "Somente presencial"
 
 msgid "Tamaño del texto"
 msgstr "Tamanho do texto"
+
+msgid "Tareas reales de GitHub"
+msgstr "Tarefas reais do GitHub"
+
+msgid "Tareas visibles: {count} · Página {page}"
+msgstr "Tarefas visíveis: {count} · Página {page}"
 
 msgid "Tema"
 msgstr "Tema"
@@ -2170,6 +2440,9 @@ msgstr "Terminal · GET"
 msgid "Texto:"
 msgstr "Texto:"
 
+msgid "Tiempo agotado"
+msgstr "Tempo esgotado"
+
 msgid "Tienes un enlace para verificar tu correo. Entra con la cuenta que lo solicitó; después podrás confirmarlo."
 msgstr "Você tem um link para verificar seu e-mail. Entre na conta que o solicitou; depois poderá confirmá-lo."
 
@@ -2188,6 +2461,9 @@ msgstr "Toda a agenda ↗"
 msgid "Todas"
 msgstr "Todas"
 
+msgid "Todas las etiquetas"
+msgstr "Todas as etiquetas"
+
 msgid "Todavía no perteneces a un equipo. La coordinación de Radar crea y verifica las organizaciones; después pueden invitarte."
 msgstr "Você ainda não faz parte de uma equipe. A coordenação do Radar cria e verifica as organizações; depois elas podem convidar você."
 
@@ -2199,6 +2475,9 @@ msgstr "Todos"
 
 msgid "Trabajar en comunidad"
 msgstr "Trabalhar em comunidade"
+
+msgid "Trabajo abierto"
+msgstr "Trabalho aberto"
 
 msgid "Trata cada estado de forma explícita"
 msgstr "Trate cada estado explicitamente"
@@ -2284,6 +2563,9 @@ msgstr "Uma ficha, vários formatos"
 msgid "Una hora que puedes entender desde donde estás. Un lugar que puedes ubicar. Una fuente que puedes consultar. La ficha reúne lo necesario para decidir."
 msgstr "Um horário que você entende de onde estiver. Um lugar que pode localizar. Uma fonte que pode consultar. A ficha reúne o necessário para decidir."
 
+msgid "Una invitación a crear, probar y mejorar cómo compartimos la cultura. Encuentra una tarea o trae una idea."
+msgstr "Um convite para criar, testar e melhorar como compartilhamos a cultura. Encontre uma tarefa ou traga uma ideia."
+
 msgid "Una persona difusora prepara lugar, horario y fuente y envía el borrador a revisión."
 msgstr "Uma pessoa divulgadora prepara local, horário e fonte e envia o rascunho para revisão."
 
@@ -2344,8 +2626,14 @@ msgstr "Listar todos os modelos e campos"
 msgid "Ver ubicación"
 msgstr "Ver localização"
 
+msgid "Ver verificaciones en GitHub ↗"
+msgstr "Ver verificações no GitHub ↗"
+
 msgid "Verificación pendiente"
 msgstr "Verificação pendente"
+
+msgid "Versiones publicadas"
+msgstr "Versões publicadas"
 
 msgid "Vincular una identidad externa"
 msgstr "Vincular uma identidade externa"
@@ -2389,14 +2677,20 @@ msgstr "Recarregue a página"
 msgid "Widgets"
 msgstr "Widgets"
 
+msgid "Widgets, formatos abiertos y consumo de la API."
+msgstr "Widgets, formatos abertos e acesso à API."
+
 msgid "Zona del evento:"
 msgstr "Fuso do evento:"
+
+msgid "a la vista"
+msgstr "à vista"
 
 msgid "abre una ruta"
 msgstr "abre um caminho"
 
-msgid "antes de ofrecer registro o contribuciones: en producción están desactivados por defecto mientras faltan términos y aviso integral. La sesión usa cookies y CSRF. Obtén"
-msgstr "antes de oferecer cadastro ou contribuições; a disponibilidade depende do ambiente. A sessão usa cookies e CSRF. Obtenha"
+msgid "antes de ofrecer registro o contribuciones: su disponibilidad depende de los flags y documentos vigentes de cada instancia. La sesión usa cookies y CSRF. Obtén"
+msgstr "antes de oferecer cadastro ou contribuições: a disponibilidade depende das opções e dos documentos vigentes de cada instância. A sessão usa cookies e CSRF. Obtenha"
 
 msgid "aporta identidades externas que pueden enlazarse tras revisar la correspondencia. Los UUID de Radar mantienen la identidad de las fichas."
 msgstr "fornece identidades externas que podem ser vinculadas após revisar a correspondência. Os UUIDs do Radar preservam a identidade das fichas."
@@ -2418,6 +2712,9 @@ msgstr "preserva essa seleção e"
 
 msgid "conserva gustos privados;"
 msgstr "preserva gostos privados;"
+
+msgid "construir en comunidad"
+msgstr "construir em comunidade"
 
 msgid "controla el intercambio. La gestión privada vive en"
 msgstr "controla a troca. A gestão privada fica em"
@@ -2460,6 +2757,9 @@ msgstr "km em linha reta"
 
 msgid "la cultura"
 msgstr "a cultura"
+
+msgid "la política de seguridad del repositorio"
+msgstr "a política de segurança do repositório"
 
 msgid "los envía a revisión. Las organizaciones y membresías se consultan con"
 msgstr "envia para revisão. Organizações e membros são consultados com"
@@ -2518,11 +2818,20 @@ msgstr "resultados"
 msgid "se la pierda"
 msgstr "fique de fora"
 
+msgid "tareas visibles · Página"
+msgstr "tarefas visíveis · Página"
+
 msgid "términos"
 msgstr "termos"
 
 msgid "términos de uso"
 msgstr "termos de uso"
+
+msgid "una propuesta"
+msgstr "uma proposta"
+
+msgid "una sugerencia"
+msgstr "uma sugestão"
 
 msgid "valida filtros y genera el iframe de Django."
 msgstr "valida filtros e gera o iframe do Django."
@@ -2545,17 +2854,41 @@ msgstr "e li o"
 msgid "y los"
 msgstr "e os"
 
+msgid "y su canal privado."
+msgstr "e seu canal privado."
+
 msgid "y vigencia de uno a 90 días. Guárdala exclusivamente en el servidor de tu sitio. La rotación invalida la anterior; la revocación cierra su acceso. Nunca la incluyas en VITE_*, JavaScript público, localStorage o un iframe."
 msgstr "e validade de um a 90 dias. Guarde apenas no servidor do seu site. A rotação invalida a anterior; a revogação encerra o acesso. Nunca inclua em VITE_*, JavaScript público, localStorage ou iframe."
 
 msgid "y/o"
 msgstr "e/ou"
 
+msgid "· Es el estado de esa ejecución; no acredita estos cambios locales."
+msgstr "· Este é o estado daquela execução; ele não valida estas alterações locais."
+
 msgid "· Publica:"
 msgstr "· Publicação:"
 
+msgid "Última consulta del repositorio:"
+msgstr "Última consulta do repositório:"
+
+msgid "Última consulta del repositorio: {date}. Se actualiza cada diez minutos con las actualizaciones automáticas activas."
+msgstr "Última consulta do repositório: {date}. Atualiza a cada dez minutos quando as atualizações automáticas estão ativas."
+
+msgid "Última consulta:"
+msgstr "Última consulta:"
+
+msgid "Última consulta: {date}."
+msgstr "Última consulta: {date}."
+
 msgid "Última fecha registrada"
 msgstr "Última data registrada"
+
+msgid "Última verificación registrada"
+msgstr "Última verificação registrada"
+
+msgid "Último envío de cambios"
+msgstr "Último envio de alterações"
 
 msgid "Últimos avisos"
 msgstr "Últimos avisos"

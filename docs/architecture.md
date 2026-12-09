@@ -12,14 +12,14 @@ Navegador
 Internet → Cloudflare → túnel dedicado → Nginx local
 ```
 
-El frontend y la API comparten origen público. En desarrollo, Vite usa un proxy local para `/api`; no se habilita CORS comodín. Radar Cultural es la fuente canónica de publicaciones culturales y de las preferencias culturales privadas ya implementadas. Favoritos, asistencia, recordatorios, notificaciones e identidad compartida siguen pendientes. Luna y otras agendas consumirán estas funciones mediante identidad y permisos definidos, usando el UUID estable de Radar en lugar de duplicar la ficha cultural. Consulta [las brechas frente a Luna](radar-api-central-gap.md).
+El frontend y la API comparten origen público. En desarrollo, Vite usa un proxy local para `/api`; no se habilita CORS comodín. Radar Cultural conserva el catálogo canónico y las preferencias, guardados, recordatorios y notificaciones privados ya implementados. Asistencia, identidad compartida y acceso personal desde clientes externos siguen pendientes de arquitectura. Luna y otras agendas consumirán estas funciones mediante identidad y permisos definidos, usando el UUID estable de Radar en lugar de duplicar la ficha cultural. Consulta [las brechas frente a Luna](radar-api-central-gap.md).
 
 ## Frontend
 
 Vue compone portada, agenda y páginas informativas con tema claro/oscuro, movimiento reducido,
 componentes semánticos y recursos optimizados por Vite. Portada y agenda consumen la misma API
 pública de Radar mediante rutas relativas `/api/v1/` en local y `/backend/api/v1/` en los dos dominios públicos; Vite usa un proxy local hacia Django y
-Nginx deberá conservar ese mismo origen en producción. Los enlaces de eventos conducen a la
+Nginx conserva ese mismo origen en las instancias desplegadas. Los enlaces de eventos conducen a la
 ficha HTML servida por Django. El frontend no contiene secretos ni simula llamadas a servicios
 inexistentes.
 
@@ -41,14 +41,24 @@ Los catálogos normalizan lugares y alias con identidad estable. Organización, 
 
 Cada evento publicado ofrece tres representaciones complementarias: JSON de la API para aplicaciones, JSON-LD/RDF/XML con vocabulario Schema.org para interoperabilidad y un archivo iCalendar para exportación. Todas nacen del mismo evento filtrado por `Event.objects.public()`.
 
-## Límites actuales
+## Capacidades y límites actuales
 
-- No existe escritura pública ni autenticación de clientes externos.
-- Las personas y equipos gestionan borradores privados con sesión y CSRF; Django Admin conserva publicación y moderación.
-- Radar exporta iCalendar, pero todavía no conserva conexiones de calendario, tokens OAuth, favoritos, asistencia, recordatorios, ni notificaciones. Las preferencias declaradas son privadas y sólo las administra su titular. Los datos personales compartidos pasarán a Radar sólo después de diseñar identidad, permisos, consentimiento y API privada; no se copiarán credenciales de Luna.
-- No se implementan tickets ni analítica de personas.
-- No se despliega el backend hasta preparar PostgreSQL, servicio Gunicorn, proxy Nginx, variables y respaldo.
-
+- El catálogo anónimo es de lectura y paginado. Las personas y equipos gestionan borradores
+  privados con sesión y CSRF; Django Admin conserva publicación y moderación.
+- Preferencias, guardados, recordatorios y notificaciones pertenecen a Radar. Las personas
+  controlan consentimiento, dispositivos y revocación. No se comparten por copia con Luna.
+- Organizaciones tienen perfiles públicos, membresías e invitaciones, y solicitudes privadas
+  de alta/acceso inicial con revisión humana. La pertenencia no concede permisos editoriales.
+- Verificación y recuperación por correo están implementadas detrás de flags, pero el transporte
+  real permanece pendiente; no se promete envío por disponer del código.
+- Las integraciones de sitios y propuestas nativas conservan sus flags separados. Los registros
+  de cambios/retiradas disponibles para integraciones autorizadas no constituyen una API pública
+  global ni autenticación compartida de personas.
+- Siguen pendientes asistencia, conexiones de calendario, OAuth/identidad entre clientes y
+  el piloto institucional. No se implementan venta de entradas ni analítica de personas.
+- El backend ya opera con PostgreSQL, Gunicorn, Nginx y Cloudflare. Versión activa, pruebas,
+  migraciones y alcance se observan en [estado operativo](production-runtime.md), por separado
+  de lo que puede estar preparado únicamente en código.
 
 ## Preparación de dos instancias
 
