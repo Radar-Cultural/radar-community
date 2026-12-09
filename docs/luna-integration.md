@@ -166,3 +166,12 @@ recuperación de contraseña, identidad compartida o traslado de cuentas desde L
 recuperación y sesiones. Los enlaces sólo se confirman explícitamente; no verifican
 cuentas heredadas por inferencia ni comparten identidad con Luna. El módulo permanece
 desactivado hasta verificar operación y entrega reales; no cambia la autoridad del catálogo.
+
+
+## Perfiles públicos de organización (#85)
+
+[Decisión y contrato](organization-agenda.md): directorio y perfil verificables, agenda
+paginada con papeles organizador/publicador separados y JSON-LD con identidad estable.
+Luna y otros clientes sólo consumen estas lecturas públicas; no reciben contactos,
+membresías, identidad personal o permisos. No sustituye la reclamación editorial ni
+activa integraciones privadas. Retirar verificación oculta todos los recursos del perfil.

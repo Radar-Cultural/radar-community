@@ -77,7 +77,7 @@ def _organizer_schema(event, request):
         '@type': 'Organization',
         '@id': f'urn:uuid:{organizer.id}',
         'name': organizer.official_name,
-        'url': _absolute(request, 'organization-detail', slug=organizer.slug),
+        'url': _absolute(request, 'public-organization-page', slug=organizer.slug),
     }
     if organizer.authority_urls:
         data['sameAs'] = organizer.authority_urls

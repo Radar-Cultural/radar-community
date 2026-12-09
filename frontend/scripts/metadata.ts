@@ -3,6 +3,7 @@ const labels: Record<string, string> = {
   '/': 'La cultura está en todas partes',
   '/agenda/': 'Agenda cultural',
   '/mapa/': 'Mapa cultural',
+  '/organizaciones/': 'Organizaciones culturales',
   '/cuenta/': 'Tu cuenta',
   '/publicar/': 'Comparte un evento',
   '/widgets/': 'Widgets culturales',

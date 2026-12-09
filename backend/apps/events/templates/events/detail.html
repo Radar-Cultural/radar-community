@@ -63,7 +63,7 @@
         <a class="back" href="/agenda/"> {% translate "← Volver a la agenda" %} </a>
         <div class="intro">
           <div>
-            <p class="eyebrow"> {% translate "En la agenda ·" %} {{ organizer_name }}</p>
+            <p class="eyebrow"> {% translate "En la agenda ·" %} {% if event.organizer_id and event.organizer.is_verified %}<a href="{% url 'public-organization-page' slug=event.organizer.slug %}">{{ organizer_name }}</a>{% else %}{{ organizer_name }}{% endif %}</p>
             <h1{% if event.language_code %} lang="{{ event.language_code }}"{% endif %}>{{ event.title }}</h1>
 <div data-save-event-id="{{ event.pk }}"></div>
             <p class="summary"{% if event.language_code %} lang="{{ event.language_code }}"{% endif %}>{{ event.summary }}</p>
@@ -129,7 +129,7 @@
                 </ul>
               </section>
             {% endif %}
-            {% if event.publisher_id and event.publisher.is_verified %}<p><strong> {% translate "Información publicada por:" %} </strong> {{ event.publisher.official_name }}</p>{% endif %}
+            {% if event.publisher_id and event.publisher.is_verified %}<p><strong> {% translate "Información publicada por:" %} </strong> <a href="{% url 'public-organization-page' slug=event.publisher.slug %}">{{ event.publisher.official_name }}</a></p>{% endif %}
             <p><strong> {% translate "Aportación:" %} </strong> {{ event.get_contribution_role_display }}</p>
             <a class="source" href="{{ event.source_url }}" target="_blank" rel="noopener noreferrer"> {% translate "Consultar la fuente del evento ↗" %} </a>
             <details class="event-data"><summary> {% translate "Datos y procedencia" %} </summary><p> {% translate "Consulta los datos estructurados de esta ficha y conserva su fuente al reutilizarlos." %} </p><div class="event-data__links"><a href="{% url 'event-schema' slug=event.slug %}" download="{{ event.slug }}.jsonld"> {% translate "JSON-LD ↓" %} </a><a href="{% url 'event-rdf' slug=event.slug %}" download="{{ event.slug }}.rdf"> {% translate "RDF ↓" %} </a><a href="{% url 'event-calendar' slug=event.slug %}"> {% translate "iCalendar ↓" %} </a></div><p><strong> {% translate "Texto:" %} </strong> {% if event.description_license == 'CC0-1.0' %} {% translate "CC0 1.0" %} {% else %} {% translate "Permiso registrado; consulta las condiciones de la fuente." %} {% endif %}{% if description_license_url %} · <a href="{{ description_license_url }}" target="_blank" rel="noopener noreferrer"> {% translate "Condiciones de reutilización ↗" %} </a>{% endif %}</p>{% if image %}<p><strong> {% translate "Imagen:" %} </strong> {{ image.creditText }} · <a href="{{ image.license }}" target="_blank" rel="noopener noreferrer"> {% translate "Licencia de la imagen ↗" %} </a></p>{% endif %}<p> {% translate "La disponibilidad pública no concede una licencia común sobre todas las fotografías y descripciones." %} </p></details>

@@ -34,6 +34,9 @@ export interface CulturalOrganization {
   website: string | null
   same_as: string[]
   verified: true
+  public_url: string
+  events_url: string
+  schema_url: string
 }
 
 export interface EventScheduleItem {

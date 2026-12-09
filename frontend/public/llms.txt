@@ -4,6 +4,8 @@
 
 - [Agenda](https://radarcultural.mx/agenda/)
 - [Mapa](https://radarcultural.mx/mapa/)
+- [Organizaciones](https://radarcultural.mx/organizaciones/)
+- [Perfiles y agendas JSON](https://radarcultural.mx/backend/api/v1/organizations/)
 - [API y documentación](https://radarcultural.mx/backend/)
 - [OpenAPI](https://radarcultural.mx/backend/openapi.yaml)
 - [Guía para consumidores](https://radarcultural.mx/backend/llms.txt)

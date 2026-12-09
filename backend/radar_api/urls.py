@@ -4,6 +4,7 @@ from django.contrib.sitemaps.views import index as sitemap_index
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 
+from apps.accounts.public_views import organization_social_image, public_organization_page
 from apps.api.portal import contract_file, portal_page, schema_page
 from apps.api.widget_views import widget_studio
 from apps.events.image_views import reviewed_event_image
@@ -19,6 +20,11 @@ core_patterns = [
     path('platform.jsonld', platform_schema, name='platform-schema'),
     path('media/events/<str:key>.webp', reviewed_event_image, name='reviewed-event-image'),
     path('og/events/<slug:slug>.png', event_image, name='event-social-image'),
+    path(
+        'og/organizations/<slug:slug>.png',
+        organization_social_image,
+        name='organization-social-image',
+    ),
     path('og/<slug:section>.png', section_image, name='section-social-image'),
     path('widgets/', widget_studio, name='widget-studio'),
     path('esquema/', schema_page, name='event-data-schema'),
@@ -26,6 +32,7 @@ core_patterns = [
     path('admin/', admin.site.urls),
     path('api/v1/', include('apps.api.urls')),
     path('eventos/<slug:slug>/', public_event_page, name='public-event-page'),
+    path('organizaciones/<slug:slug>/', public_organization_page, name='public-organization-page'),
     path('sitemap.xml', sitemap_index, {'sitemaps': sitemaps}, name='sitemap-index'),
     path(
         'sitemap-<section>.xml',

@@ -29,6 +29,7 @@ SECTIONS = {
     'codigo-de-conducta': ('Comunidad', 'Código de conducta'),
     'datos': ('Datos abiertos', 'Conecta tu proyecto con el catálogo cultural'),
     'esquema': ('Esquema', 'Cómo se conectan los datos culturales'),
+    'organizaciones': ('Organizaciones', 'La cultura conecta a quienes la hacen posible'),
 }
 
 

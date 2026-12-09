@@ -3763,5 +3763,250 @@
     "en": "When security email is enabled, you can verify your address and request password recovery. Resend receives the recipient and a message with a private link; it never receives your password. Requests do not reveal whether an email has an account. Challenges and metadata are kept for up to seven days, quotas for 48 hours, and encrypted message content is cleared upon resolution, cancellation or expiry. Confirming recovery invalidates previous sessions, pauses notifications and revokes push devices; interests, saved events and memberships are preserved. It does not automatically verify the email. These features may remain disabled while their operation is validated.",
     "fr": "Lorsque le courriel de sécurité est activé, vous pouvez vérifier votre adresse et demander la récupération du mot de passe. Resend reçoit le destinataire et un message avec un lien privé ; il ne reçoit jamais votre mot de passe. Les demandes ne révèlent pas si un courriel possède un compte. Les défis et métadonnées sont conservés jusqu’à sept jours, les quotas pendant 48 heures, et le contenu chiffré est effacé à la résolution, à l’annulation ou à l’expiration. Confirmer une récupération invalide les anciennes sessions, suspend les notifications et révoque les appareils push ; goûts, événements enregistrés et adhésions sont conservés. Le courriel n’est pas automatiquement vérifié. Ces fonctions peuvent rester désactivées pendant leur validation.",
     "pt": "Quando o e-mail de segurança estiver ativado, você poderá verificar seu endereço e solicitar recuperação de senha. O Resend recebe o destinatário e uma mensagem com link privado; nunca recebe sua senha. As solicitações não revelam se um e-mail possui conta. Desafios e metadados são mantidos por até sete dias, cotas por 48 horas, e o conteúdo cifrado é apagado ao resolver, cancelar ou expirar. Confirmar a recuperação invalida sessões anteriores, pausa notificações e revoga dispositivos push; gostos, eventos salvos e participações são mantidos. O e-mail não é verificado automaticamente. Essas funções podem permanecer desativadas durante a validação da operação."
+  },
+  "Organizaciones": {
+    "en": "Organizations",
+    "fr": "Organisations",
+    "pt": "Organizações"
+  },
+  "Organizaciones culturales": {
+    "en": "Cultural organizations",
+    "fr": "Organisations culturelles",
+    "pt": "Organizações culturais"
+  },
+  "La cultura se construye en comunidad": {
+    "en": "Culture grows through community",
+    "fr": "La culture se construit ensemble",
+    "pt": "A cultura se constrói em comunidade"
+  },
+  "Conoce organizaciones verificadas y consulta la programación que organizan o difunden en Radar Cultural.": {
+    "en": "Meet verified organizations and explore the events they organize or share on Radar Cultural.",
+    "fr": "Découvrez les organisations vérifiées et les événements qu’elles organisent ou diffusent sur Radar Cultural.",
+    "pt": "Conheça organizações verificadas e consulte os eventos que organizam ou divulgam no Radar Cultural."
+  },
+  "Colabora con un equipo": {
+    "en": "Work with a team",
+    "fr": "Collaborez avec une équipe",
+    "pt": "Colabore com uma equipe"
+  },
+  "Buscar organizaciones": {
+    "en": "Search organizations",
+    "fr": "Rechercher des organisations",
+    "pt": "Buscar organizações"
+  },
+  "Nombre o descripción": {
+    "en": "Name or description",
+    "fr": "Nom ou description",
+    "pt": "Nome ou descrição"
+  },
+  "Consultando organizaciones…": {
+    "en": "Loading organizations…",
+    "fr": "Chargement des organisations…",
+    "pt": "Consultando organizações…"
+  },
+  "No pudimos consultar las organizaciones.": {
+    "en": "We could not load the organizations.",
+    "fr": "Impossible de charger les organisations.",
+    "pt": "Não foi possível consultar as organizações."
+  },
+  "organizaciones verificadas": {
+    "en": "verified organizations",
+    "fr": "organisations vérifiées",
+    "pt": "organizações verificadas"
+  },
+  "Ver programación": {
+    "en": "View events",
+    "fr": "Voir la programmation",
+    "pt": "Ver programação"
+  },
+  "No hay organizaciones para esta búsqueda": {
+    "en": "No organizations match this search",
+    "fr": "Aucune organisation ne correspond à cette recherche",
+    "pt": "Nenhuma organização encontrada para esta busca"
+  },
+  "Prueba otro nombre. Sólo se muestran perfiles verificados.": {
+    "en": "Try another name. Only verified profiles are shown.",
+    "fr": "Essayez un autre nom. Seuls les profils vérifiés sont affichés.",
+    "pt": "Tente outro nome. Apenas perfis verificados são exibidos."
+  },
+  "Limpiar búsqueda": {
+    "en": "Clear search",
+    "fr": "Effacer la recherche",
+    "pt": "Limpar busca"
+  },
+  "Paginación de organizaciones": {
+    "en": "Organization pages",
+    "fr": "Pages des organisations",
+    "pt": "Paginação de organizações"
+  },
+  "Volver a organizaciones": {
+    "en": "Back to organizations",
+    "fr": "Retour aux organisations",
+    "pt": "Voltar às organizações"
+  },
+  "Sitio oficial": {
+    "en": "Official website",
+    "fr": "Site officiel",
+    "pt": "Site oficial"
+  },
+  "El identificador es estable. Sólo se muestran vínculos externos revisados; las fotografías y textos conservan sus propios derechos.": {
+    "en": "The identifier is stable. Only reviewed external links are shown; photos and texts retain their own rights.",
+    "fr": "L’identifiant est stable. Seuls les liens externes examinés sont affichés ; les photos et textes conservent leurs droits propres.",
+    "pt": "O identificador é estável. Apenas vínculos externos revisados são exibidos; fotos e textos conservam seus próprios direitos."
+  },
+  "Agenda por API": {
+    "en": "Events API",
+    "fr": "Agenda par API",
+    "pt": "Agenda pela API"
+  },
+  "Una ficha, distintos papeles": {
+    "en": "One listing, different roles",
+    "fr": "Une fiche, différents rôles",
+    "pt": "Uma ficha, diferentes papéis"
+  },
+  "Programación": {
+    "en": "Events",
+    "fr": "Programmation",
+    "pt": "Programação"
+  },
+  "Organiza identifica al responsable del evento. Difunde identifica a quien publica la información en Radar.": {
+    "en": "Organizes identifies who is responsible for the event. Shares identifies who publishes the information on Radar.",
+    "fr": "Organise désigne le responsable de l’événement. Diffuse désigne qui publie l’information sur Radar.",
+    "pt": "Organiza identifica o responsável pelo evento. Divulga identifica quem publica a informação no Radar."
+  },
+  "Buscar en la programación": {
+    "en": "Search these events",
+    "fr": "Rechercher dans la programmation",
+    "pt": "Buscar na programação"
+  },
+  "Papel de la organización": {
+    "en": "Organization’s role",
+    "fr": "Rôle de l’organisation",
+    "pt": "Papel da organização"
+  },
+  "Organiza o difunde": {
+    "en": "Organizes or shares",
+    "fr": "Organise ou diffuse",
+    "pt": "Organiza ou divulga"
+  },
+  "Organiza": {
+    "en": "Organizes",
+    "fr": "Organise",
+    "pt": "Organiza"
+  },
+  "Difunde": {
+    "en": "Shares",
+    "fr": "Diffuse",
+    "pt": "Divulga"
+  },
+  "Periodo": {
+    "en": "Period",
+    "fr": "Période",
+    "pt": "Período"
+  },
+  "Próximos y en curso": {
+    "en": "Upcoming and ongoing",
+    "fr": "À venir et en cours",
+    "pt": "Próximos e em andamento"
+  },
+  "Pasados": {
+    "en": "Past",
+    "fr": "Passés",
+    "pt": "Passados"
+  },
+  "Tipo de programación": {
+    "en": "Event type",
+    "fr": "Type de programmation",
+    "pt": "Tipo de programação"
+  },
+  "Funciones y actividades": {
+    "en": "Performances and activities",
+    "fr": "Représentations et activités",
+    "pt": "Apresentações e atividades"
+  },
+  "Series": {
+    "en": "Series",
+    "fr": "Séries",
+    "pt": "Séries"
+  },
+  "Festivales": {
+    "en": "Festivals",
+    "fr": "Festivals",
+    "pt": "Festivais"
+  },
+  "resultados": {
+    "en": "results",
+    "fr": "résultats",
+    "pt": "resultados"
+  },
+  "Con JavaScript, las fechas se ajustan a la zona de tu dispositivo. Sin JavaScript, conservan su zona de origen.": {
+    "en": "With JavaScript, dates use your device’s time zone. Without JavaScript, they retain their original time zone.",
+    "fr": "Avec JavaScript, les dates utilisent le fuseau horaire de votre appareil. Sans JavaScript, elles conservent leur fuseau d’origine.",
+    "pt": "Com JavaScript, as datas usam o fuso horário do seu dispositivo. Sem JavaScript, conservam o fuso de origem."
+  },
+  "No hay programación para estos filtros": {
+    "en": "No events match these filters",
+    "fr": "Aucun événement ne correspond à ces filtres",
+    "pt": "Nenhum evento corresponde a estes filtros"
+  },
+  "Prueba otro periodo o papel. Un resultado vacío no significa que la organización haya dejado de tener actividad.": {
+    "en": "Try another period or role. An empty result does not mean the organization has stopped its activities.",
+    "fr": "Essayez une autre période ou un autre rôle. Un résultat vide ne signifie pas que l’organisation a cessé ses activités.",
+    "pt": "Tente outro período ou papel. Um resultado vazio não significa que a organização tenha encerrado suas atividades."
+  },
+  "Paginación de programación": {
+    "en": "Event pages",
+    "fr": "Pages de programmation",
+    "pt": "Paginação da programação"
+  },
+  "Usa una opción permitida por el contrato.": {
+    "en": "Use an option allowed by the API contract.",
+    "fr": "Utilisez une option autorisée par le contrat de l’API.",
+    "pt": "Use uma opção permitida pelo contrato da API."
+  },
+  "Limpiar filtros": {
+    "en": "Clear filters",
+    "fr": "Effacer les filtres",
+    "pt": "Limpar filtros"
+  },
+  "Aplicar filtros": {
+    "en": "Apply filters",
+    "fr": "Appliquer les filtres",
+    "pt": "Aplicar filtros"
+  },
+  "Cambiar tema": {
+    "en": "Change theme",
+    "fr": "Changer de thème",
+    "pt": "Alterar tema"
+  },
+  "Publica:": {
+    "en": "Published by:",
+    "fr": "Publié par :",
+    "pt": "Publicado por:"
+  },
+  "organización verificada": {
+    "en": "verified organization",
+    "fr": "organisation vérifiée",
+    "pt": "organização verificada"
+  },
+  "resultado": {
+    "en": "result",
+    "fr": "résultat",
+    "pt": "resultado"
+  },
+  "Consulta quién organiza cada evento y quién comparte su información.": {
+    "en": "See who organizes each event and who shares its information.",
+    "fr": "Découvrez qui organise chaque événement et qui partage ses informations.",
+    "pt": "Consulte quem organiza cada evento e quem compartilha suas informações."
+  },
+  "Encuentra su sitio oficial y consulta las fuentes de su programación.": {
+    "en": "Find its official website and explore the sources behind its events.",
+    "fr": "Retrouvez son site officiel et les sources de sa programmation.",
+    "pt": "Encontre o site oficial e consulte as fontes de sua programação."
+  },
+  "Los perfiles y agendas de organizaciones son públicos. No muestran correos de contacto, integrantes, permisos o auditoría. La consulta no crea un historial en tu cuenta ni cambia tus gustos o ubicación. Las búsquedas viajan en la URL y pueden aparecer en registros técnicos de acceso.": {
+    "en": "Organization profiles and event lists are public. They do not show contact emails, members, permissions or audit records. Viewing them does not create a history in your account or change your preferences or location. Searches travel in the URL and may appear in technical access logs.",
+    "fr": "Les profils et agendas des organisations sont publics. Ils n’affichent ni courriels de contact, ni membres, ni permissions, ni journal d’audit. Leur consultation ne crée pas d’historique dans votre compte et ne modifie ni vos préférences ni votre position. Les recherches figurent dans l’URL et peuvent apparaître dans les journaux techniques d’accès.",
+    "pt": "Os perfis e agendas das organizações são públicos. Não exibem e-mails de contato, integrantes, permissões ou auditoria. A consulta não cria histórico na sua conta nem altera suas preferências ou localização. As buscas viajam na URL e podem aparecer em registros técnicos de acesso."
   }
 }

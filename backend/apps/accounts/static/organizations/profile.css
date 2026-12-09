@@ -1,0 +1,209 @@
+.organization-profile {
+  width: min(calc(100% - 2.5rem), 86rem);
+  margin: auto;
+  padding: 3rem 0 6rem;
+  overflow-wrap: anywhere;
+}
+.organization-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(17rem, 0.65fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  margin: 2rem 0 4rem;
+  align-items: start;
+}
+.organization-intro h1 {
+  max-width: 25ch;
+}
+.organization-intro aside h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+.organization-intro aside p,
+.organization-time-note,
+.organization-result-count {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.organization-intro aside details {
+  margin-top: 1.5rem;
+}
+.organization-intro aside summary {
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.organization-intro aside li {
+  padding: 0.4rem 0;
+}
+.organization-agenda > h2 {
+  margin: 1rem 0;
+}
+.organization-agenda > p {
+  max-width: 58rem;
+}
+.organization-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.organization-filters label {
+  display: grid;
+  gap: 0.5rem;
+  flex: 1 1 10rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.organization-filters label:first-child {
+  flex-basis: 16rem;
+}
+.organization-filters input,
+.organization-filters select {
+  min-height: 48px;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  color: var(--text);
+  background: var(--canvas);
+  font: inherit;
+}
+.organization-filters a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 0.85rem;
+}
+.profile-action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.65rem;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+}
+.profile-action:hover {
+  background: var(--canvas);
+}
+.organization-events {
+  margin: 2rem 0;
+}
+.organization-event {
+  display: grid;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr);
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+.organization-event:not(:has(figure)) {
+  grid-template-columns: 1fr;
+}
+.organization-event figure {
+  margin: 0;
+}
+.organization-event img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 17rem;
+  object-fit: contain;
+  background: var(--surface);
+  border-radius: 1rem;
+}
+.organization-event figcaption {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+.organization-event h3 {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  margin: 0.5rem 0 1rem;
+}
+.organization-event h3 a {
+  text-decoration: none;
+}
+.organization-event h3 a:hover {
+  text-decoration: underline;
+}
+.organization-event__role {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 0;
+}
+.organization-event__metadata,
+.organization-event-time {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.organization-event__body > p {
+  max-width: 60ch;
+}
+.organization-empty {
+  padding: 2rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 1rem;
+}
+.organization-pagination {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.organization-pagination a {
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.6rem;
+  text-decoration: none;
+}
+.organization-profile :is(input, select):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 4px;
+}
+@media (max-width: 800px) {
+  .organization-intro {
+    grid-template-columns: 1fr;
+  }
+  .organization-intro aside {
+    max-width: none;
+  }
+  .organization-event {
+    gap: 1.25rem;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 550px) {
+  .organization-profile {
+    width: calc(100% - 2rem);
+    padding-top: 2rem;
+  }
+  .organization-event {
+    grid-template-columns: 1fr;
+  }
+  .organization-event img {
+    max-height: 15rem;
+  }
+  .organization-filters {
+    padding: 1rem;
+  }
+  .organization-filters label {
+    flex-basis: 100%;
+  }
+  .organization-filters .profile-action {
+    flex: 1 1 100%;
+  }
+}

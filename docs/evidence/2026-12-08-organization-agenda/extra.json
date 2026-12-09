@@ -1,0 +1,102 @@
+{
+  "source": "Isolated SQLite/DEMO only",
+  "languages": [
+    {
+      "lang": "es",
+      "theme": "light",
+      "nativeDirectoryAndProfile": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "es",
+      "theme": "dark",
+      "nativeDirectoryAndProfile": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "nativeDirectoryAndProfile": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "en",
+      "theme": "dark",
+      "nativeDirectoryAndProfile": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "fr",
+      "theme": "light",
+      "nativeDirectoryAndProfile": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "fr",
+      "theme": "dark",
+      "nativeDirectoryAndProfile": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "pt",
+      "theme": "light",
+      "nativeDirectoryAndProfile": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "pt",
+      "theme": "dark",
+      "nativeDirectoryAndProfile": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "jsErrors": []
+    }
+  ],
+  "noJavaScript": [
+    {
+      "width": 1440,
+      "serverHTML": true,
+      "roleFilter": true,
+      "navigationUsable": true,
+      "originDates": true
+    },
+    {
+      "width": 390,
+      "serverHTML": true,
+      "roleFilter": true,
+      "navigationUsable": true,
+      "originDates": true
+    }
+  ],
+  "recovery": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "controlled503Then200": true,
+      "failedImageKeepsEvent": true,
+      "jsErrors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "controlled503Then200": true,
+      "failedImageKeepsEvent": true,
+      "jsErrors": []
+    }
+  ],
+  "status": "PASS"
+}

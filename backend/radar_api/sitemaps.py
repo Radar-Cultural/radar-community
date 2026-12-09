@@ -1,6 +1,7 @@
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
+from apps.accounts.public_organizations import verified_organizations
 from apps.events.models import Event
 
 
@@ -12,6 +13,7 @@ class StaticSitemap(Sitemap):
             '/',
             '/agenda/',
             '/mapa/',
+            '/organizaciones/',
             '/colaborar/',
             '/widgets/',
             '/publicar/',
@@ -36,4 +38,18 @@ class EventSitemap(Sitemap):
         return event.updated_at
 
 
-sitemaps = {'static': StaticSitemap, 'events': EventSitemap}
+class OrganizationSitemap(Sitemap):
+    protocol = 'https'
+    limit = 10_000
+
+    def items(self):
+        return verified_organizations().only('slug', 'updated_at').order_by('id')
+
+    def location(self, organization):
+        return reverse('public-organization-page', kwargs={'slug': organization.slug})
+
+    def lastmod(self, organization):
+        return organization.updated_at
+
+
+sitemaps = {'static': StaticSitemap, 'events': EventSitemap, 'organizations': OrganizationSitemap}

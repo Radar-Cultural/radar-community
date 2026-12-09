@@ -36,6 +36,8 @@ La edición distingue al organizador real, la organización publicadora y quien 
 
 La navegación «Aa» permite elegir español, inglés, francés o portugués y ajustar tamaño de texto, contraste, movimiento y enlaces. Los títulos y descripciones culturales conservan su idioma original. Con cuenta se pueden guardar eventos y configurar recordatorios Web Push en [Mi cuenta](https://radarcultural.mx/cuenta/#notificaciones), con permiso explícito y revocación por dispositivo. En iPhone/iPad se requiere instalar la PWA. Véanse [uso, límites y evidencia de la entrega](docs/notifications-languages-release.md).
 
+Los [perfiles de organizaciones](docs/organization-agenda.md) reúnen su programación pública con filtros por responsable y organización difusora. Su identidad mantiene UUID y enlaces revisados; las membresías y contactos permanecen privados.
+
 ## Tres métodos de intercambio cultural
 
 | Método | Funcionamiento y evidencia |

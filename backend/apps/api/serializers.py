@@ -2,6 +2,7 @@ from rest_framework import serializers
 from rest_framework.reverse import reverse
 
 from apps.accounts.models import OrganizationProfile
+from apps.accounts.public_organizations import public_website
 from apps.catalog.models import Audience, Category, Place
 from apps.catalog.services.wikidata import verified_urls
 from apps.events.models import CreativeWork, Event, EventScheduleItem
@@ -56,14 +57,45 @@ class OrganizationSerializer(serializers.ModelSerializer):
     name = serializers.CharField(source='official_name', read_only=True)
     same_as = serializers.ListField(source='authority_urls', read_only=True)
     verified = serializers.BooleanField(source='is_verified', read_only=True)
+    public_url = serializers.SerializerMethodField()
+    events_url = serializers.SerializerMethodField()
+    schema_url = serializers.SerializerMethodField()
+
+    def get_public_url(self, obj):
+        return reverse(
+            'public-organization-page',
+            kwargs={'slug': obj.slug},
+            request=self.context.get('request'),
+        )
+
+    def get_events_url(self, obj):
+        return reverse(
+            'organization-events', kwargs={'slug': obj.slug}, request=self.context.get('request')
+        )
+
+    def get_schema_url(self, obj):
+        return reverse(
+            'organization-schema', kwargs={'slug': obj.slug}, request=self.context.get('request')
+        )
 
     class Meta:
         model = OrganizationProfile
-        fields = ('id', 'name', 'slug', 'description', 'website', 'same_as', 'verified')
+        fields = (
+            'id',
+            'name',
+            'slug',
+            'description',
+            'website',
+            'same_as',
+            'verified',
+            'public_url',
+            'events_url',
+            'schema_url',
+        )
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
-        data['website'] = data['website'] or None
+        data['website'] = public_website(data['website'])
         return data
 
 
@@ -188,14 +220,14 @@ class EventSerializer(serializers.ModelSerializer):
 
     def get_publisher(self, obj):
         if obj.publisher_id and obj.publisher.is_verified:
-            return OrganizationSerializer(obj.publisher).data
+            return OrganizationSerializer(obj.publisher, context=self.context).data
         return None
 
     def get_organizer(self, obj):
         if obj.organizer_id:
             if not obj.organizer.is_verified:
                 return {'name': obj.organizer.official_name}
-            return OrganizationSerializer(obj.organizer).data
+            return OrganizationSerializer(obj.organizer, context=self.context).data
         return {'name': obj.external_organizer_name}
 
     def get_language_code(self, obj):

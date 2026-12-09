@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import EventSaveControl from './EventSaveControl.vue'
 import { computed, defineAsyncComponent, onMounted, onUnmounted, ref } from 'vue'
 import { getEvent, listEventOccurrences, type CulturalEvent } from '../api/radar'
@@ -95,7 +96,13 @@ onUnmounted(() => request.abort())
           >← {{ event.parent.title }}</a
         >
       </p>
-      <p class="event-page__eyebrow">Evento cultural · {{ event.organizer.name }}</p>
+      <p class="event-page__eyebrow">
+        {{ t('Evento cultural') }} ·
+        <a v-if="'public_url' in event.organizer" :href="event.organizer.public_url">{{
+          event.organizer.name
+        }}</a
+        ><template v-else>{{ event.organizer.name }}</template>
+      </p>
       <span class="event-page__status">{{ statuses[event.event_status] }}</span>
       <h1 :lang="event.language_code || undefined">{{ event.title }}</h1>
       <p class="event-page__summary" :lang="event.language_code || undefined">
@@ -147,7 +154,7 @@ onUnmounted(() => request.abort())
             >Consultar fuente del evento ↗</a
           >
           <p v-if="event.publisher" class="event-page__credit">
-            Publica: {{ event.publisher.name }}
+            {{ t('Publica:') }} <a :href="event.publisher.public_url">{{ event.publisher.name }}</a>
           </p>
           <p v-if="event.contribution_role === 'public_source'" class="event-page__credit">
             Compartido desde una fuente pública; la publicación no acredita representación de quien

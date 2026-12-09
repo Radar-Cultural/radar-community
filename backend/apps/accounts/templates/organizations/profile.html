@@ -1,0 +1,68 @@
+{% load i18n static radar_ui tz %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ organization.official_name }} | Radar Cultural</title>
+  <meta name="description" content="{{ organization.description|truncatechars:180 }}">
+  <meta name="robots" content="{{ robots }}">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Radar Cultural">
+  <meta property="og:title" content="{{ organization.official_name }} | Radar Cultural"><meta property="og:description" content="{{ organization.description|truncatechars:180 }}">
+  <meta property="og:url" content="{{ canonical_url }}"><meta property="og:image" content="{{ social_image_url }}"><meta property="og:image:secure_url" content="{{ social_image_url }}">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="{{ organization.official_name }} | Radar Cultural">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ organization.official_name }} | Radar Cultural"><meta name="twitter:image" content="{{ social_image_url }}">
+  <link rel="canonical" href="{{ canonical_url }}"><link rel="alternate" type="application/ld+json" href="{% url 'organization-schema' slug=organization.slug %}">
+  <link rel="icon" href="/favicon.svg"><link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="{% static 'events/detail.css' %}?v=9"><link rel="stylesheet" href="{% static 'organizations/profile.css' %}">
+  <script type="application/ld+json">{{ schema_json }}</script>
+  <script>(()=>{try{const t=localStorage.getItem('radar-theme');document.documentElement.dataset.theme=t==='dark'?'dark':'light'}catch(_){document.documentElement.dataset.theme='light'}})();</script>
+  {% if tools_assets %}{% for style in tools_assets.styles %}<link rel="stylesheet" href="{{ style }}">{% endfor %}<script type="module" src="{{ tools_assets.script }}"></script>{% endif %}
+<noscript><style>.js-only{display:none!important}.site-header__inner .site-nav{position:static;display:flex;flex-wrap:wrap;grid-column:1/-1;order:3;padding:.5rem;border:0;box-shadow:none}.site-header__inner .site-nav a{font-size:.85rem;padding:.5rem}</style></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">{% translate "Saltar al contenido" %}</a>
+  <header class="site-header"><div class="site-header__inner">
+    <a class="brand" href="/" aria-label="Radar Cultural"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 11a21 21 0 1 0 21 21" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><rect x="39" y="7" width="18" height="18" rx="4" fill="#ff5a4f"/><circle cx="42" cy="43" r="6" fill="#ea580c"/></svg><span>Radar Cultural</span></a>
+    <nav id="organization-navigation" class="site-nav" aria-label="{% translate 'Principal' %}"><a href="/agenda/">{% translate "Agenda" %}</a><a href="/mapa/">{% translate "Mapa" %}</a><a href="/organizaciones/">{% translate "Organizaciones" %}</a><a href="/widgets/">{% translate "Widgets" %}</a></nav>
+    <div class="site-header__actions"><div data-display-preferences></div><button id="organization-theme" class="theme-toggle js-only" type="button" aria-label="{% translate 'Cambiar tema' %}"><svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg><svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.5A8.7 8.7 0 0 1 8.5 3.8a8.8 8.8 0 1 0 11.7 11.7Z"/></svg></button><a class="site-header__account" href="/cuenta/" aria-label="{% translate 'Abrir mi cuenta' %}"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>{% translate "Mi cuenta" %}</span></a><button id="organization-menu" class="menu-toggle js-only" type="button" aria-label="{% translate 'Abrir menú' %}" aria-expanded="false" aria-controls="organization-navigation"><span></span><span></span></button></div>
+  </div></header>
+  <main id="contenido" class="organization-profile">
+    <a class="back" href="/organizaciones/">{% translate "Volver a organizaciones" %}</a>
+    <section class="organization-intro" aria-labelledby="organization-title"><div><p class="eyebrow">{% translate "Organización verificada" %}</p><h1 id="organization-title">{{ organization.official_name }}</h1>{% if organization.description %}<div class="description">{{ organization.description|linebreaks }}</div>{% endif %}</div><aside><h2>{% translate "Conecta" %}</h2><p>{% translate "Encuentra su sitio oficial y consulta las fuentes de su programación." %}</p>{% if website %}<a class="profile-action" href="{{ website }}" target="_blank" rel="noopener noreferrer">{% translate "Sitio oficial" %} ↗</a>{% endif %}<details><summary>{% translate "Datos y procedencia" %}</summary><p>{% translate "El identificador es estable. Sólo se muestran vínculos externos revisados; las fotografías y textos conservan sus propios derechos." %}</p><ul><li><a href="{% url 'organization-detail' slug=organization.slug %}">JSON</a></li><li><a href="{% url 'organization-schema' slug=organization.slug %}">Schema.org / JSON-LD</a></li><li><a href="{% url 'organization-events' slug=organization.slug %}">{% translate "Agenda por API" %}</a></li>{% for url in organization.authority_urls %}<li><a href="{{ url }}" target="_blank" rel="noopener noreferrer">{{ url }}</a></li>{% endfor %}</ul></details></aside></section>
+    <section id="programacion" class="organization-agenda" aria-labelledby="organization-agenda-title">
+      <p class="eyebrow">{% translate "Una ficha, distintos papeles" %}</p><h2 id="organization-agenda-title">{% translate "Programación" %}</h2>
+      <p>{% translate "Organiza identifica al responsable del evento. Difunde identifica a quien publica la información en Radar." %}</p>
+      <form class="organization-filters" method="get" action="#programacion">
+        <label for="organization-search">{% translate "Buscar en la programación" %}<input id="organization-search" name="q" type="search" maxlength="120" value="{{ selection.q }}"></label>
+        <label for="organization-role">{% translate "Papel de la organización" %}<select id="organization-role" name="role"><option value="all"{% if selection.role == 'all' %} selected{% endif %}>{% translate "Organiza o difunde" %}</option><option value="organizer"{% if selection.role == 'organizer' %} selected{% endif %}>{% translate "Organiza" %}</option><option value="publisher"{% if selection.role == 'publisher' %} selected{% endif %}>{% translate "Difunde" %}</option></select></label>
+        <label for="organization-period">{% translate "Periodo" %}<select id="organization-period" name="period"><option value="upcoming"{% if selection.period == 'upcoming' %} selected{% endif %}>{% translate "Próximos y en curso" %}</option><option value="past"{% if selection.period == 'past' %} selected{% endif %}>{% translate "Pasados" %}</option><option value="all"{% if selection.period == 'all' %} selected{% endif %}>{% translate "Todos" %}</option></select></label>
+        <label for="organization-kind">{% translate "Tipo de programación" %}<select id="organization-kind" name="event_kind"><option value="occurrence"{% if selection.event_kind == 'occurrence' %} selected{% endif %}>{% translate "Funciones y actividades" %}</option><option value="series"{% if selection.event_kind == 'series' %} selected{% endif %}>{% translate "Series" %}</option><option value="festival"{% if selection.event_kind == 'festival' %} selected{% endif %}>{% translate "Festivales" %}</option></select></label>
+        <button class="profile-action" type="submit">{% translate "Aplicar filtros" %}</button><a href="{{ canonical_url }}#programacion">{% translate "Limpiar filtros" %}</a>
+      </form>
+      {% if errors %}<div role="alert">{% for field,messages in errors.items %}<p>{{ messages|translate_ui }}</p>{% endfor %}</div>{% endif %}
+      {% if agenda_page != None %}<p class="organization-result-count">{{ agenda_page.paginator.count }} {% if agenda_page.paginator.count == 1 %}{% translate "resultado" %}{% else %}{% translate "resultados" %}{% endif %} · {% translate "Página" %} {{ agenda_page.number }} / {{ agenda_page.paginator.num_pages }}</p>{% endif %}
+      <p class="organization-time-note">{% translate "Con JavaScript, las fechas se ajustan a la zona de tu dispositivo. Sin JavaScript, conservan su zona de origen." %}</p>
+      <div class="organization-events">
+        {% for row in rows %}{% with event=row.event %}<article class="organization-event">
+          {% if row.image %}<figure><a href="{% url 'public-event-page' slug=event.slug %}" tabindex="-1" aria-hidden="true"><img src="{{ row.image.url }}" alt="" width="640" height="420" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async" fetchpriority="{% if forloop.first %}high{% else %}low{% endif %}"></a><figcaption>{{ row.image.credit }} · <a href="{{ row.image.source_url }}" target="_blank" rel="noopener noreferrer">{{ row.image.license }}</a></figcaption></figure>{% endif %}
+          <div class="organization-event__body"><p class="organization-event__role">{% if row.organizes %}{% translate "Organiza" %}{% endif %}{% if row.organizes and row.publishes %} · {% endif %}{% if row.publishes %}{% translate "Difunde" %}{% endif %}</p><h3><a href="{% url 'public-event-page' slug=event.slug %}"{% if event.language_code %} lang="{{ event.language_code }}"{% endif %}>{{ event.title }}</a></h3>
+            {% timezone event.time_zone|default:'UTC' %}<time class="organization-event-time" datetime="{{ event.starts_at|date:'c' }}">{{ event.starts_at|date:'j F Y, H:i T' }}</time>{% endtimezone %}
+            <p{% if event.language_code %} lang="{{ event.language_code }}"{% endif %}>{{ event.summary }}</p><p class="organization-event__metadata">{{ event.get_event_status_display|translate_ui }} · {% if event.place_id %}{{ event.place.name }}{% if event.place.locality %}, {{ event.place.locality }}{% endif %}{% else %}{% translate "En línea" %}{% endif %}</p>
+            {% if not row.organizes %}<p>{% translate "Organiza:" %} {% if event.organizer_id %}{{ event.organizer.official_name }}{% else %}{{ event.external_organizer_name }}{% endif %}</p>{% endif %}
+          </div>
+        </article>{% endwith %}{% empty %}{% if not errors %}<div class="organization-empty"><h3>{% translate "No hay programación para estos filtros" %}</h3><p>{% translate "Prueba otro periodo o papel. Un resultado vacío no significa que la organización haya dejado de tener actividad." %}</p></div>{% endif %}{% endfor %}
+      </div>
+      {% if previous_url or next_url %}<nav class="organization-pagination" aria-label="{% translate 'Paginación de programación' %}">{% if previous_url %}<a href="{{ previous_url }}">← {% translate "Anterior" %}</a>{% endif %}{% if next_url %}<a href="{{ next_url }}">{% translate "Siguiente" %} →</a>{% endif %}</nav>{% endif %}
+    </section>
+  </main>
+  <footer><a href="/">Radar Cultural</a><a href="/organizaciones/">{% translate "Organizaciones" %}</a><a href="{% url 'backend-home' %}">{% translate "API y datos abiertos ↗" %}</a><a href="/privacidad/">{% translate "Privacidad" %}</a></footer>
+  <script>
+    (()=>{
+      const theme=document.getElementById('organization-theme');theme.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));theme.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;theme.setAttribute('aria-pressed',String(next==='dark'));try{localStorage.setItem('radar-theme',next)}catch(_){}});
+      const menu=document.getElementById('organization-menu'),nav=document.getElementById('organization-navigation'),header=document.querySelector('.site-header');
+      const close=()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('site-nav--open')};menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('site-nav--open',open)});nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){close();menu.focus()}});document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))close()});header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))close()});
+      const format=new Intl.DateTimeFormat(document.documentElement.lang||'es',{dateStyle:'full',timeStyle:'short'}),zone=format.resolvedOptions().timeZone;
+      document.querySelectorAll('.organization-event-time').forEach(time=>{const date=new Date(time.dateTime);if(Number.isFinite(date.valueOf()))time.textContent=format.format(date)+' · '+zone});
+      document.querySelectorAll('.organization-event img').forEach(image=>{const hide=()=>{image.closest('figure').hidden=true};image.addEventListener('error',hide);if(image.complete&&!image.naturalWidth)hide()});
+    })();
+  </script>
+</body></html>
