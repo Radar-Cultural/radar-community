@@ -88,3 +88,23 @@ ni errores JS. El buzón se simuló externamente al código de la aplicación, e
 aislada y cuentas FICTICIAS, con sólo tres eventos seed_demo_events. No hubo correo real.
 Informes en `docs/evidence/2026-12-08-account-security/`; CI, ARM y despliegue se
 reportan por separado y no se consideran probados por un build local.
+
+
+## Despliegue verificado y pendiente externo
+
+PR83 integrado a mainfd15c31 con CI verde de PR y main. Candidato inmutable348archivos,
+374pruebas ARM/PostgreSQL17 correctas. `accounts0009` revisada como tres CreateModel y
+dos AddField, sin otra operación pendiente. Respaldo y comparación de las 56 tablas
+anteriores:1764filasTEST/748producción intactas;16metadatos nuevos por base, tres tablas
+nuevas vacías, ningún correo heredado verificado. Activación TEST → producción y seis
+recorridos públicos por dominio correctos. Flags de cuenta/correo apagados, registro y
+login conservados; Cloudflare/no-store y TEST/noindex verificados. Evidencia separada en
+la carpeta anterior y [estado operativo](production-runtime.md). El rol aislado ya no
+puede crear bases. Servidores de revisión cerrados y pruebas ficticias pendientes revocadas.
+
+#80 sigue abierta. Para activar faltan cuenta y dominio/remitente validados de Resend,
+clave dedicada guardada privadamente, claves de cifrado distintas por instancia y límites
+cuya suma respete la cuota del proveedor. Después: verificar solicitud/recepción/confirmación
+real en TEST y fallo/reintento sin duplicación; preparar worker y purgas acotados, bajo los
+usuarios exclusivos de Radar, antes de abrir producción. La activación debe actualizar el
+aviso si cambia proveedor, finalidad o conservación. No hay timer ni entrega real activos.

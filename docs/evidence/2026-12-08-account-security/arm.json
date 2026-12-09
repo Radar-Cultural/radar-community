@@ -1,0 +1,9 @@
+{
+  "release": "20261208-account-security-0e96f56",
+  "status": "PASS",
+  "tests": 374,
+  "seconds": 88.215,
+  "skipped": 2,
+  "isolatedPostgreSQL": true,
+  "liveDelivery": false
+}

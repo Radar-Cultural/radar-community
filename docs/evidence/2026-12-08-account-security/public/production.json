@@ -1,0 +1,138 @@
+{
+  "origin": "https://radarcultural.mx",
+  "provider": "NOT CONNECTED; real flags disabled",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "requestDisabled": true,
+      "confirmDisabled": true,
+      "headingFocused": true,
+      "tokenStripped": true,
+      "tokenAbsentFromDOMStorage": true,
+      "noSecurityWrites": true,
+      "noTokenInObservedRequests": true,
+      "diagnosticPaths": [
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum"
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "requestDisabled": true,
+      "confirmDisabled": true,
+      "headingFocused": true,
+      "tokenStripped": true,
+      "tokenAbsentFromDOMStorage": true,
+      "noSecurityWrites": true,
+      "noTokenInObservedRequests": true,
+      "diagnosticPaths": [
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum"
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "requestDisabled": true,
+      "confirmDisabled": true,
+      "headingFocused": true,
+      "tokenStripped": true,
+      "tokenAbsentFromDOMStorage": true,
+      "noSecurityWrites": true,
+      "noTokenInObservedRequests": true,
+      "diagnosticPaths": [
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum"
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "requestDisabled": true,
+      "confirmDisabled": true,
+      "headingFocused": true,
+      "tokenStripped": true,
+      "tokenAbsentFromDOMStorage": true,
+      "noSecurityWrites": true,
+      "noTokenInObservedRequests": true,
+      "diagnosticPaths": [
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum"
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "requestDisabled": true,
+      "confirmDisabled": true,
+      "headingFocused": true,
+      "tokenStripped": true,
+      "tokenAbsentFromDOMStorage": true,
+      "noSecurityWrites": true,
+      "noTokenInObservedRequests": true,
+      "diagnosticPaths": [
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum"
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "requestDisabled": true,
+      "confirmDisabled": true,
+      "headingFocused": true,
+      "tokenStripped": true,
+      "tokenAbsentFromDOMStorage": true,
+      "noSecurityWrites": true,
+      "noTokenInObservedRequests": true,
+      "diagnosticPaths": [
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum",
+        "/cdn-cgi/rum"
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    }
+  ],
+  "api": {
+    "capabilities": 200,
+    "accountSecurityEnabled": false,
+    "transactionalEmailEnabled": false,
+    "registrationEnabled": true,
+    "catalogue": 200,
+    "count": 50,
+    "cfRayPresent": true,
+    "cacheControl": "no-store",
+    "cfCacheStatus": "DYNAMIC"
+  },
+  "status": "PASS"
+}

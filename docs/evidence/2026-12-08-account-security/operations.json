@@ -1,0 +1,145 @@
+{
+  "release": "20261208-account-security-0e96f56",
+  "arm": {
+    "release": "20261208-account-security-0e96f56",
+    "status": "PASS",
+    "tests": 374,
+    "seconds": 88.215,
+    "skipped": 2,
+    "isolatedPostgreSQL": true,
+    "liveDelivery": false
+  },
+  "migrations": {
+    "test": {
+      "release": "20261208-account-security-0e96f56",
+      "instance": "test",
+      "database": "radar_community_test",
+      "plan": {
+        "pending": [
+          "accounts.0009_account_security"
+        ],
+        "createModels": 3,
+        "addUserFields": 2,
+        "liveDelivery": false,
+        "accountSecurityEnabled": false
+      },
+      "original_tables": 56,
+      "new_tables": 3,
+      "unchanged": 1764,
+      "added": 16,
+      "changed": 0,
+      "deleted": 0,
+      "status": "PASS",
+      "liveDelivery": false,
+      "backupVerified": true,
+      "accountSecurityEnabled": false
+    },
+    "production": {
+      "release": "20261208-account-security-0e96f56",
+      "instance": "production",
+      "database": "radar_community_prod",
+      "plan": {
+        "pending": [
+          "accounts.0009_account_security"
+        ],
+        "createModels": 3,
+        "addUserFields": 2,
+        "liveDelivery": false,
+        "accountSecurityEnabled": false
+      },
+      "original_tables": 56,
+      "new_tables": 3,
+      "unchanged": 748,
+      "added": 16,
+      "changed": 0,
+      "deleted": 0,
+      "status": "PASS",
+      "liveDelivery": false,
+      "backupVerified": true,
+      "accountSecurityEnabled": false
+    }
+  },
+  "activations": {
+    "test": {
+      "phase": "active",
+      "main_commit": "fd15c31c7908f9b2bf0f82b6198a7da76a0aba70",
+      "before": {
+        "database": "radar_community_test",
+        "port": 55433,
+        "events": 258,
+        "public": 258,
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false
+        }
+      },
+      "after": {
+        "database": "radar_community_test",
+        "port": 55433,
+        "events": 258,
+        "public": 258,
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false
+        }
+      },
+      "home_count": 115,
+      "local_count": 1,
+      "environment_preserved_except_static": true,
+      "archive_sha256": "9dcb469befbae2949dce220fb0a19fe76ff2068dd2ebdb51bce14fc5455e5987"
+    },
+    "production": {
+      "phase": "active",
+      "main_commit": "fd15c31c7908f9b2bf0f82b6198a7da76a0aba70",
+      "before": {
+        "database": "radar_community_prod",
+        "port": 55433,
+        "events": 50,
+        "public": 50,
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false
+        }
+      },
+      "after": {
+        "database": "radar_community_prod",
+        "port": 55433,
+        "events": 50,
+        "public": 50,
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false
+        }
+      },
+      "home_count": 23,
+      "local_count": 1,
+      "environment_preserved_except_static": true,
+      "archive_sha256": "9dcb469befbae2949dce220fb0a19fe76ff2068dd2ebdb51bce14fc5455e5987"
+    }
+  },
+  "validationRoleCanCreateDB": false
+}
