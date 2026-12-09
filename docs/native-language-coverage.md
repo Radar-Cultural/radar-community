@@ -90,8 +90,37 @@ privada y descarte 204 siguen disponibles en los cuatro idiomas. Capturas de for
 diálogo francés móvil/portugués tableta inspeccionadas.
 
 Sólo SQLite aislada con tres seed DEMO y cuentas/aportaciones FICTICIAS. No se publican
-eventos ficticios ni se envían mensajes externos. CI, ARM, servidor y Cloudflare se
-registrarán tras observarlos. Evidencia: `evidence/2026-12-08-native-contributions/`.
+eventos ficticios ni se envían mensajes externos. CI, ARM y operación se describen en el cierre siguiente. Evidencia: `evidence/2026-12-08-native-contributions/`.
 
 El objetivo general mantiene módulo institucional, perfil ampliado de eventos complejos,
 piloto humano, fuentes autorizadas de Puebla, correo y continuidad. #95 no cierra #92.
+
+## Integración y candidato
+
+PR #96, fuente `f22a4806709b594584a63597c7194d56b08d355a`, integrado por squash como main
+`c652bce5ce53de6ee0bc4a8c7d5ff41d165f1313`. CI del [PR48231504111](https://github.com/Radar-Cultural/radar-community/actions/runs/48231504111) y [main48231753285](https://github.com/Radar-Cultural/radar-community/actions/runs/48231753285) observados correctos,
+workflow `.github/workflows/ci.yml`, SHA y ambos jobs. Backend/frontend coinciden con main.
+En Raspberry/Python 3.13/PostgreSQL 17 aislado: 416 pruebas, 96,443 s, dos omisiones.
+
+Candidato `20261208-native-i18n-f22a480`, 363 archivos, SHA256
+`a007b8c6048a1be4c1f999e79e6022245ef766337c263d0cf8a1f7b7909f7eb8`;
+manifiesto `8ee3cae12dba367147c554947f1bd8bc0aab2b075f88686c1e58f17ee5916300`.
+CI de main verificado antes de activar TEST; producción activada después, con respaldo
+fresco por instancia. Operador sin migraciones: sólo STATIC_ROOT cambiado; nueve flags,
+versión del aviso y demás líneas privadas conservados. No hubo migraciones o importaciones.
+258 eventos TEST y 50 de producción; rol de validación sin CREATEDB. Timers de retención de
+solicitudes enabled/active, sin modificar sus unidades. Nginx, Cloudflare y otros despliegues
+intactos; R2 aplazado y cron operativo conserva su pausa.
+
+Nueve casos públicos por dominio: seis tamaños/temas en español y móvil oscuro EN/FR/PT.
+Etiquetas de ambos formularios, alternativas y canal cerrado correctos, sin desbordes,
+errores JS/HTTP inesperados, escrituras o consultas al canal público deshabilitado. API 200,
+Cloudflare/DYNAMIC y TEST/noindex observados. Capturas con campo visible, después de
+estabilizar el desplazamiento, inspeccionadas. GitHub real no se reproduce ni su disponibilidad
+se certifica por este recorrido. Las mutaciones privadas positivas permanecen demostradas
+sólo en el entorno aislado, sin cuentas ficticias o autoaprobaciones en vivo.
+
+Limpieza local: seis aportaciones FICTICIAS restantes retiradas, cero activas y servidores
+propios 8022/5194/5196 cerrados. No se operó sobre 8000/5173 del propietario. #95 completada;
+#92 continúa abierta para los demás componentes y errores. Estas lecturas no demuestran
+correo, push, aprobaciones humanas, carga masiva o restauración de respaldos.
