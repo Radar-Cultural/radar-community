@@ -88,6 +88,15 @@
   height: 24px;
   cursor: grab;
 }
+.cultural-map
+  :is(
+    .cultural-map__pin,
+    .cultural-map__origin,
+    .cultural-map__fallback-origin
+  ).cultural-map__marker--static {
+  pointer-events: none;
+  cursor: inherit;
+}
 .cultural-map__origin-dot {
   display: block;
   position: relative;

@@ -1,0 +1,1510 @@
+[
+  {
+    "surface": "detail",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "2d",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "2d",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "2d",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "2d",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "2d",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "2d",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        1440,
+        1440
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "2d",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "2d",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "2d",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "2d",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "2d",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "2d",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        768,
+        768
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "2d",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "2d",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 17",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "2d",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "light"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 16",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "advanced",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "webgl",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin cultural-map__cluster"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "maplibregl-marker maplibregl-marker-anchor-center cultural-map__pin"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "detail",
+    "renderer": "2d",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "SPAN",
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": null,
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__marker--static"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "map",
+    "renderer": "2d",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 17",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  },
+  {
+    "surface": "widget",
+    "renderer": "2d",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "status": 200,
+    "actualRenderer": "2d",
+    "markers": [
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Temporada de Música de Cámara 2026",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "#RDVdumardi - histoire de l'art : Rosa Bonheur",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin"
+      },
+      {
+        "tag": "BUTTON",
+        "role": null,
+        "name": "Ver grupo de eventos: 8",
+        "pressed": "false",
+        "tabindex": null,
+        "class": "cultural-map__pin cultural-map__cluster"
+      }
+    ],
+    "geometry": {
+      "width": [
+        390,
+        390
+      ],
+      "theme": "dark"
+    },
+    "errors": []
+  }
+]

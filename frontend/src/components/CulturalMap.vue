@@ -34,6 +34,7 @@ const props = withDefaults(
     showOrigin?: boolean
     connectOrigin?: boolean
     radiusKm?: number
+    interactiveMarkers?: boolean
   }>(),
   {
     center: null,
@@ -46,6 +47,7 @@ const props = withDefaults(
     showOrigin: true,
     connectOrigin: false,
     radiusKm: 0,
+    interactiveMarkers: true,
   },
 )
 const emit = defineEmits<{
@@ -91,7 +93,7 @@ interface MarkerModel {
 }
 interface MarkerEntry {
   marker: Marker
-  button: HTMLButtonElement
+  button: HTMLElement
   model: MarkerModel
 }
 const markers = new Map<string, MarkerEntry>()
@@ -119,7 +121,7 @@ function pan(x: number, y: number) {
   else map?.panBy([x, y], { duration: reduced.value ? 0 : 240 })
 }
 async function showGroup(points: MapPoint[]) {
-  if (!points.length) return
+  if (!props.interactiveMarkers || !points.length) return
   groupTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null
   group.value = points
   await nextTick()
@@ -131,6 +133,7 @@ function closeGroup() {
   else shell.value?.querySelector<HTMLButtonElement>('.cultural-map__controls button')?.focus()
 }
 function selectGroup(id: string) {
+  if (!props.interactiveMarkers) return
   closeGroup()
   emit('select', id)
 }
@@ -164,12 +167,12 @@ function screenRadius() {
   originScreen.value = map.project([props.center.lon, props.center.lat])
 }
 async function activateMarker(entry: MarkerEntry, keyboard: boolean) {
-  if (!map) return
+  if (!map || !props.interactiveMarkers) return
   if (entry.model.clusterId !== undefined) {
     try {
       const source = map.getSource('event-points') as GeoJSONSource
       const leaves = await source.getClusterLeaves(entry.model.clusterId, props.points.length, 0)
-      if (!alive || !map) return
+      if (!alive || !map || !props.interactiveMarkers) return
       const ids = new Set(leaves.map((f) => String(f.properties?.eventId))),
         members = props.points.filter((p) => ids.has(p.id))
       if (!members.length) return
@@ -177,7 +180,7 @@ async function activateMarker(entry: MarkerEntry, keyboard: boolean) {
         (p) => Math.abs(p.lat - members[0]!.lat) < 1e-7 && Math.abs(p.lon - members[0]!.lon) < 1e-7,
       )
       const zoom = await source.getClusterExpansionZoom(entry.model.clusterId)
-      if (!alive || !map) return
+      if (!alive || !map || !props.interactiveMarkers) return
       if (samePlace || zoom >= 15) {
         await showGroup(members)
         return
@@ -250,8 +253,8 @@ function renderMarkers() {
   models.forEach((model, index) => {
     let entry = markers.get(model.key)
     if (!entry) {
-      const button = document.createElement('button')
-      button.type = 'button'
+      const button = document.createElement(props.interactiveMarkers ? 'button' : 'span')
+      if (button instanceof HTMLButtonElement) button.type = 'button'
       entry = {
         button,
         model,
@@ -260,10 +263,11 @@ function renderMarkers() {
           .addTo(map!),
       }
       const current = entry
-      button.onclick = (event) => {
-        event.stopPropagation()
-        void activateMarker(current, event.detail === 0)
-      }
+      if (props.interactiveMarkers)
+        button.onclick = (event) => {
+          event.stopPropagation()
+          void activateMarker(current, event.detail === 0)
+        }
       markers.set(model.key, entry)
     }
     entry.model = model
@@ -273,12 +277,17 @@ function renderMarkers() {
     // Marker owns positioning classes; replacing className moves pins into normal flow.
     entry.button.classList.add('cultural-map__pin')
     entry.button.classList.toggle('cultural-map__cluster', multi)
+    entry.button.classList.toggle('cultural-map__marker--static', !props.interactiveMarkers)
     entry.button.dataset.markerKey = model.key
     entry.button.setAttribute(
       'aria-label',
-      multi ? `${t('Ver grupo de eventos')}: ${model.count}` : point?.label || t('Evento cultural'),
+      multi
+        ? `${t(props.interactiveMarkers ? 'Ver grupo de eventos' : 'Eventos de esta zona')}: ${model.count}`
+        : point?.label || t('Evento cultural'),
     )
-    entry.button.setAttribute('aria-pressed', String(model.ids.includes(props.selectedId)))
+    if (props.interactiveMarkers)
+      entry.button.setAttribute('aria-pressed', String(model.ids.includes(props.selectedId)))
+    else entry.button.setAttribute('role', 'img')
     entry.button.style.setProperty(
       '--pin-animation',
       index < (matchMedia('(max-width:600px)').matches ? 4 : 8) && !props.busy
@@ -300,7 +309,12 @@ function renderMarkers() {
     }
   })
   screenRadius()
-  if (pendingFocus && !map.isMoving() && map.isSourceLoaded('event-points')) {
+  if (
+    props.interactiveMarkers &&
+    pendingFocus &&
+    !map.isMoving() &&
+    map.isSourceLoaded('event-points')
+  ) {
     markers.values().next().value?.button.focus({ preventScroll: true })
     pendingFocus = false
   }
@@ -382,24 +396,33 @@ function updateCenter() {
     if (!centerMarker) {
       const node = document.createElement('div')
       node.className = 'cultural-map__origin'
+      node.classList.toggle('cultural-map__marker--static', !props.interactiveMarkers)
       node.setAttribute(
         'aria-label',
-        t('Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa.'),
+        t(
+          props.interactiveMarkers
+            ? 'Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa.'
+            : 'Tu ubicación',
+        ),
       )
+      if (!props.interactiveMarkers) node.setAttribute('role', 'img')
       const dot = document.createElement('span')
       dot.className = 'cultural-map__origin-dot'
       node.append(dot)
-      centerMarker = new lib.Marker({ element: node, draggable: true })
+      centerMarker = new lib.Marker({ element: node, draggable: props.interactiveMarkers })
         .setLngLat([props.center.lon, props.center.lat])
         .addTo(map)
       centerMarker.on('dragstart', () => node.classList.add('is-dragging'))
       centerMarker.on('dragend', () => {
         node.classList.remove('is-dragging')
+        if (!props.interactiveMarkers) return
         const p = centerMarker!.getLngLat()
         emit('pick', { lat: p.lat, lon: p.wrap().lng })
       })
     }
-    centerMarker.setDraggable(true).setLngLat([props.center.lon, props.center.lat])
+    centerMarker
+      .setDraggable(props.interactiveMarkers)
+      .setLngLat([props.center.lon, props.center.lat])
   } else {
     centerMarker?.remove()
     centerMarker = null
@@ -454,11 +477,38 @@ async function fullscreen() {
 }
 watch(() => props.points, drawPoints)
 watch(() => props.selectedId, scheduleMarkers)
+watch(
+  () => props.interactiveMarkers,
+  () => {
+    const active = document.activeElement
+    const restoreFocus =
+      (active instanceof HTMLElement &&
+        shell.value?.contains(active) &&
+        active.closest(
+          '.cultural-map__pin, .cultural-map__fallback-origin, .cultural-map__origin',
+        )) ||
+      [...markers.values()].some((entry) => entry.button.contains(active)) ||
+      centerMarker?.getElement().contains(active) ||
+      groupPanel.value?.contains(active)
+    pendingFocus = false
+    group.value = []
+    markers.forEach((entry) => entry.marker.remove())
+    markers.clear()
+    centerMarker?.remove()
+    centerMarker = null
+    scheduleMarkers()
+    updateCenter()
+    if (restoreFocus)
+      void nextTick(() =>
+        shell.value?.querySelector<HTMLElement>('.cultural-map__controls button')?.focus(),
+      )
+  },
+)
 watch(() => [props.center, props.radiusKm, props.showOrigin], updateCenter, { deep: true })
 watch(
   () => props.picking,
   (value) => {
-    centerMarker?.setDraggable(true)
+    centerMarker?.setDraggable(props.interactiveMarkers)
     if (map) map.getCanvas().style.cursor = value ? 'crosshair' : ''
   },
 )
@@ -619,6 +669,7 @@ onUnmounted(() => {
       :picking="picking"
       :busy="busy"
       :selected-id="selectedId"
+      :interactive-markers="interactiveMarkers"
       @pick="emit('pick', $event)"
       @select="emit('select', $event)"
       @group="showGroup"

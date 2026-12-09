@@ -1,0 +1,98 @@
+[
+  {
+    "mode": "webgl",
+    "renderer": "webgl",
+    "nodes": [
+      {
+        "role": "heading",
+        "name": "Temporada de Música de Cámara 2026",
+        "properties": [
+          {
+            "name": "level",
+            "value": {
+              "type": "integer",
+              "value": 1
+            }
+          }
+        ]
+      },
+      {
+        "role": "StaticText",
+        "name": "Temporada de Música de Cámara 2026",
+        "properties": []
+      },
+      {
+        "role": "image",
+        "name": "Temporada de Música de Cámara 2026",
+        "properties": []
+      },
+      {
+        "role": "image",
+        "name": "Tu ubicación",
+        "properties": []
+      }
+    ],
+    "dom": [
+      {
+        "tag": "SPAN",
+        "tab": -1,
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026"
+      },
+      {
+        "tag": "DIV",
+        "tab": -1,
+        "role": "img",
+        "name": "Tu ubicación"
+      }
+    ]
+  },
+  {
+    "mode": "2d",
+    "renderer": "2d",
+    "nodes": [
+      {
+        "role": "heading",
+        "name": "Temporada de Música de Cámara 2026",
+        "properties": [
+          {
+            "name": "level",
+            "value": {
+              "type": "integer",
+              "value": 1
+            }
+          }
+        ]
+      },
+      {
+        "role": "StaticText",
+        "name": "Temporada de Música de Cámara 2026",
+        "properties": []
+      },
+      {
+        "role": "image",
+        "name": "Tu ubicación",
+        "properties": []
+      },
+      {
+        "role": "image",
+        "name": "Temporada de Música de Cámara 2026",
+        "properties": []
+      }
+    ],
+    "dom": [
+      {
+        "tag": "SPAN",
+        "tab": -1,
+        "role": "img",
+        "name": "Tu ubicación"
+      },
+      {
+        "tag": "SPAN",
+        "tab": -1,
+        "role": "img",
+        "name": "Temporada de Música de Cámara 2026"
+      }
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+[
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "bad": [
+      [
+        403,
+        "http://127.0.0.1:5183/api/v1/auth/me/"
+      ]
+    ],
+    "workers": [
+      [
+        200,
+        "http://127.0.0.1:5183/assets/maplibre-gl-worker-K4m4UtTD.js"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5183/assets/maplibre-gl-worker-0LGx899i.js"
+      ]
+    ],
+    "blockedHosts": [
+      "radarcultural.mx",
+      "tile.openstreetmap.org"
+    ]
+  },
+  {
+    "path": "/mapa/",
+    "bad": [],
+    "workers": [
+      [
+        200,
+        "http://127.0.0.1:5183/assets/maplibre-gl-worker-K4m4UtTD.js"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5183/assets/maplibre-gl-worker-0LGx899i.js"
+      ]
+    ],
+    "blockedHosts": [
+      "tile.openstreetmap.org"
+    ]
+  },
+  {
+    "path": "/embed/?type=map&layout=list&theme=light&limit=12&days=90&images=false",
+    "bad": [],
+    "workers": [
+      [
+        200,
+        "http://127.0.0.1:5183/assets/maplibre-gl-worker-K4m4UtTD.js"
+      ],
+      [
+        200,
+        "http://127.0.0.1:5183/assets/maplibre-gl-worker-0LGx899i.js"
+      ]
+    ],
+    "blockedHosts": [
+      "tile.openstreetmap.org"
+    ]
+  }
+]

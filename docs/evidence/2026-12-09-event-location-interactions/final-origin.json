@@ -1,0 +1,60 @@
+[
+  {
+    "requested": "webgl",
+    "renderer": "webgl",
+    "before": {
+      "tag": "DIV",
+      "role": "img",
+      "label": "Tu ubicación",
+      "tab": -1,
+      "pressed": null,
+      "pointer": "none",
+      "rect": [
+        388,
+        494.109375,
+        24,
+        24
+      ],
+      "top": "<canvas class=\"maplibregl-canvas\" tabindex=\"0\" aria-label=\"Map\" role=\"region\" width=\"708\" height=\"414\" style=\"width: 708px; height: 414px;\"></canvas>"
+    },
+    "after": [
+      476,
+      522.109375,
+      24,
+      24
+    ],
+    "delta": [
+      88,
+      28
+    ]
+  },
+  {
+    "requested": "2d",
+    "renderer": "2d",
+    "before": {
+      "tag": "SPAN",
+      "role": "img",
+      "label": "Tu ubicación",
+      "tab": -1,
+      "pressed": null,
+      "pointer": "none",
+      "rect": [
+        387.203125,
+        494.140625,
+        24,
+        24
+      ],
+      "top": "<div class=\"cultural-map__fallback\" tabindex=\"0\" role=\"region\" aria-label=\"Mapa 2D. Flechas para mover; más y menos o Ctrl y rueda para ampliar.\"><div class=\"cultural-map__tiles\" a"
+    },
+    "after": [
+      467.203125,
+      519.140625,
+      24,
+      24
+    ],
+    "delta": [
+      80,
+      25
+    ]
+  }
+]
