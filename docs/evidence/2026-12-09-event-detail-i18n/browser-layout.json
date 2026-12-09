@@ -1,0 +1,242 @@
+[
+  {
+    "locale": "es-MX",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "lang": "es",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "mapButton": 303.078125
+  },
+  {
+    "locale": "es-MX",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "lang": "es",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "mapButton": 303.078125
+  },
+  {
+    "locale": "es-MX",
+    "width": 768,
+    "height": 1024,
+    "theme": "light",
+    "lang": "es",
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "mapButton": 303.078125
+  },
+  {
+    "locale": "es-MX",
+    "width": 768,
+    "height": 1024,
+    "theme": "dark",
+    "lang": "es",
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "mapButton": 303.078125
+  },
+  {
+    "locale": "es-MX",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "lang": "es",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "mapButton": 303.078125
+  },
+  {
+    "locale": "es-MX",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "lang": "es",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "mapButton": 303.078125
+  },
+  {
+    "locale": "en-US",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "lang": "en",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "mapButton": 291.84375
+  },
+  {
+    "locale": "en-US",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "lang": "en",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "mapButton": 291.84375
+  },
+  {
+    "locale": "en-US",
+    "width": 768,
+    "height": 1024,
+    "theme": "light",
+    "lang": "en",
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "mapButton": 291.84375
+  },
+  {
+    "locale": "en-US",
+    "width": 768,
+    "height": 1024,
+    "theme": "dark",
+    "lang": "en",
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "mapButton": 291.84375
+  },
+  {
+    "locale": "en-US",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "lang": "en",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "mapButton": 291.84375
+  },
+  {
+    "locale": "en-US",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "lang": "en",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "mapButton": 291.84375
+  },
+  {
+    "locale": "fr-FR",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "lang": "fr",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "mapButton": 311.265625
+  },
+  {
+    "locale": "fr-FR",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "lang": "fr",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "mapButton": 311.265625
+  },
+  {
+    "locale": "fr-FR",
+    "width": 768,
+    "height": 1024,
+    "theme": "light",
+    "lang": "fr",
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "mapButton": 311.265625
+  },
+  {
+    "locale": "fr-FR",
+    "width": 768,
+    "height": 1024,
+    "theme": "dark",
+    "lang": "fr",
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "mapButton": 311.265625
+  },
+  {
+    "locale": "fr-FR",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "lang": "fr",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "mapButton": 311.265625
+  },
+  {
+    "locale": "fr-FR",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "lang": "fr",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "mapButton": 311.265625
+  },
+  {
+    "locale": "pt-BR",
+    "width": 390,
+    "height": 844,
+    "theme": "light",
+    "lang": "pt",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "mapButton": 312.515625
+  },
+  {
+    "locale": "pt-BR",
+    "width": 390,
+    "height": 844,
+    "theme": "dark",
+    "lang": "pt",
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "mapButton": 312.515625
+  },
+  {
+    "locale": "pt-BR",
+    "width": 768,
+    "height": 1024,
+    "theme": "light",
+    "lang": "pt",
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "mapButton": 312.515625
+  },
+  {
+    "locale": "pt-BR",
+    "width": 768,
+    "height": 1024,
+    "theme": "dark",
+    "lang": "pt",
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "mapButton": 312.515625
+  },
+  {
+    "locale": "pt-BR",
+    "width": 1440,
+    "height": 900,
+    "theme": "light",
+    "lang": "pt",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "mapButton": 312.515625
+  },
+  {
+    "locale": "pt-BR",
+    "width": 1440,
+    "height": 900,
+    "theme": "dark",
+    "lang": "pt",
+    "scrollWidth": 1440,
+    "innerWidth": 1440,
+    "mapButton": 312.515625
+  }
+]

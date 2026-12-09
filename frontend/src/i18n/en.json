@@ -1043,5 +1043,13 @@
   "¿Qué cambio sugieres?": "What change do you suggest?",
   "¿Qué necesitas mejorar?": "What needs to improve?",
   "¿Qué propones y a quién le ayuda?": "What do you propose and who benefits?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural",
+  "Este navegador no ofrece ubicación. Puedes consultar la dirección y explorar el mapa.": "This browser cannot provide your location. You can check the address and explore the map.",
+  "Distancia calculada en este navegador. La ubicación no se guarda ni se asocia con tu cuenta.": "Distance calculated in this browser. Your location is not saved or linked to your account.",
+  "No pudimos acceder a tu ubicación. La dirección del evento sigue disponible.": "We could not access your location. The event address is still available.",
+  "Calcular distancia desde mi ubicación": "Calculate distance from my location",
+  "kilómetros": "kilometers",
+  "en línea recta · no es una ruta por calles": "straight line · not a street route",
+  "Ubicación de {event}": "Location of {event}",
+  "El pin muestra las coordenadas publicadas del recinto. Confirma el acceso y los detalles en la fuente del evento.": "The pin shows the venue’s published coordinates. Confirm access and details at the event source."
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { language, t } from '../i18n'
 import CulturalMap, { type MapCenter } from './CulturalMap.vue'
 const props = defineProps<{ lat: number; lon: number; label: string; demo: boolean }>()
 const origin = ref<MapCenter | null>(null)
@@ -7,6 +8,10 @@ const state = ref<'idle' | 'locating' | 'calculating' | 'ready' | 'error'>('idle
 const message = ref('')
 const shownDistance = ref(0)
 const actualDistance = ref<number | null>(null)
+const numberLocale = computed(
+  () => ({ es: 'es-MX', en: 'en-US', fr: 'fr-FR', pt: 'pt-BR' })[language.value],
+)
+const mapLabel = computed(() => t('Ubicación de {event}').replace('{event}', props.label))
 const points = computed(() => [
   { id: 'event-location', lat: props.lat, lon: props.lon, label: props.label, demo: props.demo },
 ])
@@ -30,20 +35,22 @@ function distanceBetween(a: MapCenter, b: MapCenter) {
 function locate() {
   if (!navigator.geolocation) {
     state.value = 'error'
-    message.value =
-      'Este navegador no ofrece ubicación. Puedes consultar la dirección y explorar el mapa.'
+    message.value = t(
+      'Este navegador no ofrece ubicación. Puedes consultar la dirección y explorar el mapa.',
+    )
     return
   }
   state.value = 'locating'
-  message.value = 'Solicitando tu ubicación…'
+  message.value = t('Solicitando tu ubicación…')
   navigator.geolocation.getCurrentPosition(
     (position) => {
       if (!alive) return
       origin.value = { lat: position.coords.latitude, lon: position.coords.longitude }
       const distance = distanceBetween(origin.value, props)
       actualDistance.value = distance
-      message.value =
-        'Distancia calculada en este navegador. La ubicación no se guarda ni se asocia con tu cuenta.'
+      message.value = t(
+        'Distancia calculada en este navegador. La ubicación no se guarda ni se asocia con tu cuenta.',
+      )
       cancelAnimationFrame(frame)
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
         shownDistance.value = distance
@@ -63,8 +70,9 @@ function locate() {
     () => {
       if (alive) {
         state.value = 'error'
-        message.value =
-          'No pudimos acceder a tu ubicación. La dirección del evento sigue disponible.'
+        message.value = t(
+          'No pudimos acceder a tu ubicación. La dirección del evento sigue disponible.',
+        )
       }
     },
     { timeout: 10000, maximumAge: 60000, enableHighAccuracy: false },
@@ -89,18 +97,16 @@ onUnmounted(() => {
         :disabled="state === 'locating' || state === 'calculating'"
         @click="locate"
       >
-        {{ state === 'locating' ? 'Localizando…' : 'Calcular distancia desde mi ubicación'
+        {{ state === 'locating' ? t('Localizando…') : t('Calcular distancia desde mi ubicación')
         }}<span aria-hidden="true">↗</span>
       </button>
       <p v-if="actualDistance !== null" class="event-location__distance">
         <span aria-hidden="true"
-          >{{ shownDistance.toLocaleString('es-MX', { maximumFractionDigits: 1 }) }} km</span
+          >{{ shownDistance.toLocaleString(numberLocale, { maximumFractionDigits: 1 }) }} km</span
         ><span class="visually-hidden"
-          >{{
-            actualDistance.toLocaleString('es-MX', { maximumFractionDigits: 1 })
-          }}
-          kilómetros</span
-        ><small>en línea recta · no es una ruta por calles</small>
+          >{{ actualDistance.toLocaleString(numberLocale, { maximumFractionDigits: 1 }) }}
+          {{ t('kilómetros') }}</span
+        ><small>{{ t('en línea recta · no es una ruta por calles') }}</small>
       </p>
     </div>
     <p v-if="message" class="event-location__message" role="status">{{ message }}</p>
@@ -113,13 +119,16 @@ onUnmounted(() => {
         :connect-origin="!!origin"
         :busy="state === 'calculating'"
         :zoom="13"
-        :label="`Ubicación de ${label}`"
-        @error="message = $event"
+        :label="mapLabel"
+        @error="message = t($event)"
       />
     </div>
     <p class="event-location__note">
-      El pin muestra las coordenadas publicadas del recinto. Confirma el acceso y los detalles en la
-      fuente del evento.
+      {{
+        t(
+          'El pin muestra las coordenadas publicadas del recinto. Confirma el acceso y los detalles en la fuente del evento.',
+        )
+      }}
     </p>
   </div>
 </template>

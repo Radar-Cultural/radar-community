@@ -3135,3 +3135,30 @@ msgstr "Latest notices"
 
 msgid "← Volver a la agenda"
 msgstr "← Back to events"
+
+msgid "Radar Cultural, inicio"
+msgstr "Radar Cultural, home"
+
+msgid "En esta ficha"
+msgstr "On this page"
+
+msgid "Categorías"
+msgstr "Categories"
+
+msgid "Tu hora local"
+msgstr "Your local time"
+
+msgid "Cargando mapa interactivo…"
+msgstr "Loading interactive map…"
+
+msgid "No pudimos cargar el mapa. Puedes usar el enlace a eventos alrededor."
+msgstr "We couldn't load the map. You can use the link to nearby events."
+
+msgid "Aporta información pública"
+msgstr "Contributes public information"
+
+msgid "Organiza el evento"
+msgstr "Organizes the event"
+
+msgid "Presencial"
+msgstr "In person"
