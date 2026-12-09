@@ -180,3 +180,10 @@ El enlace privado se acepta explícitamente con sesión y CSRF; el modo manual s
 disponible. La cola cifrada de Resend es opcional y permanece apagada hasta verificar
 dominio, credencial y recepción. No verifica el correo de las cuentas ni implementa
 recuperación de contraseña, identidad compartida o traslado de cuentas desde Luna.
+
+## Verificación y recuperación de cuenta (#80)
+
+[Decisión y contrato](account-security.md): Radar conserva las pruebas de control,
+recuperación y sesiones. Los enlaces sólo se confirman explícitamente; no verifican
+cuentas heredadas por inferencia ni comparten identidad con Luna. El módulo permanece
+desactivado hasta verificar operación y entrega reales; no cambia la autoridad del catálogo.

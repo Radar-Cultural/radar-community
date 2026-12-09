@@ -33,12 +33,23 @@ class RadarUserAdmin(UserAdmin):
                     'organizer_enabled_at',
                     'terms_version',
                     'terms_accepted_at',
+                    'email_verified_at',
+                    'email_verified_status',
                 )
             },
         ),
     )
-    readonly_fields = ('organizer_enabled_at', 'terms_accepted_at')
+    readonly_fields = (
+        'organizer_enabled_at',
+        'terms_accepted_at',
+        'email_verified_at',
+        'email_verified_status',
+    )
     list_display = ('username', 'email', 'account_type', 'is_organizer', 'is_staff')
+
+    @admin.display(boolean=True, description='Correo verificado')
+    def email_verified_status(self, obj):
+        return obj.email_verified
 
 
 @admin.register(OrganizationProfile)

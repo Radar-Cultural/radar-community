@@ -7,7 +7,9 @@ from apps.accounts.services.mail import available, deliver_one
 
 
 class Command(BaseCommand):
-    help = 'Procesa hasta 100 invitaciones cifradas; requiere correo configurado explícitamente.'
+    help = (
+        'Procesa hasta 100 mensajes privados cifrados; requiere correo configurado explícitamente.'
+    )
 
     def add_arguments(self, parser):
         parser.add_argument('--limit', type=int, default=20)

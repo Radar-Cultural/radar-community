@@ -5,8 +5,9 @@ info:
   description: >-
     Fuente canónica de lectura pública para eventos culturales publicados, sus
     organizaciones y catálogos. Incluye representaciones Schema.org e iCalendar
-    para consumidores como Luna. Las operaciones de cuenta y contribución son privadas,
-    usan sesión de mismo origen y token CSRF, y no publican eventos directamente. Las
+    para consumidores como Luna. Las operaciones privadas usan sesión del mismo origen
+    y CSRF. La recuperación puede iniciarse sin sesión, con CSRF y prueba opaca al confirmar;
+    no permite publicar eventos ni consultar cuentas ajenas. Las
     URL absolutas de las respuestas usan el Host validado de la solicitud.
     Las respuestas públicas de la API usan Cache-Control no-store para que
     publicaciones, catálogos u organizaciones retiradas no permanezcan en caché.
@@ -1928,6 +1929,7 @@ paths:
                   proposals_enabled: {type: boolean}
                   site_integrations_enabled: {type: boolean}
                   email_delivery_enabled: {type: boolean, description: Transporte configurado por operador; no acredita entrega real}
+                  account_security_enabled: {type: boolean, description: Verificación y recuperación habilitadas por operador; no exige envío disponible para confirmar un enlace ya entregado}
                   terms_version: {type: string, maxLength: 32}
                   privacy_version: {type: string, maxLength: 32}
                   legal:
@@ -1986,6 +1988,96 @@ paths:
         '400': {$ref: '#/components/responses/InvalidQuery'}
         '403': {description: CSRF rechazado o registro cerrado}
         '429': {$ref: '#/components/responses/Throttled'}
+  /auth/email-verification/request/:
+    post:
+      tags: [Cuenta]
+      operationId: email_verification_request
+      summary: Verificación de correo — solicitar mensaje privado sin devolver el código
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AccountVerificationRequest'}
+      responses:
+        '202':
+          description: Respuesta uniforme; no acredita existencia de cuenta, envío o llegada al buzón
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [detail]
+                additionalProperties: false
+                properties:
+                  detail: {type: string}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Sesión requerida o CSRF rechazado}
+        '429': {description: Límite por IP o sesión}
+        '503': {description: Capacidad desactivada; para solicitar se requiere transporte configurado}
+  /auth/email-verification/confirm/:
+    post:
+      tags: [Cuenta]
+      operationId: email_verification_confirm
+      summary: Verificación de correo — confirmar explícitamente un enlace de un solo uso
+      security: [{SessionCookie: []}]
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/EmailVerificationConfirmation'}
+      responses:
+        '204': {description: Prueba consumida; no inicia sesión ni revela destinatario}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Sesión requerida o CSRF rechazado}
+        '429': {description: Límite por IP o sesión}
+        '503': {description: Capacidad desactivada; para solicitar se requiere transporte configurado}
+  /auth/password-reset/request/:
+    post:
+      tags: [Cuenta]
+      operationId: password_reset_request
+      summary: Recuperación de contraseña — solicitar mensaje privado sin devolver el código
+      security: []
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AccountSecurityRequest'}
+      responses:
+        '202':
+          description: Respuesta uniforme; no acredita existencia de cuenta, envío o llegada al buzón
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [detail]
+                additionalProperties: false
+                properties:
+                  detail: {type: string}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Sesión requerida o CSRF rechazado}
+        '429': {description: Límite por IP o sesión}
+        '503': {description: Capacidad desactivada; para solicitar se requiere transporte configurado}
+  /auth/password-reset/confirm/:
+    post:
+      tags: [Cuenta]
+      operationId: password_reset_confirm
+      summary: Recuperación de contraseña — confirmar explícitamente un enlace de un solo uso
+      security: []
+      parameters: [{$ref: '#/components/parameters/CsrfToken'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PasswordResetConfirmation'}
+      responses:
+        '204': {description: Prueba consumida; no inicia sesión ni revela destinatario}
+        '400': {$ref: '#/components/responses/InvalidQuery'}
+        '403': {description: Sesión requerida o CSRF rechazado}
+        '429': {description: Límite por IP o sesión}
+        '503': {description: Capacidad desactivada; para solicitar se requiere transporte configurado}
   /auth/login/:
     post:
       tags: [Cuenta]
@@ -2599,6 +2691,29 @@ components:
           schema:
             $ref: '#/components/schemas/Error'
   schemas:
+    AccountVerificationRequest:
+      type: object
+      properties:
+        language: {type: string, enum: [es, en, fr, pt], default: es}
+    AccountSecurityRequest:
+      type: object
+      required: [email]
+      properties:
+        email: {type: string, format: email, maxLength: 254}
+        language: {type: string, enum: [es, en, fr, pt], default: es}
+    EmailVerificationConfirmation:
+      type: object
+      required: [token]
+      properties:
+        token: {type: string, minLength: 43, maxLength: 43, pattern: '^[A-Za-z0-9_-]{43}$', writeOnly: true}
+    PasswordResetConfirmation:
+      allOf:
+        - $ref: '#/components/schemas/EmailVerificationConfirmation'
+        - type: object
+          required: [new_password, password_confirmation]
+          properties:
+            new_password: {type: string, minLength: 8, maxLength: 4096, writeOnly: true}
+            password_confirmation: {type: string, minLength: 8, maxLength: 4096, writeOnly: true}
     TeamInvitation:
       type: object
       required: [id, email, role, expires_at, state, delivery_status]
@@ -3356,6 +3471,7 @@ components:
         public_name: {type: string}
         account_type: {type: string, enum: [person, organization]}
         is_organizer: {type: boolean}
+        email_verified: {type: boolean, readOnly: true, description: Privado; prueba de control ligada al correo actual, no derivada de membresía}
     EventDraftInput:
       type: object
       description: Sólo campos de contribución; el servidor fija autor, visibilidad y estado editorial.

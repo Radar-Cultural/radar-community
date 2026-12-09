@@ -2,6 +2,12 @@ from django.urls import include, path
 from rest_framework.permissions import AllowAny
 from rest_framework.routers import APIRootView, DefaultRouter
 
+from .account_security_views import (
+    EmailVerificationConfirmView,
+    EmailVerificationRequestView,
+    PasswordResetConfirmView,
+    PasswordResetRequestView,
+)
 from .auth_views import (
     CapabilitiesView,
     CsrfView,
@@ -100,6 +106,26 @@ urlpatterns = [
     path('me/events/<uuid:pk>/', OwnEventView.as_view(), name='own-event'),
     path('me/events/<uuid:pk>/submit/', SubmitOwnEventView.as_view(), name='submit-own-event'),
     path('auth/csrf/', CsrfView.as_view(), name='auth-csrf'),
+    path(
+        'auth/email-verification/request/',
+        EmailVerificationRequestView.as_view(),
+        name='email-verification-request',
+    ),
+    path(
+        'auth/email-verification/confirm/',
+        EmailVerificationConfirmView.as_view(),
+        name='email-verification-confirm',
+    ),
+    path(
+        'auth/password-reset/request/',
+        PasswordResetRequestView.as_view(),
+        name='password-reset-request',
+    ),
+    path(
+        'auth/password-reset/confirm/',
+        PasswordResetConfirmView.as_view(),
+        name='password-reset-confirm',
+    ),
     path('auth/register/', RegisterView.as_view(), name='auth-register'),
     path('auth/login/', LoginView.as_view(), name='auth-login'),
     path('auth/logout/', LogoutView.as_view(), name='auth-logout'),

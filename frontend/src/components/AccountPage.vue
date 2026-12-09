@@ -20,6 +20,19 @@ import SiteConnectionPanel from './SiteConnectionPanel.vue'
 import TeamPanel from './TeamPanel.vue'
 import RequestLoader from './RequestLoader.vue'
 import { takeInvitation } from '../api/invitationLink'
+import { takeSecurityProof, type SecurityProof } from '../api/securityLink'
+import AccountRecovery from './AccountRecovery.vue'
+import EmailSecurityPanel from './EmailSecurityPanel.vue'
+function stripSecurityProof(kind: SecurityProof['kind']) {
+  history.replaceState(
+    history.state,
+    '',
+    `${location.pathname}${location.search}#${kind === 'verify' ? 'perfil' : 'recuperar'}`,
+  )
+}
+const pendingSecurity = ref(takeSecurityProof(location.hash, stripSecurityProof))
+const recoveryRequested = ref(false),
+  securityNotice = ref('')
 const pendingInvitation = ref(
   takeInvitation(location.hash, () => {
     history.replaceState(history.state, '', `${location.pathname}${location.search}#equipos`)
@@ -88,7 +101,11 @@ async function submit() {
     form.value.password = ''
     showPassword.value = false
     await nextTick()
-    document.getElementById('account-title')?.focus()
+    document
+      .getElementById(
+        pendingSecurity.value?.kind === 'verify' ? 'email-security-title' : 'account-title',
+      )
+      ?.focus()
   } catch (cause) {
     error.value = cause instanceof Error ? cause.message : 'No se pudo completar la solicitud.'
   } finally {
@@ -141,18 +158,68 @@ onMounted(() => {
   window.addEventListener('hashchange', receiveInvitation)
 })
 function receiveInvitation() {
+  const proof = takeSecurityProof(location.hash, stripSecurityProof)
+  if (proof) {
+    pendingSecurity.value = proof
+    pendingInvitation.value = ''
+    recoveryRequested.value = false
+    return
+  }
   const token = takeInvitation(location.hash, () => {
     history.replaceState(history.state, '', `${location.pathname}${location.search}#equipos`)
   })
-  if (token) pendingInvitation.value = token
+  if (token) {
+    pendingInvitation.value = token
+    pendingSecurity.value = null
+    recoveryRequested.value = false
+  }
+}
+function openRecovery() {
+  form.value.password = ''
+  showPassword.value = false
+  securityNotice.value = ''
+  recoveryRequested.value = true
+}
+function cancelRecovery() {
+  recoveryRequested.value = false
+  if (pendingSecurity.value?.kind === 'reset') pendingSecurity.value = null
+}
+async function securityChanged(kind: 'verify' | 'reset') {
+  pendingSecurity.value = null
+  recoveryRequested.value = false
+  securityNotice.value =
+    kind === 'verify'
+      ? 'Correo verificado para esta cuenta.'
+      : 'Contraseña actualizada. Inicia sesión de nuevo en la cuenta recuperada.'
+  await load()
 }
 onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation))
 </script>
 <template>
-  <section class="account-page flow-page" aria-labelledby="account-title">
+  <section
+    class="account-page flow-page"
+    :aria-labelledby="
+      !loading && capabilities && (recoveryRequested || pendingSecurity?.kind === 'reset')
+        ? 'recovery-title'
+        : 'account-title'
+    "
+  >
+    <p v-if="securityNotice" class="page-width flow-status" role="status">
+      {{ t(securityNotice) }}
+    </p>
     <div v-if="loading" class="page-width account-loading">
       <RequestLoader text="Comprobando tu sesión…" />
     </div>
+    <AccountRecovery
+      v-else-if="capabilities && (recoveryRequested || pendingSecurity?.kind === 'reset')"
+      :token="pendingSecurity?.kind === 'reset' ? pendingSecurity.token : undefined"
+      :enabled="!!capabilities.account_security_enabled"
+      :mail-enabled="!!capabilities.email_delivery_enabled"
+      :initial-email="user?.email"
+      :contact-email="capabilities.legal?.contact_email"
+      @cancel="cancelRecovery"
+      @changed="securityChanged('reset')"
+    />
     <div v-else-if="user" class="page-width account-dashboard">
       <header class="account-dashboard__heading">
         <div>
@@ -239,6 +306,18 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation
               }}
             </p>
           </section>
+          <div class="flow-panel">
+            <EmailSecurityPanel
+              :verified="!!user.email_verified"
+              :token="pendingSecurity?.kind === 'verify' ? pendingSecurity.token : undefined"
+              :enabled="!!capabilities?.account_security_enabled"
+              :mail-enabled="!!capabilities?.email_delivery_enabled"
+              @verified="securityChanged('verify')"
+              @discard="pendingSecurity = null"
+              @sign-out="closeSession"
+              @recover="openRecovery"
+            />
+          </div>
           <NotificationPanel />
           <div class="flow-panel"><PreferencePanel /></div>
           <div class="flow-panel">
@@ -269,6 +348,21 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation
         <a href="/agenda/">{{ t('Seguir explorando la agenda ↗') }}</a>
       </div>
       <div class="flow-panel">
+        <div v-if="pendingSecurity?.kind === 'verify'" class="flow-note" role="status">
+          <p>
+            {{
+              t(
+                'Tienes un enlace para verificar tu correo. Entra con la cuenta que lo solicitó; después podrás confirmarlo.',
+              )
+            }}
+          </p>
+          <p>
+            {{ t('El enlace sólo se conserva en esta pantalla. No se acepta automáticamente.') }}
+          </p>
+          <button type="button" @click="pendingSecurity = null">
+            {{ t('Descartar este enlace') }}
+          </button>
+        </div>
         <div v-if="pendingInvitation" class="flow-note" role="status">
           <p>
             {{
@@ -313,6 +407,14 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation
             </button>
           </div>
           <h2>{{ view === 'register' ? 'Abre tu cuenta' : 'Entra a tu espacio' }}</h2>
+          <button
+            v-if="view === 'login'"
+            type="button"
+            class="account-password-toggle"
+            @click="openRecovery"
+          >
+            {{ t('Olvidé mi contraseña') }}
+          </button>
           <p v-if="!capabilities.registration_enabled" class="flow-note">
             {{
               t(

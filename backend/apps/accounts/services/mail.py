@@ -16,7 +16,7 @@ from django.db.models import Q
 from django.utils import timezone
 from django.views.decorators.debug import sensitive_variables
 
-from apps.accounts.models import InvitationDelivery, MailDailyBudget
+from apps.accounts.models import AccountDelivery, InvitationDelivery, MailDailyBudget
 
 from .teams import has_membership
 
@@ -147,19 +147,41 @@ def claim():
     # Serializing the small per-day budget also bounds concurrent worker attempts.
     budget, _ = MailDailyBudget.objects.get_or_create(day=now.astimezone(UTC).date())
     budget = MailDailyBudget.objects.select_for_update().get(pk=budget.pk)
-    query = InvitationDelivery.objects.filter(
-        Q(state='queued', next_attempt_at__lte=now) | Q(state='processing', lease_until__lte=now)
-    ).order_by('next_attempt_at', 'id')
-    if connection.features.has_select_for_update_skip_locked:
-        query = query.select_for_update(skip_locked=True)
-    else:
-        query = query.select_for_update()
-    delivery = query.first()
+    candidates = []
+    for model in (InvitationDelivery, AccountDelivery):
+        query = model.objects.filter(
+            Q(state='queued', next_attempt_at__lte=now)
+            | Q(state='processing', lease_until__lte=now)
+        ).order_by('next_attempt_at', 'id')
+        query = (
+            query.select_for_update(skip_locked=True)
+            if connection.features.has_select_for_update_skip_locked
+            else query.select_for_update()
+        )
+        candidate = query.first()
+        if candidate:
+            candidates.append(candidate)
+    delivery = (
+        min(candidates, key=lambda item: (item.next_attempt_at, str(item.pk)))
+        if candidates
+        else None
+    )
     if delivery is None:
         return None
-    invitation = delivery.invitation
-    if not usable(invitation, now):
-        finish(delivery, 'cancelled', 'invitation_unavailable')
+    if isinstance(delivery, InvitationDelivery):
+        current = usable(delivery.invitation, now)
+    else:
+        from .account_security import delivery_usable
+
+        current = delivery_usable(delivery, now)
+    if not current:
+        finish(
+            delivery,
+            'cancelled',
+            'invitation_unavailable'
+            if isinstance(delivery, InvitationDelivery)
+            else 'challenge_unavailable',
+        )
         return delivery
     if delivery.attempts >= 6 or (
         delivery.first_attempt_at and now >= delivery.first_attempt_at + timedelta(hours=23)
@@ -232,19 +254,23 @@ def deliver_one():
     if delivery is None or delivery.state != 'processing':
         return delivery.state if delivery else None
     lease = delivery.lease_id
+    model = type(delivery)
     try:
         payload = json.loads(cipher.decrypt(delivery.encrypted_payload.encode()))
     except (InvalidToken, ValueError, TypeError):
         result, value, delay = 'failed', 'payload_unreadable', 0
     else:
         # Recheck cancellation immediately before network without holding a transaction during HTTP.
-        if not InvitationDelivery.objects.filter(
-            pk=delivery.pk, state='processing', lease_id=lease
-        ).exists():
+        if not model.objects.filter(pk=delivery.pk, state='processing', lease_id=lease).exists():
             return 'cancelled'
-        result, value, delay = send(payload, f'radar-invitation/{delivery.pk}')
+        namespace = (
+            'radar-invitation' if isinstance(delivery, InvitationDelivery) else 'radar-account'
+        )
+        result, value, delay = send(payload, f'{namespace}/{delivery.pk}')
     with transaction.atomic():
-        current = InvitationDelivery.objects.select_for_update().get(pk=delivery.pk)
+        current = model.objects.select_for_update().filter(pk=delivery.pk).first()
+        if current is None:
+            return 'cancelled'
         if current.state != 'processing' or current.lease_id != lease:
             return current.state
         if result == 'accepted':

@@ -1,0 +1,39 @@
+{
+  "issue": 80,
+  "localSQLite": {
+    "tests": 374,
+    "seconds": 68.647,
+    "skipped": 13,
+    "status": "PASS"
+  },
+  "localPostgreSQL": {
+    "version": "18.7",
+    "tests": 374,
+    "seconds": 76.486,
+    "skipped": 2,
+    "status": "PASS"
+  },
+  "frontend": [
+    "frozen install",
+    "format",
+    "lint",
+    "typecheck",
+    "Node tests",
+    "build"
+  ],
+  "browser": {
+    "flows": 6,
+    "languageKeyboardCases": 8,
+    "closedFlagCases": 2,
+    "provider": "SIMULATED only"
+  },
+  "migration": {
+    "createModels": 3,
+    "addUserFields": 2,
+    "legacyDataTest": "PASS",
+    "legacyVerification": "not backfilled"
+  },
+  "actualProviderDelivery": "NOT ACTIVE",
+  "armCIAndDeployment": "pending",
+  "implementationIssue": 82
+}

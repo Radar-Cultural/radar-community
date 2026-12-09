@@ -35,6 +35,7 @@ def current_user_data(user):
         'public_name': user.public_name,
         'account_type': user.account_type,
         'is_organizer': user.is_organizer,
+        'email_verified': user.email_verified,
     }
 
 
@@ -105,6 +106,7 @@ class CapabilitiesView(APIView):
                 'site_integrations_enabled': settings.SITE_INTEGRATIONS_ENABLED,
                 'proposals_enabled': settings.COMMUNITY_PROPOSALS_ENABLED,
                 'email_delivery_enabled': email_available(),
+                'account_security_enabled': settings.ACCOUNT_SECURITY_ENABLED,
                 'terms_version': settings.PUBLICATION_TERMS_VERSION,
                 'privacy_version': settings.PRIVACY_NOTICE_VERSION,
                 'legal': legal,

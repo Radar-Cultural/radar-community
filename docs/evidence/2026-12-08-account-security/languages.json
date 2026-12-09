@@ -1,0 +1,86 @@
+{
+  "provider": "SIMULATED local environment",
+  "cases": [
+    {
+      "lang": "es",
+      "theme": "light",
+      "width": 390,
+      "titleTranslated": true,
+      "headingFocused": true,
+      "keyboardPasswordToggle": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "es",
+      "theme": "dark",
+      "width": 390,
+      "titleTranslated": true,
+      "headingFocused": true,
+      "keyboardPasswordToggle": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "en",
+      "theme": "light",
+      "width": 390,
+      "titleTranslated": true,
+      "headingFocused": true,
+      "keyboardPasswordToggle": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "en",
+      "theme": "dark",
+      "width": 390,
+      "titleTranslated": true,
+      "headingFocused": true,
+      "keyboardPasswordToggle": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "fr",
+      "theme": "light",
+      "width": 390,
+      "titleTranslated": true,
+      "headingFocused": true,
+      "keyboardPasswordToggle": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "fr",
+      "theme": "dark",
+      "width": 390,
+      "titleTranslated": true,
+      "headingFocused": true,
+      "keyboardPasswordToggle": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "pt",
+      "theme": "light",
+      "width": 390,
+      "titleTranslated": true,
+      "headingFocused": true,
+      "keyboardPasswordToggle": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "lang": "pt",
+      "theme": "dark",
+      "width": 390,
+      "titleTranslated": true,
+      "headingFocused": true,
+      "keyboardPasswordToggle": true,
+      "overflow": false,
+      "jsErrors": []
+    }
+  ],
+  "status": "PASS"
+}

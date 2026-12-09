@@ -3583,5 +3583,185 @@
     "en": "Your organization’s administrators can invite you using your email and view the invitation status. The link expires and requires acceptance with the recipient’s account. If email delivery is enabled, Resend receives the recipient and message containing the organization name, role, expiry and link for transport. It does not receive your password, interests or saved events. Radar encrypts the queued message and deletes its content when attempts finish or are cancelled; it keeps the invitation and audit trail to manage access. A revoked link cannot grant team membership. Automatic delivery may be unavailable; the interface always states when only a manual link has been prepared.",
     "fr": "Les administrateurs de votre organisation peuvent vous inviter par votre courriel et consulter l’état de l’invitation. Le lien expire et exige une acceptation avec le compte destinataire. Si l’envoi par courriel est activé, Resend reçoit le destinataire et le message contenant le nom de l’organisation, le rôle, l’expiration et le lien pour le transporter. Il ne reçoit ni mot de passe, ni goûts, ni événements enregistrés. Radar chiffre le message en attente et en supprime le contenu à la fin ou à l’annulation des tentatives ; l’invitation et l’audit sont conservés pour gérer les accès. Un lien révoqué ne permet pas de rejoindre l’équipe. L’envoi automatique peut être indisponible ; l’interface précise toujours si seul un lien manuel a été préparé.",
     "pt": "Os administradores da sua organização podem convidar você pelo e-mail e consultar o estado do convite. O link expira e exige aceitação com a conta destinatária. Se o envio por e-mail for ativado, o Resend recebe o destinatário e a mensagem com nome da organização, função, validade e link para transportá-la. Não recebe sua senha, gostos ou eventos salvos. O Radar cifra a mensagem na fila e apaga o conteúdo ao concluir ou cancelar as tentativas; mantém o convite e a auditoria para gerenciar acessos. Um link revogado não permite entrar na equipe. O envio automático pode estar indisponível; a interface sempre informa quando apenas um link manual foi preparado."
+  },
+  "Seguridad de tu cuenta": {
+    "en": "Account security",
+    "fr": "Sécurité du compte",
+    "pt": "Segurança da sua conta"
+  },
+  "Elige una contraseña nueva": {
+    "en": "Choose a new password",
+    "fr": "Choisissez un nouveau mot de passe",
+    "pt": "Escolha uma nova senha"
+  },
+  "Recupera tu acceso": {
+    "en": "Recover your access",
+    "fr": "Récupérez votre accès",
+    "pt": "Recupere seu acesso"
+  },
+  "Solicitar un enlace no cambia la contraseña ni cierra tus sesiones. Tú confirmas el cambio.": {
+    "en": "Requesting a link does not change your password or close your sessions. You confirm the change.",
+    "fr": "Demander un lien ne change pas votre mot de passe et ne ferme pas vos sessions. Vous confirmez le changement.",
+    "pt": "Solicitar um link não altera sua senha nem encerra suas sessões. Você confirma a mudança."
+  },
+  "Volver a mi cuenta": {
+    "en": "Back to my account",
+    "fr": "Revenir à mon compte",
+    "pt": "Voltar à minha conta"
+  },
+  "El correo de seguridad aún no está disponible en esta instancia. Puedes seguir usando tu contraseña actual.": {
+    "en": "Security email is not available on this instance yet. You can still use your current password.",
+    "fr": "Le courriel de sécurité n’est pas encore disponible sur cette instance. Vous pouvez toujours utiliser votre mot de passe actuel.",
+    "pt": "O e-mail de segurança ainda não está disponível nesta instância. Você pode continuar usando sua senha atual."
+  },
+  "Contacto para recuperar el acceso:": {
+    "en": "Contact for account recovery:",
+    "fr": "Contact pour récupérer l’accès :",
+    "pt": "Contato para recuperar o acesso:"
+  },
+  "El enlace sólo se conserva en esta pantalla. Al confirmar se cerrarán las sesiones anteriores y se revocarán tus dispositivos push. Tus gustos, guardados y equipos se conservan.": {
+    "en": "The link stays only on this screen. Confirming closes previous sessions and revokes your push devices. Your interests, saved events and teams are preserved.",
+    "fr": "Le lien reste uniquement sur cet écran. La confirmation ferme les anciennes sessions et révoque vos appareils push. Vos goûts, événements enregistrés et équipes sont conservés.",
+    "pt": "O link fica apenas nesta tela. Ao confirmar, sessões anteriores são encerradas e dispositivos push revogados. Seus gostos, eventos salvos e equipes são mantidos."
+  },
+  "Contraseña nueva": {
+    "en": "New password",
+    "fr": "Nouveau mot de passe",
+    "pt": "Nova senha"
+  },
+  "Repite la contraseña nueva": {
+    "en": "Repeat the new password",
+    "fr": "Répétez le nouveau mot de passe",
+    "pt": "Repita a nova senha"
+  },
+  "Ocultar contraseñas": {
+    "en": "Hide passwords",
+    "fr": "Masquer les mots de passe",
+    "pt": "Ocultar senhas"
+  },
+  "Mostrar contraseñas": {
+    "en": "Show passwords",
+    "fr": "Afficher les mots de passe",
+    "pt": "Mostrar senhas"
+  },
+  "Usa al menos ocho caracteres y una contraseña que no sea común ni se parezca a tus datos personales.": {
+    "en": "Use at least eight characters and a password that is not common or similar to your personal details.",
+    "fr": "Utilisez au moins huit caractères et un mot de passe qui ne soit ni courant ni proche de vos données personnelles.",
+    "pt": "Use pelo menos oito caracteres e uma senha que não seja comum nem parecida com seus dados pessoais."
+  },
+  "Correo de tu cuenta": {
+    "en": "Your account email",
+    "fr": "Courriel du compte",
+    "pt": "E-mail da sua conta"
+  },
+  "Confirmar contraseña nueva": {
+    "en": "Confirm new password",
+    "fr": "Confirmer le nouveau mot de passe",
+    "pt": "Confirmar nova senha"
+  },
+  "Solicitar enlace de recuperación": {
+    "en": "Request recovery link",
+    "fr": "Demander un lien de récupération",
+    "pt": "Solicitar link de recuperação"
+  },
+  "Solicitud recibida. Si procede, se preparará un correo; revisa tu buzón. No se confirma su recepción.": {
+    "en": "Request received. If applicable, an email will be prepared; check your inbox. Receipt is not confirmed.",
+    "fr": "Demande reçue. Si elle est applicable, un courriel sera préparé ; vérifiez votre boîte mail. Sa réception n’est pas confirmée.",
+    "pt": "Solicitação recebida. Se aplicável, um e-mail será preparado; confira sua caixa de entrada. O recebimento não está confirmado."
+  },
+  "Las contraseñas deben coincidir.": {
+    "en": "Passwords must match.",
+    "fr": "Les mots de passe doivent correspondre.",
+    "pt": "As senhas devem ser iguais."
+  },
+  "Correo y acceso": {
+    "en": "Email and access",
+    "fr": "Courriel et accès",
+    "pt": "E-mail e acesso"
+  },
+  "Correo verificado para esta cuenta.": {
+    "en": "Email verified for this account.",
+    "fr": "Courriel vérifié pour ce compte.",
+    "pt": "E-mail verificado para esta conta."
+  },
+  "Tu correo todavía no está verificado. Verificarlo demuestra que controlas ese buzón.": {
+    "en": "Your email is not verified yet. Verification shows that you control that inbox.",
+    "fr": "Votre courriel n’est pas encore vérifié. La vérification prouve que vous contrôlez cette boîte mail.",
+    "pt": "Seu e-mail ainda não foi verificado. A verificação demonstra que você controla essa caixa de entrada."
+  },
+  "Correo de acceso declarado. La verificación todavía no está disponible; tus funciones actuales se conservan.": {
+    "en": "Declared sign-in email. Verification is not available yet; your existing features are preserved.",
+    "fr": "Courriel de connexion déclaré. La vérification n’est pas encore disponible ; vos fonctions actuelles sont conservées.",
+    "pt": "E-mail de acesso declarado. A verificação ainda não está disponível; suas funções atuais são mantidas."
+  },
+  "Este enlace sólo confirma el correo de la cuenta que lo solicitó. Usa esa cuenta y confirma explícitamente.": {
+    "en": "This link only verifies the email of the account that requested it. Use that account and confirm explicitly.",
+    "fr": "Ce lien vérifie uniquement le courriel du compte demandeur. Utilisez ce compte et confirmez explicitement.",
+    "pt": "Este link confirma apenas o e-mail da conta que o solicitou. Use essa conta e confirme explicitamente."
+  },
+  "Confirmar mi correo": {
+    "en": "Confirm my email",
+    "fr": "Confirmer mon courriel",
+    "pt": "Confirmar meu e-mail"
+  },
+  "Solicitar verificación": {
+    "en": "Request verification",
+    "fr": "Demander la vérification",
+    "pt": "Solicitar verificação"
+  },
+  "Usar otra cuenta": {
+    "en": "Use another account",
+    "fr": "Utiliser un autre compte",
+    "pt": "Usar outra conta"
+  },
+  "Descartar este enlace": {
+    "en": "Dismiss this link",
+    "fr": "Retirer ce lien",
+    "pt": "Descartar este link"
+  },
+  "Recuperar contraseña": {
+    "en": "Recover password",
+    "fr": "Récupérer le mot de passe",
+    "pt": "Recuperar senha"
+  },
+  "El envío de correo está temporalmente desactivado. Un enlace ya recibido se puede confirmar si sigue vigente.": {
+    "en": "Email sending is temporarily disabled. A link already received can be confirmed if it is still valid.",
+    "fr": "L’envoi de courriels est temporairement désactivé. Un lien déjà reçu peut être confirmé s’il est encore valide.",
+    "pt": "O envio de e-mail está temporariamente desativado. Um link já recebido pode ser confirmado se ainda estiver válido."
+  },
+  "Contraseña actualizada. Inicia sesión de nuevo en la cuenta recuperada.": {
+    "en": "Password updated. Sign in again to the recovered account.",
+    "fr": "Mot de passe modifié. Reconnectez-vous au compte récupéré.",
+    "pt": "Senha atualizada. Entre novamente na conta recuperada."
+  },
+  "Tienes un enlace para verificar tu correo. Entra con la cuenta que lo solicitó; después podrás confirmarlo.": {
+    "en": "You have an email verification link. Sign in with the account that requested it; you can then confirm it.",
+    "fr": "Vous avez un lien de vérification. Connectez-vous au compte demandeur ; vous pourrez ensuite le confirmer.",
+    "pt": "Você tem um link para verificar seu e-mail. Entre na conta que o solicitou; depois poderá confirmá-lo."
+  },
+  "Olvidé mi contraseña": {
+    "en": "I forgot my password",
+    "fr": "J’ai oublié mon mot de passe",
+    "pt": "Esqueci minha senha"
+  },
+  "El enlace caducó, ya se usó o no está disponible para esta cuenta.": {
+    "en": "The link has expired, has already been used or is unavailable for this account.",
+    "fr": "Le lien a expiré, a déjà été utilisé ou n’est pas disponible pour ce compte.",
+    "pt": "O link expirou, já foi usado ou não está disponível para esta conta."
+  },
+  "La verificación o recuperación no está disponible en esta instancia.": {
+    "en": "Verification or recovery is unavailable on this instance.",
+    "fr": "La vérification ou la récupération est indisponible sur cette instance.",
+    "pt": "A verificação ou recuperação não está disponível nesta instância."
+  },
+  "Seguridad del correo y acceso": {
+    "en": "Email and access security",
+    "fr": "Sécurité du courriel et de l’accès",
+    "pt": "Segurança do e-mail e acesso"
+  },
+  "Cuando se habilita el correo de seguridad, puedes verificar tu dirección y solicitar recuperación de contraseña. Resend recibe el destinatario y el mensaje con un enlace privado; nunca recibe tu contraseña. Las solicitudes no informan si un correo tiene cuenta. Los desafíos y metadatos se conservan hasta siete días, las cuotas hasta 48 horas y el mensaje cifrado se vacía al resolver, cancelar o caducar. Confirmar una recuperación invalida las sesiones anteriores, pausa notificaciones y revoca dispositivos push; conserva gustos, guardados y membresías. No marca automáticamente el correo como verificado. Las funciones pueden permanecer desactivadas mientras se verifica su operación.": {
+    "en": "When security email is enabled, you can verify your address and request password recovery. Resend receives the recipient and a message with a private link; it never receives your password. Requests do not reveal whether an email has an account. Challenges and metadata are kept for up to seven days, quotas for 48 hours, and encrypted message content is cleared upon resolution, cancellation or expiry. Confirming recovery invalidates previous sessions, pauses notifications and revokes push devices; interests, saved events and memberships are preserved. It does not automatically verify the email. These features may remain disabled while their operation is validated.",
+    "fr": "Lorsque le courriel de sécurité est activé, vous pouvez vérifier votre adresse et demander la récupération du mot de passe. Resend reçoit le destinataire et un message avec un lien privé ; il ne reçoit jamais votre mot de passe. Les demandes ne révèlent pas si un courriel possède un compte. Les défis et métadonnées sont conservés jusqu’à sept jours, les quotas pendant 48 heures, et le contenu chiffré est effacé à la résolution, à l’annulation ou à l’expiration. Confirmer une récupération invalide les anciennes sessions, suspend les notifications et révoque les appareils push ; goûts, événements enregistrés et adhésions sont conservés. Le courriel n’est pas automatiquement vérifié. Ces fonctions peuvent rester désactivées pendant leur validation.",
+    "pt": "Quando o e-mail de segurança estiver ativado, você poderá verificar seu endereço e solicitar recuperação de senha. O Resend recebe o destinatário e uma mensagem com link privado; nunca recebe sua senha. As solicitações não revelam se um e-mail possui conta. Desafios e metadados são mantidos por até sete dias, cotas por 48 horas, e o conteúdo cifrado é apagado ao resolver, cancelar ou expirar. Confirmar a recuperação invalida sessões anteriores, pausa notificações e revoga dispositivos push; gostos, eventos salvos e participações são mantidos. O e-mail não é verificado automaticamente. Essas funções podem permanecer desativadas durante a validação da operação."
   }
 }
