@@ -1,0 +1,386 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "mode": "guest",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "BODY",
+    "dimensions": [
+      1440,
+      1440
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "mode": "session-unavailable",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "A",
+    "dimensions": [
+      1440,
+      1440
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "mode": "settings-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      1440,
+      1440
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "mode": "bookmarks-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      1440,
+      1440
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "mode": "guest",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "BODY",
+    "dimensions": [
+      1440,
+      1440
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "mode": "session-unavailable",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "A",
+    "dimensions": [
+      1440,
+      1440
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "mode": "settings-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      1440,
+      1440
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "mode": "bookmarks-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      1440,
+      1440
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "mode": "guest",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "BODY",
+    "dimensions": [
+      768,
+      768
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "mode": "session-unavailable",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "A",
+    "dimensions": [
+      768,
+      768
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "mode": "settings-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      768,
+      768
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "mode": "bookmarks-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      768,
+      768
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "mode": "guest",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "BODY",
+    "dimensions": [
+      768,
+      768
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "mode": "session-unavailable",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "A",
+    "dimensions": [
+      768,
+      768
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "mode": "settings-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      768,
+      768
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "mode": "bookmarks-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      768,
+      768
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "theme": "light",
+    "mode": "guest",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "BODY",
+    "dimensions": [
+      320,
+      320
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "theme": "light",
+    "mode": "session-unavailable",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "A",
+    "dimensions": [
+      320,
+      320
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "theme": "light",
+    "mode": "settings-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      320,
+      320
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "theme": "light",
+    "mode": "bookmarks-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      320,
+      320
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "theme": "dark",
+    "mode": "guest",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "BODY",
+    "dimensions": [
+      320,
+      320
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "theme": "dark",
+    "mode": "session-unavailable",
+    "recoveredText": "Entra para guardar y recordar este evento ↗",
+    "activeTag": "A",
+    "dimensions": [
+      320,
+      320
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "theme": "dark",
+    "mode": "settings-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      320,
+      320
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 844
+    },
+    "theme": "dark",
+    "mode": "bookmarks-unavailable",
+    "recoveredText": "Guardar evento y recordatorio",
+    "activeTag": "SUMMARY",
+    "dimensions": [
+      320,
+      320
+    ],
+    "pageErrors": [],
+    "scope": "LOCAL; candidate Django8028 and Vue5180 served normally; read-only API doubles; no production configuration or account writes; external resources blocked"
+  }
+]
