@@ -1,0 +1,634 @@
+{
+  "matrix": [
+    {
+      "v": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "selectedRole": "admin",
+      "modalInitial": {
+        "tag": "BUTTON",
+        "text": "Cancelar"
+      },
+      "cancelFocus": true,
+      "after": {
+        "focus": {
+          "tag": "H2",
+          "text": "Equipos y organizaciones",
+          "html": "<h2 data-v-7cc53018=\"\" id=\"teams-title\" tabindex=\"-1\">Equipos y organizaciones</h2>",
+          "connected": true
+        },
+        "width": [
+          1440,
+          1440
+        ],
+        "theme": "light"
+      },
+      "management": 0,
+      "notice": 1,
+      "secret": 0,
+      "actualRole": "editor",
+      "calls": [
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/auth/csrf/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/other-a/",
+          "method": "PATCH"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "v": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "selectedRole": "admin",
+      "modalInitial": {
+        "tag": "BUTTON",
+        "text": "Cancelar"
+      },
+      "cancelFocus": true,
+      "after": {
+        "focus": {
+          "tag": "H2",
+          "text": "Equipos y organizaciones",
+          "html": "<h2 data-v-7cc53018=\"\" id=\"teams-title\" tabindex=\"-1\">Equipos y organizaciones</h2>",
+          "connected": true
+        },
+        "width": [
+          1440,
+          1440
+        ],
+        "theme": "dark"
+      },
+      "management": 0,
+      "notice": 1,
+      "secret": 0,
+      "actualRole": "editor",
+      "calls": [
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/auth/csrf/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/other-a/",
+          "method": "PATCH"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "v": {
+        "width": 768,
+        "height": 1024
+      },
+      "theme": "light",
+      "selectedRole": "admin",
+      "modalInitial": {
+        "tag": "BUTTON",
+        "text": "Cancelar"
+      },
+      "cancelFocus": true,
+      "after": {
+        "focus": {
+          "tag": "H2",
+          "text": "Equipos y organizaciones",
+          "html": "<h2 data-v-7cc53018=\"\" id=\"teams-title\" tabindex=\"-1\">Equipos y organizaciones</h2>",
+          "connected": true
+        },
+        "width": [
+          768,
+          768
+        ],
+        "theme": "light"
+      },
+      "management": 0,
+      "notice": 1,
+      "secret": 0,
+      "actualRole": "editor",
+      "calls": [
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/auth/csrf/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/other-a/",
+          "method": "PATCH"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "v": {
+        "width": 768,
+        "height": 1024
+      },
+      "theme": "dark",
+      "selectedRole": "admin",
+      "modalInitial": {
+        "tag": "BUTTON",
+        "text": "Cancelar"
+      },
+      "cancelFocus": true,
+      "after": {
+        "focus": {
+          "tag": "H2",
+          "text": "Equipos y organizaciones",
+          "html": "<h2 data-v-7cc53018=\"\" id=\"teams-title\" tabindex=\"-1\">Equipos y organizaciones</h2>",
+          "connected": true
+        },
+        "width": [
+          768,
+          768
+        ],
+        "theme": "dark"
+      },
+      "management": 0,
+      "notice": 1,
+      "secret": 0,
+      "actualRole": "editor",
+      "calls": [
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/auth/csrf/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/other-a/",
+          "method": "PATCH"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "v": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "selectedRole": "admin",
+      "modalInitial": {
+        "tag": "BUTTON",
+        "text": "Cancelar"
+      },
+      "cancelFocus": true,
+      "after": {
+        "focus": {
+          "tag": "H2",
+          "text": "Equipos y organizaciones",
+          "html": "<h2 data-v-7cc53018=\"\" id=\"teams-title\" tabindex=\"-1\">Equipos y organizaciones</h2>",
+          "connected": true
+        },
+        "width": [
+          390,
+          390
+        ],
+        "theme": "light"
+      },
+      "management": 0,
+      "notice": 1,
+      "secret": 0,
+      "actualRole": "editor",
+      "calls": [
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/auth/csrf/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/other-a/",
+          "method": "PATCH"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "v": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "selectedRole": "admin",
+      "modalInitial": {
+        "tag": "BUTTON",
+        "text": "Cancelar"
+      },
+      "cancelFocus": true,
+      "after": {
+        "focus": {
+          "tag": "H2",
+          "text": "Equipos y organizaciones",
+          "html": "<h2 data-v-7cc53018=\"\" id=\"teams-title\" tabindex=\"-1\">Equipos y organizaciones</h2>",
+          "connected": true
+        },
+        "width": [
+          390,
+          390
+        ],
+        "theme": "dark"
+      },
+      "management": 0,
+      "notice": 1,
+      "secret": 0,
+      "actualRole": "editor",
+      "calls": [
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/auth/csrf/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/other-a/",
+          "method": "PATCH"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "v": {
+        "width": 320,
+        "height": 800
+      },
+      "theme": "light",
+      "selectedRole": "admin",
+      "modalInitial": {
+        "tag": "BUTTON",
+        "text": "Cancelar"
+      },
+      "cancelFocus": true,
+      "after": {
+        "focus": {
+          "tag": "H2",
+          "text": "Equipos y organizaciones",
+          "html": "<h2 data-v-7cc53018=\"\" id=\"teams-title\" tabindex=\"-1\">Equipos y organizaciones</h2>",
+          "connected": true
+        },
+        "width": [
+          320,
+          320
+        ],
+        "theme": "light"
+      },
+      "management": 0,
+      "notice": 1,
+      "secret": 0,
+      "actualRole": "editor",
+      "calls": [
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/auth/csrf/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/other-a/",
+          "method": "PATCH"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "v": {
+        "width": 320,
+        "height": 800
+      },
+      "theme": "dark",
+      "selectedRole": "admin",
+      "modalInitial": {
+        "tag": "BUTTON",
+        "text": "Cancelar"
+      },
+      "cancelFocus": true,
+      "after": {
+        "focus": {
+          "tag": "H2",
+          "text": "Equipos y organizaciones",
+          "html": "<h2 data-v-7cc53018=\"\" id=\"teams-title\" tabindex=\"-1\">Equipos y organizaciones</h2>",
+          "connected": true
+        },
+        "width": [
+          320,
+          320
+        ],
+        "theme": "dark"
+      },
+      "management": 0,
+      "notice": 1,
+      "secret": 0,
+      "actualRole": "editor",
+      "calls": [
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/auth/csrf/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/other-a/",
+          "method": "PATCH"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/invitations/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/organizations/equipo-a-ficticio/members/",
+          "method": "GET"
+        },
+        {
+          "path": "/api/v1/me/organizations/",
+          "method": "GET"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "htmlLang": "es",
+      "expected": "Tu acceso al equipo cambió. Consulta tus equipos para continuar.",
+      "actual": "Tu acceso al equipo cambió. Consulta tus equipos para continuar.",
+      "labels": {
+        "email": "Correo de la persona",
+        "role": "Rol\nEdición de borradores\nAdministración del equipo",
+        "invite": 1
+      },
+      "dims": [
+        390,
+        390
+      ],
+      "errors": []
+    },
+    {
+      "lang": "en",
+      "htmlLang": "en",
+      "expected": "Your team access changed. Check your teams to continue.",
+      "actual": "Your team access changed. Check your teams to continue.",
+      "labels": {
+        "email": "Recipient’s email",
+        "role": "Role\nDraft editing\nTeam administration",
+        "invite": 1
+      },
+      "dims": [
+        390,
+        390
+      ],
+      "errors": []
+    },
+    {
+      "lang": "fr",
+      "htmlLang": "fr",
+      "expected": "Votre accès à l’équipe a changé. Consultez vos équipes pour continuer.",
+      "actual": "Votre accès à l’équipe a changé. Consultez vos équipes pour continuer.",
+      "labels": {
+        "email": "Courriel de la personne",
+        "role": "Rôle\nÉdition de brouillons\nAdministration de l’équipe",
+        "invite": 1
+      },
+      "dims": [
+        390,
+        390
+      ],
+      "errors": []
+    },
+    {
+      "lang": "pt",
+      "htmlLang": "pt",
+      "expected": "Seu acesso à equipe mudou. Consulte suas equipes para continuar.",
+      "actual": "Seu acesso à equipe mudou. Consulte suas equipes para continuar.",
+      "labels": {
+        "email": "E-mail da pessoa",
+        "role": "Função\nEdição de rascunhos\nAdministração da equipe",
+        "invite": 1
+      },
+      "dims": [
+        390,
+        390
+      ],
+      "errors": []
+    }
+  ],
+  "externalFocus": [
+    {
+      "movedOutside": false,
+      "focused": {
+        "tag": "H2",
+        "id": "teams-title",
+        "text": "Equipos y organizaciones"
+      }
+    },
+    {
+      "movedOutside": true,
+      "focused": {
+        "tag": "BUTTON",
+        "id": "fixture-outside",
+        "text": "Control externo ficticio"
+      }
+    }
+  ],
+  "listFocus": [
+    {
+      "external": false,
+      "during": {
+        "tag": "H2",
+        "id": "teams-title",
+        "connected": true
+      },
+      "after": {
+        "tag": "H2",
+        "id": "teams-title"
+      }
+    },
+    {
+      "external": true,
+      "during": {
+        "tag": "BUTTON",
+        "id": "fixture-outside",
+        "connected": true
+      },
+      "after": {
+        "tag": "BUTTON",
+        "id": "fixture-outside"
+      }
+    }
+  ]
+}

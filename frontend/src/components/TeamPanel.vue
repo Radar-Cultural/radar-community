@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { t, language } from '../i18n'
 import { invitationLink } from '../api/invitationLink'
+import { RadarApiError } from '../api/radar'
 import {
   ownOrganizations,
   organizationMembers,
@@ -24,6 +25,8 @@ const props = defineProps<{
   invitationToken?: string
 }>()
 const emit = defineEmits<{ clearInvitation: [] }>()
+const panel = ref<HTMLElement | null>(null)
+const heading = ref<HTMLElement | null>(null)
 const teams = ref<Membership[]>([]),
   loading = ref(true),
   saving = ref(false),
@@ -73,6 +76,27 @@ const date = (value: string) =>
   new Intl.DateTimeFormat(language.value, { dateStyle: 'medium', timeStyle: 'short' }).format(
     new Date(value),
   )
+let alive = true
+let contextVersion = 0
+let teamsVersion = 0
+let membersVersion = 0
+let invitationsVersion = 0
+let mutationVersion = 0
+let mutationFocus: HTMLElement | null = null
+function context() {
+  return { version: contextVersion, user: props.userId, id: selected.value?.id }
+}
+function current(snapshot: ReturnType<typeof context>) {
+  return (
+    alive &&
+    snapshot.user === props.userId &&
+    snapshot.version === contextVersion &&
+    snapshot.id === selected.value?.id
+  )
+}
+function denied(cause: unknown) {
+  return cause instanceof RadarApiError && [401, 403, 404].includes(cause.status)
+}
 watch(
   () => props.invitationToken,
   (value) => {
@@ -87,89 +111,196 @@ function clearCode() {
   issued.value = null
   copyError.value = false
 }
-function closeTeam() {
-  selected.value = null
+async function restoreContextFocus(previous: HTMLElement) {
+  await nextTick()
+  const dialog = previous.closest('dialog')
+  // Native dialog focus restoration can finish after Vue's render tick.
+  if (dialog?.open)
+    await new Promise<void>((resolve) =>
+      dialog.addEventListener('close', () => resolve(), { once: true }),
+    )
+  if (!alive || !heading.value?.isConnected) return
+  const focused = document.activeElement
+  const removed = !previous.isConnected || !!previous.closest('dialog:not([open])')
+  if (removed && (focused === previous || focused === document.body || !focused?.isConnected))
+    heading.value.focus()
+}
+function selectTeam(team: Membership | null) {
+  const focused = document.activeElement
+  // Disabling a submitting button can move native focus to body before a response.
+  const previous = focused === document.body ? mutationFocus : focused
+  const restore =
+    previous instanceof HTMLElement &&
+    panel.value?.contains(previous) &&
+    previous.closest('.team-management, dialog')
+  contextVersion++
+  membersVersion++
+  invitationsVersion++
+  selected.value = team
   clearCode()
+  email.value = ''
+  role.value = 'editor'
+  delivery.value = 'manual'
+  action.value = null
+  notice.value = ''
+  members.value = []
+  membersPage.value = 1
+  membersNext.value = false
+  membersLoading.value = false
+  invitations.value = []
+  invitationsPage.value = 1
+  invitationsNext.value = false
+  invitationsLoading.value = false
+  invitationsError.value = ''
+  // Schedule after mutations so nextTick awaits the render that removes the control.
+  if (restore && previous instanceof HTMLElement) void restoreContextFocus(previous)
+}
+function closeTeam() {
+  selectTeam(null)
+}
+function sameAccess(a: Membership, b: Membership) {
+  return (
+    a.id === b.id &&
+    a.user_id === b.user_id &&
+    a.role === b.role &&
+    a.active === b.active &&
+    a.organization.id === b.organization.id &&
+    a.organization.slug === b.organization.slug &&
+    a.organization.verified === b.organization.verified
+  )
 }
 async function load(next = page.value) {
+  const request = ++teamsVersion
+  const user = props.userId
+  const latest = () => alive && user === props.userId && request === teamsVersion
+  const focused = document.activeElement
   loading.value = true
   error.value = ''
+  if (
+    focused instanceof HTMLElement &&
+    panel.value?.contains(focused) &&
+    focused.closest('.team-list, .team-actions')
+  )
+    void restoreContextFocus(focused)
   try {
     const result = await ownOrganizations(next)
+    if (!latest()) return
     teams.value = result.results
     page.value = next
     hasNext.value = !!result.next
-    if (selected.value)
-      selected.value = result.results.find((m) => m.id === selected.value?.id) || null
+    if (selected.value) {
+      const membership = result.results.find((m) => m.id === selected.value?.id) || null
+      if (!membership || !sameAccess(selected.value, membership)) selectTeam(membership)
+      else selected.value = membership
+    }
   } catch (cause) {
+    if (!latest()) return
+    if (denied(cause)) {
+      teams.value = []
+      hasNext.value = false
+      closeTeam()
+    }
     error.value = message(cause)
   } finally {
-    loading.value = false
+    if (latest()) loading.value = false
   }
 }
 defineExpose({ reload: () => load(1) })
+async function reconcileAccess(snapshot: ReturnType<typeof context>) {
+  if (!current(snapshot)) return
+  // A denied administrative read is authoritative. Do not retain its private state
+  // while reloading memberships; another administrator may have changed our access.
+  closeTeam()
+  const cleared = context()
+  await load(1)
+  if (current(cleared))
+    notice.value = t('Tu acceso al equipo cambió. Consulta tus equipos para continuar.')
+}
 async function loadInvitations(next = 1) {
-  const slug = selected.value?.organization.slug
-  if (!slug || selected.value?.role !== 'admin') return
+  const team = selected.value
+  if (!team || team.role !== 'admin') return
+  const snapshot = context()
+  const request = ++invitationsVersion
+  const latest = () => current(snapshot) && request === invitationsVersion
   invitationsLoading.value = true
   invitationsError.value = ''
   try {
-    const result = await organizationInvitations(slug, next)
-    if (selected.value?.organization.slug !== slug) return
+    const result = await organizationInvitations(team.organization.slug, next)
+    if (!latest()) return
     invitations.value = result.results
     invitationsPage.value = next
     invitationsNext.value = !!result.next
   } catch (cause) {
-    invitationsError.value = message(cause)
+    if (!latest()) return
+    if (denied(cause)) await reconcileAccess(snapshot)
+    else invitationsError.value = message(cause)
   } finally {
-    invitationsLoading.value = false
+    if (latest()) invitationsLoading.value = false
   }
 }
 async function showMembers(team: Membership, next = 1) {
-  if (selected.value?.id !== team.id) {
-    clearCode()
-    invitations.value = []
-    members.value = []
-  }
-  selected.value = team
+  if (!selected.value || !sameAccess(selected.value, team)) selectTeam(team)
+  else selected.value = team
   error.value = ''
   if (team.role !== 'admin') return
+  const snapshot = context()
+  const request = ++membersVersion
+  const latest = () => current(snapshot) && request === membersVersion
   membersLoading.value = true
+  const invitationsRequest = loadInvitations()
   try {
-    const [result] = await Promise.all([
-      organizationMembers(team.organization.slug, next),
-      loadInvitations(),
-    ])
-    if (selected.value?.id !== team.id) return
+    const result = await organizationMembers(team.organization.slug, next)
+    if (!latest()) return
     members.value = result.results
     membersPage.value = next
     membersNext.value = !!result.next
   } catch (cause) {
-    error.value = message(cause)
-    members.value = []
+    if (!latest()) return
+    if (denied(cause)) await reconcileAccess(snapshot)
+    else {
+      error.value = message(cause)
+      members.value = []
+    }
   } finally {
-    membersLoading.value = false
+    if (latest()) membersLoading.value = false
   }
+  await invitationsRequest
 }
-async function invite() {
-  if (!selected.value) return
+function startMutation() {
+  const focused = document.activeElement
+  mutationFocus = focused instanceof HTMLElement && panel.value?.contains(focused) ? focused : null
+  const request = ++mutationVersion
+  const user = props.userId
   saving.value = true
   error.value = ''
   notice.value = ''
+  return () => alive && user === props.userId && request === mutationVersion
+}
+async function invite() {
+  const team = selected.value
+  if (saving.value || !props.enabled || !team?.organization.verified || team.role !== 'admin')
+    return
+  const snapshot = context()
+  const latest = startMutation()
   try {
-    issued.value = await inviteMember(
-      selected.value.organization.slug,
+    const invitation = await inviteMember(
+      team.organization.slug,
       email.value.trim(),
       role.value,
       props.emailEnabled ? delivery.value : 'manual',
     )
+    if (!latest() || !current(snapshot)) return
+    issued.value = invitation
     email.value = ''
     copyError.value = false
     await loadInvitations()
   } catch (cause) {
-    error.value = message(cause)
+    if (latest() && current(snapshot)) error.value = message(cause)
   } finally {
-    saving.value = false
+    if (latest()) {
+      saving.value = false
+      mutationFocus = null
+    }
   }
 }
 function discardToken() {
@@ -177,58 +308,76 @@ function discardToken() {
   emit('clearInvitation')
 }
 async function accept() {
-  saving.value = true
-  error.value = ''
-  notice.value = ''
+  if (saving.value || !props.enabled) return
+  const latest = startMutation()
+  const code = token.value
   try {
-    await acceptInvitation(token.value)
+    await acceptInvitation(code)
+    if (!latest()) return
     discardToken()
-    notice.value = t('Invitación aceptada. Tu equipo ya aparece aquí.')
     await load(1)
+    if (latest()) notice.value = t('Invitación aceptada. Tu equipo ya aparece aquí.')
   } catch (cause) {
-    error.value = message(cause)
+    if (latest()) error.value = message(cause)
   } finally {
-    saving.value = false
+    if (latest()) {
+      saving.value = false
+      mutationFocus = null
+    }
   }
 }
 async function copy() {
+  const invitation = issued.value
+  if (!invitation) return
+  const snapshot = context()
+  const latest = () => current(snapshot) && issued.value === invitation
   try {
     await navigator.clipboard.writeText(issuedLink.value)
+    if (!latest()) return
     notice.value = t('Enlace copiado. Compártelo sólo con la persona invitada.')
     copyError.value = false
   } catch {
-    copyError.value = true
+    if (latest()) copyError.value = true
   }
 }
 async function confirm() {
-  if (!action.value || !selected.value) return
-  saving.value = true
-  error.value = ''
+  const pending = action.value
+  const team = selected.value
+  if (saving.value || !pending || !team) return
+  const snapshot = context()
+  const latest = startMutation()
+  const relevant = () => latest() && current(snapshot)
   try {
-    if (action.value.kind === 'leave') {
-      await leaveOrganization(selected.value.organization.slug)
+    if (pending.kind === 'leave') {
+      await leaveOrganization(team.organization.slug)
+      if (!relevant()) return
       closeTeam()
+      const cleared = context()
       await load(1)
-      notice.value = t('Has salido de la organización.')
-    } else if (action.value.kind === 'invitation' && action.value.invitation) {
-      await revokeInvitation(selected.value.organization.slug, action.value.invitation.id)
-      if (issued.value?.id === action.value.invitation.id) clearCode()
+      if (latest() && current(cleared)) notice.value = t('Has salido de la organización.')
+    } else if (pending.kind === 'invitation' && pending.invitation) {
+      await revokeInvitation(team.organization.slug, pending.invitation.id)
+      if (!relevant()) return
+      if (issued.value?.id === pending.invitation.id) clearCode()
       await loadInvitations(invitationsPage.value)
-      notice.value = t('Invitación revocada.')
-    } else if (action.value.member && action.value.kind !== 'invitation') {
-      await changeMember(
-        selected.value.organization.slug,
-        action.value.member.id,
-        action.value.kind,
-      )
-      await showMembers(selected.value, membersPage.value)
-      notice.value = t('Se actualizó el acceso del integrante.')
+      if (relevant()) notice.value = t('Invitación revocada.')
+    } else if (pending.member && pending.kind !== 'invitation') {
+      const changed = await changeMember(team.organization.slug, pending.member.id, pending.kind)
+      if (!relevant()) return
+      if (changed.user_id === props.userId) {
+        closeTeam()
+        await load(1)
+      } else await showMembers(team, membersPage.value)
+      if (relevant()) notice.value = t('Se actualizó el acceso del integrante.')
     }
   } catch (cause) {
-    error.value = message(cause)
+    if (relevant()) error.value = message(cause)
   } finally {
-    saving.value = false
-    action.value = null
+    if (latest()) {
+      saving.value = false
+      mutationFocus = null
+      if (action.value === pending) action.value = null
+    }
   }
 }
 function actionTitle() {
@@ -240,14 +389,40 @@ function actionTitle() {
       ? t('Cambiar a editor')
       : t('Revocar acceso')
 }
+watch(
+  () => props.userId,
+  () => {
+    mutationVersion++
+    mutationFocus = null
+    teamsVersion++
+    saving.value = false
+    closeTeam()
+    teams.value = []
+    page.value = 1
+    hasNext.value = false
+    token.value = props.invitationToken || ''
+    void load(1)
+  },
+  { flush: 'sync' },
+)
 onMounted(() => void load())
+onUnmounted(() => {
+  alive = false
+  contextVersion++
+  mutationVersion++
+  mutationFocus = null
+  teamsVersion++
+  clearCode()
+  token.value = ''
+})
 </script>
+
 <template>
-  <section id="equipos" class="team-panel" aria-labelledby="teams-title">
+  <section id="equipos" ref="panel" class="team-panel" aria-labelledby="teams-title">
     <div class="team-panel__heading">
       <div>
         <p class="flow-kicker">{{ t('Trabajar en comunidad') }}</p>
-        <h2 id="teams-title">{{ t('Equipos y organizaciones') }}</h2>
+        <h2 id="teams-title" ref="heading" tabindex="-1">{{ t('Equipos y organizaciones') }}</h2>
       </div>
       <span aria-hidden="true">↗</span>
     </div>
@@ -307,6 +482,7 @@ onMounted(() => void load())
           }}<input
             id="team-invitation"
             v-model="token"
+            :disabled="saving"
             type="password"
             autocomplete="off"
             minlength="32"
@@ -399,6 +575,7 @@ onMounted(() => void load())
             }}<input
               id="team-email"
               v-model="email"
+              :disabled="saving"
               type="email"
               autocomplete="off"
               required
@@ -406,14 +583,14 @@ onMounted(() => void load())
           /></label>
           <label for="team-role"
             >{{ t('Rol')
-            }}<select id="team-role" v-model="role">
+            }}<select id="team-role" v-model="role" :disabled="saving">
               <option value="editor">{{ t('Edición de borradores') }}</option>
               <option value="admin">{{ t('Administración del equipo') }}</option>
             </select></label
           >
           <label v-if="emailEnabled" for="team-delivery"
             >{{ t('Entrega de invitación')
-            }}<select id="team-delivery" v-model="delivery">
+            }}<select id="team-delivery" v-model="delivery" :disabled="saving">
               <option value="manual">{{ t('Compartir enlace privado') }}</option>
               <option value="email">{{ t('Solicitar envío por correo') }}</option>
             </select></label
