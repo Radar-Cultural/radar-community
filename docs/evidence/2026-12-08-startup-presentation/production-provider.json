@@ -1,0 +1,25 @@
+{
+  "host": "radarcultural.mx",
+  "providerReplay": false,
+  "responses": [
+    {
+      "path": "/repos/Radar-Cultural/radar-community/actions/runs",
+      "status": 200
+    },
+    {
+      "path": "/repos/Radar-Cultural/radar-community",
+      "status": 200
+    },
+    {
+      "path": "/repos/Radar-Cultural/radar-community/releases",
+      "status": 200
+    },
+    {
+      "path": "/repos/Radar-Cultural/radar-community/issues",
+      "status": 200
+    }
+  ],
+  "visibleIssues": 25,
+  "providerErrorShown": false,
+  "status": "PASS"
+}

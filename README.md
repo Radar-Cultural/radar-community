@@ -117,6 +117,7 @@ Vite usa el proxy de desarrollo hacia Django. En los dominios desplegados, el cl
 - [Modelo de eventos](docs/architecture-events.md) y [perfil ampliado de la siguiente etapa](docs/coafina-model-profile.md).
 - [Arquitectura](docs/architecture.md), [backend](docs/backend.md) y [equipos de organizaciones](docs/organization-teams.md).
 - [Desarrollo](docs/development.md), [despliegue](docs/deployment.md) y [estado de operación](docs/production-runtime.md).
+- [Presentación vigente y su validación](docs/startup-presentation.md); historia del concurso conservada por separado.
 - [Contribuciones](CONTRIBUTING.md), [seguridad](SECURITY.md) y [contexto para agentes](AGENTS.md).
 
 ## Agenda para organizaciones y piloto institucional

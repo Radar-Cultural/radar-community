@@ -1,0 +1,94 @@
+{
+  "host": "radarcultural.mx",
+  "recordedAt": "2026-12-09T04:29:44.704Z",
+  "providerReplay": false,
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "legacyNavigation": true,
+      "currentPresentation": true,
+      "license": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "legacyNavigation": true,
+      "currentPresentation": true,
+      "license": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "legacyNavigation": true,
+      "currentPresentation": true,
+      "license": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "legacyNavigation": true,
+      "currentPresentation": true,
+      "license": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "legacyNavigation": true,
+      "currentPresentation": true,
+      "license": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "legacyNavigation": true,
+      "currentPresentation": true,
+      "license": true,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": [],
+      "github": []
+    }
+  ],
+  "catalogCount": 50,
+  "publicHeaders": {
+    "server": "cloudflare",
+    "cfRayPresent": true,
+    "cache": "DYNAMIC",
+    "robots": "noindex, follow"
+  },
+  "englishLicense": true,
+  "status": "PASS"
+}
