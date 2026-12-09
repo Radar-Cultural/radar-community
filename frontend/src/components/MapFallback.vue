@@ -22,6 +22,7 @@ const props = defineProps<{
   picking: boolean
   busy: boolean
   selectedId: string
+  interactiveMarkers: boolean
 }>()
 const emit = defineEmits<{
   select: [id: string]
@@ -157,6 +158,7 @@ function wheel(event: WheelEvent) {
   zoomBy(event.deltaY < 0 ? 1 : -1)
 }
 function originDown(event: PointerEvent) {
+  if (!props.interactiveMarkers) return
   if (!event.isPrimary || event.button !== 0) return
   event.stopPropagation()
   event.preventDefault()
@@ -227,10 +229,12 @@ function up(event: PointerEvent) {
   }
 }
 function activate(members: MapPoint[]) {
+  if (!props.interactiveMarkers) return
   if (members.length === 1) emit('select', members[0]!.id)
   else emit('group', members)
 }
 watch(() => [props.center, props.radiusKm, props.fitPoints], fit, { deep: true })
+watch(() => props.interactiveMarkers, cancelDrag)
 watch(
   () => props.points,
   () => {
@@ -297,35 +301,49 @@ defineExpose({
         stroke-width="3"
         stroke-dasharray="6 6"
       /></svg
-    ><button
+    ><component
+      :is="interactiveMarkers ? 'button' : 'span'"
       v-if="center && showOrigin"
       class="cultural-map__fallback-origin"
+      :class="{ 'cultural-map__marker--static': !interactiveMarkers }"
       :style="{ left: `${centerScreen.x}px`, top: `${centerScreen.y}px` }"
-      type="button"
+      :type="interactiveMarkers ? 'button' : undefined"
+      :role="interactiveMarkers ? undefined : 'img'"
       :aria-label="
-        t('Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa.')
+        t(
+          interactiveMarkers
+            ? 'Punto de búsqueda. Arrastra para cambiarlo; usa las coordenadas como alternativa.'
+            : 'Tu ubicación',
+        )
       "
-      @pointerdown="originDown"
-    /><button
+      v-on="interactiveMarkers ? { pointerdown: originDown } : {}"
+    /><component
+      :is="interactiveMarkers ? 'button' : 'span'"
       v-for="group in groups"
       :key="group.key"
-      type="button"
+      :type="interactiveMarkers ? 'button' : undefined"
+      :role="interactiveMarkers ? undefined : 'img'"
       class="cultural-map__pin"
-      :class="{ 'cultural-map__cluster': group.members.length > 1 }"
+      :class="{
+        'cultural-map__cluster': group.members.length > 1,
+        'cultural-map__marker--static': !interactiveMarkers,
+      }"
       :style="{ left: `${group.x}px`, top: `${group.y}px` }"
       :aria-label="
         group.members.length > 1
-          ? `${t('Ver grupo de eventos')}: ${group.members.length}`
+          ? `${t(interactiveMarkers ? 'Ver grupo de eventos' : 'Eventos de esta zona')}: ${group.members.length}`
           : group.members[0]!.label
       "
-      :aria-pressed="group.members.some((p) => p.id === selectedId)"
-      @click="activate(group.members)"
+      :aria-pressed="
+        interactiveMarkers ? group.members.some((p) => p.id === selectedId) : undefined
+      "
+      v-on="interactiveMarkers ? { click: () => activate(group.members) } : {}"
     >
       <span v-if="group.members.length > 1">{{ group.members.length }}</span
       ><span v-else class="cultural-map__pin-shape"
         ><span>{{ group.members[0]!.demo ? 'D' : '•' }}</span></span
       >
-    </button>
+    </component>
     <p v-if="tileFailed" class="cultural-map__tile-warning" role="status">
       {{ t('No cargó parte del fondo; los puntos y la lista siguen disponibles.') }}
     </p>

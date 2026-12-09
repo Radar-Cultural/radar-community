@@ -1,4 +1,9 @@
 {
+  "Tu ubicación": {
+    "en": "Your location",
+    "fr": "Votre position",
+    "pt": "Sua localização"
+  },
   "Agenda": {
     "en": "Events",
     "fr": "Agenda",

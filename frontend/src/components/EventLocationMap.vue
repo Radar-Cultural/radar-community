@@ -13,8 +13,11 @@ const points = computed(() => [
 let alive = true
 let frame = 0
 let motion: MediaQueryList | null = null
+function reducedMotion() {
+  return Boolean(motion?.matches || document.documentElement.hasAttribute('data-reduce-motion'))
+}
 function motionChange() {
-  if (motion?.matches && actualDistance.value !== null) {
+  if (reducedMotion() && state.value === 'calculating' && actualDistance.value !== null) {
     cancelAnimationFrame(frame)
     shownDistance.value = actualDistance.value
     state.value = 'ready'
@@ -45,7 +48,7 @@ function locate() {
       message.value =
         'Distancia calculada en este navegador. La ubicación no se guarda ni se asocia con tu cuenta.'
       cancelAnimationFrame(frame)
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (reducedMotion()) {
         shownDistance.value = distance
         state.value = 'ready'
         return
@@ -73,9 +76,11 @@ function locate() {
 onMounted(() => {
   motion = matchMedia('(prefers-reduced-motion: reduce)')
   motion.addEventListener('change', motionChange)
+  window.addEventListener('radar-accessibility-change', motionChange)
 })
 onUnmounted(() => {
   motion?.removeEventListener('change', motionChange)
+  window.removeEventListener('radar-accessibility-change', motionChange)
   alive = false
   cancelAnimationFrame(frame)
 })
@@ -113,6 +118,7 @@ onUnmounted(() => {
         :connect-origin="!!origin"
         :busy="state === 'calculating'"
         :zoom="13"
+        :interactive-markers="false"
         :label="`Ubicación de ${label}`"
         @error="message = $event"
       />

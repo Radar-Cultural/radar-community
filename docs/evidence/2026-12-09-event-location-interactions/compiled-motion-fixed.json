@@ -1,0 +1,62 @@
+[
+  {
+    "test": "site-before",
+    "start": "104.5 km",
+    "target": "104.5 kilómetros",
+    "after": "104.5 km",
+    "disabled": false,
+    "settled": "104.5 km",
+    "listenerBefore": 2,
+    "listenerAfter": 0,
+    "finalDistance": "104.5 km"
+  },
+  {
+    "test": "os-before",
+    "start": "104.5 km",
+    "target": "104.5 kilómetros",
+    "after": "104.5 km",
+    "disabled": false,
+    "settled": "104.5 km",
+    "listenerBefore": 2,
+    "listenerAfter": 0,
+    "finalDistance": "104.5 km"
+  },
+  {
+    "test": "site-during",
+    "start": "5.1 km",
+    "target": "104.5 kilómetros",
+    "after": "104.5 km",
+    "disabled": false,
+    "settled": "104.5 km",
+    "listenerBefore": 2,
+    "listenerAfter": 0,
+    "finalDistance": "104.5 km"
+  },
+  {
+    "test": "os-during",
+    "start": "5 km",
+    "target": "104.5 kilómetros",
+    "after": "104.5 km",
+    "disabled": false,
+    "settled": "104.5 km",
+    "listenerBefore": 2,
+    "listenerAfter": 0,
+    "finalDistance": "104.5 km"
+  },
+  {
+    "test": "site-reset",
+    "start": "104.5 km",
+    "target": "104.5 kilómetros",
+    "after": "104.5 km",
+    "disabled": false,
+    "settled": "104.5 km",
+    "reset": {
+      "resetSample": "20.8 km",
+      "resetDisabled": true,
+      "resetFinal": "104.5 km"
+    },
+    "listenerBefore": 2,
+    "listenerAfter": 0,
+    "finalDistance": "104.5 km"
+  }
+]
