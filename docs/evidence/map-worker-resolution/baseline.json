@@ -1,0 +1,25 @@
+{
+  "fixture": "CulturalMap.vue + real MapLibre worker and GeoJSON cluster",
+  "tileDouble": "OSM raster: 1px PNG",
+  "outcome": "timeout",
+  "renderer": "webgl",
+  "ready": "true",
+  "workers": [],
+  "workerResponses": [],
+  "webgl2": true,
+  "clusterCount": 0,
+  "groupButtons": [],
+  "errors": [
+    "e.endsWith is not a function",
+    "e.endsWith is not a function",
+    "e.endsWith is not a function",
+    "e.endsWith is not a function",
+    "e.endsWith is not a function",
+    "e.endsWith is not a function"
+  ],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "mapErrors": [],
+  "data": "Dos puntos FICTICIOS, sin persistencia ni backend."
+}
