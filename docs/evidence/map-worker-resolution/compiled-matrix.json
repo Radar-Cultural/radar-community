@@ -1,0 +1,326 @@
+[
+  {
+    "v": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "surface": "detail",
+    "status": 200,
+    "width": [1440, 1440],
+    "renderer": "webgl",
+    "pins": 1,
+    "errors": [],
+    "http": [[403, "LOCAL_PREVIEW_ORIGIN/api/v1/auth/me/"]],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["radarcultural.mx", "tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "surface": "map",
+    "status": 200,
+    "width": [1440, 1440],
+    "renderer": "webgl",
+    "pins": 4,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "surface": "widget",
+    "status": 200,
+    "width": [1440, 1440],
+    "renderer": "webgl",
+    "pins": 3,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "surface": "detail",
+    "status": 200,
+    "width": [1440, 1440],
+    "renderer": "webgl",
+    "pins": 1,
+    "errors": [],
+    "http": [[403, "LOCAL_PREVIEW_ORIGIN/api/v1/auth/me/"]],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["radarcultural.mx", "tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "surface": "map",
+    "status": 200,
+    "width": [1440, 1440],
+    "renderer": "webgl",
+    "pins": 4,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "surface": "widget",
+    "status": 200,
+    "width": [1440, 1440],
+    "renderer": "webgl",
+    "pins": 3,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "surface": "detail",
+    "status": 200,
+    "width": [768, 768],
+    "renderer": "webgl",
+    "pins": 1,
+    "errors": [],
+    "http": [[403, "LOCAL_PREVIEW_ORIGIN/api/v1/auth/me/"]],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["radarcultural.mx", "tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "surface": "map",
+    "status": 200,
+    "width": [768, 768],
+    "renderer": "webgl",
+    "pins": 4,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "surface": "widget",
+    "status": 200,
+    "width": [768, 768],
+    "renderer": "webgl",
+    "pins": 3,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "surface": "detail",
+    "status": 200,
+    "width": [768, 768],
+    "renderer": "webgl",
+    "pins": 1,
+    "errors": [],
+    "http": [[403, "LOCAL_PREVIEW_ORIGIN/api/v1/auth/me/"]],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["radarcultural.mx", "tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "surface": "map",
+    "status": 200,
+    "width": [768, 768],
+    "renderer": "webgl",
+    "pins": 4,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "surface": "widget",
+    "status": 200,
+    "width": [768, 768],
+    "renderer": "webgl",
+    "pins": 3,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "surface": "detail",
+    "status": 200,
+    "width": [390, 390],
+    "renderer": "webgl",
+    "pins": 1,
+    "errors": [],
+    "http": [[403, "LOCAL_PREVIEW_ORIGIN/api/v1/auth/me/"]],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["radarcultural.mx", "tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "surface": "map",
+    "status": 200,
+    "width": [390, 390],
+    "renderer": "webgl",
+    "pins": 4,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "surface": "widget",
+    "status": 200,
+    "width": [390, 390],
+    "renderer": "webgl",
+    "pins": 3,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "surface": "detail",
+    "status": 200,
+    "width": [390, 390],
+    "renderer": "webgl",
+    "pins": 1,
+    "errors": [],
+    "http": [[403, "LOCAL_PREVIEW_ORIGIN/api/v1/auth/me/"]],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["radarcultural.mx", "tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "surface": "map",
+    "status": 200,
+    "width": [390, 390],
+    "renderer": "webgl",
+    "pins": 4,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  },
+  {
+    "v": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "surface": "widget",
+    "status": 200,
+    "width": [390, 390],
+    "renderer": "webgl",
+    "pins": 3,
+    "errors": [],
+    "http": [],
+    "workers": [
+      [200, "LOCAL_PREVIEW_ORIGIN/assets/maplibre-gl-worker-0LGx899i.js"]
+    ],
+    "blockedHosts": ["tile.openstreetmap.org"]
+  }
+]

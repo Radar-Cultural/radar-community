@@ -497,13 +497,13 @@ async function initializeMap() {
       useFallback('El mapa avanzado no respondió. Puedes continuar con el mapa 2D.')
   }, 10000)
   try {
-    const [mapLibrary, workerModule] = await Promise.all([
+    const [mapLibrary, { default: workerUrl }] = await Promise.all([
       import('maplibre-gl'),
-      import('maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'),
+      import('../map/workerUrl'),
     ])
     lib = mapLibrary
     if (!alive || attempt !== initializationAttempt || fallback.value) return
-    lib.setWorkerUrl(workerModule.default)
+    lib.setWorkerUrl(workerUrl)
     map = new lib.Map({
       container: element.value!,
       center: props.center ? [props.center.lon, props.center.lat] : [0, 22],

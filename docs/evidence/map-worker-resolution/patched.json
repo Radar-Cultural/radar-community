@@ -1,0 +1,26 @@
+{
+  "fixture": "CulturalMap.vue + real MapLibre worker and GeoJSON cluster",
+  "tileDouble": "OSM raster: 1px PNG",
+  "outcome": "cluster",
+  "renderer": "webgl",
+  "ready": "true",
+  "workers": [
+    "http://LOCAL_VITE_ORIGIN/maplibre-gl-worker.mjs?worker_file&type=module"
+  ],
+  "workerResponses": [
+    {
+      "status": 200,
+      "type": "text/javascript",
+      "url": "http://LOCAL_VITE_ORIGIN/maplibre-gl-worker.mjs?worker_file&type=module"
+    }
+  ],
+  "webgl2": true,
+  "clusterCount": 1,
+  "groupButtons": ["Evento A", "Evento B"],
+  "errors": [],
+  "consoleErrors": [],
+  "failedRequests": [],
+  "httpErrors": [],
+  "mapErrors": [],
+  "data": "Dos puntos FICTICIOS, sin persistencia ni backend."
+}
