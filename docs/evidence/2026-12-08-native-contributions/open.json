@@ -1,0 +1,282 @@
+{
+  "scope": "Real own API/SQLite; FICTICIA accounts/contributions, 3 seed DEMO events; GitHub recorded public fields only",
+  "cases": [
+    {
+      "lang": "es",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "labels": true,
+      "originalPublicContent": true,
+      "overflow": false
+    }
+  ],
+  "flows": [
+    {
+      "lang": "es",
+      "create201": true,
+      "edit": true,
+      "originalContentPreserved": true,
+      "consentsRequired": true,
+      "keyboardCancelAndFocus": true,
+      "submit": true,
+      "withdraw": true,
+      "logicalDiscard": true,
+      "draftForClosedChannel": true,
+      "jsErrors": []
+    },
+    {
+      "lang": "en",
+      "create201": true,
+      "edit": true,
+      "originalContentPreserved": true,
+      "consentsRequired": true,
+      "keyboardCancelAndFocus": true,
+      "submit": true,
+      "withdraw": true,
+      "logicalDiscard": true,
+      "draftForClosedChannel": true,
+      "jsErrors": []
+    },
+    {
+      "lang": "fr",
+      "create201": true,
+      "edit": true,
+      "originalContentPreserved": true,
+      "consentsRequired": true,
+      "keyboardCancelAndFocus": true,
+      "submit": true,
+      "withdraw": true,
+      "logicalDiscard": true,
+      "draftForClosedChannel": true,
+      "jsErrors": []
+    },
+    {
+      "lang": "pt",
+      "create201": true,
+      "edit": true,
+      "originalContentPreserved": true,
+      "consentsRequired": true,
+      "keyboardCancelAndFocus": true,
+      "submit": true,
+      "withdraw": true,
+      "logicalDiscard": true,
+      "draftForClosedChannel": true,
+      "jsErrors": []
+    }
+  ],
+  "status": "PASS",
+  "rateLimitObservation": {
+    "publicAnonymousReads429": 2,
+    "limitPreserved": "30/min",
+    "ownMutationFlowsPassed": true,
+    "note": "Rapid repeated mutations also refreshed public lists; errors were controlled, not a positive no-HTTP-error claim."
+  }
+}

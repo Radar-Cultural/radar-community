@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { computed, nextTick, ref } from 'vue'
 import { repositoryUrl } from '../api/github'
 import { createProposal } from '../api/proposals'
@@ -21,11 +22,11 @@ const title = ref(''),
   copied = ref(false),
   copyError = ref(false)
 const reviewHeading = ref<HTMLHeadingElement | null>(null)
-const prefix = computed(() => (props.kind === 'suggestion' ? 'Sugerencia' : 'Propuesta'))
+const prefix = computed(() => t(props.kind === 'suggestion' ? 'Sugerencia' : 'Propuesta'))
 const fullTitle = computed(() => `${prefix.value}: ${title.value.trim()}`)
 const draft = computed(
   () =>
-    `# ${fullTitle.value}\n\n## Necesidad\n${problem.value.trim()}\n\n## ${props.kind === 'suggestion' ? 'Mejora sugerida' : 'Propuesta y resultado esperado'}\n${proposal.value.trim()}${alternatives.value.trim() ? `\n\n## Alternativas\n${alternatives.value.trim()}` : ''}\n\nÁrea: Comunidad · Preparado desde Radar Cultural`,
+    `# ${fullTitle.value}\n\n## ${t('Necesidad')}\n${problem.value.trim()}\n\n## ${t(props.kind === 'suggestion' ? 'Mejora sugerida' : 'Propuesta y resultado esperado')}\n${proposal.value.trim()}${alternatives.value.trim() ? `\n\n## ${t('Alternativas')}\n${alternatives.value.trim()}` : ''}\n\n${t('Área: Comunidad · Preparado desde Radar Cultural')}`,
 )
 const url = computed(() => {
   const result = new URL(`${repositoryUrl}/issues/new`)
@@ -34,7 +35,7 @@ const url = computed(() => {
   result.searchParams.set('problem', problem.value.trim())
   result.searchParams.set(
     'proposal',
-    `${proposal.value.trim()}\n\nÁrea: Comunidad · Preparado desde Radar Cultural`,
+    `${proposal.value.trim()}\n\n${t('Área: Comunidad · Preparado desde Radar Cultural')}`,
   )
   if (alternatives.value.trim()) result.searchParams.set('alternatives', alternatives.value.trim())
   return result.toString()
@@ -78,11 +79,11 @@ async function saveNative() {
       kind: props.kind,
       title: fullTitle.value,
       body: [
-        'Necesidad',
+        t('Necesidad'),
         problem.value.trim(),
-        props.kind === 'suggestion' ? 'Mejora sugerida' : 'Propuesta y resultado esperado',
+        t(props.kind === 'suggestion' ? 'Mejora sugerida' : 'Propuesta y resultado esperado'),
         proposal.value.trim(),
-        ...(alternatives.value.trim() ? ['Alternativas', alternatives.value.trim()] : []),
+        ...(alternatives.value.trim() ? [t('Alternativas'), alternatives.value.trim()] : []),
       ].join('\n\n'),
       links: [],
     })
@@ -106,12 +107,12 @@ async function saveNative() {
 
 <template>
   <div class="community-composer">
-    <p class="community-composer__note" role="status">{{ nativeNotice }}</p>
-    <p v-if="nativeError" role="alert">{{ nativeError }}</p>
+    <p class="community-composer__note" role="status">{{ t(nativeNotice) }}</p>
+    <p v-if="nativeError" role="alert">{{ t(nativeError) }}</p>
     <form v-if="!prepared" @submit.prevent="prepare">
-      <label :for="`${kind}-title`">Título</label
+      <label :for="`${kind}-title`">{{ t('Título') }}</label
       ><input :id="`${kind}-title`" v-model="title" required maxlength="100" autocomplete="off" />
-      <label :for="`${kind}-problem`">¿Qué necesitas mejorar?</label
+      <label :for="`${kind}-problem`">{{ t('¿Qué necesitas mejorar?') }}</label
       ><textarea
         :id="`${kind}-problem`"
         v-model="problem"
@@ -121,51 +122,61 @@ async function saveNative() {
         :aria-describedby="`${kind}-privacy`"
       />
       <label :for="`${kind}-proposal`">{{
-        kind === 'suggestion' ? '¿Qué cambio sugieres?' : '¿Qué propones y a quién le ayuda?'
+        t(kind === 'suggestion' ? '¿Qué cambio sugieres?' : '¿Qué propones y a quién le ayuda?')
       }}</label
       ><textarea :id="`${kind}-proposal`" v-model="proposal" required rows="4" maxlength="1400" />
       <template v-if="kind === 'proposal'">
-        <label :for="`${kind}-alternatives`">Alternativas que consideraste (opcional)</label>
+        <label :for="`${kind}-alternatives`">{{
+          t('Alternativas que consideraste (opcional)')
+        }}</label>
         <textarea :id="`${kind}-alternatives`" v-model="alternatives" rows="3" maxlength="600" />
       </template>
       <p :id="`${kind}-privacy`" class="community-composer__note">
-        Revisa el texto y evita datos personales, contraseñas o vulnerabilidades.
+        {{ t('Revisa el texto y evita datos personales, contraseñas o vulnerabilidades.') }}
         {{
-          nativeEnabled
-            ? 'Puedes guardar un borrador en Radar con tu cuenta y enviarlo a revisión, o continuar en GitHub.'
-            : 'La recepción en Radar no está habilitada. Puedes preparar el texto y continuar en GitHub; este formulario no se guarda automáticamente.'
+          t(
+            nativeEnabled
+              ? 'Puedes guardar un borrador en Radar con tu cuenta y enviarlo a revisión, o continuar en GitHub.'
+              : 'La recepción en Radar no está habilitada. Puedes preparar el texto y continuar en GitHub; este formulario no se guarda automáticamente.',
+          )
         }}
       </p>
       <button class="flow-button" type="submit">
-        Revisar {{ kind === 'suggestion' ? 'sugerencia' : 'propuesta' }}
+        {{ t(kind === 'suggestion' ? 'Revisar sugerencia' : 'Revisar propuesta') }}
         <span aria-hidden="true">↗</span>
       </button>
     </form>
     <div v-else class="community-composer__review">
-      <p class="flow-kicker">Antes de compartir</p>
+      <p class="flow-kicker">{{ t('Antes de compartir') }}</p>
       <h3 ref="reviewHeading" tabindex="-1">{{ fullTitle }}</h3>
       <dl>
         <div>
-          <dt>Necesidad</dt>
+          <dt>{{ t('Necesidad') }}</dt>
           <dd>{{ problem }}</dd>
         </div>
         <div>
-          <dt>{{ kind === 'suggestion' ? 'Mejora sugerida' : 'Propuesta' }}</dt>
+          <dt>{{ t(kind === 'suggestion' ? 'Mejora sugerida' : 'Propuesta') }}</dt>
           <dd>{{ proposal }}</dd>
         </div>
         <div v-if="alternatives">
-          <dt>Alternativas</dt>
+          <dt>{{ t('Alternativas') }}</dt>
           <dd>{{ alternatives }}</dd>
         </div>
       </dl>
       <p class="community-composer__note">
-        Continuar abre el formulario del repositorio. Necesitas una cuenta de GitHub y confirmar el
-        envío allí. No se ha publicado nada todavía.
+        {{
+          t(
+            'Continuar abre el formulario del repositorio. Necesitas una cuenta de GitHub y confirmar el envío allí. No se ha publicado nada todavía.',
+          )
+        }}
       </p>
       <template v-if="nativeEnabled">
         <p class="community-composer__note">
-          Guardar en Radar crea un borrador privado. El envío a revisión y la publicación editorial
-          son pasos distintos; no se crea ninguna issue de GitHub.
+          {{
+            t(
+              'Guardar en Radar crea un borrador privado. El envío a revisión y la publicación editorial son pasos distintos; no se crea ninguna issue de GitHub.',
+            )
+          }}
         </p>
         <button
           v-if="signedIn"
@@ -174,26 +185,30 @@ async function saveNative() {
           :disabled="savingNative"
           @click="saveNative"
         >
-          {{ savingNative ? 'Guardando…' : 'Guardar borrador en Radar' }}
+          {{ t(savingNative ? 'Guardando…' : 'Guardar borrador en Radar') }}
         </button>
-        <a v-else class="flow-button flow-button--quiet" href="/cuenta/"
-          >Entrar para guardar en Radar ↗</a
-        >
+        <a v-else class="flow-button flow-button--quiet" href="/cuenta/">{{
+          t('Entrar para guardar en Radar ↗')
+        }}</a>
       </template>
       <p v-if="longUrl" class="community-composer__note">
-        El texto es demasiado largo para el enlace. Copia el borrador completo y pégalo en el
-        formulario de GitHub.
+        {{
+          t(
+            'El texto es demasiado largo para el enlace. Copia el borrador completo y pégalo en el formulario de GitHub.',
+          )
+        }}
       </p>
       <div class="community-composer__actions">
         <a class="flow-button" :href="destination" target="_blank" rel="noopener noreferrer"
-          >Continuar en GitHub <span aria-hidden="true">↗</span></a
-        ><button type="button" @click="edit">Editar texto</button
+          >{{ t('Continuar en GitHub') }} <span aria-hidden="true">↗</span></a
+        ><button type="button" @click="edit">{{ t('Editar texto') }}</button
         ><button type="button" @click="copy">
-          {{ copied ? 'Borrador copiado' : 'Copiar borrador' }}
+          {{ t(copied ? 'Borrador copiado' : 'Copiar borrador') }}
         </button>
       </div>
-      <label v-if="copyError" :for="`${kind}-copy`"
-        >No se pudo copiar. Selecciona el borrador y cópialo manualmente.</label
+      <label v-if="copyError" :for="`${kind}-copy`">{{
+        t('No se pudo copiar. Selecciona el borrador y cópialo manualmente.')
+      }}</label
       ><textarea
         v-if="copyError"
         :id="`${kind}-copy`"

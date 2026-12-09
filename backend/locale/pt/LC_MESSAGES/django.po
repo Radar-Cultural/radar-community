@@ -169,11 +169,17 @@ msgstr "Atividade, versões e verificações obtidas do GitHub. Explore o códig
 msgid "Actualizada:"
 msgstr "Atualizada:"
 
+msgid "Actualizar"
+msgstr "Atualizar"
+
 msgid "Actualizar automáticamente"
 msgstr "Atualizar automaticamente"
 
 msgid "Actualizar avisos"
 msgstr "Atualizar avisos"
+
+msgid "Actualizar mis aportaciones"
+msgstr "Atualizar minhas contribuições"
 
 msgid "Actualizar repositorio"
 msgstr "Atualizar repositório"
@@ -244,6 +250,12 @@ msgstr "Ao redor do seu ponto"
 msgid "Alta sin nombre"
 msgstr "Cadastro sem nome"
 
+msgid "Alternativas"
+msgstr "Alternativas"
+
+msgid "Alternativas que consideraste (opcional)"
+msgstr "Alternativas consideradas (opcional)"
+
 msgid "Animar puntos"
 msgstr "Animar pontos"
 
@@ -307,8 +319,23 @@ msgstr "Adicionar Radar à tela inicial"
 msgid "Añadir al calendario ↓"
 msgstr "Adicionar ao calendário ↓"
 
+msgid "Aún no tienes aportaciones de este tipo en Radar."
+msgstr "Você ainda não tem contribuições deste tipo no Radar."
+
 msgid "Aún no tienes solicitudes de organización."
 msgstr "Você ainda não tem solicitações de organização."
+
+msgid "Borrador"
+msgstr "Rascunho"
+
+msgid "Borrador copiado"
+msgstr "Rascunho copiado"
+
+msgid "Borrador descartado."
+msgstr "Rascunho descartado."
+
+msgid "Borrador guardado en Radar. Revisa el texto en Mis aportaciones y confirma su envío a revisión."
+msgstr "Rascunho salvo no Radar. Confira o texto em Minhas contribuições e confirme o envio para revisão."
 
 msgid "Borrador recibido"
 msgstr "Rascunho recebido"
@@ -388,6 +415,9 @@ msgstr "Mudar para modo escuro"
 msgid "Cambiar tema"
 msgstr "Alterar tema"
 
+msgid "Cambios guardados en tu borrador."
+msgstr "Alterações salvas no seu rascunho."
+
 msgid "Cambios y retiradas de la propia conexión; cursor firmado, páginas acotadas y revalidación pública"
 msgstr "Alterações e retiradas da própria conexão; cursor assinado, páginas limitadas e revalidação pública"
 
@@ -402,6 +432,9 @@ msgstr "Cancelado"
 
 msgid "Cancelar"
 msgstr "Cancelar"
+
+msgid "Cancelar edición"
+msgstr "Cancelar edição"
 
 msgid "Cancelar selección"
 msgstr "Cancelar seleção"
@@ -496,6 +529,9 @@ msgstr "Compartilhe a cultura"
 msgid "Comparte los encuentros que construyen comunidad"
 msgstr "Compartilhe encontros que constroem comunidade"
 
+msgid "Compartidas en Radar"
+msgstr "Compartilhadas no Radar"
+
 msgid "Compartir"
 msgstr "Compartilhar"
 
@@ -565,17 +601,35 @@ msgstr "Configurar lembretes no Radar"
 msgid "Configurar un widget ↗"
 msgstr "Configurar um widget ↗"
 
+msgid "Confirma ambas declaraciones para enviar a revisión."
+msgstr "Confirme ambas as declarações para enviar à revisão."
+
 msgid "Confirmar"
 msgstr "Confirmar"
 
 msgid "Confirmar contraseña nueva"
 msgstr "Confirmar nova senha"
 
+msgid "Confirmar descarte"
+msgstr "Confirmar descarte"
+
 msgid "Confirmar en la fuente ↗"
 msgstr "Confirmar na fonte ↗"
 
+msgid "Confirmar envío a revisión"
+msgstr "Confirmar envio para revisão"
+
 msgid "Confirmar mi correo"
 msgstr "Confirmar meu e-mail"
+
+msgid "Confirmar retirada"
+msgstr "Confirmar retirada"
+
+msgid "Confirmo que esta aportación respeta el"
+msgstr "Confirmo que esta contribuição respeita o"
+
+msgid "Confirmo que este texto y sus enlaces pueden publicarse después de la revisión editorial."
+msgstr "Confirmo que este texto e seus links podem ser publicados após revisão editorial."
 
 msgid "Confirmo que los datos y fuentes son correctos."
 msgstr "Confirmo que os dados e as fontes estão corretos."
@@ -625,6 +679,9 @@ msgstr "Consulte os dados estruturados desta ficha e preserve sua fonte ao reuti
 msgid "Consulta quién organiza cada evento y quién comparte su información."
 msgstr "Consulte quem organiza cada evento e quem compartilha suas informações."
 
+msgid "Consultando aportaciones públicas…"
+msgstr "Carregando contribuições públicas…"
+
 msgid "Consultando el repositorio"
 msgstr "Consultando o repositório"
 
@@ -639,6 +696,9 @@ msgstr "Consultando organizações…"
 
 msgid "Consultando tareas de GitHub"
 msgstr "Consultando tarefas do GitHub"
+
+msgid "Consultando tus aportaciones…"
+msgstr "Carregando suas contribuições…"
 
 msgid "Consultando tus equipos…"
 msgstr "Carregando suas equipes…"
@@ -682,8 +742,14 @@ msgstr "Consultar todas as sessões"
 msgid "Contacto para recuperar el acceso:"
 msgstr "Contato para recuperar o acesso:"
 
+msgid "Continuar abre el formulario del repositorio. Necesitas una cuenta de GitHub y confirmar el envío allí. No se ha publicado nada todavía."
+msgstr "Continuar abre o formulário do repositório. Você precisa de uma conta no GitHub e deve confirmar o envio lá. Nada foi publicado ainda."
+
 msgid "Continuar después del recorrido"
 msgstr "Continuar após o percurso"
+
+msgid "Continuar en GitHub"
+msgstr "Continuar no GitHub"
 
 msgid "Continuar sin el recorrido ↓"
 msgstr "Pular o percurso ↓"
@@ -720,6 +786,9 @@ msgstr "Coordenação técnica"
 
 msgid "Copia el enlace manualmente"
 msgstr "Copie o link manualmente"
+
+msgid "Copiar borrador"
+msgstr "Copiar rascunho"
 
 msgid "Copiar comando"
 msgstr "Copiar comando"
@@ -841,6 +910,9 @@ msgstr "Baixar OpenAPI"
 msgid "Descargar contrato OpenAPI ↗"
 msgstr "Baixar contrato OpenAPI ↗"
 
+msgid "Descartar borrador"
+msgstr "Descartar rascunho"
+
 msgid "Descartar este enlace"
 msgstr "Descartar este link"
 
@@ -919,8 +991,20 @@ msgstr "Edição"
 msgid "Edición de borradores"
 msgstr "Edição de rascunhos"
 
+msgid "Editar borrador"
+msgstr "Editar rascunho"
+
+msgid "Editar mi borrador"
+msgstr "Editar meu rascunho"
+
+msgid "Editar texto"
+msgstr "Editar texto"
+
 msgid "El acceso aprobado aparece en Tus equipos. Usa cuentas personales e invitaciones para colaborar."
 msgstr "O acesso aprovado aparece em Suas equipes. Use contas pessoais e convites para colaborar."
+
+msgid "El canal público de aportaciones está temporalmente cerrado."
+msgstr "O canal de contribuições públicas está temporariamente fechado."
 
 msgid "El contrato especifica autenticación Bearer para estos clientes servidor a servidor. No uses esta credencial desde un navegador; el panel continúa usando sesión y CSRF."
 msgstr "O contrato especifica autenticação Bearer para clientes entre servidores. Não use esta credencial no navegador; o painel usa sessão e CSRF."
@@ -942,6 +1026,9 @@ msgstr "O link fica apenas nesta tela. Ao confirmar, sessões anteriores são en
 
 msgid "El enlace sólo se conserva en esta pantalla. No se acepta automáticamente."
 msgstr "O link fica apenas nesta tela. Ele não é aceito automaticamente."
+
+msgid "El envío aún no hace pública la aportación."
+msgstr "O envio ainda não torna a contribuição pública."
 
 msgid "El envío de correo está temporalmente desactivado. Un enlace ya recibido se puede confirmar si sigue vigente."
 msgstr "O envio de e-mail está temporariamente desativado. Um link já recebido pode ser confirmado se ainda estiver válido."
@@ -984,6 +1071,9 @@ msgstr "O serviço está indisponível. Tente novamente em instantes."
 
 msgid "El servicio push no está disponible temporalmente."
 msgstr "O serviço push está temporariamente indisponível."
+
+msgid "El texto es demasiado largo para el enlace. Copia el borrador completo y pégalo en el formulario de GitHub."
+msgstr "O texto é longo demais para o link. Copie o rascunho completo e cole no formulário do GitHub."
 
 msgid "El widget público no escribe en Radar. Una conexión de sitio es un canal independiente, autenticado y moderado: el servidor externo propone cambios, y Radar conserva la publicación canónica."
 msgstr "O widget público não escreve no Radar. Uma conexão de site é um canal independente, autenticado e moderado: o servidor propõe alterações e o Radar mantém a publicação canônica."
@@ -1033,6 +1123,9 @@ msgstr "Na agenda ·"
 msgid "En línea"
 msgstr "Online"
 
+msgid "En revisión"
+msgstr "Em revisão"
+
 msgid "En tu sitio"
 msgstr "No seu site"
 
@@ -1066,11 +1159,17 @@ msgstr "Link copiado. Compartilhe apenas com a pessoa convidada."
 msgid "Enlace manual"
 msgstr "Link manual"
 
+msgid "Enlaces públicos, uno por línea (opcional)"
+msgstr "Links públicos, um por linha (opcional)"
+
 msgid "Entender relaciones e identidad externa ↗"
 msgstr "Entender relações e identidade externa ↗"
 
 msgid "Entra a tu espacio"
 msgstr "Entre no seu espaço"
+
+msgid "Entra en tu cuenta"
+msgstr "Entre na sua conta"
 
 msgid "Entra para guardar y recordar este evento ↗"
 msgstr "Entre para salvar este evento e definir um lembrete ↗"
@@ -1084,11 +1183,20 @@ msgstr "Entrada gratuita"
 msgid "Entrar"
 msgstr "Entrar"
 
+msgid "Entrar para guardar en Radar ↗"
+msgstr "Entrar para salvar no Radar ↗"
+
 msgid "Entre otros encuentros culturales"
 msgstr "Entre outros encontros culturais"
 
 msgid "Entrega de invitación"
 msgstr "Entrega do convite"
+
+msgid "Enviada a revisión. Todavía no es pública."
+msgstr "Enviada para revisão. Ainda não é pública."
+
+msgid "Enviar a revisión"
+msgstr "Enviar para revisão"
 
 msgid "Enviar borrador a revisión"
 msgstr "Enviar rascunho para revisão"
@@ -1321,8 +1429,17 @@ msgstr "Salvando…"
 msgid "Guardar"
 msgstr "Salvar"
 
+msgid "Guardar borrador en Radar"
+msgstr "Salvar rascunho no Radar"
+
 msgid "Guardar borrador privado"
 msgstr "Salvar rascunho privado"
+
+msgid "Guardar cambios"
+msgstr "Salvar alterações"
+
+msgid "Guardar en Radar crea un borrador privado. El envío a revisión y la publicación editorial son pasos distintos; no se crea ninguna issue de GitHub."
+msgstr "Salvar no Radar cria um rascunho privado. O envio para revisão e a publicação editorial são etapas distintas; nenhuma issue do GitHub é criada."
 
 msgid "Guardar evento y recordatorio"
 msgstr "Salvar evento e lembrete"
@@ -1386,6 +1503,9 @@ msgstr "Imagem:"
 
 msgid "Incluye funciones en curso con actividades pendientes"
 msgstr "Inclui sessões em andamento com atividades futuras"
+
+msgid "Incluye hasta cinco enlaces públicos, uno por línea."
+msgstr "Inclua até cinco links públicos, um por linha."
 
 msgid "Información"
 msgstr "Informações"
@@ -1452,6 +1572,9 @@ msgstr "Abrir link do evento ↗"
 
 msgid "Ir al inicio"
 msgstr "Ir para o início"
+
+msgid "Issue vinculada en GitHub ↗"
+msgstr "Issue vinculada no GitHub ↗"
 
 msgid "Issues y PR abiertos"
 msgstr "Issues e PRs abertas"
@@ -1525,6 +1648,12 @@ msgstr "Esta página do GitHub não contém tarefas com título de sugestão. Vo
 msgid "La recepción de solicitudes está pausada. Puedes consultar o retirar las tuyas."
 msgstr "O recebimento está pausado. Você pode consultar ou retirar suas solicitações."
 
+msgid "La recepción en Radar no está habilitada. Puedes preparar el texto y continuar en GitHub; este formulario no se guarda automáticamente."
+msgstr "O recebimento no Radar não está habilitado. Você pode preparar o texto e continuar no GitHub; este formulário não é salvo automaticamente."
+
+msgid "La recepción está cerrada. Puedes consultar tus aportaciones y solicitar su retirada."
+msgstr "O recebimento está fechado. Você pode consultar suas contribuições e solicitar a retirada."
+
 msgid "La respuesta incluye"
 msgstr "A resposta inclui"
 
@@ -1563,6 +1692,9 @@ msgstr "Leitura sem conta"
 
 msgid "Lee la primera página"
 msgstr "Leia a primeira página"
+
+msgid "Leer aportación"
+msgstr "Ler contribuição"
 
 msgid "Licencia de la imagen ↗"
 msgstr "Licença da imagem ↗"
@@ -1636,6 +1768,9 @@ msgstr "Mapa em tela cheia"
 msgid "Mapa interactivo de eventos"
 msgstr "Mapa interativo de eventos"
 
+msgid "Mejora sugerida"
+msgstr "Melhoria sugerida"
+
 msgid "Menor distancia"
 msgstr "Menor distância"
 
@@ -1647,6 +1782,9 @@ msgstr "Meu perfil"
 
 msgid "Mi sitio y Radar"
 msgstr "Meu site e Radar"
+
+msgid "Mis aportaciones"
+msgstr "Minhas contribuições"
 
 msgid "Modalidad"
 msgstr "Modalidade"
@@ -1698,6 +1836,9 @@ msgstr "Mais convites"
 
 msgid "Máximo de eventos"
 msgstr "Máximo de eventos"
+
+msgid "Necesidad"
+msgstr "Necessidade"
 
 msgid "Neutral"
 msgstr "Neutra"
@@ -1768,8 +1909,14 @@ msgstr "Não foi possível consultar as organizações."
 msgid "No se pudieron cargar los recordatorios."
 msgstr "Não foi possível carregar os lembretes."
 
+msgid "No se pudieron consultar las aportaciones de Radar."
+msgstr "Não foi possível carregar as contribuições do Radar."
+
 msgid "No se pudieron consultar las versiones. Usa Actualizar repositorio para reintentar."
 msgstr "Não foi possível consultar as versões. Use Atualizar repositório para tentar novamente."
+
+msgid "No se pudieron consultar tus aportaciones."
+msgstr "Não foi possível carregar suas contribuições."
 
 msgid "No se pudieron consultar tus eventos guardados."
 msgstr "Não foi possível consultar seus eventos salvos."
@@ -1782,6 +1929,9 @@ msgstr "Não foi possível abrir a ficha"
 
 msgid "No se pudo ampliar el mapa. Puedes seguir usándolo aquí."
 msgstr "Não foi possível abrir o mapa em tela cheia. Você pode continuar aqui."
+
+msgid "No se pudo completar la solicitud."
+msgstr "Não foi possível concluir a solicitação."
 
 msgid "No se pudo completar. Vuelve a intentar."
 msgstr "Não foi possível concluir. Tente novamente."
@@ -1801,11 +1951,17 @@ msgstr "Não foi possível consultar a disponibilidade de contribuições no Rad
 msgid "No se pudo copiar. El comando está seleccionado: cópialo manualmente."
 msgstr "Não foi possível copiar. O comando está selecionado: copie-o manualmente."
 
+msgid "No se pudo copiar. Selecciona el borrador y cópialo manualmente."
+msgstr "Não foi possível copiar. Selecione o rascunho e copie manualmente."
+
 msgid "No se pudo eliminar."
 msgstr "Não foi possível remover."
 
 msgid "No se pudo enviar el correo"
 msgstr "Não foi possível enviar o e-mail"
+
+msgid "No se pudo guardar el borrador."
+msgstr "Não foi possível salvar o rascunho."
 
 msgid "No se pudo guardar."
 msgstr "Não foi possível salvar."
@@ -2023,11 +2179,23 @@ msgstr "Programado"
 msgid "Propone una versión con origin_id, revision y base_radar_revision; nunca publica por sí sola"
 msgstr "Propõe uma versão com origin_id, revision e base_radar_revision; nunca publica sozinha"
 
+msgid "Propuesta"
+msgstr "Proposta"
+
+msgid "Propuesta retirada de la consulta pública."
+msgstr "Proposta retirada da consulta pública."
+
+msgid "Propuesta y resultado esperado"
+msgstr "Proposta e resultado esperado"
+
 msgid "Propuestas"
 msgstr "Propostas"
 
 msgid "Propuestas de la página consultada"
 msgstr "Propostas desta página"
+
+msgid "Propuestas en Radar"
+msgstr "Propostas no Radar"
 
 msgid "Propuestas moderadas"
 msgstr "Propostas moderadas"
@@ -2065,6 +2233,9 @@ msgstr "Publicado por:"
 msgid "Publicación verificable"
 msgstr "Publicação verificável"
 
+msgid "Publicada ·"
+msgstr "Publicada ·"
+
 msgid "Publicar"
 msgstr "Publicar"
 
@@ -2076,6 +2247,9 @@ msgstr "Puebla, um museu, um teatro…"
 
 msgid "Puedes abrir sus detalles desde la lista."
 msgstr "Você pode abrir os detalhes pela lista."
+
+msgid "Puedes guardar un borrador en Radar con tu cuenta y enviarlo a revisión, o continuar en GitHub."
+msgstr "Com sua conta, você pode salvar um rascunho no Radar e enviar para revisão, ou continuar no GitHub."
 
 msgid "Punto actualizado. La distancia es en línea recta, no una ruta por calles."
 msgstr "Ponto atualizado. A distância é em linha reta, não um trajeto pelas ruas."
@@ -2089,11 +2263,17 @@ msgstr "Página"
 msgid "Páginas de eventos"
 msgstr "Páginas de eventos"
 
+msgid "Páginas de mis aportaciones"
+msgstr "Páginas das minhas contribuições"
+
 msgid "Páginas de solicitudes"
 msgstr "Páginas de solicitações"
 
 msgid "Páginas de tareas"
 msgstr "Páginas de tarefas"
+
+msgid "Pública"
+msgstr "Pública"
 
 msgid "Que nadie"
 msgstr "Que ninguém"
@@ -2164,6 +2344,9 @@ msgstr "Tentar novamente"
 msgid "Reintentar consulta de Radar"
 msgstr "Tentar consultar o Radar novamente"
 
+msgid "Reintentar consulta privada"
+msgstr "Tentar carregar minhas contribuições novamente"
+
 msgid "Release"
 msgstr "Versão"
 
@@ -2197,11 +2380,23 @@ msgstr "Respeite Retry-After e evite tentativas contínuas"
 msgid "Restablecer accesibilidad"
 msgstr "Redefinir acessibilidade"
 
+msgid "Retirada"
+msgstr "Retirada"
+
+msgid "Retirar aportación"
+msgstr "Retirar contribuição"
+
+msgid "Retirar mi aportación"
+msgstr "Retirar minha contribuição"
+
 msgid "Retirar solicitud"
 msgstr "Retirar solicitação"
 
 msgid "Revalida las fichas antes de mostrarlas. Borradores, retiradas y contenido oculto responden como inexistentes; las retiradas deben desaparecer también de la agenda que los consume. El catálogo no concede una licencia común sobre fotografías o descripciones."
 msgstr "Revalide as fichas antes de exibi-las. Rascunhos, retiradas e conteúdo oculto aparecem como inexistentes; retiradas também devem desaparecer das agendas clientes. O catálogo não concede licença comum sobre fotos ou descrições."
+
+msgid "Revisa el texto y evita datos personales, contraseñas o vulnerabilidades."
+msgstr "Confira o texto e evite dados pessoais, senhas ou vulnerabilidades."
 
 msgid "Revisa la configuración"
 msgstr "Revise a configuração"
@@ -2214,6 +2409,15 @@ msgstr "Revisado → agenda pública"
 
 msgid "Revisar"
 msgstr "Revisar"
+
+msgid "Revisar mi texto"
+msgstr "Revisar meu texto"
+
+msgid "Revisar propuesta"
+msgstr "Revisar proposta"
+
+msgid "Revisar sugerencia"
+msgstr "Revisar sugestão"
 
 msgid "Revisión editorial"
 msgstr "Revisão editorial"
@@ -2392,11 +2596,20 @@ msgstr "Enviar informações de um evento"
 msgid "Subrayar enlaces"
 msgstr "Sublinhar links"
 
+msgid "Sugerencia"
+msgstr "Sugestão"
+
 msgid "Sugerencias"
 msgstr "Sugestões"
 
 msgid "Sugerencias de la página consultada"
 msgstr "Sugestões desta página"
+
+msgid "Sugerencias en Radar"
+msgstr "Sugestões no Radar"
+
+msgid "Sólo aparecen las aportaciones aprobadas por revisión editorial. Radar y GitHub conservan conversaciones independientes."
+msgstr "Só aparecem contribuições aprovadas por revisão editorial. Radar e GitHub mantêm conversas independentes."
 
 msgid "Sólo en línea"
 msgstr "Somente online"
@@ -2437,6 +2650,9 @@ msgstr "Termina"
 msgid "Terminal · GET"
 msgstr "Terminal · GET"
 
+msgid "Texto de la aportación"
+msgstr "Texto da contribuição"
+
 msgid "Texto:"
 msgstr "Texto:"
 
@@ -2463,6 +2679,9 @@ msgstr "Todas"
 
 msgid "Todas las etiquetas"
 msgstr "Todas as etiquetas"
+
+msgid "Todavía no hay aportaciones aprobadas de este tipo."
+msgstr "Ainda não há contribuições aprovadas deste tipo."
 
 msgid "Todavía no perteneces a un equipo. La coordinación de Radar crea y verifica las organizaciones; después pueden invitarte."
 msgstr "Você ainda não faz parte de uma equipe. A coordenação do Radar cria e verifica as organizações; depois elas podem convidar você."
@@ -2511,6 +2730,9 @@ msgstr "Termos"
 
 msgid "Términos y condiciones"
 msgstr "Termos e condições"
+
+msgid "Título"
+msgstr "Título"
 
 msgid "Tú"
 msgstr "Você"
@@ -2719,6 +2941,9 @@ msgstr "construir em comunidade"
 msgid "controla el intercambio. La gestión privada vive en"
 msgstr "controla a troca. A gestão privada fica em"
 
+msgid "código de conducta"
+msgstr "código de conduta"
+
 msgid "define el vocabulario con el que Radar publica sus eventos."
 msgstr "define o vocabulário usado pelo Radar para publicar eventos."
 
@@ -2800,6 +3025,9 @@ msgstr "organização verificada"
 msgid "para cada escritura."
 msgstr "para cada escrita."
 
+msgid "para guardar y enviar una aportación a revisión."
+msgstr "para salvar e enviar uma contribuição para revisão."
+
 msgid "permite borradores propios y"
 msgstr "permite rascunhos próprios e"
 
@@ -2868,6 +3096,18 @@ msgstr "· Este é o estado daquela execução; ele não valida estas alteraçõ
 
 msgid "· Publica:"
 msgstr "· Publicação:"
+
+msgid "¿Qué cambio sugieres?"
+msgstr "Que mudança você sugere?"
+
+msgid "¿Qué necesitas mejorar?"
+msgstr "O que precisa melhorar?"
+
+msgid "¿Qué propones y a quién le ayuda?"
+msgstr "O que você propõe e quem se beneficia?"
+
+msgid "Área: Comunidad · Preparado desde Radar Cultural"
+msgstr "Área: Comunidade · Preparado no Radar Cultural"
 
 msgid "Última consulta del repositorio:"
 msgstr "Última consulta do repositório:"

@@ -1,0 +1,139 @@
+{
+  "method": "Vue 3.5 compiler template AST. Candidates require semantic review; not a count of confirmed untranslated messages. Script strings, backend error modules and full rendered route/state audit remain incomplete.",
+  "inspectedVueFiles": 48,
+  "beforeCandidates": 591,
+  "afterCandidates": 526,
+  "components": [
+    {
+      "file": "frontend/src/components/AccountPage.vue",
+      "candidates": 5,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/AgendaPage.vue",
+      "candidates": 60,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/BrandMark.vue",
+      "candidates": 2,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/CollaboratePage.vue",
+      "candidates": 2,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/ContributePage.vue",
+      "candidates": 89,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/CulturalMap.vue",
+      "candidates": 1,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/EmbedWidget.vue",
+      "candidates": 15,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/EventCardStack.vue",
+      "candidates": 6,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/EventLocationMap.vue",
+      "candidates": 7,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/EventPage.vue",
+      "candidates": 79,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/EventSaveControl.vue",
+      "candidates": 1,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/EventTile.vue",
+      "candidates": 4,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/HomeHero.vue",
+      "candidates": 1,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/InformationPage.vue",
+      "candidates": 65,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/MapFallback.vue",
+      "candidates": 2,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/MapPage.vue",
+      "candidates": 3,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/NotificationPanel.vue",
+      "candidates": 1,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/OrganizationRequestPanel.vue",
+      "candidates": 1,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/OrganizationsPage.vue",
+      "candidates": 1,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/PageLoading.vue",
+      "candidates": 1,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/PreferencePanel.vue",
+      "candidates": 14,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/RouteStory.vue",
+      "candidates": 1,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/SiteConnectionPanel.vue",
+      "candidates": 62,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/ValueScenes.vue",
+      "candidates": 5,
+      "status": "pending semantic and rendered review"
+    },
+    {
+      "file": "frontend/src/components/WidgetStudio.vue",
+      "candidates": 98,
+      "status": "pending semantic and rendered review"
+    }
+  ],
+  "scopedCompleted": [
+    "CommunityComposer.vue",
+    "NativeProposalBoard.vue",
+    "ConfirmAction.vue"
+  ],
+  "footer": "No fixed template text found; all literal t keys present in catalog. Browser review separate."
+}

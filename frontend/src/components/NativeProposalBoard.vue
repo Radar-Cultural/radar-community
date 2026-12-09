@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t, language } from '../i18n'
 import { nextTick, onUnmounted, ref, watch } from 'vue'
 import {
   publicProposals,
@@ -50,7 +51,9 @@ const labels = {
   withdrawn: 'Retirada',
 }
 const date = (value: string) =>
-  new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium' }).format(new Date(value))
+  new Intl.DateTimeFormat(language.value === 'es' ? 'es-MX' : language.value, {
+    dateStyle: 'medium',
+  }).format(new Date(value))
 const message = (cause: unknown) =>
   cause instanceof Error ? cause.message : 'No se pudo completar la solicitud.'
 async function loadPublic(page = 1) {
@@ -185,40 +188,43 @@ onUnmounted(() => {
   <section
     v-if="available"
     class="native-board"
-    :aria-label="kind === 'suggestion' ? 'Sugerencias en Radar' : 'Propuestas en Radar'"
+    :aria-label="t(kind === 'suggestion' ? 'Sugerencias en Radar' : 'Propuestas en Radar')"
   >
     <div class="native-board__heading">
-      <h3 :id="`${kind}-native-board-title`" tabindex="-1">Compartidas en Radar</h3>
+      <h3 :id="`${kind}-native-board-title`" tabindex="-1">{{ t('Compartidas en Radar') }}</h3>
       <button type="button" :disabled="publicState === 'loading'" @click="loadPublic(publicPage)">
-        Actualizar
+        {{ t('Actualizar') }}
       </button>
     </div>
     <p class="native-board__note">
-      Sólo aparecen las aportaciones aprobadas por revisión editorial. Radar y GitHub conservan
-      conversaciones independientes.
+      {{
+        t(
+          'Sólo aparecen las aportaciones aprobadas por revisión editorial. Radar y GitHub conservan conversaciones independientes.',
+        )
+      }}
     </p>
     <p v-if="publicState === 'disabled'" class="native-board__note">
-      El canal público de aportaciones está temporalmente cerrado.
+      {{ t('El canal público de aportaciones está temporalmente cerrado.') }}
     </p>
     <RequestLoader
       v-else-if="publicState === 'loading'"
-      text="Consultando aportaciones públicas…"
+      :text="t('Consultando aportaciones públicas…')"
     />
     <div v-else-if="publicState === 'error'" role="alert">
-      <p>No se pudieron consultar las aportaciones de Radar.</p>
-      <button type="button" @click="loadPublic(publicPage)">Volver a intentar</button>
+      <p>{{ t('No se pudieron consultar las aportaciones de Radar.') }}</p>
+      <button type="button" @click="loadPublic(publicPage)">{{ t('Volver a intentar') }}</button>
     </div>
     <p v-else-if="!published.length" class="native-board__note">
-      Todavía no hay aportaciones aprobadas de este tipo.
+      {{ t('Todavía no hay aportaciones aprobadas de este tipo.') }}
     </p>
     <ul v-else class="native-board__list" role="list">
       <li v-for="item in published" :key="item.id">
         <span class="native-board__state"
-          >Publicada · {{ date(item.published_at || item.updated_at) }}</span
+          >{{ t('Publicada ·') }} {{ date(item.published_at || item.updated_at) }}</span
         >
         <h4>{{ item.title }}</h4>
         <details>
-          <summary>Leer aportación</summary>
+          <summary>{{ t('Leer aportación') }}</summary>
           <p class="native-board__body">{{ item.body }}</p>
           <ul v-if="item.links.length">
             <li v-for="link in item.links" :key="link">
@@ -231,7 +237,7 @@ onUnmounted(() => {
           :href="publicGithubLink(item.github_issue_url)"
           target="_blank"
           rel="noopener noreferrer"
-          >Issue vinculada en GitHub ↗</a
+          >{{ t('Issue vinculada en GitHub ↗') }}</a
         >
       </li>
     </ul>
@@ -245,52 +251,56 @@ onUnmounted(() => {
         :disabled="publicPage === 1 || publicState === 'loading'"
         @click="loadPublic(publicPage - 1)"
       >
-        Anterior</button
-      ><span>Página {{ publicPage }}</span
+        {{ t('Anterior') }}</button
+      ><span>{{ t('Página') }} {{ publicPage }}</span
       ><button
         type="button"
         :disabled="!publicNext || publicState === 'loading'"
         @click="loadPublic(publicPage + 1)"
       >
-        Siguiente
+        {{ t('Siguiente') }}
       </button>
     </nav>
     <div v-if="signedIn" class="native-board__private">
       <div class="native-board__heading">
-        <h3 :id="`${kind}-own-proposals-title`" tabindex="-1">Mis aportaciones</h3>
+        <h3 :id="`${kind}-own-proposals-title`" tabindex="-1">{{ t('Mis aportaciones') }}</h3>
         <button type="button" :disabled="ownState === 'loading'" @click="loadOwn(ownPage)">
-          Actualizar mis aportaciones
+          {{ t('Actualizar mis aportaciones') }}
         </button>
       </div>
       <p v-if="!enabled" class="native-board__note">
-        La recepción está cerrada. Puedes consultar tus aportaciones y solicitar su retirada.
+        {{
+          t('La recepción está cerrada. Puedes consultar tus aportaciones y solicitar su retirada.')
+        }}
       </p>
-      <p role="status" class="native-board__note">{{ notice }}</p>
-      <p v-if="error" role="alert">{{ error }}</p>
-      <RequestLoader v-if="ownState === 'loading'" text="Consultando tus aportaciones…" />
+      <p role="status" class="native-board__note">{{ t(notice) }}</p>
+      <p v-if="error" role="alert">{{ t(error) }}</p>
+      <RequestLoader v-if="ownState === 'loading'" :text="t('Consultando tus aportaciones…')" />
       <div v-else-if="ownState === 'error'" role="alert">
-        <p>No se pudieron consultar tus aportaciones.</p>
-        <button type="button" @click="loadOwn(ownPage)">Reintentar consulta privada</button>
+        <p>{{ t('No se pudieron consultar tus aportaciones.') }}</p>
+        <button type="button" @click="loadOwn(ownPage)">
+          {{ t('Reintentar consulta privada') }}
+        </button>
       </div>
       <p v-else-if="!own.length" class="native-board__note">
-        Aún no tienes aportaciones de este tipo en Radar.
+        {{ t('Aún no tienes aportaciones de este tipo en Radar.') }}
       </p>
       <ul v-else class="native-board__list" role="list">
         <li v-for="item in own" :key="item.id">
-          <span class="native-board__state">{{ labels[item.state] }}</span>
+          <span class="native-board__state">{{ t(labels[item.state]) }}</span>
           <h4>{{ item.title }}</h4>
           <details>
-            <summary>Revisar mi texto</summary>
+            <summary>{{ t('Revisar mi texto') }}</summary>
             <p class="native-board__body">{{ item.body }}</p>
           </details>
           <div class="native-board__actions">
             <template v-if="item.state === 'draft'"
               ><button v-if="enabled" type="button" :disabled="busy" @click="startEdit(item)">
-                Editar borrador</button
+                {{ t('Editar borrador') }}</button
               ><button v-if="enabled" type="button" :disabled="busy" @click="ask(item, 'submit')">
-                Enviar a revisión</button
+                {{ t('Enviar a revisión') }}</button
               ><button type="button" :disabled="busy" @click="ask(item, 'discard')">
-                Descartar borrador
+                {{ t('Descartar borrador') }}
               </button></template
             ><button
               v-if="item.state === 'submitted' || item.state === 'public'"
@@ -298,7 +308,7 @@ onUnmounted(() => {
               :disabled="busy"
               @click="ask(item, 'withdraw')"
             >
-              Retirar aportación
+              {{ t('Retirar aportación') }}
             </button>
           </div>
         </li>
@@ -306,62 +316,71 @@ onUnmounted(() => {
       <nav
         v-if="ownPage > 1 || ownNext"
         class="native-board__actions"
-        aria-label="Páginas de mis aportaciones"
+        :aria-label="t('Páginas de mis aportaciones')"
       >
         <button
           type="button"
           :disabled="ownPage === 1 || ownState === 'loading'"
           @click="loadOwn(ownPage - 1)"
         >
-          Anterior</button
-        ><span>Página {{ ownPage }}</span
+          {{ t('Anterior') }}</button
+        ><span>{{ t('Página') }} {{ ownPage }}</span
         ><button
           type="button"
           :disabled="!ownNext || ownState === 'loading'"
           @click="loadOwn(ownPage + 1)"
         >
-          Siguiente
+          {{ t('Siguiente') }}
         </button>
       </nav>
       <form v-if="editing" class="native-board__edit" @submit.prevent="saveEdit">
-        <h4>Editar mi borrador</h4>
-        <label :for="`${kind}-native-title`">Título</label
+        <h4>{{ t('Editar mi borrador') }}</h4>
+        <label :for="`${kind}-native-title`">{{ t('Título') }}</label
         ><input :id="`${kind}-native-title`" v-model="editTitle" required maxlength="180" /><label
           :for="`${kind}-native-body`"
-          >Texto de la aportación</label
+          >{{ t('Texto de la aportación') }}</label
         ><textarea
           :id="`${kind}-native-body`"
           v-model="editBody"
           required
           maxlength="6000"
           rows="8"
-        /><label :for="`${kind}-native-links`">Enlaces públicos, uno por línea (opcional)</label
+        /><label :for="`${kind}-native-links`">{{
+          t('Enlaces públicos, uno por línea (opcional)')
+        }}</label
         ><textarea :id="`${kind}-native-links`" v-model="editLinks" maxlength="2504" rows="3" />
         <div class="native-board__actions">
-          <button type="submit" :disabled="busy">Guardar cambios</button
-          ><button type="button" :disabled="busy" @click="editing = null">Cancelar edición</button>
+          <button type="submit" :disabled="busy">{{ t('Guardar cambios') }}</button
+          ><button type="button" :disabled="busy" @click="editing = null">
+            {{ t('Cancelar edición') }}
+          </button>
         </div>
       </form>
     </div>
     <p v-else class="native-board__note">
-      <a href="/cuenta/">Entra en tu cuenta</a> para guardar y enviar una aportación a revisión.
+      <a href="/cuenta/">{{ t('Entra en tu cuenta') }}</a>
+      {{ t('para guardar y enviar una aportación a revisión.') }}
     </p>
     <ConfirmAction
       :open="!!pending"
       :title="
-        pending?.action === 'submit'
-          ? 'Enviar a revisión'
-          : pending?.action === 'withdraw'
-            ? 'Retirar mi aportación'
-            : 'Descartar borrador'
+        t(
+          pending?.action === 'submit'
+            ? 'Enviar a revisión'
+            : pending?.action === 'withdraw'
+              ? 'Retirar mi aportación'
+              : 'Descartar borrador',
+        )
       "
       :description="pending ? pending.item.title : ''"
       :action="
-        pending?.action === 'submit'
-          ? 'Confirmar envío a revisión'
-          : pending?.action === 'withdraw'
-            ? 'Confirmar retirada'
-            : 'Confirmar descarte'
+        t(
+          pending?.action === 'submit'
+            ? 'Confirmar envío a revisión'
+            : pending?.action === 'withdraw'
+              ? 'Confirmar retirada'
+              : 'Confirmar descarte',
+        )
       "
       :busy="busy"
       @cancel="pending = null"
@@ -369,17 +388,23 @@ onUnmounted(() => {
     >
       <div v-if="pending?.action === 'submit'" class="native-board__consent">
         <label
-          ><input v-model="publication" type="checkbox" />Confirmo que este texto y sus enlaces
-          pueden publicarse después de la revisión editorial.</label
+          ><input v-model="publication" type="checkbox" />{{
+            t(
+              'Confirmo que este texto y sus enlaces pueden publicarse después de la revisión editorial.',
+            )
+          }}</label
         ><label
-          ><input v-model="conduct" type="checkbox" />Confirmo que esta aportación respeta el
-          <a href="/codigo-de-conducta/" target="_blank" rel="noopener noreferrer"
-            >código de conducta</a
-          >.</label
+          ><input v-model="conduct" type="checkbox" /><span
+            >{{ t('Confirmo que esta aportación respeta el') }}
+            <a href="/codigo-de-conducta/" target="_blank" rel="noopener noreferrer">{{
+              t('código de conducta')
+            }}</a
+            >.</span
+          ></label
         >
-        <p>El envío aún no hace pública la aportación.</p>
+        <p>{{ t('El envío aún no hace pública la aportación.') }}</p>
       </div>
-      <p v-if="dialogError" role="alert">{{ dialogError }}</p>
+      <p v-if="dialogError" role="alert">{{ t(dialogError) }}</p>
     </ConfirmAction>
   </section>
 </template>
