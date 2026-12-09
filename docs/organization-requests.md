@@ -61,8 +61,8 @@ sus controles. La UI recuerda pedir fuentes públicas y no ofrece carga de docum
 
 ## Activación
 
-La recepción tiene flag separado, apagado por defecto fuera de desarrollo. Se abrirá en
-TEST y después producción tras validación, con textos y operación de limpieza actualizados.
+La recepción tiene flag separado, apagado por defecto fuera de desarrollo. Se habilitó en
+TEST y después producción tras la validación descrita al final, con textos y limpieza actualizados.
 El aviso se versiona como `2026-12-08-organizations`; se mantiene la versión anterior de
 aceptación de las cuentas existentes. Los envíos nuevos registran las versiones vigentes
 como contexto de sus declaraciones. La UI enlaza ambos documentos antes de enviar.
@@ -114,3 +114,41 @@ modificar límites de producción. Las capturas de viewport se inspeccionan sepa
 capturas largas de elemento, que pueden incluir la cabecera fija al desplazarse.
 La evidencia JSON está en `docs/evidence/2026-12-08-organization-requests/`. GitHub, ARM,
 activación y timers se reportarán después de observarlos; no son inferencias del build.
+
+
+## Despliegue observado
+
+[PR89](https://github.com/Radar-Cultural/radar-community/pull/89) integrado como main
+`ed7ab06da24e12c172b2d1766b51d8b962296d16`. CI del PR48219826698 y de main48220346834
+verdes; dos jobs correctos en cada workflow. El runtime backend/frontend coincide con main.
+El candidato `20261208-org-requests-ba32184` contiene 363 archivos verificados y pasó
+416 pruebas ARM/Python3.13/PostgreSQL17 (94,290 s, dos omisiones) en una base aislada.
+El rol de validación quedó sin CREATEDB al terminar.
+
+Respaldos frescos y plan allowlist `accounts0010`: dos CreateModel y una AddConstraint
+sólo sobre la tabla nueva. Comparación de las 59 tablas anteriores: 1.780 filas TEST y 766
+de producción intactas, sin cambios o bajas; doce metadatos nuevos por base y dos tablas
+nuevas inicialmente vacías. Ninguna aprobación, cuenta o evento ficticio se trasladó.
+El catálogo conserva 258 publicaciones TEST y 50 de producción; no hubo importación.
+
+TEST y producción usan el mismo release. La recepción quedó abierta, con nueva versión del
+aviso, registro y contribuciones existentes; correo real y recuperación/verificación por
+correo siguen apagados. Sólo cambian STATIC_ROOT, ORGANIZATION_REQUESTS_ENABLED y
+PRIVACY_NOTICE_VERSION; las demás líneas del entorno se conservan. No se editaron Nginx,
+Cloudflare ni otros despliegues. Se instalaron únicamente los dos servicios y dos timers
+horarios nuevos de Radar, con hashes iguales a main, verificación systemd, una ejecución
+correcta y estado enabled/active observado. Cada pasada procesa hasta mil solicitudes.
+
+La auditoría pública comprobó cuenta/aviso y directorio/perfiles en seis tamaños/temas por
+dominio, sin desbordes, errores JS/HTTP inesperados ni escrituras de API. Cuenta anónima
+no recibe el panel privado y GET propio responde403/no-store mediante Cloudflare DYNAMIC;
+registro visible no equivale a una cuenta creada en producción. TEST conserva Luna con
+siete eventos difundidos y seis imágenes reales; producción conserva su directorio realmente
+vacío. La aprobación positiva sigue probada con el doble local, no con una identidad pública
+inventada. El metadato de Luna sin biografía se verifica aparte, sin inventar descripción
+JSON-LD. La evidencia de operación y público está en la carpeta de este módulo.
+
+Servidores propios8014/5187/5188 cerrados; no se operó sobre los puertos8000/5173 del propietario.
+#80 sigue pendiente de transporte real. #18 permanece abierta para el piloto humano,
+correcciones/transferencias y el resto del alcance organizacional. Este bloque no acredita
+aptitud institucional completa ni una prueba de carga masiva, restauración o entrega de correo.

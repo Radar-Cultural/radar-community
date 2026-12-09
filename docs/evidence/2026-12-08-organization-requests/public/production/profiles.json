@@ -1,0 +1,90 @@
+{
+  "instance": "production",
+  "origin": "https://radarcultural.mx",
+  "readOnly": true,
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "directory200": true,
+      "profile": "no verified organizations; genuine empty state",
+      "imagesDecoded": 0,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "directory200": true,
+      "profile": "no verified organizations; genuine empty state",
+      "imagesDecoded": 0,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "directory200": true,
+      "profile": "no verified organizations; genuine empty state",
+      "imagesDecoded": 0,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "directory200": true,
+      "profile": "no verified organizations; genuine empty state",
+      "imagesDecoded": 0,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "directory200": true,
+      "profile": "no verified organizations; genuine empty state",
+      "imagesDecoded": 0,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "directory200": true,
+      "profile": "no verified organizations; genuine empty state",
+      "imagesDecoded": 0,
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": [],
+      "apiWrites": []
+    }
+  ],
+  "api": {
+    "organizations": 0,
+    "organization": null,
+    "allEvents": 0,
+    "organized": 0,
+    "shared": 0,
+    "cacheControl": "no-store",
+    "cfCacheStatus": "DYNAMIC",
+    "cfRayPresent": true
+  },
+  "status": "PASS"
+}

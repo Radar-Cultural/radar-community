@@ -1,0 +1,16 @@
+{
+  "release": "20261208-org-requests-ba32184",
+  "instance": "production",
+  "service": "radar-community-organization-requests-production.service",
+  "timer": "radar-community-organization-requests-production.timer",
+  "serviceResult": "success",
+  "timerActive": true,
+  "timerEnabled": true,
+  "limit": 1000,
+  "schedule": "hourly",
+  "unitHashes": {
+    "radar-community-organization-requests-production.service": "e55b5a2a3e3324a98d27005821f7e843d8934e66761b8e1cb645366e2e1b5b8d",
+    "radar-community-organization-requests-production.timer": "7fe5e6a68c068c48c2f9c7f74944698a8a30a84a476e0e88779e0df6f55ad2e9"
+  },
+  "otherDeploymentsChanged": false
+}
