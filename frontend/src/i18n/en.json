@@ -1043,5 +1043,13 @@
   "¿Qué cambio sugieres?": "What change do you suggest?",
   "¿Qué necesitas mejorar?": "What needs to improve?",
   "¿Qué propones y a quién le ayuda?": "What do you propose and who benefits?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural",
+  "Conexión creada. Añade el registro TXT para verificar tu dominio.": "Connection created. Add the TXT record to verify your domain.",
+  "La conexión se creó, pero no se pudo consultar. Revisa tu acceso antes de intentarlo de nuevo.": "The connection was created, but could not be retrieved. Check your access before trying again.",
+  "Credencial emitida. Guarda el secreto mostrado una sola vez.": "Credential issued. Save the secret shown only once.",
+  "La credencial se emitió, pero el intercambio se desactivó. Consulta o revócala si aún tienes acceso.": "The credential was issued, but the exchange was disabled. Review or revoke it if you still have access.",
+  "Credencial rotada. La anterior ha sido revocada. Guarda el secreto mostrado una sola vez.": "Credential rotated. The previous one was revoked. Save the secret shown only once.",
+  "La credencial se rotó, pero el intercambio se desactivó. Consulta o revoca la nueva si aún tienes acceso.": "The credential was rotated, but the exchange was disabled. Review or revoke the new one if you still have access.",
+  "Revocación registrada.": "Revocation recorded.",
+  "El intercambio se desactivó. Consulta o revoca las credenciales emitidas si aún tienes acceso.": "The exchange was disabled. Review or revoke issued credentials if you still have access."
 }

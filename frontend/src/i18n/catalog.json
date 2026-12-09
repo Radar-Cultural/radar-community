@@ -5223,5 +5223,45 @@
     "en": "Area: Community · Prepared in Radar Cultural",
     "fr": "Domaine : Communauté · Préparé dans Radar Cultural",
     "pt": "Área: Comunidade · Preparado no Radar Cultural"
+  },
+  "Conexión creada. Añade el registro TXT para verificar tu dominio.": {
+    "en": "Connection created. Add the TXT record to verify your domain.",
+    "fr": "Connexion créée. Ajoutez l’enregistrement TXT pour vérifier votre domaine.",
+    "pt": "Conexão criada. Adicione o registro TXT para verificar seu domínio."
+  },
+  "La conexión se creó, pero no se pudo consultar. Revisa tu acceso antes de intentarlo de nuevo.": {
+    "en": "The connection was created, but could not be retrieved. Check your access before trying again.",
+    "fr": "La connexion a été créée, mais elle n’a pas pu être consultée. Vérifiez votre accès avant de réessayer.",
+    "pt": "A conexão foi criada, mas não foi possível consultá-la. Verifique seu acesso antes de tentar novamente."
+  },
+  "Credencial emitida. Guarda el secreto mostrado una sola vez.": {
+    "en": "Credential issued. Save the secret shown only once.",
+    "fr": "Identifiant émis. Enregistrez le secret affiché une seule fois.",
+    "pt": "Credencial emitida. Guarde o segredo exibido uma única vez."
+  },
+  "La credencial se emitió, pero el intercambio se desactivó. Consulta o revócala si aún tienes acceso.": {
+    "en": "The credential was issued, but the exchange was disabled. Review or revoke it if you still have access.",
+    "fr": "L’identifiant a été émis, mais l’échange a été désactivé. Consultez-le ou révoquez-le si vous avez encore accès.",
+    "pt": "A credencial foi emitida, mas o intercâmbio foi desativado. Consulte-a ou revogue-a se ainda tiver acesso."
+  },
+  "Credencial rotada. La anterior ha sido revocada. Guarda el secreto mostrado una sola vez.": {
+    "en": "Credential rotated. The previous one was revoked. Save the secret shown only once.",
+    "fr": "Identifiant renouvelé. Le précédent a été révoqué. Enregistrez le secret affiché une seule fois.",
+    "pt": "Credencial renovada. A anterior foi revogada. Guarde o segredo exibido uma única vez."
+  },
+  "La credencial se rotó, pero el intercambio se desactivó. Consulta o revoca la nueva si aún tienes acceso.": {
+    "en": "The credential was rotated, but the exchange was disabled. Review or revoke the new one if you still have access.",
+    "fr": "L’identifiant a été renouvelé, mais l’échange a été désactivé. Consultez ou révoquez le nouveau si vous avez encore accès.",
+    "pt": "A credencial foi renovada, mas o intercâmbio foi desativado. Consulte ou revogue a nova se ainda tiver acesso."
+  },
+  "Revocación registrada.": {
+    "en": "Revocation recorded.",
+    "fr": "Révocation enregistrée.",
+    "pt": "Revogação registrada."
+  },
+  "El intercambio se desactivó. Consulta o revoca las credenciales emitidas si aún tienes acceso.": {
+    "en": "The exchange was disabled. Review or revoke issued credentials if you still have access.",
+    "fr": "L’échange a été désactivé. Consultez ou révoquez les identifiants émis si vous avez encore accès.",
+    "pt": "O intercâmbio foi desativado. Consulte ou revogue as credenciais emitidas se ainda tiver acesso."
   }
 }

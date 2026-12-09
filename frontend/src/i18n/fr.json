@@ -1043,5 +1043,13 @@
   "¿Qué cambio sugieres?": "Quel changement suggérez-vous ?",
   "¿Qué necesitas mejorar?": "Que faut-il améliorer ?",
   "¿Qué propones y a quién le ayuda?": "Que proposez-vous et à qui cela profite-t-il ?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Domaine : Communauté · Préparé dans Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Domaine : Communauté · Préparé dans Radar Cultural",
+  "Conexión creada. Añade el registro TXT para verificar tu dominio.": "Connexion créée. Ajoutez l’enregistrement TXT pour vérifier votre domaine.",
+  "La conexión se creó, pero no se pudo consultar. Revisa tu acceso antes de intentarlo de nuevo.": "La connexion a été créée, mais elle n’a pas pu être consultée. Vérifiez votre accès avant de réessayer.",
+  "Credencial emitida. Guarda el secreto mostrado una sola vez.": "Identifiant émis. Enregistrez le secret affiché une seule fois.",
+  "La credencial se emitió, pero el intercambio se desactivó. Consulta o revócala si aún tienes acceso.": "L’identifiant a été émis, mais l’échange a été désactivé. Consultez-le ou révoquez-le si vous avez encore accès.",
+  "Credencial rotada. La anterior ha sido revocada. Guarda el secreto mostrado una sola vez.": "Identifiant renouvelé. Le précédent a été révoqué. Enregistrez le secret affiché une seule fois.",
+  "La credencial se rotó, pero el intercambio se desactivó. Consulta o revoca la nueva si aún tienes acceso.": "L’identifiant a été renouvelé, mais l’échange a été désactivé. Consultez ou révoquez le nouveau si vous avez encore accès.",
+  "Revocación registrada.": "Révocation enregistrée.",
+  "El intercambio se desactivó. Consulta o revoca las credenciales emitidas si aún tienes acceso.": "L’échange a été désactivé. Consultez ou révoquez les identifiants émis si vous avez encore accès."
 }

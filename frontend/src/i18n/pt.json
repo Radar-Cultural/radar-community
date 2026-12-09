@@ -1043,5 +1043,13 @@
   "¿Qué cambio sugieres?": "Que mudança você sugere?",
   "¿Qué necesitas mejorar?": "O que precisa melhorar?",
   "¿Qué propones y a quién le ayuda?": "O que você propõe e quem se beneficia?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Área: Comunidade · Preparado no Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Área: Comunidade · Preparado no Radar Cultural",
+  "Conexión creada. Añade el registro TXT para verificar tu dominio.": "Conexão criada. Adicione o registro TXT para verificar seu domínio.",
+  "La conexión se creó, pero no se pudo consultar. Revisa tu acceso antes de intentarlo de nuevo.": "A conexão foi criada, mas não foi possível consultá-la. Verifique seu acesso antes de tentar novamente.",
+  "Credencial emitida. Guarda el secreto mostrado una sola vez.": "Credencial emitida. Guarde o segredo exibido uma única vez.",
+  "La credencial se emitió, pero el intercambio se desactivó. Consulta o revócala si aún tienes acceso.": "A credencial foi emitida, mas o intercâmbio foi desativado. Consulte-a ou revogue-a se ainda tiver acesso.",
+  "Credencial rotada. La anterior ha sido revocada. Guarda el secreto mostrado una sola vez.": "Credencial renovada. A anterior foi revogada. Guarde o segredo exibido uma única vez.",
+  "La credencial se rotó, pero el intercambio se desactivó. Consulta o revoca la nueva si aún tienes acceso.": "A credencial foi renovada, mas o intercâmbio foi desativado. Consulte ou revogue a nova se ainda tiver acesso.",
+  "Revocación registrada.": "Revogação registrada.",
+  "El intercambio se desactivó. Consulta o revoca las credenciales emitidas si aún tienes acceso.": "O intercâmbio foi desativado. Consulte ou revogue as credenciais emitidas se ainda tiver acesso."
 }
