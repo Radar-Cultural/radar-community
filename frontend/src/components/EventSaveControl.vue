@@ -1,18 +1,36 @@
 <script setup lang="ts">
 import { t } from '../i18n'
-import { computed, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, ref } from 'vue'
 import { initializeSaved, savedState, saveEvent, unsaveEvent } from '../api/notifications'
 const props = defineProps<{ eventId: string }>()
+const control = ref<HTMLElement | null>(null)
 const busy = ref(false),
+  loading = ref(!savedState.ready),
+  loadFailed = ref(false),
   error = ref(''),
   minutes = ref<number | null>(null)
 const saved = computed(() => savedState.events[props.eventId])
 onMounted(() => {
-  if (!savedState.ready)
-    void initializeSaved().catch(() => {
-      error.value = 'No se pudieron consultar tus eventos guardados.'
-    })
+  if (!savedState.ready) void loadSaved()
 })
+async function loadSaved() {
+  loading.value = true
+  loadFailed.value = false
+  error.value = ''
+  try {
+    await initializeSaved()
+  } catch {
+    loadFailed.value = true
+    error.value = 'No se pudieron consultar tus eventos guardados.'
+  } finally {
+    loading.value = false
+  }
+}
+async function retrySaved() {
+  await loadSaved()
+  await nextTick()
+  control.value?.querySelector<HTMLElement>('button:not([disabled]), summary, a[href]')?.focus()
+}
 async function save() {
   busy.value = true
   error.value = ''
@@ -37,8 +55,12 @@ async function remove() {
 }
 </script>
 <template>
-  <div class="event-save" data-event-save>
-    <a v-if="savedState.ready && !savedState.userId" href="/cuenta/"
+  <div ref="control" class="event-save" data-event-save>
+    <p v-if="loading" role="status">{{ t('Cargando…') }}</p>
+    <button v-else-if="loadFailed" type="button" @click="retrySaved">
+      {{ t('Reintentar') }}
+    </button>
+    <a v-else-if="savedState.ready && !savedState.userId" href="/cuenta/"
       >{{ t('Entra para guardar y recordar este evento ↗') }}
     </a>
     <details
