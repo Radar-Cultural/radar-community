@@ -1,0 +1,261 @@
+{
+  "scope": "Final compiled build; real local private API and session/CSRF. Recorded public GitHub fields only. FICTICIA accounts; no production change.",
+  "mode": "modal",
+  "cases": [
+    {
+      "lang": "es",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "es",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "pt",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "pt",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "pt",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "pt",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "pt",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    },
+    {
+      "lang": "pt",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "overflow": false,
+      "compiledAssets": true,
+      "consentInlineFlow": true
+    }
+  ],
+  "flows": [
+    {
+      "lang": "es",
+      "privateRead": true,
+      "channelClosed": false,
+      "discardWithClosedChannel": false,
+      "noPublicQueries": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "lang": "en",
+      "privateRead": true,
+      "channelClosed": false,
+      "discardWithClosedChannel": false,
+      "noPublicQueries": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "lang": "fr",
+      "privateRead": true,
+      "channelClosed": false,
+      "discardWithClosedChannel": false,
+      "noPublicQueries": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "lang": "pt",
+      "privateRead": true,
+      "channelClosed": false,
+      "discardWithClosedChannel": false,
+      "noPublicQueries": false,
+      "jsErrors": [],
+      "httpErrors": []
+    }
+  ],
+  "status": "PASS"
+}

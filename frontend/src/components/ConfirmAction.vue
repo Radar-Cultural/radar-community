@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { t } from '../i18n'
 import { onUnmounted, ref, watch, nextTick, useId } from 'vue'
 const props = defineProps<{
   open: boolean
@@ -39,9 +40,10 @@ onUnmounted(() => dialog.value?.close())
     <p :id="descriptionId">{{ description }}</p>
     <slot />
     <div>
-      <button autofocus type="button" :disabled="busy" @click="emit('cancel')">Cancelar</button
+      <button autofocus type="button" :disabled="busy" @click="emit('cancel')">
+        {{ t('Cancelar') }}</button
       ><button class="flow-button" type="button" :disabled="busy" @click="emit('confirm')">
-        {{ busy ? 'Guardando…' : action }}
+        {{ busy ? t('Guardando…') : action }}
       </button>
     </div>
   </dialog>

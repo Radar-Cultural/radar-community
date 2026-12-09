@@ -1,0 +1,25 @@
+{
+  "sqlite": {
+    "tests": 416,
+    "seconds": 76.584,
+    "skipped": 16,
+    "status": "PASS"
+  },
+  "frontend": {
+    "frozenInstall": true,
+    "format": true,
+    "lint": true,
+    "typecheck": true,
+    "nodeTests": 9,
+    "nodeFiles": 3,
+    "build": true,
+    "knownWarning": "MapLibre chunk size"
+  },
+  "changes": {
+    "models": false,
+    "migrations": false,
+    "apiBehavior": false,
+    "productionFlags": false
+  },
+  "scope": "Local evidence. CI/ARM/activation and public domains recorded after observation. Public anonymous limit30/min preserved; two controlled429 reads during rapid QA recorded explicitly."
+}

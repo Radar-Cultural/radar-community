@@ -1,0 +1,264 @@
+{
+  "scope": "Only local review; public GET and save POST failures/clipboard are explicit UI doubles, no external mutations",
+  "cases": [
+    {
+      "lang": "es",
+      "publicFailureTranslated": true,
+      "publicRecovery": true,
+      "proposalAlternativesOriginal": true,
+      "longLinkFallback": true,
+      "copyDenialTranslated": true,
+      "saveFailureTranslated": true,
+      "saveRecovery201": true
+    },
+    {
+      "lang": "en",
+      "publicFailureTranslated": true,
+      "publicRecovery": true,
+      "proposalAlternativesOriginal": true,
+      "longLinkFallback": true,
+      "copyDenialTranslated": true,
+      "saveFailureTranslated": true,
+      "saveRecovery201": true
+    },
+    {
+      "lang": "fr",
+      "publicFailureTranslated": true,
+      "publicRecovery": true,
+      "proposalAlternativesOriginal": true,
+      "longLinkFallback": true,
+      "copyDenialTranslated": true,
+      "saveFailureTranslated": true,
+      "saveRecovery201": true
+    },
+    {
+      "lang": "pt",
+      "publicFailureTranslated": true,
+      "publicRecovery": true,
+      "proposalAlternativesOriginal": true,
+      "longLinkFallback": true,
+      "copyDenialTranslated": true,
+      "saveFailureTranslated": true,
+      "saveRecovery201": true
+    }
+  ],
+  "modals": [
+    {
+      "lang": "es",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "es",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    },
+    {
+      "lang": "pt",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "consentsTranslated": true,
+      "dialogFits": true,
+      "overflow": false
+    }
+  ],
+  "status": "PASS"
+}
