@@ -69,11 +69,22 @@ def agenda_selection(params):
     return selection
 
 
-def organization_events(organization, selection):
+def organization_events(organization, selection, *, source_ids=None):
     role = selection['role']
     relation = Q(organizer=organization) if role == 'organizer' else Q(publisher=organization)
     if role == 'all':
         relation |= Q(organizer=organization)
+    if source_ids is not None:
+        # Internal extension contract: bounded verified public identities, never tenants
+        # or memberships. Caller still applies its private installation permission.
+        source_ids = list(dict.fromkeys(source_ids))
+        if len(source_ids) > 20:
+            raise OrganizationQueryError({'sources': 'Selecciona hasta veinte organizaciones.'})
+        relation = Q(organizer_id__in=source_ids, organizer__is_verified=True)
+        if role == 'publisher':
+            relation = Q(publisher_id__in=source_ids, publisher__is_verified=True)
+        elif role == 'all':
+            relation |= Q(publisher_id__in=source_ids, publisher__is_verified=True)
     queryset = public_event_queryset().filter(relation, event_kind=selection['event_kind'])
     if query := selection['q']:
         queryset = queryset.filter(

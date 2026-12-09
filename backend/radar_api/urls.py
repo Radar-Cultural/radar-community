@@ -43,6 +43,9 @@ core_patterns = [
 ]
 
 
+if settings.RADAR_INSTITUTIONAL_ENABLED:
+    core_patterns.append(path('institutional/', include('radar_institutional.urls')))
+
 urlpatterns = (
     [path(settings.BACKEND_PATH_PREFIX.lstrip('/') + '/', include(core_patterns))]
     if settings.BACKEND_PATH_PREFIX

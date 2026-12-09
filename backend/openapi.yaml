@@ -1,4 +1,14 @@
 openapi: 3.1.0
+x-radar-optional-modules:
+  institutional:
+    enabled_by: RADAR_INSTITUTIONAL_ENABLED
+    default: false
+    mount: /institutional/
+    description: >-
+      Extensión de despliegue optativa dentro del prefijo backend; app fija y contrato
+      separado. Community funciona sin el paquete privado ni sus tablas o credenciales.
+      Habilitar sin paquete instalado falla de forma explícita. No concede publicación
+      editorial ni activa el servicio o clientes. Reutiliza sesión, CSRF y catálogo canónicos.
 info:
   title: Radar Cultural API
   version: 0.5.0
