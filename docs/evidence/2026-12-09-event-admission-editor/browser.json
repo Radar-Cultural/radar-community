@@ -1,0 +1,55 @@
+{
+  "passed": 12,
+  "results": [
+    {
+      "case": "title-only-preserves-options",
+      "pass": true
+    },
+    {
+      "case": "add-remove-undo-metadata-and-retry",
+      "pass": true
+    },
+    {
+      "case": "existing-free-to-paid-requires-fields",
+      "pass": true
+    },
+    {
+      "case": "limit-20",
+      "pass": true
+    },
+    {
+      "case": "disabled-while-saving",
+      "pass": true
+    },
+    {
+      "case": "responsive-1440-light",
+      "pass": true
+    },
+    {
+      "case": "responsive-1440-dark",
+      "pass": true
+    },
+    {
+      "case": "responsive-768-light",
+      "pass": true
+    },
+    {
+      "case": "responsive-768-dark",
+      "pass": true
+    },
+    {
+      "case": "responsive-390-light",
+      "pass": true
+    },
+    {
+      "case": "responsive-390-dark",
+      "pass": true
+    },
+    {
+      "case": "keyboard-320",
+      "pass": true
+    }
+  ],
+  "fixture": "FICTICIA, API intercepted, no real accounts/events",
+  "limitation": "Other event fields, including date seconds, are outside this tariff contract"
+}

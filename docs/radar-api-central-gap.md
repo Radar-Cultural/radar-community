@@ -21,6 +21,12 @@ de corrección y retirada.
 
 ## Estado actual
 
+La corrección del editor de tarifas (#129) conserva todas las opciones del contrato
+existente al guardar un borrador. No añade una autoridad de precios, conversión de
+monedas o copia de eventos. La API canónica ya admite hasta veinte opciones y valida
+nombres, decimales, moneda, URL y disponibilidad. Véase
+[edición sin pérdida de información](event-admission-editor.md).
+
 - **Radar implementado:** modelos UUID de usuarios, organizaciones, eventos, catálogos y moderación;
   publicación y revisión mediante Django Admin; API DRF pública paginada para eventos y
   catálogos; filtro geográfico, ficha HTML, Schema.org JSON-LD/RDF/XML e iCalendar. Sesiones de

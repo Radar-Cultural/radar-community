@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref } from 'vue'
 import { DateTime } from 'luxon'
+import { t } from '../i18n'
 import {
   accountCapabilities,
   RadarApiError,
@@ -21,6 +22,13 @@ import { setPageMeta } from '../api/pageMeta'
 import { ownOrganizations, type Membership } from '../api/teams'
 import RequestLoader from './RequestLoader.vue'
 import ConfirmAction from './ConfirmAction.vue'
+import AdmissionOptionsEditor from './AdmissionOptionsEditor.vue'
+import {
+  admissionEntries,
+  emptyAdmissionEntry,
+  serializeAdmissions,
+  type AdmissionEntry,
+} from './admissionOptions'
 
 type FormState = {
   eventKind: 'occurrence' | 'series' | 'festival'
@@ -49,8 +57,7 @@ type FormState = {
   onlineUrl: string
   sourceUrl: string
   admissionType: 'free' | 'paid'
-  price: string
-  currency: string
+  admissions: AdmissionEntry[]
   categoryIds: string[]
 }
 
@@ -82,8 +89,7 @@ function emptyForm(): FormState {
     onlineUrl: '',
     sourceUrl: '',
     admissionType: 'free',
-    price: '',
-    currency: '',
+    admissions: [emptyAdmissionEntry()],
     categoryIds: [],
   }
 }
@@ -195,9 +201,15 @@ function draftInput(): EventDraftInput {
   const data = form.value
   if (
     data.admissionType === 'paid' &&
-    (String(data.price).trim() === '' || !/^[A-Za-z]{3}$/.test(data.currency))
+    (data.admissions.length === 0 ||
+      data.admissions.some(
+        ({ option }) =>
+          !option.name.trim() ||
+          String(option.price).trim() === '' ||
+          !/^[A-Za-z]{3}$/.test(option.price_currency.trim()),
+      ))
   ) {
-    throw new Error('Indica precio y moneda ISO de tres letras para la entrada con costo.')
+    throw new Error(t('Completa nombre, precio y moneda ISO de tres letras en cada tarifa.'))
   }
   return {
     event_kind: data.eventKind,
@@ -230,16 +242,7 @@ function draftInput(): EventDraftInput {
     online_url: hasOnline.value ? data.onlineUrl.trim() : '',
     source_url: data.sourceUrl.trim(),
     admission_type: data.admissionType,
-    admission_options:
-      data.admissionType === 'paid'
-        ? [
-            {
-              name: 'Entrada general',
-              price: data.price,
-              price_currency: data.currency.toUpperCase(),
-            },
-          ]
-        : [],
+    admission_options: data.admissionType === 'paid' ? serializeAdmissions(data.admissions) : [],
     category_ids: data.categoryIds,
   }
 }
@@ -296,8 +299,9 @@ function edit(event: OwnEvent) {
     onlineUrl: event.online_url || '',
     sourceUrl: event.source_url,
     admissionType: event.admission_type || 'free',
-    price: String(event.admission_options?.[0]?.price ?? ''),
-    currency: event.admission_options?.[0]?.price_currency || '',
+    admissions: event.admission_options?.length
+      ? admissionEntries(event.admission_options)
+      : [emptyAdmissionEntry()],
     categoryIds: event.category_ids || [],
   }
   void nextTick(() => {
@@ -725,27 +729,12 @@ onMounted(() => {
                   <option value="paid">Con costo</option>
                 </select></label
               >
-              <div v-if="form.admissionType === 'paid'" class="contribute-pair">
-                <label for="draft-price"
-                  >Precio
-                  <input
-                    id="draft-price"
-                    v-model="form.price"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    required /></label
-                ><label for="draft-currency"
-                  >Moneda ISO
-                  <input
-                    id="draft-currency"
-                    v-model="form.currency"
-                    maxlength="3"
-                    pattern="[A-Za-z]{3}"
-                    required
-                    placeholder="EUR"
-                /></label>
-              </div>
+              <AdmissionOptionsEditor
+                v-if="form.admissionType === 'paid'"
+                :key="editingId ?? 'new'"
+                v-model:entries="form.admissions"
+                :disabled="saving"
+              />
             </fieldset>
             <div class="flow-actions">
               <button class="flow-button" type="submit" :disabled="saving">

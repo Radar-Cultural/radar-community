@@ -46,6 +46,15 @@ export interface EventScheduleItem {
   position: number
 }
 
+export interface AdmissionOption {
+  name: string
+  price: string | number
+  price_currency: string
+  url?: string
+  availability?:
+    'InStock' | 'SoldOut' | 'PreOrder' | 'LimitedAvailability' | 'OnlineOnly' | 'OfflineOnly'
+}
+
 export interface CulturalEvent {
   id: string
   slug: string
@@ -74,14 +83,7 @@ export interface CulturalEvent {
   attendance_mode:
     'OfflineEventAttendanceMode' | 'OnlineEventAttendanceMode' | 'MixedEventAttendanceMode'
   admission_type: 'free' | 'paid'
-  admission_options: Array<{
-    name: string
-    price: string | number
-    price_currency: string
-    url?: string
-    availability?:
-      'InStock' | 'SoldOut' | 'PreOrder' | 'LimitedAvailability' | 'OnlineOnly' | 'OfflineOnly'
-  }>
+  admission_options: AdmissionOption[]
   place: CulturalPlace | null
   location_details: string
   online_url: string | null

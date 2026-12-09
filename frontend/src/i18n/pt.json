@@ -1043,5 +1043,19 @@
   "¿Qué cambio sugieres?": "Que mudança você sugere?",
   "¿Qué necesitas mejorar?": "O que precisa melhorar?",
   "¿Qué propones y a quién le ayuda?": "O que você propõe e quem se beneficia?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Área: Comunidade · Preparado no Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Área: Comunidade · Preparado no Radar Cultural",
+  "Tarifas": "Tarifas",
+  "Añadir tarifa": "Adicionar tarifa",
+  "Quitar tarifa": "Remover tarifa",
+  "Deshacer eliminación": "Desfazer remoção",
+  "Nombre de la tarifa": "Nome da tarifa",
+  "Precio": "Preço",
+  "Moneda ISO": "Moeda ISO",
+  "Detalles de la tarifa": "Detalhes da tarifa",
+  "Enlace de compra o reserva (opcional)": "Link de compra ou reserva (opcional)",
+  "Disponibilidad (opcional)": "Disponibilidade (opcional)",
+  "Sin especificar": "Não especificada",
+  "Máximo 20 tarifas por evento.": "No máximo 20 tarifas por evento.",
+  "Tarifa eliminada.": "Tarifa removida.",
+  "Completa nombre, precio y moneda ISO de tres letras en cada tarifa.": "Preencha nome, preço e moeda ISO de três letras em cada tarifa."
 }
