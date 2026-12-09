@@ -58,3 +58,24 @@ sesión y CSRF. Sólo permite descartar borradores; revisión y publicaciones re
 editorial. El descarte cambia a `archived`, registra actor y transición, y deja de devolver la
 contribución en la API privada; conserva filas e historial. Primero deben descartarse las
 funciones activas de una agrupación. No hay eliminación definitiva desde esta API.
+
+
+## Solicitudes de alta o acceso inicial (#88)
+
+El recorrido privado está disponible en [Mi cuenta](https://radarcultural.mx/cuenta/#solicitudes-organizacion).
+Una persona activa su perfil difusor, prepara el nombre/sitio/descripción propuestos o elige
+una identidad pública existente, explica su vínculo y añade fuentes públicas. Guarda un
+borrador y confirma exactitud y autorización antes de enviar. Puede consultar estado o
+retirar su trámite aunque se pause la recepción. No debe enviar documentos personales.
+
+El personal autorizado revisa en Admin con `accounts.review_organizationrequest`; aprobar
+requiere además verificar organizaciones y añadir membresías, y crear perfiles para altas.
+Se comprueban control de cuenta y representación, método, fuentes y nota interna; la
+respuesta visible para la persona es independiente. Nadie revisa su propia solicitud.
+No se certifica automáticamente el correo, la titularidad de una marca ni derechos editoriales.
+
+Aprobación crea un perfil verificado sin cuenta compartida y una membresía personal admin.
+Un equipo existente se gestiona con invitaciones: este trámite no transfiere ni restaura
+membresías históricas. Después se preparan aportaciones desde el equipo autorizado y pasan
+por revisión editorial normal. El estado se consulta en cuenta mientras el transporte de
+correo siga apagado. Véanse [ADR, conservación, pruebas y despliegue](organization-requests.md).

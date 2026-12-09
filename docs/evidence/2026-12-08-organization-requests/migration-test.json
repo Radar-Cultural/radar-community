@@ -1,0 +1,24 @@
+{
+  "release": "20261208-org-requests-ba32184",
+  "instance": "test",
+  "database": "radar_community_test",
+  "plan": {
+    "pending": [
+      "accounts.0010_organization_requests"
+    ],
+    "createModels": 2,
+    "constraintOnNewTable": 1,
+    "liveDelivery": false,
+    "organizationIntakeEnabled": false
+  },
+  "status": "PASS",
+  "backupFreshWithinSeconds": 900,
+  "liveDelivery": false,
+  "organizationIntakeEnabled": false,
+  "original_tables": 59,
+  "new_tables": 2,
+  "unchanged": 1780,
+  "added": 12,
+  "changed": 0,
+  "deleted": 0
+}

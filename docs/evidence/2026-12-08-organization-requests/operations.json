@@ -1,0 +1,202 @@
+{
+  "release": "20261208-org-requests-ba32184",
+  "arm": {
+    "release": "20261208-org-requests-ba32184",
+    "status": "PASS",
+    "tests": 416,
+    "seconds": 94.29,
+    "skipped": 2,
+    "isolatedPostgreSQL": true,
+    "liveDelivery": false
+  },
+  "activations": {
+    "test": {
+      "phase": "active",
+      "main_commit": "ed7ab06da24e12c172b2d1766b51d8b962296d16",
+      "before": {
+        "database": "radar_community_test",
+        "port": 55433,
+        "events": 258,
+        "public": 258,
+        "privacy_version": "2026-12-08-organizations",
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false,
+          "ORGANIZATION_REQUESTS_ENABLED": true
+        }
+      },
+      "after": {
+        "database": "radar_community_test",
+        "port": 55433,
+        "events": 258,
+        "public": 258,
+        "privacy_version": "2026-12-08-organizations",
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false,
+          "ORGANIZATION_REQUESTS_ENABLED": true
+        }
+      },
+      "home_count": 114,
+      "local_count": 1,
+      "configuration_changes": [
+        "DJANGO_STATIC_ROOT",
+        "ORGANIZATION_REQUESTS_ENABLED",
+        "PRIVACY_NOTICE_VERSION"
+      ],
+      "previous_privacy_version": "2026-11-29-reminders",
+      "environment_preserved_except_declared_keys": true,
+      "archive_sha256": "1924da42d864506d03aa859367482ca686af7f39fa19138e496c8a9229a540a5"
+    },
+    "production": {
+      "phase": "active",
+      "main_commit": "ed7ab06da24e12c172b2d1766b51d8b962296d16",
+      "before": {
+        "database": "radar_community_prod",
+        "port": 55433,
+        "events": 50,
+        "public": 50,
+        "privacy_version": "2026-12-08-organizations",
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false,
+          "ORGANIZATION_REQUESTS_ENABLED": true
+        }
+      },
+      "after": {
+        "database": "radar_community_prod",
+        "port": 55433,
+        "events": 50,
+        "public": 50,
+        "privacy_version": "2026-12-08-organizations",
+        "flags": {
+          "PUBLIC_ACCOUNTS_ENABLED": true,
+          "COMMUNITY_CONTRIBUTIONS_ENABLED": true,
+          "SITE_INTEGRATIONS_ENABLED": false,
+          "COMMUNITY_PROPOSALS_ENABLED": false,
+          "HARVESTING_ENABLED": false,
+          "WEB_PUSH_ENABLED": true,
+          "TRANSACTIONAL_EMAIL_ENABLED": false,
+          "ACCOUNT_SECURITY_ENABLED": false,
+          "ORGANIZATION_REQUESTS_ENABLED": true
+        }
+      },
+      "home_count": 23,
+      "local_count": 1,
+      "configuration_changes": [
+        "DJANGO_STATIC_ROOT",
+        "ORGANIZATION_REQUESTS_ENABLED",
+        "PRIVACY_NOTICE_VERSION"
+      ],
+      "previous_privacy_version": "2026-11-29-reminders",
+      "environment_preserved_except_declared_keys": true,
+      "archive_sha256": "1924da42d864506d03aa859367482ca686af7f39fa19138e496c8a9229a540a5"
+    }
+  },
+  "migrations": {
+    "test": {
+      "release": "20261208-org-requests-ba32184",
+      "instance": "test",
+      "database": "radar_community_test",
+      "plan": {
+        "pending": [
+          "accounts.0010_organization_requests"
+        ],
+        "createModels": 2,
+        "constraintOnNewTable": 1,
+        "liveDelivery": false,
+        "organizationIntakeEnabled": false
+      },
+      "status": "PASS",
+      "backupFreshWithinSeconds": 900,
+      "liveDelivery": false,
+      "organizationIntakeEnabled": false,
+      "original_tables": 59,
+      "new_tables": 2,
+      "unchanged": 1780,
+      "added": 12,
+      "changed": 0,
+      "deleted": 0
+    },
+    "production": {
+      "release": "20261208-org-requests-ba32184",
+      "instance": "production",
+      "database": "radar_community_prod",
+      "plan": {
+        "pending": [
+          "accounts.0010_organization_requests"
+        ],
+        "createModels": 2,
+        "constraintOnNewTable": 1,
+        "liveDelivery": false,
+        "organizationIntakeEnabled": false
+      },
+      "status": "PASS",
+      "backupFreshWithinSeconds": 900,
+      "liveDelivery": false,
+      "organizationIntakeEnabled": false,
+      "original_tables": 59,
+      "new_tables": 2,
+      "unchanged": 766,
+      "added": 12,
+      "changed": 0,
+      "deleted": 0
+    }
+  },
+  "retention": {
+    "test": {
+      "release": "20261208-org-requests-ba32184",
+      "instance": "test",
+      "service": "radar-community-organization-requests-test.service",
+      "timer": "radar-community-organization-requests-test.timer",
+      "serviceResult": "success",
+      "timerActive": true,
+      "timerEnabled": true,
+      "limit": 1000,
+      "schedule": "hourly",
+      "unitHashes": {
+        "radar-community-organization-requests-test.service": "8f34cb59a2e22c30e4b2fcf6d00d9345e1a5c73c91be31540245c81a616a37d7",
+        "radar-community-organization-requests-test.timer": "70285b8c369da63b11a4e8ea9341d8205b42a5f099d2793fef53d3f4827482a8"
+      },
+      "otherDeploymentsChanged": false
+    },
+    "production": {
+      "release": "20261208-org-requests-ba32184",
+      "instance": "production",
+      "service": "radar-community-organization-requests-production.service",
+      "timer": "radar-community-organization-requests-production.timer",
+      "serviceResult": "success",
+      "timerActive": true,
+      "timerEnabled": true,
+      "limit": 1000,
+      "schedule": "hourly",
+      "unitHashes": {
+        "radar-community-organization-requests-production.service": "e55b5a2a3e3324a98d27005821f7e843d8934e66761b8e1cb645366e2e1b5b8d",
+        "radar-community-organization-requests-production.timer": "7fe5e6a68c068c48c2f9c7f74944698a8a30a84a476e0e88779e0df6f55ad2e9"
+      },
+      "otherDeploymentsChanged": false
+    }
+  },
+  "additiveMigrationsPerformed": true,
+  "importsPerformed": false,
+  "liveDelivery": false,
+  "validationRoleCanCreateDB": false
+}

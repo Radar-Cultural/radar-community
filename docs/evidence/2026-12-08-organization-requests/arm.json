@@ -1,0 +1,9 @@
+{
+  "release": "20261208-org-requests-ba32184",
+  "status": "PASS",
+  "tests": 416,
+  "seconds": 94.29,
+  "skipped": 2,
+  "isolatedPostgreSQL": true,
+  "liveDelivery": false
+}

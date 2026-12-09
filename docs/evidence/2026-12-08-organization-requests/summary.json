@@ -20,5 +20,5 @@
     "build": true,
     "knownWarning": "Existing MapLibre chunk size warning"
   },
-  "scope": "Local validation only; CI, ARM, live migration and deployment pending at this point. No real email or organization approval."
+  "scope": "Resultados de validación local. Las verificaciones posteriores están separadas en arm.json, operations.json y public/; no hubo correo real o aprobación de identidad real."
 }
