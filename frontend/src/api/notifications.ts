@@ -103,12 +103,59 @@ export async function unsaveEvent(eventId: string) {
   bookmarkMutationVersion++
   delete savedState.events[eventId]
 }
-export async function disconnectThisDevice() {
-  const registration =
-    'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration('/') : null
-  const subscription = await registration?.pushManager.getSubscription()
-  const id = localStorage.getItem('radar-push-device')
-  if (id) await removeDevice(id).catch(() => undefined)
-  await subscription?.unsubscribe()
-  localStorage.removeItem('radar-push-device')
+export interface DeviceDisconnectionResult {
+  serverRevoked: boolean
+  localCleared: boolean
+}
+export async function disconnectThisDevice(
+  expectedId?: string,
+): Promise<DeviceDisconnectionResult> {
+  let trackedId: string | null = null
+  let idKnown = false
+  try {
+    trackedId = localStorage.getItem('radar-push-device')
+    idKnown = true
+  } catch {
+    // The local subscription can still be cleared when storage cannot be read.
+  }
+  const id = expectedId ?? trackedId
+  const localTargetMatches = expectedId === undefined || (idKnown && expectedId === trackedId)
+  let localCleared = localTargetMatches
+  let subscription: PushSubscription | null | undefined
+  try {
+    if (localTargetMatches) {
+      const registration =
+        'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration('/') : null
+      subscription = await registration?.pushManager.getSubscription()
+    }
+    if (idKnown && localStorage.getItem('radar-push-device') !== id) {
+      subscription = null
+      localCleared = false
+    }
+  } catch {
+    subscription = null
+    localCleared = false
+  }
+  let serverRevoked = false
+  if (id) {
+    try {
+      await removeDevice(id)
+      serverRevoked = true
+    } catch {
+      // Cleanup remains best effort for logout; callers receive the actual outcome.
+    }
+  }
+  try {
+    await subscription?.unsubscribe()
+  } catch {
+    localCleared = false
+  }
+  try {
+    if (!localTargetMatches || (idKnown && localStorage.getItem('radar-push-device') !== id))
+      localCleared = false
+    else localStorage.removeItem('radar-push-device')
+  } catch {
+    localCleared = false
+  }
+  return { serverRevoked, localCleared }
 }

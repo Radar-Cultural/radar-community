@@ -157,12 +157,27 @@ async function revoke(id: string, event: Event) {
   busy.value = true
   message.value = ''
   try {
-    if (id === localStorage.getItem('radar-push-device')) await disconnectThisDevice()
+    let currentDevice: string | null = null
+    try {
+      currentDevice = localStorage.getItem('radar-push-device')
+    } catch {
+      // Remote revocation remains available without access to local storage.
+    }
+    let result = { serverRevoked: true, localCleared: true }
+    if (id === currentDevice) result = await disconnectThisDevice(id)
     else await removeDevice(id)
-    deviceList.value = (await devices()).results
-    message.value = 'Dispositivo revocado.'
-  } catch (e) {
-    message.value = String(e)
+    if (result.serverRevoked)
+      deviceList.value = deviceList.value.filter((device) => device.id !== id)
+    message.value = result.serverRevoked
+      ? result.localCleared
+        ? 'Dispositivo revocado en Radar.'
+        : 'Radar revocó el dispositivo, pero no pudo completar la limpieza del navegador. Revisa sus ajustes de notificaciones.'
+      : result.localCleared
+        ? 'Este navegador quedó desconectado, pero Radar no confirmó la revocación. Si el dispositivo sigue en la lista, vuelve a revocarlo.'
+        : 'Radar no confirmó la revocación ni pudo completar la limpieza del navegador. Revisa sus ajustes y vuelve a intentar.'
+  } catch {
+    message.value =
+      'Radar no confirmó la revocación. Actualiza los avisos y vuelve a intentar si el dispositivo sigue en la lista.'
   } finally {
     busy.value = false
     await restoreFocus()

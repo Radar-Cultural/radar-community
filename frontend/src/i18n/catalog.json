@@ -5238,5 +5238,30 @@
     "en": "Your session has ended. Sign in again to view your reminders.",
     "fr": "Votre session a expiré. Reconnectez-vous pour consulter vos rappels.",
     "pt": "Sua sessão expirou. Entre novamente para consultar seus lembretes."
+  },
+  "Dispositivo revocado en Radar.": {
+    "en": "Device revoked in Radar.",
+    "fr": "Appareil révoqué dans Radar.",
+    "pt": "Dispositivo revogado no Radar."
+  },
+  "Radar revocó el dispositivo, pero no pudo completar la limpieza del navegador. Revisa sus ajustes de notificaciones.": {
+    "en": "Radar revoked the device, but could not finish browser cleanup. Check its notification settings.",
+    "fr": "Radar a révoqué l’appareil, mais n’a pas pu terminer le nettoyage du navigateur. Vérifiez ses paramètres de notification.",
+    "pt": "O Radar revogou o dispositivo, mas não conseguiu concluir a limpeza do navegador. Verifique as configurações de notificações."
+  },
+  "Este navegador quedó desconectado, pero Radar no confirmó la revocación. Si el dispositivo sigue en la lista, vuelve a revocarlo.": {
+    "en": "This browser was disconnected, but Radar did not confirm revocation. If the device is still listed, revoke it again.",
+    "fr": "Ce navigateur a été déconnecté, mais Radar n’a pas confirmé la révocation. Si l’appareil figure toujours dans la liste, révoquez-le à nouveau.",
+    "pt": "Este navegador foi desconectado, mas o Radar não confirmou a revogação. Se o dispositivo ainda estiver na lista, revogue-o novamente."
+  },
+  "Radar no confirmó la revocación ni pudo completar la limpieza del navegador. Revisa sus ajustes y vuelve a intentar.": {
+    "en": "Radar did not confirm revocation or finish browser cleanup. Check its settings and try again.",
+    "fr": "Radar n’a pas confirmé la révocation et n’a pas pu terminer le nettoyage du navigateur. Vérifiez ses paramètres et réessayez.",
+    "pt": "O Radar não confirmou a revogação nem conseguiu concluir a limpeza do navegador. Verifique as configurações e tente novamente."
+  },
+  "Radar no confirmó la revocación. Actualiza los avisos y vuelve a intentar si el dispositivo sigue en la lista.": {
+    "en": "Radar did not confirm revocation. Refresh notices and try again if the device is still listed.",
+    "fr": "Radar n’a pas confirmé la révocation. Actualisez les notifications et réessayez si l’appareil figure toujours dans la liste.",
+    "pt": "O Radar não confirmou a revogação. Atualize os avisos e tente novamente se o dispositivo ainda estiver na lista."
   }
 }

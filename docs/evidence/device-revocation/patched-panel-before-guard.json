@@ -1,0 +1,89 @@
+{
+  "fixture": "REAL NotificationPanel.vue and notifications.ts; FICTITIOUS API doubles",
+  "scenarios": [
+    {
+      "name": "initial loading",
+      "status": "Cargando recordatorios…",
+      "formBusy": null,
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nCargando recordatorios…\n\nActualizar avisos",
+      "calls": 1
+    },
+    {
+      "name": "initial 503 error",
+      "status": "",
+      "formBusy": null,
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nNo se pudieron cargar los recordatorios. Reintenta para consultar tus datos.\n\nReintentar",
+      "calls": 1
+    },
+    {
+      "name": "retry ready",
+      "status": "",
+      "formBusy": "false",
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nPermitir recordatorios de mis eventos\nIdioma de notificaciones\nEspañol\nEnglish\nFrançais\nPortuguês\nAnticipación por defecto\nAl comenzar\n15 minutos antes\n1 hora antes\n1 día antes\nGuardar preferencias\n\nEl servicio push no está disponible temporalmente.\n\nDispositivos conectados\nDispositivo1 · 12/31/2025 Probar notificaciónRevocar\nEventos guardados\nFICTICIO · Evento de prueba · 60 min Quitar\nÚltimos avisos\nFICTICIO · Aviso: Aviso de prueba\nActualizar avisos",
+      "calls": 7
+    },
+    {
+      "name": "confirmed guest after ready",
+      "status": "",
+      "formBusy": null,
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nTu sesión terminó. Vuelve a entrar para consultar tus recordatorios. Mi cuenta",
+      "calls": 8
+    },
+    {
+      "name": "DELETE pending",
+      "status": "",
+      "formBusy": "true",
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nPermitir recordatorios de mis eventos\nIdioma de notificaciones\nEspañol\nEnglish\nFrançais\nPortuguês\nAnticipación por defecto\nAl comenzar\n15 minutos antes\n1 hora antes\n1 día antes\nGuardar preferencias\n\nEl servicio push no está disponible temporalmente.\n\nDispositivos conectados\nDispositivo1 · 12/31/2025 Probar notificaciónRevocar\nEventos guardados\nFICTICIO · Evento de prueba · 60 min Quitar\nÚltimos avisos\nFICTICIO · Aviso: Aviso de prueba\nActualizar avisos",
+      "calls": 16
+    },
+    {
+      "name": "DELETE completed once",
+      "status": "Evento eliminado de guardados.",
+      "formBusy": "false",
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nEvento eliminado de guardados.\n\nPermitir recordatorios de mis eventos\nIdioma de notificaciones\nEspañol\nEnglish\nFrançais\nPortuguês\nAnticipación por defecto\nAl comenzar\n15 minutos antes\n1 hora antes\n1 día antes\nGuardar preferencias\n\nEl servicio push no está disponible temporalmente.\n\nDispositivos conectados\nDispositivo1 · 12/31/2025 Probar notificaciónRevocar\nEventos guardados\n\nGuarda un evento desde su tarjeta o ficha.\n\nÚltimos avisos\nFICTICIO · Aviso: Aviso de prueba\nActualizar avisos",
+      "calls": 16
+    },
+    {
+      "name": "refresh pending before unmount",
+      "status": "Cargando recordatorios…",
+      "formBusy": null,
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nCargando recordatorios…\n\nActualizar avisos",
+      "calls": 17
+    },
+    {
+      "name": "late response after unmount; new guest panel",
+      "status": "",
+      "formBusy": null,
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nTu sesión terminó. Vuelve a entrar para consultar tus recordatorios. Mi cuenta",
+      "calls": 19
+    },
+    {
+      "name": "current device DELETE 503 is not confirmed",
+      "status": "Este navegador quedó desconectado, pero Radar no confirmó la revocación. Si el dispositivo sigue en la lista, vuelve a revocarlo.",
+      "formBusy": "false",
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nEste navegador quedó desconectado, pero Radar no confirmó la revocación. Si el dispositivo sigue en la lista, vuelve a revocarlo.\n\nPermitir recordatorios de mis eventos\nIdioma de notificaciones\nEspañol\nEnglish\nFrançais\nPortuguês\nAnticipación por defecto\nAl comenzar\n15 minutos antes\n1 hora antes\n1 día antes\nGuardar preferencias\n\nEl servicio push no está disponible temporalmente.\n\nDispositivos conectados\nDispositivo1 · 12/31/2025 Probar notificaciónRevocar\nEventos guardados\nFICTICIO · Evento de prueba · 60 min Quitar\nÚltimos avisos\nFICTICIO · Aviso: Aviso de prueba\nActualizar avisos",
+      "calls": 27
+    },
+    {
+      "name": "no-confirmation message translated; API titles unchanged",
+      "status": "Este navegador quedó desconectado, pero Radar no confirmó la revocación. Si el dispositivo sigue en la lista, vuelve a revocarlo.",
+      "formBusy": "false",
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nEste navegador quedó desconectado, pero Radar no confirmó la revocación. Si el dispositivo sigue en la lista, vuelve a revocarlo.\n\nPermitir recordatorios de mis eventos\nIdioma de notificaciones\nEspañol\nEnglish\nFrançais\nPortuguês\nAnticipación por defecto\nAl comenzar\n15 minutos antes\n1 hora antes\n1 día antes\nGuardar preferencias\n\nEl servicio push no está disponible temporalmente.\n\nDispositivos conectados\nDispositivo1 · 12/31/2025 Probar notificaciónRevocar\nEventos guardados\nFICTICIO · Evento de prueba · 60 min Quitar\nÚltimos avisos\nFICTICIO · Aviso: Aviso de prueba\nActualizar avisos",
+      "calls": 27
+    },
+    {
+      "name": "retry DELETE 204 removes the device row",
+      "status": "Dispositivo revocado en Radar.",
+      "formBusy": "false",
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nDispositivo revocado en Radar.\n\nPermitir recordatorios de mis eventos\nIdioma de notificaciones\nEspañol\nEnglish\nFrançais\nPortuguês\nAnticipación por defecto\nAl comenzar\n15 minutos antes\n1 hora antes\n1 día antes\nGuardar preferencias\n\nEl servicio push no está disponible temporalmente.\n\nDispositivos conectados\n\nNo hay dispositivos conectados.\n\nEventos guardados\nFICTICIO · Evento de prueba · 60 min Quitar\nÚltimos avisos\nFICTICIO · Aviso: Aviso de prueba\nActualizar avisos",
+      "calls": 29
+    },
+    {
+      "name": "DELETE 204 with unsubscribe failure warns about browser cleanup",
+      "status": "Radar revocó el dispositivo, pero no pudo completar la limpieza del navegador. Revisa sus ajustes de notificaciones.",
+      "formBusy": "false",
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nRadar revocó el dispositivo, pero no pudo completar la limpieza del navegador. Revisa sus ajustes de notificaciones.\n\nPermitir recordatorios de mis eventos\nIdioma de notificaciones\nEspañol\nEnglish\nFrançais\nPortuguês\nAnticipación por defecto\nAl comenzar\n15 minutos antes\n1 hora antes\n1 día antes\nGuardar preferencias\n\nEl servicio push no está disponible temporalmente.\n\nDispositivos conectados\n\nNo hay dispositivos conectados.\n\nEventos guardados\nFICTICIO · Evento de prueba · 60 min Quitar\nÚltimos avisos\nFICTICIO · Aviso: Aviso de prueba\nActualizar avisos",
+      "calls": 37
+    }
+  ]
+}

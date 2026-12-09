@@ -3,7 +3,7 @@
 // Set RADAR_PLAYWRIGHT_MODULE to an absolute Playwright index.mjs if it is installed elsewhere.
 // Optional: RADAR_CHROMIUM_PATH, RADAR_FRONTEND_ROOT (another frontend checkout),
 // RADAR_NOTIFICATION_EVIDENCE_PATH. All API responses below are explicitly FICTITIOUS;
-// no backend, Push permission, service worker, or external network is used.
+// no backend, Push permission, real service worker, or external network is used.
 
 import assert from 'node:assert/strict'
 import console from 'node:console'
@@ -66,8 +66,10 @@ const fixturePlugin = {
     return `
       import { createApp } from 'vue'
       import NotificationPanel from '/src/components/NotificationPanel.vue'
+      import { setLanguage } from '/src/i18n/index.ts'
       import '/src/styles/base.css'
       import '/src/styles/flows.css'
+      window.__setLanguage = setLanguage
       let app = null
       window.__mountPanel = () => {
         if (app) app.unmount()
@@ -138,6 +140,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 800, height: 800 } })
   await context.addInitScript(() => {
     globalThis.window.__unsafeCalls = []
+    globalThis.window.__fictionalSW = { calls: [], unsubscribeThrows: false }
     class FictionalNotification {
       static permission = 'default'
       static requestPermission() {
@@ -154,6 +157,24 @@ try {
           globalThis.window.__unsafeCalls.push('service worker register')
           throw new Error('Service workers are forbidden in this fixture')
         },
+        async getRegistration(scope) {
+          globalThis.window.__fictionalSW.calls.push(['getRegistration', scope])
+          return {
+            pushManager: {
+              async getSubscription() {
+                globalThis.window.__fictionalSW.calls.push(['getSubscription'])
+                return {
+                  async unsubscribe() {
+                    globalThis.window.__fictionalSW.calls.push(['unsubscribe'])
+                    if (globalThis.window.__fictionalSW.unsubscribeThrows)
+                      throw new Error('FICTITIOUS unsubscribe failure')
+                    return true
+                  },
+                }
+              },
+            },
+          }
+        },
       },
     })
   })
@@ -165,6 +186,8 @@ try {
     pendingDelete: null,
     pendingNotice: null,
     hasBookmark: true,
+    hasDevice: true,
+    deviceDeleteStatuses: [],
   }
   await context.route('**/*', async (route) => {
     const request = route.request()
@@ -197,6 +220,14 @@ try {
       api.hasBookmark = false
       return route.fulfill({ status: 204, body: '' }).catch(() => undefined)
     }
+    if (path.endsWith('/subscriptions/device-fixture/') && method === 'DELETE') {
+      const status = api.deviceDeleteStatuses.shift()
+      if (status === 204) {
+        api.hasDevice = false
+        return route.fulfill({ status: 204, body: '' }).catch(() => undefined)
+      }
+      if (status === 503) return reply(503, { detail: 'FICTITIOUS remote failure' })
+    }
     if (path.endsWith('/bookmarks/') && method === 'GET')
       return reply(200, {
         count: api.hasBookmark ? 1 : 0,
@@ -226,10 +257,12 @@ try {
       })
     if (path.endsWith('/subscriptions/') && method === 'GET')
       return reply(200, {
-        count: 1,
+        count: api.hasDevice ? 1 : 0,
         next: null,
         previous: null,
-        results: [{ id: 'device-fixture', created_at: '2026-01-01T00:00:00Z' }],
+        results: api.hasDevice
+          ? [{ id: 'device-fixture', created_at: '2026-01-01T00:00:00Z' }]
+          : [],
       })
     if (path.endsWith('/me/notifications/') && method === 'GET') {
       if (api.pendingNotice) {
@@ -377,6 +410,109 @@ try {
   await record('late response after unmount; new guest panel')
   assert.equal(await panel.getByRole('link', { name: /FICTICIO · Aviso/ }).count(), 0)
   assert.equal(await panel.getByRole('link', { name: 'FICTICIO · Evento de prueba' }).count(), 0)
+
+  api.authStatus = 200
+  api.hasBookmark = true
+  api.hasDevice = true
+  api.deviceDeleteStatuses = [503, 204]
+  await page.evaluate(() => {
+    globalThis.localStorage.setItem('radar-push-device', 'device-fixture')
+    globalThis.window.__unmountPanel()
+    globalThis.window.__mountPanel()
+  })
+  await panel.getByRole('button', { name: 'Revocar' }).waitFor({ timeout: 5000 })
+  await panel.getByRole('button', { name: 'Revocar' }).click()
+  await page.waitForFunction(
+    () =>
+      Boolean(
+        globalThis.document
+          .querySelector('.notification-panel [role="status"]')
+          ?.textContent?.trim(),
+      ),
+    null,
+    { timeout: 5000 },
+  )
+  await record('current device DELETE 503 is not confirmed')
+  assert.match(await panel.getByRole('status').innerText(), /Radar no confirmó la revocación/)
+  assert.equal(await panel.getByRole('button', { name: 'Revocar' }).count(), 1)
+  assert.equal(
+    await page.evaluate(() => globalThis.localStorage.getItem('radar-push-device')),
+    null,
+  )
+  assert.equal(
+    api.calls.filter(
+      ({ path, method }) => path.endsWith('/subscriptions/device-fixture/') && method === 'DELETE',
+    ).length,
+    1,
+  )
+  assert.ok(
+    (await page.evaluate(() => globalThis.window.__fictionalSW.calls)).some(
+      ([operation]) => operation === 'unsubscribe',
+    ),
+  )
+
+  for (const [language, fragment] of [
+    ['es', 'Radar no confirmó la revocación'],
+    ['en', 'Radar did not confirm revocation'],
+    ['fr', 'Radar n’a pas confirmé la révocation'],
+    ['pt', 'Radar não confirmou a revogação'],
+  ]) {
+    await page.evaluate((value) => globalThis.window.__setLanguage(value), language)
+    assert.ok((await panel.getByRole('status').innerText()).includes(fragment))
+    assert.equal(await panel.getByRole('link', { name: 'FICTICIO · Evento de prueba' }).count(), 1)
+    assert.equal(await panel.getByRole('link', { name: /FICTICIO · Aviso/ }).count(), 1)
+  }
+  await page.evaluate(() => globalThis.window.__setLanguage('es'))
+  await record('no-confirmation message translated; API titles unchanged')
+
+  await panel.getByRole('button', { name: 'Revocar' }).click()
+  await panel.getByRole('button', { name: 'Revocar' }).waitFor({
+    state: 'detached',
+    timeout: 5000,
+  })
+  await page.waitForFunction(() =>
+    globalThis.document
+      .querySelector('.notification-panel [role="status"]')
+      ?.textContent?.includes('Dispositivo revocado en Radar'),
+  )
+  await record('retry DELETE 204 removes the device row')
+  assert.equal(
+    api.calls.filter(
+      ({ path, method }) => path.endsWith('/subscriptions/device-fixture/') && method === 'DELETE',
+    ).length,
+    2,
+  )
+
+  api.hasDevice = true
+  api.deviceDeleteStatuses = [204]
+  await page.evaluate(() => {
+    globalThis.localStorage.setItem('radar-push-device', 'device-fixture')
+    globalThis.window.__fictionalSW.unsubscribeThrows = true
+    globalThis.window.__unmountPanel()
+    globalThis.window.__mountPanel()
+  })
+  await panel.getByRole('button', { name: 'Revocar' }).waitFor({ timeout: 5000 })
+  await panel.getByRole('button', { name: 'Revocar' }).click()
+  await panel.getByRole('button', { name: 'Revocar' }).waitFor({
+    state: 'detached',
+    timeout: 5000,
+  })
+  await page.waitForFunction(() =>
+    globalThis.document
+      .querySelector('.notification-panel [role="status"]')
+      ?.textContent?.includes('no pudo completar la limpieza del navegador'),
+  )
+  await record('DELETE 204 with unsubscribe failure warns about browser cleanup')
+  assert.equal(
+    await page.evaluate(() => globalThis.localStorage.getItem('radar-push-device')),
+    null,
+  )
+  assert.equal(
+    api.calls.filter(
+      ({ path, method }) => path.endsWith('/subscriptions/device-fixture/') && method === 'DELETE',
+    ).length,
+    3,
+  )
   assert.deepEqual(api.unsafe, [])
   assert.deepEqual(await page.evaluate(() => globalThis.window.__unsafeCalls), [])
   assert.deepEqual(pageErrors, [])
