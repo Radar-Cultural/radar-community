@@ -1,0 +1,10 @@
+{
+  "mode": "closed",
+  "testOnly": true,
+  "provider": "OFF; isolated real flags, no mocking of APIs",
+  "realFlagClosedReadAndWithdraw": true,
+  "jsErrors": [],
+  "http5xx": [],
+  "overflow": false,
+  "status": "PASS"
+}

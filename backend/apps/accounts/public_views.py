@@ -8,6 +8,7 @@ from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.utils.safestring import mark_safe
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_safe
 
 from apps.accounts.public_organizations import (
@@ -63,6 +64,8 @@ def public_organization_page(request, slug):
         'organizations/profile.html',
         {
             'organization': organization,
+            'profile_description': organization.description.strip()
+            or _('Consulta la programación pública de esta organización en Radar Cultural.'),
             'website': public_website(organization.website),
             'canonical_url': schema['url'],
             'schema_json': mark_safe(encoded),

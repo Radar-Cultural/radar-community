@@ -4008,5 +4008,265 @@
     "en": "Organization profiles and event lists are public. They do not show contact emails, members, permissions or audit records. Viewing them does not create a history in your account or change your preferences or location. Searches travel in the URL and may appear in technical access logs.",
     "fr": "Les profils et agendas des organisations sont publics. Ils n’affichent ni courriels de contact, ni membres, ni permissions, ni journal d’audit. Leur consultation ne crée pas d’historique dans votre compte et ne modifie ni vos préférences ni votre position. Les recherches figurent dans l’URL et peuvent apparaître dans les journaux techniques d’accès.",
     "pt": "Os perfis e agendas das organizações são públicos. Não exibem e-mails de contato, integrantes, permissões ou auditoria. A consulta não cria histórico na sua conta nem altera suas preferências ou localização. As buscas viajam na URL e podem aparecer em registros técnicos de acesso."
+  },
+  "Acceso inicial a una organización existente": {
+    "en": "Initial access to an existing organization",
+    "fr": "Accès initial à une organisation existante",
+    "pt": "Acesso inicial a uma organização existente"
+  },
+  "Activa tu perfil difusor para solicitar una organización.": {
+    "en": "Enable your contributor profile to request an organization.",
+    "fr": "Activez votre profil de diffusion pour demander une organisation.",
+    "pt": "Ative seu perfil de divulgação para solicitar uma organização."
+  },
+  "Actualizar solicitudes y equipos": {
+    "en": "Refresh requests and teams",
+    "fr": "Actualiser les demandes et les équipes",
+    "pt": "Atualizar solicitações e equipes"
+  },
+  "Alta sin nombre": {
+    "en": "Unnamed registration",
+    "fr": "Inscription sans nom",
+    "pt": "Cadastro sem nome"
+  },
+  "Antes de enviar, comprueba el nombre, tu vínculo y las fuentes públicas.": {
+    "en": "Before submitting, check the name, your affiliation and the public sources.",
+    "fr": "Avant l’envoi, vérifiez le nom, votre lien et les sources publiques.",
+    "pt": "Antes de enviar, confira o nome, seu vínculo e as fontes públicas."
+  },
+  "Aprobada": {
+    "en": "Approved",
+    "fr": "Approuvée",
+    "pt": "Aprovada"
+  },
+  "Aviso de privacidad": {
+    "en": "Privacy notice",
+    "fr": "Avis de confidentialité",
+    "pt": "Aviso de privacidade"
+  },
+  "Aún no tienes solicitudes de organización.": {
+    "en": "You have no organization requests yet.",
+    "fr": "Vous n’avez pas encore de demande d’organisation.",
+    "pt": "Você ainda não tem solicitações de organização."
+  },
+  "Buscando organizaciones…": {
+    "en": "Searching organizations…",
+    "fr": "Recherche d’organisations…",
+    "pt": "Buscando organizações…"
+  },
+  "Buscar organización pública": {
+    "en": "Search public organizations",
+    "fr": "Rechercher une organisation publique",
+    "pt": "Buscar organização pública"
+  },
+  "Caduca": {
+    "en": "Expires",
+    "fr": "Expire le",
+    "pt": "Expira em"
+  },
+  "Cargando solicitudes…": {
+    "en": "Loading requests…",
+    "fr": "Chargement des demandes…",
+    "pt": "Carregando solicitações…"
+  },
+  "Confirmo que los datos y fuentes son correctos.": {
+    "en": "I confirm that the information and sources are accurate.",
+    "fr": "Je confirme l’exactitude des données et des sources.",
+    "pt": "Confirmo que os dados e as fontes estão corretos."
+  },
+  "Dar de alta una organización": {
+    "en": "Register an organization",
+    "fr": "Inscrire une organisation",
+    "pt": "Cadastrar uma organização"
+  },
+  "Descripción pública propuesta (opcional)": {
+    "en": "Proposed public description (optional)",
+    "fr": "Description publique proposée (facultatif)",
+    "pt": "Descrição pública proposta (opcional)"
+  },
+  "Detalle de la solicitud": {
+    "en": "Request details",
+    "fr": "Détails de la demande",
+    "pt": "Detalhes da solicitação"
+  },
+  "Enviar solicitud a revisión": {
+    "en": "Submit request for review",
+    "fr": "Envoyer la demande pour examen",
+    "pt": "Enviar solicitação para análise"
+  },
+  "Fuentes públicas (una URL por línea, máximo cinco)": {
+    "en": "Public sources (one URL per line, up to five)",
+    "fr": "Sources publiques (une URL par ligne, cinq maximum)",
+    "pt": "Fontes públicas (uma URL por linha, até cinco)"
+  },
+  "Guarda los cambios antes de enviar.": {
+    "en": "Save your changes before submitting.",
+    "fr": "Enregistrez les modifications avant l’envoi.",
+    "pt": "Salve as alterações antes de enviar."
+  },
+  "Guardar borrador privado": {
+    "en": "Save private draft",
+    "fr": "Enregistrer le brouillon privé",
+    "pt": "Salvar rascunho privado"
+  },
+  "Ir a mi perfil": {
+    "en": "Go to my profile",
+    "fr": "Accéder à mon profil",
+    "pt": "Ir ao meu perfil"
+  },
+  "Ir a mis equipos": {
+    "en": "Go to my teams",
+    "fr": "Accéder à mes équipes",
+    "pt": "Ir às minhas equipes"
+  },
+  "La recepción de solicitudes está pausada. Puedes consultar o retirar las tuyas.": {
+    "en": "New requests are paused. You can still view or withdraw yours.",
+    "fr": "La réception est suspendue. Vous pouvez consulter ou retirer vos demandes.",
+    "pt": "O recebimento está pausado. Você pode consultar ou retirar suas solicitações."
+  },
+  "No hay organizaciones con esa búsqueda.": {
+    "en": "No organizations match your search.",
+    "fr": "Aucune organisation ne correspond à cette recherche.",
+    "pt": "Nenhuma organização corresponde a essa busca."
+  },
+  "Nombre oficial de la organización": {
+    "en": "Official organization name",
+    "fr": "Nom officiel de l’organisation",
+    "pt": "Nome oficial da organização"
+  },
+  "Nueva solicitud": {
+    "en": "New request",
+    "fr": "Nouvelle demande",
+    "pt": "Nova solicitação"
+  },
+  "Organización seleccionada": {
+    "en": "Selected organization",
+    "fr": "Organisation sélectionnée",
+    "pt": "Organização selecionada"
+  },
+  "Páginas de solicitudes": {
+    "en": "Request pages",
+    "fr": "Pages de demandes",
+    "pt": "Páginas de solicitações"
+  },
+  "Rechazada": {
+    "en": "Rejected",
+    "fr": "Refusée",
+    "pt": "Recusada"
+  },
+  "Retirar solicitud": {
+    "en": "Withdraw request",
+    "fr": "Retirer la demande",
+    "pt": "Retirar solicitação"
+  },
+  "Se detendrá su revisión y no se concederán accesos. Podrás preparar otra solicitud.": {
+    "en": "The review will stop and no access will be granted. You can prepare another request.",
+    "fr": "L’examen sera arrêté et aucun accès ne sera accordé. Vous pourrez préparer une autre demande.",
+    "pt": "A análise será interrompida e nenhum acesso será concedido. Você poderá preparar outra solicitação."
+  },
+  "Selecciona una organización pública antes de guardar.": {
+    "en": "Select a public organization before saving.",
+    "fr": "Sélectionnez une organisation publique avant d’enregistrer.",
+    "pt": "Selecione uma organização pública antes de salvar."
+  },
+  "Seleccionada": {
+    "en": "Selected",
+    "fr": "Sélectionnée",
+    "pt": "Selecionada"
+  },
+  "Sitio oficial (opcional)": {
+    "en": "Official website (optional)",
+    "fr": "Site officiel (facultatif)",
+    "pt": "Site oficial (opcional)"
+  },
+  "Solicitud enviada a revisión. Consulta aquí la respuesta.": {
+    "en": "Request submitted for review. Check the response here.",
+    "fr": "Demande envoyée pour examen. Consultez la réponse ici.",
+    "pt": "Solicitação enviada para análise. Consulte a resposta aqui."
+  },
+  "Solicitud guardada en privado. Aún no se ha enviado.": {
+    "en": "Request saved privately. It has not been submitted yet.",
+    "fr": "Demande enregistrée en privé. Elle n’a pas encore été envoyée.",
+    "pt": "Solicitação salva em privado. Ela ainda não foi enviada."
+  },
+  "Solicitud retirada. No se concedieron accesos.": {
+    "en": "Request withdrawn. No access was granted.",
+    "fr": "Demande retirée. Aucun accès n’a été accordé.",
+    "pt": "Solicitação retirada. Nenhum acesso foi concedido."
+  },
+  "Tengo autorización para representar a esta organización.": {
+    "en": "I am authorized to represent this organization.",
+    "fr": "Je suis autorisé à représenter cette organisation.",
+    "pt": "Tenho autorização para representar esta organização."
+  },
+  "Tipo de solicitud": {
+    "en": "Request type",
+    "fr": "Type de demande",
+    "pt": "Tipo de solicitação"
+  },
+  "Tu organización en Radar": {
+    "en": "Your organization on Radar",
+    "fr": "Votre organisation sur Radar",
+    "pt": "Sua organização no Radar"
+  },
+  "Tu solicitud es privada. Consulta finalidades y conservación en el aviso de privacidad; el estado se revisa aquí, sin promesa de correo automático.": {
+    "en": "Your request is private. See purposes and retention in the privacy notice; check its status here, without a promise of automatic email.",
+    "fr": "Votre demande est privée. Consultez les finalités et la conservation dans l’avis de confidentialité ; son état est disponible ici, sans promesse de courriel automatique.",
+    "pt": "Sua solicitação é privada. Consulte as finalidades e a conservação no aviso de privacidade; acompanhe o estado aqui, sem promessa de e-mail automático."
+  },
+  "Tu vínculo con la organización": {
+    "en": "Your affiliation with the organization",
+    "fr": "Votre lien avec l’organisation",
+    "pt": "Seu vínculo com a organização"
+  },
+  "Términos y condiciones": {
+    "en": "Terms and conditions",
+    "fr": "Conditions générales",
+    "pt": "Termos e condições"
+  },
+  "Ver organizaciones públicas": {
+    "en": "View public organizations",
+    "fr": "Voir les organisations publiques",
+    "pt": "Ver organizações públicas"
+  },
+  "Ver solicitud": {
+    "en": "View request",
+    "fr": "Voir la demande",
+    "pt": "Ver solicitação"
+  },
+  "Solicita el alta o acceso inicial. Una revisión humana comprueba la representación antes de conceder administración; no publica eventos automáticamente.": {
+    "en": "Request registration or initial access. A human review checks representation before granting administration; it does not automatically publish events.",
+    "fr": "Demandez une inscription ou un accès initial. Un examen humain vérifie la représentation avant d’accorder l’administration ; il ne publie pas automatiquement les événements.",
+    "pt": "Solicite cadastro ou acesso inicial. Uma análise humana verifica a representação antes de conceder administração; ela não publica eventos automaticamente."
+  },
+  "El acceso aprobado aparece en Tus equipos. Usa cuentas personales e invitaciones para colaborar.": {
+    "en": "Approved access appears under Your teams. Use personal accounts and invitations to collaborate.",
+    "fr": "L’accès approuvé apparaît dans Vos équipes. Utilisez des comptes personnels et des invitations pour collaborer.",
+    "pt": "O acesso aprovado aparece em Suas equipes. Use contas pessoais e convites para colaborar."
+  },
+  "Si el equipo ya tiene integrantes, solicita una invitación a su administración. Este trámite no transfiere ni recupera accesos revocados.": {
+    "en": "If the team already has members, ask its administrators for an invitation. This process does not transfer access or restore revoked access.",
+    "fr": "Si l’équipe a déjà des membres, demandez une invitation à son administration. Cette procédure ne transfère pas les accès et ne rétablit pas les accès révoqués.",
+    "pt": "Se a equipe já tem integrantes, peça um convite à administração. Este processo não transfere nem recupera acessos revogados."
+  },
+  "Usa texto plano y fuentes oficiales públicas. No incluyas documentos de identidad, contraseñas, enlaces privados o datos sensibles. La solicitud y las fuentes no se publican.": {
+    "en": "Use plain text and public official sources. Do not include identity documents, passwords, private links or sensitive data. The request and its sources are not published.",
+    "fr": "Utilisez du texte brut et des sources officielles publiques. N’incluez ni pièces d’identité, mots de passe, liens privés ou données sensibles. La demande et ses sources ne sont pas publiées.",
+    "pt": "Use texto simples e fontes oficiais públicas. Não inclua documentos de identidade, senhas, links privados ou dados sensíveis. A solicitação e as fontes não são publicadas."
+  },
+  "Solicitudes de organización": {
+    "en": "Organization requests",
+    "fr": "Demandes d’organisation",
+    "pt": "Solicitações de organização"
+  },
+  "Consulta la programación pública de esta organización en Radar Cultural.": {
+    "en": "View this organization’s public program on Radar Cultural.",
+    "fr": "Consultez la programmation publique de cette organisation sur Radar Cultural.",
+    "pt": "Consulte a programação pública desta organização no Radar Cultural."
+  },
+  "Las solicitudes de alta o acceso inicial de organizaciones son privadas. Tratamos tu vínculo con la organización, fuentes públicas, declaraciones, versiones del aviso y términos, y huellas de correo y credencial para evitar aprobar un envío tras un cambio de cuenta. La revisión humana separa su respuesta visible de las comprobaciones internas. No envíes documentos de identidad, secretos ni datos sensibles. Los borradores inactivos se eliminan a los 90 días; los envíos caducan a los 90 días y las solicitudes cerradas se anonimizan tras 180 días, sin borrar la organización ni su auditoría de accesos. El estado se consulta en tu cuenta; no se promete correo automático.": {
+    "en": "Organization registration and initial access requests are private. We process your affiliation, public sources, declarations, notice and terms versions, and email and credential fingerprints to prevent approval after an account change. Human review keeps the response you see separate from internal checks. Do not send identity documents, secrets or sensitive data. Inactive drafts are deleted after 90 days; submissions expire after 90 days and closed requests are anonymized after 180 days, without deleting the organization or its access audit. Check the status in your account; automatic email is not promised.",
+    "fr": "Les demandes d’inscription ou d’accès initial aux organisations sont privées. Nous traitons votre lien avec l’organisation, les sources publiques, les déclarations, les versions de l’avis et des conditions, ainsi que les empreintes du courriel et de l’identifiant pour éviter une approbation après un changement de compte. L’examen humain sépare la réponse visible des vérifications internes. N’envoyez ni pièces d’identité, secrets ou données sensibles. Les brouillons inactifs sont supprimés après 90 jours ; les envois expirent après 90 jours et les demandes closes sont anonymisées après 180 jours, sans supprimer l’organisation ni son audit d’accès. Consultez l’état dans votre compte ; aucun courriel automatique n’est promis.",
+    "pt": "As solicitações de cadastro ou acesso inicial a organizações são privadas. Tratamos seu vínculo, fontes públicas, declarações, versões do aviso e dos termos e impressões do e-mail e da credencial para impedir aprovação após mudança de conta. A análise humana separa a resposta visível das verificações internas. Não envie documentos de identidade, segredos ou dados sensíveis. Rascunhos inativos são excluídos após 90 dias; envios expiram após 90 dias e solicitações encerradas são anonimizadas após 180 dias, sem excluir a organização nem sua auditoria de acessos. Consulte o estado em sua conta; não há promessa de e-mail automático."
   }
 }

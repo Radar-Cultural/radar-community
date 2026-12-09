@@ -18,6 +18,8 @@ import NotificationPanel from './NotificationPanel.vue'
 import { disconnectThisDevice } from '../api/notifications'
 import SiteConnectionPanel from './SiteConnectionPanel.vue'
 import TeamPanel from './TeamPanel.vue'
+import OrganizationRequestPanel from './OrganizationRequestPanel.vue'
+const teamPanel = ref<InstanceType<typeof TeamPanel> | null>(null)
 import RequestLoader from './RequestLoader.vue'
 import { takeInvitation } from '../api/invitationLink'
 import { takeSecurityProof, type SecurityProof } from '../api/securityLink'
@@ -143,7 +145,12 @@ async function closeSession() {
 }
 
 watch(user, async (value) => {
-  if (value && ['#gustos', '#equipos', '#conectar-sitio', '#perfil'].includes(location.hash)) {
+  if (
+    value &&
+    ['#gustos', '#equipos', '#conectar-sitio', '#perfil', '#solicitudes-organizacion'].includes(
+      location.hash,
+    )
+  ) {
     await nextTick()
     document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'start' })
   }
@@ -321,7 +328,15 @@ onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation
           <NotificationPanel />
           <div class="flow-panel"><PreferencePanel /></div>
           <div class="flow-panel">
+            <OrganizationRequestPanel
+              :enabled="!!capabilities?.organization_requests_enabled"
+              :diffusor="user.account_type === 'person' && user.is_organizer"
+              @refresh-teams="teamPanel?.reload()"
+            />
+          </div>
+          <div class="flow-panel">
             <TeamPanel
+              ref="teamPanel"
               :enabled="!!capabilities?.contributions_enabled"
               :user-id="user.id"
               :email-enabled="!!capabilities?.email_delivery_enabled"

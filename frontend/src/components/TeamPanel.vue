@@ -107,6 +107,7 @@ async function load(next = page.value) {
     loading.value = false
   }
 }
+defineExpose({ reload: () => load(1) })
 async function loadInvitations(next = 1) {
   const slug = selected.value?.organization.slug
   if (!slug || selected.value?.role !== 'admin') return

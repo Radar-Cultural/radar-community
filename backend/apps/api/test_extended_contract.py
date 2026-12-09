@@ -183,6 +183,7 @@ class ExtendedPrivateContractTests(TestCase):
                 'site_integrations_enabled': True,
                 'email_delivery_enabled': False,
                 'account_security_enabled': False,
+                'organization_requests_enabled': True,
                 'terms_version': settings.PUBLICATION_TERMS_VERSION,
                 'privacy_version': settings.PRIVACY_NOTICE_VERSION,
                 'legal': {

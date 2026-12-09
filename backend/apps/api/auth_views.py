@@ -14,6 +14,9 @@ from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
 from apps.accounts.services.mail import available as email_available
+from apps.accounts.services.organization_requests import (
+    available as organization_requests_available,
+)
 
 User = get_user_model()
 
@@ -107,6 +110,7 @@ class CapabilitiesView(APIView):
                 'proposals_enabled': settings.COMMUNITY_PROPOSALS_ENABLED,
                 'email_delivery_enabled': email_available(),
                 'account_security_enabled': settings.ACCOUNT_SECURITY_ENABLED,
+                'organization_requests_enabled': organization_requests_available(),
                 'terms_version': settings.PUBLICATION_TERMS_VERSION,
                 'privacy_version': settings.PRIVACY_NOTICE_VERSION,
                 'legal': legal,

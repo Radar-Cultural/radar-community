@@ -142,6 +142,7 @@ export interface PublicLegalProfile {
 }
 
 export interface AccountCapabilities {
+  organization_requests_enabled?: boolean
   terms_version?: string
   privacy_version?: string
   legal?: PublicLegalProfile | null
