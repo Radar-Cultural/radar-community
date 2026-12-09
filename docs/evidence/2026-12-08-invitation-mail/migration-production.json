@@ -1,0 +1,21 @@
+{
+  "release": "20261208-invitation-mail-8e94d6d",
+  "instance": "production",
+  "database": "radar_community_prod",
+  "plan": {
+    "pending": [
+      "accounts.0008_invitation_delivery"
+    ],
+    "createModels": 2,
+    "liveDelivery": false
+  },
+  "original_tables": 54,
+  "new_tables": 2,
+  "unchanged": 737,
+  "added": 11,
+  "changed": 0,
+  "deleted": 0,
+  "status": "PASS",
+  "liveDelivery": false,
+  "backupVerified": true
+}

@@ -31,9 +31,32 @@
   },
   "provider": "SIMULATED in tests; no real email, account or domain validation",
   "liveDelivery": "OFF",
-  "armAndDeployment": "pending at local validation",
   "additionalFocalChecks": [
     "Invalid origin port fails closed",
     "Concurrent revocation cannot restore cancelled payload"
-  ]
+  ],
+  "arm": {
+    "release": "20261208-invitation-mail-8e94d6d",
+    "status": "PASS",
+    "tests": 350,
+    "seconds": 79.915,
+    "skipped": 2,
+    "isolatedPostgreSQL": true,
+    "liveDelivery": false
+  },
+  "deployment": {
+    "status": "PASS",
+    "release": "20261208-invitation-mail-8e94d6d",
+    "main": "db708ef13ce95f9f5bbd58966e0e8df74bff8323",
+    "pr": 79,
+    "prCI": 48191970343,
+    "mainCI": 48192557638,
+    "archiveSHA256": "d7f2b162cecfaff7e549251bca9fe94f5af64f9206ace1f6e47e154d0eb24669",
+    "manifestSHA256": "2f73ba994565d67e97fb10a680492b1b4ffca32002311c40b8daebf9982e12d0",
+    "testEvents": 258,
+    "productionEvents": 50,
+    "liveDelivery": false,
+    "migrationGuardSHA256": "627b8036b28114e5fbc2e2069f9359808287c42886c6c7762f17aaca1b0d7dc1",
+    "otherDeploymentsModified": false
+  }
 }

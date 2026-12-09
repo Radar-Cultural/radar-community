@@ -1,0 +1,9 @@
+{
+  "release": "20261208-invitation-mail-8e94d6d",
+  "status": "PASS",
+  "tests": 350,
+  "seconds": 79.915,
+  "skipped": 2,
+  "isolatedPostgreSQL": true,
+  "liveDelivery": false
+}

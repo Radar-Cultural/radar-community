@@ -83,4 +83,12 @@ código retirado de URL, rechazo de otra cuenta, registro sin aceptación autom�
 aceptación explícita y salida del editor, sin desbordes ni errores JS. El selector
 de envío/cola/revocación se comprueba adicionalmente sobre configuración SIMULATED,
 sin worker ni mensaje real. Informes en `docs/evidence/2026-12-08-invitation-mail/`.
-El envío real y la validación ARM/despliegue se reportan por separado.
+La suite final ARM/PostgreSQL17 pasó 350 pruebas (dos omitidas), con CI verde de PR y main.
+La migración y el código se activaron primero en TEST y después en producción,
+con respaldo y sin cambios/eliminaciones de filas previas. Se conservaron 258 y 50 eventos.
+Ambos dominios pasan seis revisiones públicas de cuenta; Resend permanece apagado.
+[Estado operativo](production-runtime.md) y evidencia pública en la misma carpeta.
+La verificación de correo y recuperación se siguen en la issue #80; no se dan por terminadas.
+
+Al rotar la API key, mantener la misma cuenta de Resend; no cambiar de cuenta con
+mensajes pendientes. Una clave de idempotencia no deduplica entre cuentas distintas.
