@@ -7,7 +7,9 @@ const motion = matchMedia('(prefers-reduced-motion: reduce)')
 let visible = false
 function sync() {
   clearInterval(timer)
-  if (visible && !motion.matches && !document.hidden)
+  timer = undefined
+  const reduced = motion.matches || document.documentElement.hasAttribute('data-reduce-motion')
+  if (visible && !reduced && !document.hidden)
     timer = setInterval(() => {
       phase.value = (phase.value + 1) % 3
     }, 4200)
@@ -19,12 +21,14 @@ onMounted(() => {
   })
   if (root.value) observer.observe(root.value)
   motion.addEventListener('change', sync)
+  window.addEventListener('radar-accessibility-change', sync)
   document.addEventListener('visibilitychange', sync)
 })
 onUnmounted(() => {
   observer?.disconnect()
   clearInterval(timer)
   motion.removeEventListener('change', sync)
+  window.removeEventListener('radar-accessibility-change', sync)
   document.removeEventListener('visibilitychange', sync)
 })
 </script>

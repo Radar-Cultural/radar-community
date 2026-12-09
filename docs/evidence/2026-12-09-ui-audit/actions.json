@@ -1,0 +1,6 @@
+{
+  "randomState": "true",
+  "iframe": "http://127.0.0.1:5178/embed/?type=agenda&layout=grid&theme=auto&accent=coral&density=comfortable&corners=round&limit=6&days=30&images=false&summary=true",
+  "frameTitle": "Vista previa del widget cultural",
+  "errors": []
+}

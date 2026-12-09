@@ -1,0 +1,30 @@
+{
+  "fonts": [
+    {
+      "family": "Poppins",
+      "status": "loaded"
+    },
+    {
+      "family": "Poppins",
+      "status": "loaded"
+    },
+    {
+      "family": "Instrument Sans Variable",
+      "status": "loaded"
+    }
+  ],
+  "responses": [
+    [
+      200,
+      "http://127.0.0.1:5178/node_modules/.pnpm/@fontsource+poppins@5.3.0/node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2"
+    ],
+    [
+      200,
+      "http://127.0.0.1:5178/node_modules/.pnpm/@fontsource+poppins@5.3.0/node_modules/@fontsource/poppins/files/poppins-latin-600-normal.woff2"
+    ],
+    [
+      200,
+      "http://127.0.0.1:5178/node_modules/.pnpm/@fontsource-variable+instrument-sans@5.3.0/node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2"
+    ]
+  ]
+}
