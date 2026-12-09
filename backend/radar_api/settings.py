@@ -6,6 +6,8 @@ from pathlib import Path
 import environ
 from django.core.exceptions import ImproperlyConfigured
 
+from radar_api.optional_apps import institutional_apps
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = BASE_DIR.parent
 
@@ -59,6 +61,10 @@ INSTALLED_APPS = [
     'apps.notifications',
 ]
 
+# This extension never follows DEBUG; an ordinary Community installation is independent.
+RADAR_INSTITUTIONAL_ENABLED = env.bool('RADAR_INSTITUTIONAL_ENABLED', default=False)
+INSTALLED_APPS += institutional_apps(RADAR_INSTITUTIONAL_ENABLED)
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -71,6 +77,9 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+if RADAR_INSTITUTIONAL_ENABLED:
+    MIDDLEWARE += ['radar_institutional.middleware.InstitutionalHeaders']
 
 ROOT_URLCONF = 'radar_api.urls'
 WSGI_APPLICATION = 'radar_api.wsgi.application'
