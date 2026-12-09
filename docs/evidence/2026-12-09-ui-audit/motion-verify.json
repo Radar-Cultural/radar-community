@@ -1,0 +1,398 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "initial": {
+      "phase": "0",
+      "timers": 1
+    },
+    "moving": {
+      "phase": "1",
+      "timers": 1
+    },
+    "siteStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "siteEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "resume": {
+      "phase": "1",
+      "timers": 1
+    },
+    "resumed": {
+      "phase": "2",
+      "timers": 1
+    },
+    "repeated": {
+      "phase": "2",
+      "timers": 1
+    },
+    "once": {
+      "phase": "0",
+      "timers": 1
+    },
+    "fonts": [
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Instrument Sans Variable",
+        "loaded"
+      ]
+    ],
+    "width": [
+      1440,
+      1440
+    ],
+    "errors": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "initial": {
+      "phase": "0",
+      "timers": 1
+    },
+    "moving": {
+      "phase": "1",
+      "timers": 1
+    },
+    "siteStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "siteEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "resume": {
+      "phase": "1",
+      "timers": 1
+    },
+    "resumed": {
+      "phase": "2",
+      "timers": 1
+    },
+    "repeated": {
+      "phase": "2",
+      "timers": 1
+    },
+    "once": {
+      "phase": "0",
+      "timers": 1
+    },
+    "fonts": [
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Instrument Sans Variable",
+        "loaded"
+      ]
+    ],
+    "width": [
+      1440,
+      1440
+    ],
+    "errors": []
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "initial": {
+      "phase": "0",
+      "timers": 1
+    },
+    "moving": {
+      "phase": "1",
+      "timers": 1
+    },
+    "siteStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "siteEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "resume": {
+      "phase": "1",
+      "timers": 1
+    },
+    "resumed": {
+      "phase": "2",
+      "timers": 1
+    },
+    "repeated": {
+      "phase": "2",
+      "timers": 1
+    },
+    "once": {
+      "phase": "0",
+      "timers": 1
+    },
+    "fonts": [
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Instrument Sans Variable",
+        "loaded"
+      ]
+    ],
+    "width": [
+      768,
+      768
+    ],
+    "errors": []
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "initial": {
+      "phase": "0",
+      "timers": 1
+    },
+    "moving": {
+      "phase": "1",
+      "timers": 1
+    },
+    "siteStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "siteEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "resume": {
+      "phase": "1",
+      "timers": 1
+    },
+    "resumed": {
+      "phase": "2",
+      "timers": 1
+    },
+    "repeated": {
+      "phase": "2",
+      "timers": 1
+    },
+    "once": {
+      "phase": "0",
+      "timers": 1
+    },
+    "fonts": [
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Instrument Sans Variable",
+        "loaded"
+      ]
+    ],
+    "width": [
+      768,
+      768
+    ],
+    "errors": []
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "initial": {
+      "phase": "0",
+      "timers": 1
+    },
+    "moving": {
+      "phase": "1",
+      "timers": 1
+    },
+    "siteStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "siteEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "resume": {
+      "phase": "1",
+      "timers": 1
+    },
+    "resumed": {
+      "phase": "2",
+      "timers": 1
+    },
+    "repeated": {
+      "phase": "2",
+      "timers": 1
+    },
+    "once": {
+      "phase": "0",
+      "timers": 1
+    },
+    "fonts": [
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Instrument Sans Variable",
+        "loaded"
+      ]
+    ],
+    "width": [
+      390,
+      390
+    ],
+    "errors": []
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "initial": {
+      "phase": "0",
+      "timers": 1
+    },
+    "moving": {
+      "phase": "1",
+      "timers": 1
+    },
+    "siteStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "siteEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osStart": {
+      "phase": "1",
+      "timers": 0
+    },
+    "osEnd": {
+      "phase": "1",
+      "timers": 0
+    },
+    "resume": {
+      "phase": "1",
+      "timers": 1
+    },
+    "resumed": {
+      "phase": "2",
+      "timers": 1
+    },
+    "repeated": {
+      "phase": "2",
+      "timers": 1
+    },
+    "once": {
+      "phase": "0",
+      "timers": 1
+    },
+    "fonts": [
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Poppins",
+        "loaded"
+      ],
+      [
+        "Instrument Sans Variable",
+        "loaded"
+      ]
+    ],
+    "width": [
+      390,
+      390
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "before": {
+    "timers": 1,
+    "adds": 3,
+    "removes": 0
+  },
+  "after": {
+    "timers": 0,
+    "adds": 3,
+    "removes": 3
+  }
+}

@@ -1,0 +1,1922 @@
+[
+  {
+    "path": "/agenda/",
+    "i": 0,
+    "tag": "A",
+    "text": "Saltar al contenido",
+    "rect": [
+      12,
+      12,
+      175.140625,
+      43.59375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 1,
+    "tag": "A",
+    "text": "Radar Cultural",
+    "rect": [
+      23.390625,
+      24.59375,
+      36.796875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "svg"
+  },
+  {
+    "path": "/agenda/",
+    "i": 2,
+    "tag": "BUTTON",
+    "text": "Aa",
+    "rect": [
+      183.4375,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SPAN"
+  },
+  {
+    "path": "/agenda/",
+    "i": 3,
+    "tag": "BUTTON",
+    "text": "Cambiar a modo oscuro",
+    "rect": [
+      229.828125,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "svg"
+  },
+  {
+    "path": "/agenda/",
+    "i": 4,
+    "tag": "A",
+    "text": "Abrir mi cuenta",
+    "rect": [
+      276.21875,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "path"
+  },
+  {
+    "path": "/agenda/",
+    "i": 5,
+    "tag": "BUTTON",
+    "text": "Abrir menú",
+    "rect": [
+      322.609375,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/agenda/",
+    "i": 6,
+    "tag": "A",
+    "text": "Explorar en el mapa\n↗",
+    "rect": [
+      18.40625,
+      322.046875,
+      172.84375,
+      33
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 7,
+    "tag": "BUTTON",
+    "text": "Descubrir",
+    "rect": [
+      18.40625,
+      392.046875,
+      96.515625,
+      43.59375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/agenda/",
+    "i": 8,
+    "tag": "BUTTON",
+    "text": "Por fecha",
+    "rect": [
+      121.3125,
+      392.046875,
+      94.9375,
+      43.59375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/agenda/",
+    "i": 9,
+    "tag": "A",
+    "text": "Ajustar mis gustos ↗",
+    "rect": [
+      18.40625,
+      451.640625,
+      126.234375,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 10,
+    "tag": "SUMMARY",
+    "text": "Filtros\nDisciplina, fecha y distancia",
+    "rect": [
+      35.40625,
+      517.640625,
+      319.1875,
+      39.390625
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SUMMARY"
+  },
+  {
+    "path": "/agenda/",
+    "i": 11,
+    "tag": "BUTTON",
+    "text": "Selección automática",
+    "rect": [
+      18.40625,
+      665.890625,
+      161.65625,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/agenda/",
+    "i": 12,
+    "tag": "BUTTON",
+    "text": "Explorar al azar",
+    "rect": [
+      190.453125,
+      665.890625,
+      126.109375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/agenda/",
+    "i": 13,
+    "tag": "A",
+    "text": "↗\nTalleres\nDesign Christmas Market\n20 de diciembre de 2026 a las 3:00 · America/",
+    "rect": [
+      19.40625,
+      341.921875,
+      351.1875,
+      502.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 14,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      470.421875,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 15,
+    "tag": "A",
+    "text": "↗\nPatrimonio\n【廟語心聲】松山霞海文化小旅行｜河港記憶 × 庶民生活 × 多元信仰\n20 de diciembre de 2026 a las 0:",
+    "rect": [
+      19.40625,
+      317.609375,
+      351.1875,
+      526.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 16,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      470.109375,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 17,
+    "tag": "A",
+    "text": "↗\nMúsica\n蔡宇歆鋼琴演奏會\n10 de diciembre de 2026 a las 5:30 · America/Mexico_City (hora",
+    "rect": [
+      19.40625,
+      366.296875,
+      351.1875,
+      478.046875
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 18,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      470.484375,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 19,
+    "tag": "A",
+    "text": "↗\nMúsica\nSuomalaisen klubin kuoro, Christmas Concert\n10 de diciembre de 2026 a l",
+    "rect": [
+      19.40625,
+      317.671875,
+      351.1875,
+      526.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 20,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      470.171875,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 21,
+    "tag": "A",
+    "text": "↗\nMúsica\nTemporada de Música de Cámara 2026\n24 de septiembre de 2026 a las 18:00",
+    "rect": [
+      19.40625,
+      273.359375,
+      351.1875,
+      571.0625
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "DIV"
+  },
+  {
+    "path": "/agenda/",
+    "i": 22,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      469.5625,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 23,
+    "tag": "A",
+    "text": "↗\nArtes visuales\nHelsinki Art Walk\n13 de diciembre de 2026 a las 5:30 · America/",
+    "rect": [
+      19.40625,
+      341.75,
+      351.1875,
+      502.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 24,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      470.25,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 25,
+    "tag": "A",
+    "text": "↗\nTalleres\nHelpot tilkkutyöt\n22 de diciembre de 2026 a las 1:00 · America/Mexico",
+    "rect": [
+      19.40625,
+      341.4375,
+      351.1875,
+      502.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 26,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      469.9375,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 27,
+    "tag": "A",
+    "text": "↗\nArtes visuales\nWinter Salon\n20 de diciembre de 2026 a las 4:00 · America/Mexic",
+    "rect": [
+      19.40625,
+      342.125,
+      351.1875,
+      502.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 28,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      469.625,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 29,
+    "tag": "A",
+    "text": "↗\nMúsica\nRuohiksessa raikaa\n22 de diciembre de 2026 a las 2:00 · America/Mexico_",
+    "rect": [
+      19.40625,
+      341.8125,
+      351.1875,
+      502.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 30,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      470.3125,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 31,
+    "tag": "A",
+    "text": "↗\nMúsica\nHämäläis-Osakunnan Laulajat Choir: Lullabies\n15 de diciembre de 2026 a ",
+    "rect": [
+      19.40625,
+      317.5,
+      351.1875,
+      526.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 32,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      470,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 33,
+    "tag": "A",
+    "text": "↗\nMúsica\nJOULUHARTAUS JA -KUVAELMA\n21 de diciembre de 2026 a las 5:30 · America/",
+    "rect": [
+      19.40625,
+      341.1875,
+      351.1875,
+      502.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 34,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      469.6875,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 35,
+    "tag": "A",
+    "text": "↗\nMúsica\nAlettan & Jimin JOULUKONSERTTI\n14 de diciembre de 2026 a las 5:00 · Ame",
+    "rect": [
+      19.40625,
+      341.875,
+      351.1875,
+      502.359375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "H3"
+  },
+  {
+    "path": "/agenda/",
+    "i": 36,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      19.40625,
+      470.375,
+      284.046875,
+      16
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 37,
+    "tag": "BUTTON",
+    "text": "Descubrir más eventos\n↓",
+    "rect": [
+      72.8125,
+      535.375,
+      244.359375,
+      48
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/agenda/",
+    "i": 38,
+    "tag": "A",
+    "text": "Explorar la agenda\n↗",
+    "rect": [
+      18.40625,
+      453.8125,
+      164.171875,
+      48
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/agenda/",
+    "i": 39,
+    "tag": "A",
+    "text": "Radar Cultural",
+    "rect": [
+      18.40625,
+      598.8125,
+      211.171875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SPAN"
+  },
+  {
+    "path": "/widgets/",
+    "i": 0,
+    "tag": "A",
+    "text": "Saltar al contenido",
+    "rect": [
+      12,
+      12,
+      175.140625,
+      43.59375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/widgets/",
+    "i": 1,
+    "tag": "A",
+    "text": "Radar Cultural",
+    "rect": [
+      23.390625,
+      24.59375,
+      36.796875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "svg"
+  },
+  {
+    "path": "/widgets/",
+    "i": 2,
+    "tag": "BUTTON",
+    "text": "Aa",
+    "rect": [
+      183.4375,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SPAN"
+  },
+  {
+    "path": "/widgets/",
+    "i": 3,
+    "tag": "BUTTON",
+    "text": "Cambiar a modo oscuro",
+    "rect": [
+      229.828125,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "svg"
+  },
+  {
+    "path": "/widgets/",
+    "i": 4,
+    "tag": "A",
+    "text": "Abrir mi cuenta",
+    "rect": [
+      276.21875,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "path"
+  },
+  {
+    "path": "/widgets/",
+    "i": 5,
+    "tag": "BUTTON",
+    "text": "Abrir menú",
+    "rect": [
+      322.609375,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/widgets/",
+    "i": 6,
+    "tag": "SELECT",
+    "text": "Agenda de eventos\nMapa y agenda",
+    "rect": [
+      35.40625,
+      498.25,
+      319.1875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SELECT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 7,
+    "tag": "SELECT",
+    "text": "Catálogo público\nUna organización verificada\nElegir eventos concretos\nMis public",
+    "rect": [
+      35.40625,
+      579.640625,
+      319.1875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SELECT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 8,
+    "tag": "INPUT",
+    "text": "",
+    "rect": [
+      35.40625,
+      661.03125,
+      319.1875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "INPUT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 9,
+    "tag": "SELECT",
+    "text": "Todas\nArtes visuales\nCine\nLiteratura\nMúsica\nPatrimonio\nTalleres",
+    "rect": [
+      35.40625,
+      742.421875,
+      153.59375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SELECT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 10,
+    "tag": "SELECT",
+    "text": "Todas\nPresencial\nEn línea\nHíbrida",
+    "rect": [
+      201,
+      742.421875,
+      153.59375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SELECT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 11,
+    "tag": "INPUT",
+    "text": "",
+    "rect": [
+      35.40625,
+      799.8125,
+      153.59375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "INPUT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 12,
+    "tag": "INPUT",
+    "text": "",
+    "rect": [
+      201,
+      799.8125,
+      153.59375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "INPUT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 13,
+    "tag": "SUMMARY",
+    "text": "Filtrar por recinto",
+    "rect": [
+      35.40625,
+      455.8125,
+      319.1875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SUMMARY"
+  },
+  {
+    "path": "/widgets/",
+    "i": 14,
+    "tag": "SELECT",
+    "text": "Lista\nTarjetas",
+    "rect": [
+      35.40625,
+      613.203125,
+      153.59375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SELECT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 15,
+    "tag": "SELECT",
+    "text": "Del dispositivo\nClaro\nOscuro",
+    "rect": [
+      201,
+      613.203125,
+      153.59375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SELECT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 16,
+    "tag": "SELECT",
+    "text": "Coral\nVino\nÁmbar",
+    "rect": [
+      35.40625,
+      455.90625,
+      153.59375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SELECT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 17,
+    "tag": "SELECT",
+    "text": "Redondos\nSuaves",
+    "rect": [
+      201,
+      455.90625,
+      153.59375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SELECT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 18,
+    "tag": "SELECT",
+    "text": "Amplio\nCompacto",
+    "rect": [
+      35.40625,
+      537.296875,
+      319.1875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SELECT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 19,
+    "tag": "INPUT",
+    "text": "",
+    "rect": [
+      35.40625,
+      598.890625,
+      17.59375,
+      17.59375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "INPUT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 20,
+    "tag": "INPUT",
+    "text": "",
+    "rect": [
+      35.40625,
+      709.265625,
+      17.59375,
+      17.59375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "INPUT"
+  },
+  {
+    "path": "/widgets/",
+    "i": 21,
+    "tag": "BUTTON",
+    "text": "Actualizar vista previa\n↗",
+    "rect": [
+      35.40625,
+      790.0625,
+      224.375,
+      49.59375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/widgets/",
+    "i": 22,
+    "tag": "BUTTON",
+    "text": "Restablecer",
+    "rect": [
+      35.40625,
+      455.65625,
+      95.890625,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/widgets/",
+    "i": 23,
+    "tag": "BUTTON",
+    "text": "Adaptable",
+    "rect": [
+      213.1875,
+      571.3125,
+      78.421875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/widgets/",
+    "i": 24,
+    "tag": "BUTTON",
+    "text": "Móvil",
+    "rect": [
+      296.40625,
+      571.3125,
+      52.390625,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/widgets/",
+    "i": 25,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      649.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 26,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      649.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 27,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 28,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 29,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 30,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 31,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 32,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 33,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 34,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 35,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 36,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 37,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 38,
+    "tag": "IFRAME",
+    "text": "",
+    "rect": [
+      36.40625,
+      4.96875,
+      317.1875,
+      760
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "IFRAME"
+  },
+  {
+    "path": "/widgets/",
+    "i": 39,
+    "tag": "INPUT",
+    "text": "",
+    "rect": [
+      37.40625,
+      456.234375,
+      319.1875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "INPUT"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 0,
+    "tag": "A",
+    "text": "Skip to content",
+    "rect": [
+      16,
+      0,
+      142.828125,
+      50.390625
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 1,
+    "tag": "A",
+    "text": "Radar Cultural",
+    "rect": [
+      23.390625,
+      30.59375,
+      32,
+      32
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "svg"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 2,
+    "tag": "BUTTON",
+    "text": "Aa",
+    "rect": [
+      181.046875,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SPAN"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 3,
+    "tag": "BUTTON",
+    "text": "Cambiar a modo oscuro",
+    "rect": [
+      228.234375,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "svg"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 4,
+    "tag": "A",
+    "text": "Abrir mi cuenta",
+    "rect": [
+      275.421875,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "path"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 5,
+    "tag": "BUTTON",
+    "text": "Abrir menú",
+    "rect": [
+      322.609375,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 6,
+    "tag": "A",
+    "text": "← Back to events",
+    "rect": [
+      20,
+      116.1875,
+      107.875,
+      21.328125
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 7,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      20,
+      359.265625,
+      286.65625,
+      18
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 8,
+    "tag": "A",
+    "text": "Source",
+    "rect": [
+      283.40625,
+      470.328125,
+      39.28125,
+      15
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 9,
+    "tag": "A",
+    "text": "About the event",
+    "rect": [
+      20,
+      520.15625,
+      127.921875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 10,
+    "tag": "A",
+    "text": "Program",
+    "rect": [
+      155.921875,
+      520.15625,
+      83.703125,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 11,
+    "tag": "A",
+    "text": "View location",
+    "rect": [
+      247.625,
+      520.15625,
+      111.34375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 12,
+    "tag": "A",
+    "text": "Anuncio original ↗",
+    "rect": [
+      20,
+      468.21875,
+      136.125,
+      20
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 13,
+    "tag": "A",
+    "text": "Evidencia y derechos de la imagen ↗",
+    "rect": [
+      20,
+      504.203125,
+      266.515625,
+      20
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 14,
+    "tag": "A",
+    "text": "View the event source ↗",
+    "rect": [
+      20,
+      607.796875,
+      165.734375,
+      26.515625
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 15,
+    "tag": "SUMMARY",
+    "text": "Data and provenance",
+    "rect": [
+      20,
+      686.5,
+      350,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SUMMARY"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 16,
+    "tag": "A",
+    "text": "Add to calendar ↓",
+    "rect": [
+      45,
+      454.453125,
+      300,
+      48
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 17,
+    "tag": "A",
+    "text": "View venue map ↗",
+    "rect": [
+      45,
+      514.453125,
+      300,
+      48.921875
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 18,
+    "tag": "A",
+    "text": "Confirm with source ↗",
+    "rect": [
+      45,
+      575.375,
+      300,
+      36.34375
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 19,
+    "tag": "A",
+    "text": "See nearby events ↗",
+    "rect": [
+      37,
+      467.34375,
+      131.234375,
+      21.0625
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 20,
+    "tag": "BUTTON",
+    "text": "Show interactive map ↗",
+    "rect": [
+      37,
+      595.890625,
+      215.375,
+      47.578125
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 21,
+    "tag": "A",
+    "text": "Radar Cultural",
+    "rect": [
+      20,
+      805.46875,
+      350,
+      19.828125
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 22,
+    "tag": "A",
+    "text": "API and open data ↗",
+    "rect": [
+      20,
+      756.125,
+      350,
+      19.828125
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 23,
+    "tag": "A",
+    "text": "Back to events ↗",
+    "rect": [
+      20,
+      791.953125,
+      350,
+      19.828125
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 24,
+    "tag": "BODY",
+    "text": "Skip to content\nRadar Cultural\nAa\n← Back to events\n\nIN THE AGENDA · BUAP / COMPL",
+    "rect": [
+      0,
+      -3245,
+      390,
+      4088.78125
+    ],
+    "outline": "none 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SECTION"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 25,
+    "tag": "A",
+    "text": "Skip to content",
+    "rect": [
+      16,
+      0,
+      142.828125,
+      50.390625
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 26,
+    "tag": "A",
+    "text": "Radar Cultural",
+    "rect": [
+      23.390625,
+      30.59375,
+      32,
+      32
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "svg"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 27,
+    "tag": "BUTTON",
+    "text": "Aa",
+    "rect": [
+      181.046875,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "SPAN"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 28,
+    "tag": "BUTTON",
+    "text": "Cambiar a modo oscuro",
+    "rect": [
+      228.234375,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "svg"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 29,
+    "tag": "A",
+    "text": "Abrir mi cuenta",
+    "rect": [
+      275.421875,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "path"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 30,
+    "tag": "BUTTON",
+    "text": "Abrir menú",
+    "rect": [
+      322.609375,
+      24.59375,
+      44,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "BUTTON"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 31,
+    "tag": "A",
+    "text": "← Back to events",
+    "rect": [
+      20,
+      116.1875,
+      107.875,
+      21.328125
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 32,
+    "tag": "A",
+    "text": "Entra para guardar y recordar este evento ↗",
+    "rect": [
+      20,
+      359.265625,
+      286.65625,
+      18
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 33,
+    "tag": "A",
+    "text": "Source",
+    "rect": [
+      283.40625,
+      470.328125,
+      39.28125,
+      15
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 34,
+    "tag": "A",
+    "text": "About the event",
+    "rect": [
+      20,
+      520.15625,
+      127.921875,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 35,
+    "tag": "A",
+    "text": "Program",
+    "rect": [
+      155.921875,
+      520.15625,
+      83.703125,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 36,
+    "tag": "A",
+    "text": "View location",
+    "rect": [
+      247.625,
+      520.15625,
+      111.34375,
+      44
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 37,
+    "tag": "A",
+    "text": "Anuncio original ↗",
+    "rect": [
+      20,
+      468.21875,
+      136.125,
+      20
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 38,
+    "tag": "A",
+    "text": "Evidencia y derechos de la imagen ↗",
+    "rect": [
+      20,
+      504.203125,
+      266.515625,
+      20
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  },
+  {
+    "path": "/eventos/temporada-de-musica-de-camara-2026/",
+    "i": 39,
+    "tag": "A",
+    "text": "View the event source ↗",
+    "rect": [
+      20,
+      607.796875,
+      165.734375,
+      26.515625
+    ],
+    "outline": "solid 3px",
+    "shadow": "none",
+    "covered": false,
+    "top": "A"
+  }
+]
