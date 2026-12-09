@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, ref } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { language, t } from '../i18n'
-import type { CulturalOrganization } from '../api/radar'
+import { currentUser, RadarApiError, type CulturalOrganization } from '../api/radar'
 import { searchOrganizations } from '../api/organizations'
 import {
   ownOrganizationRequests,
@@ -14,8 +14,10 @@ import {
 } from '../api/organizationRequests'
 import RequestLoader from './RequestLoader.vue'
 import ConfirmAction from './ConfirmAction.vue'
-const props = defineProps<{ enabled: boolean; diffusor: boolean }>()
-const emit = defineEmits<{ refreshTeams: [] }>()
+const props = defineProps<{ enabled: boolean; diffusor: boolean; userId: string }>()
+const emit = defineEmits<{ refreshTeams: []; sessionChanged: [] }>()
+const panel = ref<HTMLElement | null>(null),
+  sectionHeading = ref<HTMLHeadingElement | null>(null)
 const items = ref<OwnOrganizationRequest[]>([]),
   loading = ref(true),
   busy = ref(false)
@@ -39,7 +41,15 @@ const query = ref(''),
   searchError = ref('')
 const accuracy = ref(false),
   authority = ref(false),
-  withdrawing = ref(false)
+  withdrawing = ref(false),
+  discarding = ref(false)
+let pendingTransition: (() => void) | null = null
+let alive = true
+let identityVersion = 0
+let contextVersion = 0
+let listVersion = 0
+let searchVersion = 0
+let mutationVersion = 0
 const labels = {
   draft: 'Borrador',
   submitted: 'En revisión',
@@ -71,16 +81,78 @@ const dirty = computed(
       form.value.affiliation !== selected.value.affiliation ||
       JSON.stringify(payload.value.evidence_urls) !== JSON.stringify(selected.value.evidence_urls)),
 )
+const unsaved = computed(
+  () =>
+    opened.value &&
+    (selected.value
+      ? !!dirty.value
+      : kind.value !== 'create' ||
+        !!target.value ||
+        Object.values(form.value).some((value) => value.trim() !== '')),
+)
 const date = (value: string) =>
   new Intl.DateTimeFormat(language.value, { dateStyle: 'medium' }).format(new Date(value))
 function message(cause: unknown) {
   return cause instanceof Error ? cause.message : t('No se pudo completar. Vuelve a intentar.')
 }
+function denied(cause: unknown) {
+  return cause instanceof RadarApiError && [401, 403].includes(cause.status)
+}
+function invalidateSearch() {
+  searchVersion++
+  results.value = []
+  searchPage.value = 1
+  searchNext.value = false
+  searched.value = false
+  searching.value = false
+  searchError.value = ''
+}
+function clearPrivate() {
+  identityVersion++
+  contextVersion++
+  listVersion++
+  mutationVersion++
+  invalidateSearch()
+  items.value = []
+  page.value = 1
+  hasNext.value = false
+  selected.value = null
+  opened.value = false
+  kind.value = 'create'
+  target.value = null
+  form.value = { name: '', description: '', website: '', affiliation: '', evidence: '' }
+  query.value = ''
+  accuracy.value = authority.value = false
+  withdrawing.value = false
+  discarding.value = false
+  pendingTransition = null
+  busy.value = false
+  loading.value = false
+  error.value = ''
+  notice.value = ''
+}
+function sessionChanged(refreshAccount = false) {
+  clearPrivate()
+  listError.value = t('Tu sesión cambió. Vuelve a consultar tu cuenta.')
+  if (refreshAccount) emit('sessionChanged')
+}
 async function load(number = page.value, refreshTeams = false) {
+  const request = ++listVersion
+  const identity = identityVersion
+  const userId = props.userId
+  const latest = () =>
+    alive && request === listVersion && identity === identityVersion && userId === props.userId
   loading.value = true
   listError.value = ''
   try {
     const data = await ownOrganizationRequests(number)
+    if (!latest()) return
+    const user = await currentUser()
+    if (!latest()) return
+    if (user.id !== userId) {
+      sessionChanged(true)
+      return
+    }
     items.value = data.results
     hasNext.value = !!data.next
     page.value = number
@@ -90,9 +162,14 @@ async function load(number = page.value, refreshTeams = false) {
     }
     if (refreshTeams) emit('refreshTeams')
   } catch (cause) {
+    if (!latest()) return
+    if (denied(cause)) {
+      sessionChanged()
+      return
+    }
     listError.value = message(cause)
   } finally {
-    loading.value = false
+    if (latest()) loading.value = false
   }
 }
 async function focusForm() {
@@ -100,6 +177,8 @@ async function focusForm() {
   heading.value?.focus()
 }
 function select(item: OwnOrganizationRequest, focus = true) {
+  contextVersion++
+  invalidateSearch()
   selected.value = item
   kind.value = item.kind
   target.value = item.organization
@@ -116,35 +195,122 @@ function select(item: OwnOrganizationRequest, focus = true) {
   if (focus) void focusForm()
 }
 function start() {
+  contextVersion++
+  invalidateSearch()
   selected.value = null
   kind.value = 'create'
   target.value = null
   form.value = { name: '', description: '', website: '', affiliation: '', evidence: '' }
-  results.value = []
-  searched.value = false
   query.value = ''
-  searchError.value = ''
   error.value = ''
   notice.value = ''
   accuracy.value = authority.value = false
   opened.value = true
   void focusForm()
 }
+function requestTransition(next: () => void) {
+  if (busy.value || loading.value || discarding.value) return
+  if (!unsaved.value) {
+    next()
+    return
+  }
+  const identity = identityVersion
+  const userId = props.userId
+  pendingTransition = () => {
+    if (alive && identity === identityVersion && userId === props.userId) next()
+  }
+  discarding.value = true
+}
+function closeForm() {
+  opened.value = false
+  contextVersion++
+  invalidateSearch()
+}
+function cancelDiscard() {
+  pendingTransition = null
+  discarding.value = false
+}
+async function confirmDiscard() {
+  const next = pendingTransition
+  pendingTransition = null
+  const dialog = panel.value?.querySelector<HTMLDialogElement>('dialog[data-request-discard]')
+  discarding.value = false
+  await nextTick()
+  if (dialog?.open)
+    await new Promise<void>((resolve) =>
+      dialog.addEventListener('close', () => resolve(), { once: true }),
+    )
+  if (!alive || !next) return
+  next()
+  await nextTick()
+  const focused = document.activeElement
+  if ((focused === document.body || !focused?.isConnected) && panel.value?.isConnected)
+    (opened.value ? heading.value : sectionHeading.value)?.focus()
+}
+function onKindChange() {
+  contextVersion++
+  target.value = null
+  query.value = ''
+  invalidateSearch()
+}
+function onQueryChange() {
+  target.value = null
+  invalidateSearch()
+}
 async function search(number = 1) {
+  const request = ++searchVersion
+  const context = contextVersion
+  const identity = identityVersion
+  const userId = props.userId
+  const term = query.value.trim()
+  const latest = () =>
+    alive &&
+    request === searchVersion &&
+    context === contextVersion &&
+    identity === identityVersion &&
+    userId === props.userId &&
+    kind.value === 'claim' &&
+    !selected.value &&
+    opened.value &&
+    term === query.value.trim()
   searching.value = true
   searchError.value = ''
   searched.value = false
   try {
-    const data = await searchOrganizations(query.value.trim(), number)
+    const data = await searchOrganizations(term, number)
+    if (!latest()) return
     results.value = data.results
     searchPage.value = number
     searchNext.value = !!data.next
     searched.value = true
   } catch (cause) {
-    searchError.value = message(cause)
+    if (latest()) searchError.value = message(cause)
   } finally {
-    searching.value = false
+    if (latest()) searching.value = false
   }
+}
+function startMutation() {
+  const request = ++mutationVersion
+  const identity = identityVersion
+  const context = contextVersion
+  const userId = props.userId
+  busy.value = true
+  error.value = ''
+  notice.value = ''
+  const active = () =>
+    alive && request === mutationVersion && identity === identityVersion && userId === props.userId
+  return { active, sameContext: () => active() && context === contextVersion }
+}
+async function mutationError(cause: unknown, active: () => boolean) {
+  if (!active()) return
+  if (denied(cause)) {
+    sessionChanged()
+    return
+  }
+  if (active()) error.value = message(cause)
+}
+function updateListed(item: OwnOrganizationRequest) {
+  items.value = items.value.map((listed) => (listed.id === item.id ? item : listed))
 }
 async function save() {
   if (!editable.value || busy.value || loading.value) return
@@ -152,9 +318,7 @@ async function save() {
     error.value = t('Selecciona una organización pública antes de guardar.')
     return
   }
-  busy.value = true
-  error.value = ''
-  notice.value = ''
+  const mutation = startMutation()
   try {
     const item = selected.value
       ? await editOrganizationRequest(selected.value.id, payload.value)
@@ -163,13 +327,15 @@ async function save() {
           kind: kind.value,
           ...(kind.value === 'claim' ? { organization_id: target.value!.id } : {}),
         })
+    if (!mutation.sameContext()) return
     select(item, false)
+    updateListed(item)
     notice.value = t('Solicitud guardada en privado. Aún no se ha enviado.')
     await load(1)
   } catch (cause) {
-    error.value = message(cause)
+    await mutationError(cause, mutation.active)
   } finally {
-    busy.value = false
+    if (mutation.active()) busy.value = false
   }
 }
 async function submit() {
@@ -183,44 +349,85 @@ async function submit() {
     loading.value
   )
     return
-  busy.value = true
-  error.value = ''
-  notice.value = ''
+  const mutation = startMutation()
   try {
-    select(await submitOrganizationRequest(selected.value.id), false)
+    const item = await submitOrganizationRequest(selected.value!.id)
+    if (!mutation.sameContext()) return
+    select(item, false)
+    updateListed(item)
     notice.value = t('Solicitud enviada a revisión. Consulta aquí la respuesta.')
     await load(1)
   } catch (cause) {
-    error.value = message(cause)
+    await mutationError(cause, mutation.active)
   } finally {
-    busy.value = false
+    if (mutation.active()) busy.value = false
   }
 }
 async function withdraw() {
-  if (!selected.value || busy.value) return
-  busy.value = true
-  error.value = ''
-  notice.value = ''
+  if (!selected.value || busy.value || loading.value) return
+  const item = selected.value
+  const mutation = startMutation()
   try {
-    await withdrawOrganizationRequest(selected.value.id)
-    selected.value = null
-    opened.value = false
+    await withdrawOrganizationRequest(item.id)
+    if (!mutation.sameContext()) return
+    const withdrawn = { ...item, state: 'withdrawn' as const }
+    select(withdrawn, false)
+    updateListed(withdrawn)
     withdrawing.value = false
     notice.value = t('Solicitud retirada. No se concedieron accesos.')
+    const dialog = panel.value?.querySelector<HTMLDialogElement>('dialog[data-request-withdraw]')
+    await nextTick()
+    if (dialog?.open)
+      await new Promise<void>((resolve) =>
+        dialog.addEventListener('close', () => resolve(), { once: true }),
+      )
+    if (mutation.active() && panel.value?.isConnected) {
+      const focused = document.activeElement
+      if (focused === document.body || !focused?.isConnected) heading.value?.focus()
+    }
     await load(1)
   } catch (cause) {
-    error.value = message(cause)
-    withdrawing.value = false
+    await mutationError(cause, mutation.active)
+    if (mutation.active()) withdrawing.value = false
   } finally {
-    busy.value = false
+    if (mutation.active()) busy.value = false
   }
 }
-onMounted(() => void load(1))
+function beforeUnload(event: BeforeUnloadEvent) {
+  if (!unsaved.value) return
+  event.preventDefault()
+  event.returnValue = ''
+}
+watch(
+  () => props.userId,
+  () => {
+    clearPrivate()
+    listError.value = ''
+    void load(1)
+  },
+  { flush: 'sync' },
+)
+onMounted(() => {
+  window.addEventListener('beforeunload', beforeUnload)
+  void load(1)
+})
+onUnmounted(() => {
+  alive = false
+  clearPrivate()
+  window.removeEventListener('beforeunload', beforeUnload)
+})
 </script>
 
 <template>
-  <section id="solicitudes-organizacion" class="org-intake" aria-labelledby="org-intake-title">
-    <h2 id="org-intake-title">{{ t('Tu organización en Radar') }}</h2>
+  <section
+    id="solicitudes-organizacion"
+    ref="panel"
+    class="org-intake"
+    aria-labelledby="org-intake-title"
+  >
+    <h2 id="org-intake-title" ref="sectionHeading" tabindex="-1">
+      {{ t('Tu organización en Radar') }}
+    </h2>
     <p>
       {{
         t(
@@ -245,7 +452,12 @@ onMounted(() => void load(1))
       <a href="/terminos/">{{ t('Términos y condiciones') }}</a>
     </p>
     <div class="actions">
-      <button v-if="canWrite" type="button" :disabled="busy || loading" @click="start">
+      <button
+        v-if="canWrite"
+        type="button"
+        :disabled="busy || loading"
+        @click="requestTransition(start)"
+      >
         {{ t('Nueva solicitud') }}
       </button>
       <button type="button" :disabled="loading || busy" @click="load(1, true)">
@@ -270,7 +482,7 @@ onMounted(() => void load(1))
           type="button"
           :disabled="busy || loading"
           :aria-label="`${t('Ver solicitud')}: ${item.name || t('Alta sin nombre')}`"
-          @click="select(item)"
+          @click="requestTransition(() => select(item))"
         >
           {{ t('Ver solicitud') }}
         </button>
@@ -290,7 +502,7 @@ onMounted(() => void load(1))
         <h3 ref="heading" tabindex="-1">
           {{ t(selected ? 'Detalle de la solicitud' : 'Nueva solicitud') }}
         </h3>
-        <button type="button" :disabled="busy || loading" @click="opened = false">
+        <button type="button" :disabled="busy || loading" @click="requestTransition(closeForm)">
           {{ t('Cerrar') }}
         </button>
       </div>
@@ -312,7 +524,7 @@ onMounted(() => void load(1))
       <form v-if="editable" @submit.prevent="save">
         <label
           >{{ t('Tipo de solicitud')
-          }}<select v-model="kind" :disabled="!!selected || busy" @change="target = null">
+          }}<select v-model="kind" :disabled="!!selected || busy" @change="onKindChange">
             <option value="create">{{ t('Dar de alta una organización') }}</option>
             <option value="claim">{{ t('Acceso inicial a una organización existente') }}</option>
           </select></label
@@ -333,6 +545,7 @@ onMounted(() => void load(1))
                 type="search"
                 maxlength="120"
                 :disabled="searching || busy || loading"
+                @input="onQueryChange"
                 @keydown.enter.prevent="search(1)"
             /></label>
             <button type="button" :disabled="searching || busy || loading" @click="search(1)">
@@ -486,6 +699,7 @@ onMounted(() => void load(1))
       </button>
     </div>
     <ConfirmAction
+      data-request-withdraw
       :open="withdrawing"
       :busy="busy"
       :title="t('Retirar solicitud')"
@@ -495,6 +709,15 @@ onMounted(() => void load(1))
       :action="t('Retirar solicitud')"
       @confirm="withdraw"
       @cancel="withdrawing = false"
+    />
+    <ConfirmAction
+      data-request-discard
+      :open="discarding"
+      :title="t('Descartar cambios sin guardar')"
+      :description="t('Se perderán los cambios que aún no guardaste en esta solicitud.')"
+      :action="t('Descartar cambios')"
+      @confirm="confirmDiscard"
+      @cancel="cancelDiscard"
     />
   </section>
 </template>

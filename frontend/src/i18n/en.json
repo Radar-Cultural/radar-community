@@ -1043,5 +1043,9 @@
   "¿Qué cambio sugieres?": "What change do you suggest?",
   "¿Qué necesitas mejorar?": "What needs to improve?",
   "¿Qué propones y a quién le ayuda?": "What do you propose and who benefits?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Area: Community · Prepared in Radar Cultural",
+  "Descartar cambios sin guardar": "Discard unsaved changes",
+  "Se perderán los cambios que aún no guardaste en esta solicitud.": "Changes you have not saved in this request will be lost.",
+  "Descartar cambios": "Discard changes",
+  "Tu sesión cambió. Vuelve a consultar tu cuenta.": "Your session changed. Check your account again."
 }
