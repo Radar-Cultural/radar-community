@@ -1,0 +1,9 @@
+{
+  "release": "20261208-organizations-6ec8046",
+  "status": "PASS",
+  "tests": 392,
+  "seconds": 93.152,
+  "skipped": 2,
+  "isolatedPostgreSQL": true,
+  "liveDelivery": false
+}

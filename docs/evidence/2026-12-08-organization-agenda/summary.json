@@ -36,5 +36,64 @@
   ],
   "migration": "none",
   "imports": "none",
-  "ciARMAndDeployment": "pending"
+  "release": "20261208-organizations-6ec8046",
+  "sourceCommit": "6ec80467df152db3cc1e3d5af308b24b95fdfdcd",
+  "mainCommit": "436c4e7eefef8941077d0dab915e27ee59cfb49d",
+  "artifactSHA256": "fb5c6c0899bc92262b61cacbe1b12bc3c8eaf7de263a8d6d1f816f430a1bc445",
+  "manifestSHA256": "44c3aafac5a2f8059b8650a33af96b032cfa98fe7672a9ba1fac28e8ac9298d6",
+  "files": 356,
+  "ci": {
+    "pr": 86,
+    "prRun": 48210702777,
+    "mainRun": 48211290856,
+    "status": "SUCCESS"
+  },
+  "arm": {
+    "release": "20261208-organizations-6ec8046",
+    "status": "PASS",
+    "tests": 392,
+    "seconds": 93.152,
+    "skipped": 2,
+    "isolatedPostgreSQL": true,
+    "liveDelivery": false
+  },
+  "public": {
+    "test": {
+      "cases": 6,
+      "organization": "Luna",
+      "publishedBy": 7,
+      "organizedBy": 0,
+      "images": 6,
+      "noJavaScript": "PASS"
+    },
+    "production": {
+      "cases": 6,
+      "organizations": 0,
+      "state": "genuine empty state; no invented entities"
+    },
+    "api": "Cloudflare200/no-store/DYNAMIC",
+    "writes": 0
+  },
+  "deployment": {
+    "test": "active",
+    "production": "active",
+    "events": {
+      "test": 258,
+      "production": 50
+    },
+    "flagsPreserved": true,
+    "emailAndAccountSecurity": false,
+    "migrations": false,
+    "imports": false,
+    "otherDeploymentsChanged": false
+  },
+  "validationRoleCanCreateDB": false,
+  "cleanup": {
+    "ownReviewPortsClosed": [
+      8013,
+      5186
+    ],
+    "validationRoleCanCreateDB": false,
+    "ownerServersChanged": false
+  }
 }
