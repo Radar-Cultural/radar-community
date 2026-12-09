@@ -1,0 +1,13 @@
+{
+  "instance": "test",
+  "readOnly": true,
+  "delayedAccountChunkMs": 2500,
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/cdn-cgi/rum",
+      "containsFakeInBody": false
+    }
+  ],
+  "status": "PASS"
+}

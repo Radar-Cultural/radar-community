@@ -1,0 +1,115 @@
+{
+  "instance": "test",
+  "origin": "https://test.radarcultural.mx",
+  "readOnly": true,
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "hashStripped": true,
+      "explicitAccessRequired": true,
+      "noApiWrites": true,
+      "nonApiPosts": [
+        {
+          "method": "POST",
+          "path": "/cdn-cgi/rum"
+        }
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "hashStripped": true,
+      "explicitAccessRequired": true,
+      "noApiWrites": true,
+      "nonApiPosts": [
+        {
+          "method": "POST",
+          "path": "/cdn-cgi/rum"
+        }
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "hashStripped": true,
+      "explicitAccessRequired": true,
+      "noApiWrites": true,
+      "nonApiPosts": [
+        {
+          "method": "POST",
+          "path": "/cdn-cgi/rum"
+        }
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "hashStripped": true,
+      "explicitAccessRequired": true,
+      "noApiWrites": true,
+      "nonApiPosts": [
+        {
+          "method": "POST",
+          "path": "/cdn-cgi/rum"
+        }
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "hashStripped": true,
+      "explicitAccessRequired": true,
+      "noApiWrites": true,
+      "nonApiPosts": [
+        {
+          "method": "POST",
+          "path": "/cdn-cgi/rum"
+        }
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "hashStripped": true,
+      "explicitAccessRequired": true,
+      "noApiWrites": true,
+      "nonApiPosts": [
+        {
+          "method": "POST",
+          "path": "/cdn-cgi/rum"
+        }
+      ],
+      "overflow": false,
+      "jsErrors": [],
+      "httpErrors": []
+    }
+  ],
+  "eventCount": 258,
+  "mailEnabled": false,
+  "cloudflareObserved": true,
+  "apiCacheStatus": "DYNAMIC",
+  "publicStatus": 200,
+  "status": "PASS"
+}

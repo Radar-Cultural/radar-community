@@ -1,56 +1,70 @@
 # Estado operativo actual: 8 de diciembre de 2026
 
-**Producción y TEST ejecutan `20261208-security-aed9448`**, código de main
-`e54480c5fe82ae902e8977ea4ffda1321998507d` integrado mediante
-[PR #76](https://github.com/Radar-Cultural/radar-community/pull/76). CI del PR y main
-verdes. TEST se validó antes de activar producción. No hubo migraciones ni importaciones.
+**Producción y TEST ejecutan `20261208-invitation-mail-8e94d6d`**, código de main
+`db708ef13ce95f9f5bbd58966e0e8df74bff8323` integrado mediante
+[PR #79](https://github.com/Radar-Cultural/radar-community/pull/79). CI del PR y de main
+verdes. La suite aislada en ARM/Python 3.13/PostgreSQL 17 pasó **350 pruebas**, con dos
+omisiones. TEST se migró, activó y verificó públicamente antes de producción.
 
-El mantenimiento actual usa Django 5.2.20 y herramientas frontend corregidas. Los 91
-archivos compilados de la interfaz son idénticos a los de la release previa. Suite de
-328 casos por entorno SQLite/PostgreSQL local y ARM/PostgreSQL17; CI correcto. Las
-auditorías npm/Python y GitHub no mostraron avisos conocidos abiertos al verificar.
-[Versiones, fuentes y límites](security-maintenance-2026-12.md).
+## Invitaciones y correo preparado
 
-La portada prioriza Puebla y permite cercanía temporal con gustos explícitos; el
-carrusel admite arrastre, tacto y teclado, sin duplicados ni avance automático
-([#67 y evidencia](home-discovery.md)). El mapa agrupa ajustes secundarios, mantiene
-cantidad de 1–100 por página y radio contextual, y ofrece modos avanzado y compatible
-([#70](map-beta.md)). Conserva las clases del motor al actualizar marcadores, calcula
-el menor intervalo longitudinal y apila mapa/lista en tablet
-([#72 y evidencia](map-viewport-fit.md)).
+Las invitaciones se comparten mediante enlace privado, con código en fragmento que la
+pantalla retira de la URL. Exigen acceso y aceptación explícita con la cuenta destinataria.
+Administradores consultan invitaciones paginadas y pueden revocar; integrantes pueden salir
+incluso con nuevas contribuciones pausadas, manteniendo un administrador. Las membresías
+no otorgan publicación editorial. [Contrato, privacidad y límites](invitation-mail.md).
 
-Producción conserva **50 eventos** y TEST **258**. El descubrimiento de portada tenía
-23 funciones elegibles en producción y 115 en TEST; ambas priorizaban una de Puebla.
-El mapa cargaba 21/36 eventos y representaba por puntos/grupos sus 19/21 registros con
-coordenadas, sin marcadores recortados. Son conteos observados, no metas ni datos inventados.
-Las imágenes mantienen su procedencia, derechos y atribuciones.
+La cola cifrada de Resend está preparada, pero **el envío real permanece desactivado**.
+No se creó cuenta, verificó dominio ni conectó credencial real; tampoco se creó timer de
+correo. `email_delivery_enabled=false` se observa en ambos dominios. El modo manual
+funciona sin proveedor. Verificación de correo y recuperación siguen en
+[#80](https://github.com/Radar-Cultural/radar-community/issues/80).
 
-Cada instancia conserva base, usuarios, cookies, secretos y VAPID propios. **Registro,
-contribuciones y Web Push permanecen habilitados**. Integraciones privadas, propuestas
-nativas y recolección conservan sus flags cerrados. Sólo cambió STATIC_ROOT para usar
-los estáticos de cada release; las demás variables permanecieron iguales.
+`accounts.0008_invitation_delivery` sólo creó dos tablas nuevas e índices. Tras respaldo,
+se compararon las 54 tablas originales por hashes privados de filas: **1,753 filas en
+TEST y 737 en producción sin cambios ni eliminaciones**. Cada base agregó once filas de
+metadatos de Django. No hubo importaciones. La activación posterior no ejecutó más
+migraciones. Los ledgers, entornos y logs con posibles datos privados permanecen fuera de Git.
 
-Los enlaces backend son `/opt/radar-community/current` y
-`/opt/radar-community/instances/test/current`. Los frontend se sirven desde
-`/opt/radar-community/deployments/20261208-security-aed9448-{production,test}/frontend`.
-Se conservaron assets y releases anteriores para páginas abiertas y rollback.
+## Datos, banderas e infraestructura
 
-Respaldo local correcto, flags y conteos comprobados antes y después. La suite del mapa
-pasó 328 pruebas SQLite y CI PostgreSQL17/Python3.12, más pruebas de geometría con Node.
-La entrega de portada también pasó 328 casos PostgreSQL18.7 local y 30 focales PG17/ARM.
-Ambos dominios pasaron seis tamaños/temas Chromium159, ambos modos, filtros, paginación,
-radio de 500 km y widget oscuro. Brave158 temporal comprobó WebGL/2D en ambos dominios.
-API no-store/DYNAMIC, assets200, OG de portada y mapa PNG200 y TEST noindex verificados.
-No se afirma una prueba de carga masiva ni una nueva recepción push en esta entrega.
+Producción conserva **50 eventos** y TEST **258**. Registro, contribuciones y Web Push siguen
+habilitados; integraciones privadas, propuestas nativas y recolección conservan sus flags
+cerrados. Bases, usuarios, cookies, claves y VAPID continúan separados. Sólo se actualizó
+STATIC_ROOT en los entornos; las demás variables conservaron sus bytes originales.
 
-Artefacto: `b6ef23642f3df660f3c4dfc9be472b810ed21c1bae8c2b1eb9dc8df151b8b79f`.
-Manifiesto: `27edd1861c115016fb5582b3a64d250fe3b0618595cdfa4e1366a4454ab806f5`.
-[Evidencia HTTPS](evidence/2026-12-08-security/public/https.json).
+La portada y el mapa conservan las capacidades de [#67](home-discovery.md),
+[#70](map-beta.md) y [#72](map-viewport-fit.md): Puebla, gustos explícitos y cercanía temporal,
+carrusel arrastrable, configuración progresiva, cantidad de 1–100 por página, modos avanzado
+y 2D, radio geodésico y encuadre. Su matriz visual/Brave y corrección de marcadores se
+comprobaron en esas entregas. La revisión nueva se centra en las invitaciones.
 
-No se modificaron Nginx, Cloudflare, unidades systemd ni otros despliegues. Sólo se
-reiniciaron los servicios específicos de Radar por instancia. R2 sigue aplazado y el
-cron Cloudflare de operaciones continúa pausado. El historial de idiomas, recordatorios
-y catálogo está en [la entrega anterior](notifications-languages-release.md).
+Se mantienen Django 5.2.20 y los parches de herramientas descritos en
+[el mantenimiento previo](security-maintenance-2026-12.md). La validación local completa
+pasó 349 pruebas SQLite/PostgreSQL18.7 y 22 focales finales adicionales; la suite posterior
+ARM de 350 casos y CI comprueba la versión final. Frontend pasa instalación fijada,
+formato, lint, tipos, pruebas y build. Hay seis recorridos funcionales locales y dos de
+cola con proveedor SIMULATED, sin mensajes reales. Ambos dominios pasan seis revisiones
+públicas de cuenta en claro/oscuro, sin desbordes, errores JS ni fallos HTTP inesperados;
+no crean cuentas ni escriben en la API. Cloudflare responde API no-store/DYNAMIC y TEST
+permanece noindex. En TEST, los diagnósticos RUM observados no contienen el código inexistente de
+prueba, incluso retrasando la carga de cuenta.
+
+Enlaces backend: `/opt/radar-community/current` y
+`/opt/radar-community/instances/test/current`. Frontend:
+`/opt/radar-community/deployments/20261208-invitation-mail-8e94d6d-{production,test}/frontend`.
+Se conservaron assets y releases anteriores. Rollback de código puede volver a la release
+anterior manteniendo las tablas aditivas; no se deben deshacer ni borrar datos para ello.
+
+Artefacto: `d7f2b162cecfaff7e549251bca9fe94f5af64f9206ace1f6e47e154d0eb24669`.
+Manifiesto: `2f73ba994565d67e97fb10a680492b1b4ffca32002311c40b8daebf9982e12d0`.
+[Evidencia de pruebas, migraciones y revisión pública](evidence/2026-12-08-invitation-mail/).
+
+No se cambiaron Nginx, Cloudflare, unidades systemd ni otros despliegues. Sólo se reiniciaron
+los servicios Radar por instancia y se ejecutó su respaldo existente. R2 sigue aplazado;
+el cron Cloudflare de operaciones continúa pausado. No se afirma una nueva prueba de carga
+masiva, recepción push o entrega de correo. El historial de idiomas y recordatorios está
+en [la entrega anterior](notifications-languages-release.md).
 
 ---
 
