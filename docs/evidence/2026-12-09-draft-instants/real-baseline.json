@@ -1,0 +1,13 @@
+{
+  "fixture": "FICTICIA / DEMO exclusivamente local",
+  "before": {
+    "start": "2027-03-10T19:00:33.123456+00:00",
+    "end": "2027-03-10T20:30:33.654321+00:00"
+  },
+  "after": {
+    "start": "2027-03-10T19:00:00+00:00",
+    "end": "2027-03-10T20:30:00+00:00"
+  },
+  "new_date_change_count": 1,
+  "patch_status": 200
+}
