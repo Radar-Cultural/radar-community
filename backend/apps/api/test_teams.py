@@ -139,6 +139,80 @@ class OrganizationTeamTests(TestCase):
         self.assertFalse(OrganizationMembership.objects.get(pk=self.admin_link.pk).is_active)
         self.assertFalse(self.member.has_perm('events.publish_event'))
 
+    def test_self_demote_updates_own_role_and_removes_admin_reads(self):
+        self.client.force_authenticate(self.admin)
+        member_path = f'/api/v1/organizations/{self.org.slug}/members/{self.member_link.pk}/'
+        self.assertEqual(
+            self.client.patch(member_path, {'action': 'promote'}, format='json').status_code,
+            200,
+        )
+
+        own_path = f'/api/v1/organizations/{self.org.slug}/members/{self.admin_link.pk}/'
+        response = self.client.patch(own_path, {'action': 'demote'}, format='json')
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data['id'], str(self.admin_link.pk))
+        self.assertEqual(response.data['role'], 'editor')
+        self.assertTrue(response.data['active'])
+
+        own = self.client.get('/api/v1/me/organizations/')
+        self.assertEqual(own.status_code, 200)
+        self.assertEqual(
+            [(row['id'], row['role']) for row in own.data['results']],
+            [(str(self.admin_link.pk), 'editor')],
+        )
+        self.assertEqual(
+            self.client.get(f'/api/v1/organizations/{self.org.slug}/members/').status_code,
+            404,
+        )
+        self.assertEqual(
+            self.client.get(f'/api/v1/organizations/{self.org.slug}/invitations/').status_code,
+            404,
+        )
+
+    def test_self_revoke_disappears_from_own_organizations(self):
+        self.client.force_authenticate(self.admin)
+        member_path = f'/api/v1/organizations/{self.org.slug}/members/{self.member_link.pk}/'
+        self.assertEqual(
+            self.client.patch(member_path, {'action': 'promote'}, format='json').status_code,
+            200,
+        )
+
+        own_path = f'/api/v1/organizations/{self.org.slug}/members/{self.admin_link.pk}/'
+        response = self.client.patch(own_path, {'action': 'revoke'}, format='json')
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data['id'], str(self.admin_link.pk))
+        self.assertFalse(response.data['active'])
+
+        own = self.client.get('/api/v1/me/organizations/')
+        self.assertEqual(own.status_code, 200)
+        self.assertEqual(own.data['count'], 0)
+        self.assertEqual(own.data['results'], [])
+        self.assertEqual(
+            self.client.get(f'/api/v1/organizations/{self.org.slug}/members/').status_code,
+            404,
+        )
+
+    def test_last_admin_cannot_demote_revoke_or_leave_without_mutation(self):
+        self.client.force_authenticate(self.admin)
+        own_path = f'/api/v1/organizations/{self.org.slug}/members/{self.admin_link.pk}/'
+        for action in ('demote', 'revoke'):
+            with self.subTest(action=action):
+                response = self.client.patch(own_path, {'action': action}, format='json')
+                self.assertEqual(response.status_code, 400, response.data)
+                self.admin_link.refresh_from_db()
+                self.assertEqual(self.admin_link.role, 'admin')
+                self.assertTrue(self.admin_link.is_active)
+                self.assertIsNone(self.admin_link.revoked_at)
+                self.assertFalse(OrganizationAudit.objects.filter(organization=self.org).exists())
+
+        response = self.client.post(f'/api/v1/organizations/{self.org.slug}/leave/')
+        self.assertEqual(response.status_code, 400, response.data)
+        self.admin_link.refresh_from_db()
+        self.assertEqual(self.admin_link.role, 'admin')
+        self.assertTrue(self.admin_link.is_active)
+        self.assertIsNone(self.admin_link.revoked_at)
+        self.assertFalse(OrganizationAudit.objects.filter(organization=self.org).exists())
+
     def invite(self, role='editor'):
         self.client.force_authenticate(self.admin)
         response = self.client.post(

@@ -1,0 +1,159 @@
+{
+  "fixture": "REAL TeamPanel.vue; FICTITIOUS API",
+  "scenarios": [
+    {
+      "name": "stale A failure while B is loading",
+      "selected": "Equipo B FICTICIO",
+      "issuedVisible": false,
+      "adminFormVisible": true,
+      "membersLoading": true,
+      "invitationsLoading": true,
+      "alertVisible": false,
+      "noticeVisible": true,
+      "calls": 5
+    },
+    {
+      "name": "B data wins after old A responses",
+      "selected": "Equipo B FICTICIO",
+      "issuedVisible": false,
+      "adminFormVisible": true,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": false,
+      "calls": 5
+    },
+    {
+      "name": "private invitation belongs to B",
+      "selected": "Equipo B FICTICIO",
+      "issuedVisible": true,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": false,
+      "calls": 8
+    },
+    {
+      "name": "switching teams discards the old private invitation",
+      "selected": "Equipo B FICTICIO",
+      "issuedVisible": true,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": false,
+      "calls": 15
+    },
+    {
+      "name": "B demoted to editor",
+      "selected": "Equipo B FICTICIO",
+      "issuedVisible": false,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": false,
+      "calls": 16
+    },
+    {
+      "name": "B restored to admin without old invitation",
+      "selected": "Equipo B FICTICIO",
+      "issuedVisible": false,
+      "adminFormVisible": true,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": false,
+      "calls": 17
+    },
+    {
+      "name": "B membership removed",
+      "selected": null,
+      "issuedVisible": false,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": false,
+      "calls": 18
+    },
+    {
+      "name": "PATCH completion followed by denied admin GET closes management and restores focus",
+      "selected": null,
+      "issuedVisible": false,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": true,
+      "calls": 26
+    },
+    {
+      "name": "denied admin GET preserves focus on an outside control",
+      "selected": null,
+      "issuedVisible": false,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": true,
+      "calls": 30
+    },
+    {
+      "name": "denied read removes focused close-management control and restores heading focus",
+      "selected": null,
+      "issuedVisible": false,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": true,
+      "calls": 33
+    },
+    {
+      "name": "own-team reload replaces focused list control and restores heading focus",
+      "selected": null,
+      "issuedVisible": false,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": true,
+      "calls": 34
+    },
+    {
+      "name": "late B invitation response cannot reappear after role restoration",
+      "selected": "Equipo B FICTICIO",
+      "issuedVisible": false,
+      "adminFormVisible": true,
+      "membersLoading": true,
+      "invitationsLoading": true,
+      "alertVisible": false,
+      "noticeVisible": true,
+      "calls": 42
+    },
+    {
+      "name": "user identity changed",
+      "selected": null,
+      "issuedVisible": false,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": false,
+      "calls": 46
+    },
+    {
+      "name": "old own-team result after unmount cannot restore prior identity",
+      "selected": null,
+      "issuedVisible": false,
+      "adminFormVisible": false,
+      "membersLoading": false,
+      "invitationsLoading": false,
+      "alertVisible": false,
+      "noticeVisible": false,
+      "calls": 48
+    }
+  ]
+}

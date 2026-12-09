@@ -1,0 +1,32 @@
+{
+  "fixture": "FICTICIA local SQLite only",
+  "aliceLogin": true,
+  "bobLoginStatus": 200,
+  "invitationCreatedInUi": true,
+  "invitationCount": 1,
+  "invitationManual": true,
+  "tokenWasInLocalStorage": false,
+  "storageKeyCount": 1,
+  "demoteStatus": 200,
+  "rolesAfterDemote": [
+    "admin",
+    "editor",
+    "editor"
+  ],
+  "aliceAfterDemote": {
+    "managementVisible": false,
+    "issuedVisible": false,
+    "inviteFormVisible": false,
+    "editorListed": true,
+    "changedNotice": true
+  },
+  "lastAdminDemoteStatus": 400,
+  "bobStillAdmin": true,
+  "restoreStatus": 200,
+  "afterRestore": {
+    "adminListed": true,
+    "inviteFormVisible": true,
+    "issuedVisible": false
+  },
+  "pageErrorNames": []
+}
