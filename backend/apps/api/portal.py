@@ -205,6 +205,9 @@ def schema_page(request):
 
 @require_safe
 def portal_page(request):
+    institutional_url = (
+        reverse('radar_institutional:home') if settings.RADAR_INSTITUTIONAL_ENABLED else None
+    )
     endpoints = [
         ('Eventos', 'event-list', 'Catálogo paginado de eventos aprobados.'),
         ('Lugares', 'place-list', 'Sedes y ubicaciones públicas.'),
@@ -223,10 +226,11 @@ def portal_page(request):
         request,
         'api/portal.html',
         {
+            'institutional_url': institutional_url,
             'endpoints': [
                 {'title': title, 'url': reverse(route), 'description': description}
                 for title, route, description in endpoints
-            ]
+            ],
         },
     )
 

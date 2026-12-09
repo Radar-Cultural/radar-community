@@ -142,6 +142,8 @@ export interface PublicLegalProfile {
 }
 
 export interface AccountCapabilities {
+  /** Instance availability only; individual access is checked by the optional service. */
+  institutional_enabled?: boolean
   organization_requests_enabled?: boolean
   terms_version?: string
   privacy_version?: string

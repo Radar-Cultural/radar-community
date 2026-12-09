@@ -21,6 +21,13 @@ de corrección y retirada.
 
 ## Estado actual
 
+La navegación opcional institucional (#127) añade `institutional_enabled` a las
+capacidades de la instancia, sin exponer membresías o instalaciones personales.
+Mi cuenta enlaza al módulo Django habilitado; la extensión vuelve a comprobar correo
+verificado y permisos canónicos. No hay copia de identidad, catálogo ni cuenta nueva
+por agenda. La disponibilidad del enlace no acredita contratación o acceso individual.
+Véase [acceso a agendas institucionales](institutional-navigation.md).
+
 - **Radar implementado:** modelos UUID de usuarios, organizaciones, eventos, catálogos y moderación;
   publicación y revisión mediante Django Admin; API DRF pública paginada para eventos y
   catálogos; filtro geográfico, ficha HTML, Schema.org JSON-LD/RDF/XML e iCalendar. Sesiones de

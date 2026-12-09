@@ -3135,3 +3135,15 @@ msgstr "Latest notices"
 
 msgid "← Volver a la agenda"
 msgstr "← Back to events"
+
+msgid "Módulo opcional"
+msgstr "Optional module"
+
+msgid "Portal institucional"
+msgstr "Institutional portal"
+
+msgid "Abrir portal institucional ↗"
+msgstr "Open institutional portal ↗"
+
+msgid "El módulo institucional está disponible en esta instancia. Su disponibilidad no concede acceso: para consultar o gestionar instalaciones se requiere identidad verificada y una membresía activa con los permisos correspondientes."
+msgstr "The institutional module is available on this instance. Availability does not grant access: viewing or managing installations requires a verified identity and an active membership with the corresponding permissions."
