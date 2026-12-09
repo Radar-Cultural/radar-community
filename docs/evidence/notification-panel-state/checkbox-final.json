@@ -1,0 +1,166 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "geometry": {
+      "label": [43.40625, 383.03125, 233.1875, 44],
+      "input": [43.40625, 395.03125, 20, 20],
+      "text": [75.40625, 387.03125, 195.15625, 36],
+      "outline": "3px solid rgb(107, 21, 54)",
+      "accent": "rgb(107, 21, 54)"
+    },
+    "widths": [320, 320],
+    "toggledByLabel": true,
+    "noPatchBeforeSave": true,
+    "requests": [
+      {
+        "path": "/api/v1/auth/me/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/bookmarks/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/subscriptions/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/",
+        "method": "GET"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "geometry": {
+      "label": [43.40625, 383.03125, 233.1875, 44],
+      "input": [43.40625, 395.03125, 20, 20],
+      "text": [75.40625, 387.03125, 195.15625, 36],
+      "outline": "3px solid rgb(255, 181, 174)",
+      "accent": "rgb(255, 181, 174)"
+    },
+    "widths": [320, 320],
+    "toggledByLabel": true,
+    "noPatchBeforeSave": true,
+    "requests": [
+      {
+        "path": "/api/v1/auth/me/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/bookmarks/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/subscriptions/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/",
+        "method": "GET"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "label": [43.40625, 331.84375, 303.1875, 44],
+      "input": [43.40625, 343.84375, 20, 20],
+      "text": [75.40625, 344.84375, 250.921875, 18],
+      "outline": "3px solid rgb(107, 21, 54)",
+      "accent": "rgb(107, 21, 54)"
+    },
+    "widths": [390, 390],
+    "toggledByLabel": true,
+    "noPatchBeforeSave": true,
+    "requests": [
+      {
+        "path": "/api/v1/auth/me/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/bookmarks/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/subscriptions/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/",
+        "method": "GET"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "label": [43.40625, 331.84375, 303.1875, 44],
+      "input": [43.40625, 343.84375, 20, 20],
+      "text": [75.40625, 344.84375, 250.921875, 18],
+      "outline": "3px solid rgb(255, 181, 174)",
+      "accent": "rgb(255, 181, 174)"
+    },
+    "widths": [390, 390],
+    "toggledByLabel": true,
+    "noPatchBeforeSave": true,
+    "requests": [
+      {
+        "path": "/api/v1/auth/me/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/bookmarks/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/settings/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/subscriptions/",
+        "method": "GET"
+      },
+      {
+        "path": "/api/v1/me/notifications/",
+        "method": "GET"
+      }
+    ],
+    "errors": []
+  }
+]

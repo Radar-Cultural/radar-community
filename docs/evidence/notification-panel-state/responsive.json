@@ -1,0 +1,80 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "light",
+    "focus": true,
+    "dims": [1440, 1440],
+    "errors": [],
+    "unsafe": [],
+    "loadingMessage": true,
+    "refreshAriaDisabled": "true"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "theme": "dark",
+    "focus": true,
+    "dims": [1440, 1440],
+    "errors": [],
+    "unsafe": [],
+    "loadingMessage": true,
+    "refreshAriaDisabled": "true"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "light",
+    "focus": true,
+    "dims": [768, 768],
+    "errors": [],
+    "unsafe": [],
+    "loadingMessage": true,
+    "refreshAriaDisabled": "true"
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "theme": "dark",
+    "focus": true,
+    "dims": [768, 768],
+    "errors": [],
+    "unsafe": [],
+    "loadingMessage": true,
+    "refreshAriaDisabled": "true"
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "light",
+    "focus": true,
+    "dims": [390, 390],
+    "errors": [],
+    "unsafe": [],
+    "loadingMessage": true,
+    "refreshAriaDisabled": "true"
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "theme": "dark",
+    "focus": true,
+    "dims": [390, 390],
+    "errors": [],
+    "unsafe": [],
+    "loadingMessage": true,
+    "refreshAriaDisabled": "true"
+  }
+]

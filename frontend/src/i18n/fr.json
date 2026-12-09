@@ -1043,5 +1043,13 @@
   "¿Qué cambio sugieres?": "Quel changement suggérez-vous ?",
   "¿Qué necesitas mejorar?": "Que faut-il améliorer ?",
   "¿Qué propones y a quién le ayuda?": "Que proposez-vous et à qui cela profite-t-il ?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Domaine : Communauté · Préparé dans Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Domaine : Communauté · Préparé dans Radar Cultural",
+  "Cargando recordatorios…": "Chargement des rappels…",
+  "No se pudieron cargar los recordatorios. Reintenta para consultar tus datos.": "Impossible de charger les rappels. Réessayez pour consulter vos données.",
+  "Tu sesión terminó. Vuelve a entrar para consultar tus recordatorios.": "Votre session a expiré. Reconnectez-vous pour consulter vos rappels.",
+  "Dispositivo revocado en Radar.": "Appareil révoqué dans Radar.",
+  "Radar revocó el dispositivo, pero no pudo completar la limpieza del navegador. Revisa sus ajustes de notificaciones.": "Radar a révoqué l’appareil, mais n’a pas pu terminer le nettoyage du navigateur. Vérifiez ses paramètres de notification.",
+  "Este navegador quedó desconectado, pero Radar no confirmó la revocación. Si el dispositivo sigue en la lista, vuelve a revocarlo.": "Ce navigateur a été déconnecté, mais Radar n’a pas confirmé la révocation. Si l’appareil figure toujours dans la liste, révoquez-le à nouveau.",
+  "Radar no confirmó la revocación ni pudo completar la limpieza del navegador. Revisa sus ajustes y vuelve a intentar.": "Radar n’a pas confirmé la révocation et n’a pas pu terminer le nettoyage du navigateur. Vérifiez ses paramètres et réessayez.",
+  "Radar no confirmó la revocación. Actualiza los avisos y vuelve a intentar si el dispositivo sigue en la lista.": "Radar n’a pas confirmé la révocation. Actualisez les notifications et réessayez si l’appareil figure toujours dans la liste."
 }

@@ -1,0 +1,13 @@
+{
+  "fixture": "REAL NotificationPanel.vue and notifications.ts; FICTITIOUS API doubles",
+  "scenarios": [
+    {
+      "name": "initial loading",
+      "status": "",
+      "formBusy": null,
+      "text": "Tus eventos y recordatorios\n\nLos guardados y avisos son privados. Cada dispositivo necesita tu permiso. Radar no garantiza la entrega si el navegador o sistema la bloquean.\n\nEl servicio push no está disponible temporalmente.\n\nDispositivos conectados\n\nNo hay dispositivos conectados.\n\nEventos guardados\n\nGuarda un evento desde su tarjeta o ficha.\n\nÚltimos avisos\n\nTodavía no tienes avisos.\n\nActualizar avisos",
+      "calls": 1
+    }
+  ],
+  "failure": "The expression evaluated to a falsy value:\n\n  assert.ok((await panel.getByRole('status').innerText()).includes('Cargando recordatorios'))\n"
+}

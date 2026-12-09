@@ -1043,5 +1043,13 @@
   "¿Qué cambio sugieres?": "Que mudança você sugere?",
   "¿Qué necesitas mejorar?": "O que precisa melhorar?",
   "¿Qué propones y a quién le ayuda?": "O que você propõe e quem se beneficia?",
-  "Área: Comunidad · Preparado desde Radar Cultural": "Área: Comunidade · Preparado no Radar Cultural"
+  "Área: Comunidad · Preparado desde Radar Cultural": "Área: Comunidade · Preparado no Radar Cultural",
+  "Cargando recordatorios…": "Carregando lembretes…",
+  "No se pudieron cargar los recordatorios. Reintenta para consultar tus datos.": "Não foi possível carregar os lembretes. Tente novamente para consultar seus dados.",
+  "Tu sesión terminó. Vuelve a entrar para consultar tus recordatorios.": "Sua sessão expirou. Entre novamente para consultar seus lembretes.",
+  "Dispositivo revocado en Radar.": "Dispositivo revogado no Radar.",
+  "Radar revocó el dispositivo, pero no pudo completar la limpieza del navegador. Revisa sus ajustes de notificaciones.": "O Radar revogou o dispositivo, mas não conseguiu concluir a limpeza do navegador. Verifique as configurações de notificações.",
+  "Este navegador quedó desconectado, pero Radar no confirmó la revocación. Si el dispositivo sigue en la lista, vuelve a revocarlo.": "Este navegador foi desconectado, mas o Radar não confirmou a revogação. Se o dispositivo ainda estiver na lista, revogue-o novamente.",
+  "Radar no confirmó la revocación ni pudo completar la limpieza del navegador. Revisa sus ajustes y vuelve a intentar.": "O Radar não confirmou a revogação nem conseguiu concluir a limpeza do navegador. Verifique as configurações e tente novamente.",
+  "Radar no confirmó la revocación. Actualiza los avisos y vuelve a intentar si el dispositivo sigue en la lista.": "O Radar não confirmou a revogação. Atualize os avisos e tente novamente se o dispositivo ainda estiver na lista."
 }

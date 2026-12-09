@@ -1,0 +1,432 @@
+[
+  {
+    "theme": "light",
+    "checks": [
+      {
+        "selector": "h1",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 17.727557870810056,
+        "reason": "",
+        "fontSize": "38.4px",
+        "weight": "700"
+      },
+      {
+        "selector": ".intro .summary",
+        "fg": "rgb(80, 75, 85)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 7.9922001420299456,
+        "reason": "",
+        "fontSize": "17.6px",
+        "weight": "400"
+      },
+      {
+        "selector": ".status",
+        "fg": "rgb(107, 21, 54)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 11.093876516064778,
+        "reason": "",
+        "fontSize": "11.68px",
+        "weight": "700"
+      },
+      {
+        "selector": ".eyebrow",
+        "fg": "rgb(107, 21, 54)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 11.093876516064778,
+        "reason": "",
+        "fontSize": "12px",
+        "weight": "750"
+      },
+      {
+        "selector": "#practical-title",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(255, 255, 255)",
+        "bgElement": "practical",
+        "ratio": 18.79220443076523,
+        "reason": "",
+        "fontSize": "27.2px",
+        "weight": "700"
+      },
+      {
+        "selector": ".practical dt",
+        "fg": "rgb(107, 21, 54)",
+        "bg": "rgb(255, 255, 255)",
+        "bgElement": "practical",
+        "ratio": 11.760130579679698,
+        "reason": "",
+        "fontSize": "11.52px",
+        "weight": "750"
+      },
+      {
+        "selector": ".practical dd",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(255, 255, 255)",
+        "bgElement": "practical",
+        "ratio": 18.79220443076523,
+        "reason": "",
+        "fontSize": "14.72px",
+        "weight": "400"
+      },
+      {
+        "selector": ".calendar",
+        "fg": "rgb(255, 255, 255)",
+        "bg": "rgb(107, 21, 54)",
+        "bgElement": "calendar",
+        "ratio": 11.760130579679698,
+        "reason": "",
+        "fontSize": "13.76px",
+        "weight": "700"
+      },
+      {
+        "selector": ".practical-map",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(255, 255, 255)",
+        "bgElement": "practical",
+        "ratio": 18.79220443076523,
+        "reason": "",
+        "fontSize": "13.76px",
+        "weight": "650"
+      },
+      {
+        "selector": ".practical-source",
+        "fg": "rgb(107, 21, 54)",
+        "bg": "rgb(255, 255, 255)",
+        "bgElement": "practical",
+        "ratio": 11.760130579679698,
+        "reason": "",
+        "fontSize": "13.12px",
+        "weight": "400"
+      },
+      {
+        "selector": "#about-title",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 17.727557870810056,
+        "reason": "",
+        "fontSize": "28.8px",
+        "weight": "700"
+      },
+      {
+        "selector": ".description p",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 17.727557870810056,
+        "reason": "",
+        "fontSize": "16.96px",
+        "weight": "400"
+      },
+      {
+        "selector": "#schedule-title",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 17.727557870810056,
+        "reason": "",
+        "fontSize": "22.4px",
+        "weight": "700"
+      },
+      {
+        "selector": ".program-list li strong",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 17.727557870810056,
+        "reason": "",
+        "fontSize": "16px",
+        "weight": "700"
+      },
+      {
+        "selector": ".program-list li p",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 17.727557870810056,
+        "reason": "",
+        "fontSize": "16px",
+        "weight": "400"
+      },
+      {
+        "selector": ".event-data summary",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 17.727557870810056,
+        "reason": "",
+        "fontSize": "13.6px",
+        "weight": "700"
+      },
+      {
+        "selector": ".event-data p",
+        "fg": "rgb(80, 75, 85)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 7.9922001420299456,
+        "reason": "",
+        "fontSize": "13.6px",
+        "weight": "400"
+      },
+      {
+        "selector": ".event-data a",
+        "fg": "rgb(107, 21, 54)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BODY",
+        "ratio": 11.093876516064778,
+        "reason": "",
+        "fontSize": "13.6px",
+        "weight": "400"
+      },
+      {
+        "selector": "#detail-map-title",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(255, 255, 255)",
+        "bgElement": "detail-map",
+        "ratio": 18.79220443076523,
+        "reason": "",
+        "fontSize": "28.8px",
+        "weight": "700"
+      },
+      {
+        "selector": ".detail-map__privacy",
+        "fg": "rgb(80, 75, 85)",
+        "bg": "rgb(255, 255, 255)",
+        "bgElement": "detail-map",
+        "ratio": 8.472179869056871,
+        "reason": "",
+        "fontSize": "12.8px",
+        "weight": "400"
+      },
+      {
+        "selector": "#load-detail-map",
+        "fg": "rgb(18, 17, 22)",
+        "bg": "rgb(250, 248, 245)",
+        "bgElement": "BUTTON",
+        "ratio": 17.727557870810056,
+        "reason": "",
+        "fontSize": "16px",
+        "weight": "700"
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "checks": [
+      {
+        "selector": "h1",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 18.105452273972567,
+        "reason": "",
+        "fontSize": "38.4px",
+        "weight": "700"
+      },
+      {
+        "selector": ".intro .summary",
+        "fg": "rgb(203, 197, 206)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 11.664196585019388,
+        "reason": "",
+        "fontSize": "17.6px",
+        "weight": "400"
+      },
+      {
+        "selector": ".status",
+        "fg": "rgb(255, 181, 174)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 11.716518246363728,
+        "reason": "",
+        "fontSize": "11.68px",
+        "weight": "700"
+      },
+      {
+        "selector": ".eyebrow",
+        "fg": "rgb(255, 181, 174)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 11.716518246363728,
+        "reason": "",
+        "fontSize": "12px",
+        "weight": "750"
+      },
+      {
+        "selector": "#practical-title",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(22, 20, 29)",
+        "bgElement": "practical",
+        "ratio": 16.732126486236996,
+        "reason": "",
+        "fontSize": "27.2px",
+        "weight": "700"
+      },
+      {
+        "selector": ".practical dt",
+        "fg": "rgb(255, 181, 174)",
+        "bg": "rgb(22, 20, 29)",
+        "bgElement": "practical",
+        "ratio": 10.827802714339343,
+        "reason": "",
+        "fontSize": "11.52px",
+        "weight": "750"
+      },
+      {
+        "selector": ".practical dd",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(22, 20, 29)",
+        "bgElement": "practical",
+        "ratio": 16.732126486236996,
+        "reason": "",
+        "fontSize": "14.72px",
+        "weight": "400"
+      },
+      {
+        "selector": ".calendar",
+        "fg": "rgb(255, 255, 255)",
+        "bg": "rgb(107, 21, 54)",
+        "bgElement": "calendar",
+        "ratio": 11.760130579679698,
+        "reason": "",
+        "fontSize": "13.76px",
+        "weight": "700"
+      },
+      {
+        "selector": ".practical-map",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(22, 20, 29)",
+        "bgElement": "practical",
+        "ratio": 16.732126486236996,
+        "reason": "",
+        "fontSize": "13.76px",
+        "weight": "650"
+      },
+      {
+        "selector": ".practical-source",
+        "fg": "rgb(255, 181, 174)",
+        "bg": "rgb(22, 20, 29)",
+        "bgElement": "practical",
+        "ratio": 10.827802714339343,
+        "reason": "",
+        "fontSize": "13.12px",
+        "weight": "400"
+      },
+      {
+        "selector": "#about-title",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 18.105452273972567,
+        "reason": "",
+        "fontSize": "28.8px",
+        "weight": "700"
+      },
+      {
+        "selector": ".description p",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 18.105452273972567,
+        "reason": "",
+        "fontSize": "16.96px",
+        "weight": "400"
+      },
+      {
+        "selector": "#schedule-title",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 18.105452273972567,
+        "reason": "",
+        "fontSize": "22.4px",
+        "weight": "700"
+      },
+      {
+        "selector": ".program-list li strong",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 18.105452273972567,
+        "reason": "",
+        "fontSize": "16px",
+        "weight": "700"
+      },
+      {
+        "selector": ".program-list li p",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 18.105452273972567,
+        "reason": "",
+        "fontSize": "16px",
+        "weight": "400"
+      },
+      {
+        "selector": ".event-data summary",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 18.105452273972567,
+        "reason": "",
+        "fontSize": "13.6px",
+        "weight": "700"
+      },
+      {
+        "selector": ".event-data p",
+        "fg": "rgb(203, 197, 206)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 11.664196585019388,
+        "reason": "",
+        "fontSize": "13.6px",
+        "weight": "400"
+      },
+      {
+        "selector": ".event-data a",
+        "fg": "rgb(255, 181, 174)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BODY",
+        "ratio": 11.716518246363728,
+        "reason": "",
+        "fontSize": "13.6px",
+        "weight": "400"
+      },
+      {
+        "selector": "#detail-map-title",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(22, 20, 29)",
+        "bgElement": "detail-map",
+        "ratio": 16.732126486236996,
+        "reason": "",
+        "fontSize": "28.8px",
+        "weight": "700"
+      },
+      {
+        "selector": ".detail-map__privacy",
+        "fg": "rgb(203, 197, 206)",
+        "bg": "rgb(22, 20, 29)",
+        "bgElement": "detail-map",
+        "ratio": 10.779449729705977,
+        "reason": "",
+        "fontSize": "12.8px",
+        "weight": "400"
+      },
+      {
+        "selector": "#load-detail-map",
+        "fg": "rgb(247, 245, 240)",
+        "bg": "rgb(11, 10, 15)",
+        "bgElement": "BUTTON",
+        "ratio": 18.105452273972567,
+        "reason": "",
+        "fontSize": "16px",
+        "weight": "700"
+      }
+    ]
+  }
+]
