@@ -9,7 +9,7 @@ certifi==2026.11.20
 cffi==2.1.1
 charset-normalizer==3.5.3
 cryptography==50.0.2
-django==5.2.20
+django==6.1.4
 django-environ==0.14.0
 djangorestframework==3.18.3
 frozenlist==1.8.0
@@ -33,7 +33,6 @@ requests==2.34.2
 rpds-py==2026.9.1
 ruff==0.17.6
 sqlparse==0.6.1
-typing-extensions==4.16.0
 urllib3==2.8.0
 whitenoise==6.12.0
 yarl==1.25.1
