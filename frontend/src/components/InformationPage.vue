@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { t } from '../i18n'
 import { accountCapabilities, type PublicLegalProfile } from '../api/radar'
 import { setPageMeta } from '../api/pageMeta'
 
@@ -92,6 +93,14 @@ onMounted(() => {
         idiomas que tú eliges. Puedes modificarlas, desactivarlas o borrarlas desde tu cuenta. No
         inferimos gustos de tu historial ni compartimos cuentas con Luna o Wikimedia. La consulta
         anónima usa descubrimiento aleatorio.
+      </p>
+      <h2>{{ t('Invitaciones de equipo') }}</h2>
+      <p>
+        {{
+          t(
+            'Los administradores de tu organización pueden invitarte mediante tu correo y consultar el estado de esa invitación. El enlace caduca y exige aceptar con la cuenta destinataria. Si se habilita el envío por correo, Resend recibe el destinatario y el mensaje con nombre de organización, rol, caducidad y enlace para transportarlo. No recibe tu contraseña, gustos ni guardados. Radar cifra el mensaje en cola y elimina ese contenido al terminar o cancelar los intentos; conserva la invitación y auditoría para gestionar los accesos. Un enlace revocado no permite incorporarse al equipo. El envío automático puede no estar disponible; siempre se indica si se ha preparado únicamente un enlace manual.',
+          )
+        }}
       </p>
       <h2>Eventos guardados y recordatorios opcionales</h2>
       <p>

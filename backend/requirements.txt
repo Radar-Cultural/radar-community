@@ -18,6 +18,7 @@ charset-normalizer==3.5.3
     # via requests
 cryptography==50.0.2
     # via
+    #   -r backend/requirements.in
     #   http-ece
     #   py-vapid
     #   pywebpush
@@ -64,7 +65,9 @@ pycparser==3.12
 pywebpush==2.5.0
     # via -r backend/requirements.in
 requests==2.34.2
-    # via pywebpush
+    # via
+    #   -r backend/requirements.in
+    #   pywebpush
 sqlparse==0.6.1
     # via django
 typing-extensions==4.16.0

@@ -151,3 +151,11 @@ Los nuevos guardados/recordatorios de Radar pertenecen a la sesión personal de 
 Luna continúa consumiendo catálogo público; no accede a favoritos, suscripciones push ni
 claves VAPID, y no se importan sus cuentas o notificaciones. La identidad compartida entre
 clientes sigue pendiente. Sólo los datos culturales revisados se reproducen en TEST.
+
+## Enlaces y transporte de invitaciones (#78)
+
+[Decisión y operación](invitation-mail.md): Radar conserva membresías e invitaciones.
+El enlace privado se acepta explícitamente con sesión y CSRF; el modo manual sigue
+disponible. La cola cifrada de Resend es opcional y permanece apagada hasta verificar
+dominio, credencial y recepción. No verifica el correo de las cuentas ni implementa
+recuperación de contraseña, identidad compartida o traslado de cuentas desde Luna.

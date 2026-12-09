@@ -172,3 +172,11 @@ y bandeja propia, con sesión/CSRF y borrado/revocación. No incluye identidad c
 asistencia ni Google Calendar. Los endpoints push y sus claves son privados; VAPID distinto
 por instancia. Ambos dominios están activos; la recepción real en TEST y los límites se registran en
 [la evidencia de entrega](notifications-languages-release.md).
+
+## Enlaces y transporte de invitaciones (#78)
+
+[Decisión y operación](invitation-mail.md): Radar conserva membresías e invitaciones.
+El enlace privado se acepta explícitamente con sesión y CSRF; el modo manual sigue
+disponible. La cola cifrada de Resend es opcional y permanece apagada hasta verificar
+dominio, credencial y recepción. No verifica el correo de las cuentas ni implementa
+recuperación de contraseña, identidad compartida o traslado de cuentas desde Luna.

@@ -28,7 +28,8 @@ el tipo de aportación y su fuente; nunca contactos, membresías ni auditoría.
 
 La invitación contiene email destinatario, rol y caducidad de siete días. El secreto se
 guarda como hash; el token se devuelve una sola vez a quien invita para entrega manual.
-No se envían correos desde esta tarea. Aceptar exige sesión de una cuenta personal con
+El transporte opcional se define en [#78](invitation-mail.md); sin configuración se comparte
+un enlace privado manualmente. Aceptar exige sesión de una cuenta personal con
 ese correo y una organización aún verificada. Una invitación consumida, caducada o
 revocada no permite acceso. La aceptación, las revocaciones y los cambios de rol se auditan.
 

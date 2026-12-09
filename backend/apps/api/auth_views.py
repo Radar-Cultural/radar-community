@@ -13,6 +13,8 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from apps.accounts.services.mail import available as email_available
+
 User = get_user_model()
 
 
@@ -102,6 +104,7 @@ class CapabilitiesView(APIView):
                 'contributions_enabled': settings.COMMUNITY_CONTRIBUTIONS_ENABLED and ready,
                 'site_integrations_enabled': settings.SITE_INTEGRATIONS_ENABLED,
                 'proposals_enabled': settings.COMMUNITY_PROPOSALS_ENABLED,
+                'email_delivery_enabled': email_available(),
                 'terms_version': settings.PUBLICATION_TERMS_VERSION,
                 'privacy_version': settings.PRIVACY_NOTICE_VERSION,
                 'legal': legal,

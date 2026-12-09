@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '../i18n'
-import { nextTick, onMounted, ref, watch } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import {
   accountCapabilities,
   currentUser,
@@ -19,6 +19,12 @@ import { disconnectThisDevice } from '../api/notifications'
 import SiteConnectionPanel from './SiteConnectionPanel.vue'
 import TeamPanel from './TeamPanel.vue'
 import RequestLoader from './RequestLoader.vue'
+import { takeInvitation } from '../api/invitationLink'
+const pendingInvitation = ref(
+  takeInvitation(location.hash, () => {
+    history.replaceState(history.state, '', `${location.pathname}${location.search}#equipos`)
+  }),
+)
 const user = ref<CurrentUser | null>(null),
   capabilities = ref<AccountCapabilities | null>(null),
   view = ref<'login' | 'register'>('login')
@@ -132,7 +138,15 @@ onMounted(() => {
     'noindex, nofollow',
   )
   void load()
+  window.addEventListener('hashchange', receiveInvitation)
 })
+function receiveInvitation() {
+  const token = takeInvitation(location.hash, () => {
+    history.replaceState(history.state, '', `${location.pathname}${location.search}#equipos`)
+  })
+  if (token) pendingInvitation.value = token
+}
+onBeforeUnmount(() => window.removeEventListener('hashchange', receiveInvitation))
 </script>
 <template>
   <section class="account-page flow-page" aria-labelledby="account-title">
@@ -228,7 +242,13 @@ onMounted(() => {
           <NotificationPanel />
           <div class="flow-panel"><PreferencePanel /></div>
           <div class="flow-panel">
-            <TeamPanel :enabled="!!capabilities?.contributions_enabled" :user-id="user.id" />
+            <TeamPanel
+              :enabled="!!capabilities?.contributions_enabled"
+              :user-id="user.id"
+              :email-enabled="!!capabilities?.email_delivery_enabled"
+              :invitation-token="pendingInvitation"
+              @clear-invitation="pendingInvitation = ''"
+            />
           </div>
           <SiteConnectionPanel :enabled="!!capabilities?.site_integrations_enabled" />
         </div>
@@ -249,6 +269,21 @@ onMounted(() => {
         <a href="/agenda/">{{ t('Seguir explorando la agenda ↗') }}</a>
       </div>
       <div class="flow-panel">
+        <div v-if="pendingInvitation" class="flow-note" role="status">
+          <p>
+            {{
+              t(
+                'Tienes una invitación de equipo. Entra o crea una cuenta con el correo destinatario; después podrás aceptarla.',
+              )
+            }}
+          </p>
+          <p>
+            {{ t('El enlace sólo se conserva en esta pantalla. No se acepta automáticamente.') }}
+          </p>
+          <button type="button" @click="pendingInvitation = ''">
+            {{ t('Descartar invitación de esta pantalla') }}
+          </button>
+        </div>
         <div v-if="!capabilities || loadFailed" class="account-unavailable">
           <h2>{{ t('La cuenta no está disponible') }}</h2>
           <p>{{ t('Comprueba tu conexión y vuelve a consultar el servicio.') }}</p>

@@ -1,0 +1,39 @@
+{
+  "issue": 78,
+  "sqlite": {
+    "tests": 349,
+    "seconds": 77.007,
+    "skips": 11,
+    "status": "PASS"
+  },
+  "postgresql": {
+    "version": "18.7",
+    "tests": 349,
+    "seconds": 87.668,
+    "skips": 2,
+    "status": "PASS"
+  },
+  "frontend": [
+    "frozen install",
+    "format",
+    "lint",
+    "typecheck",
+    "node test",
+    "build"
+  ],
+  "migration": {
+    "tables": [
+      "InvitationDelivery",
+      "MailDailyBudget"
+    ],
+    "existingRowsPreservedInTests": true,
+    "sqlReviewed": "Only new tables, their indexes and FK on the new child table"
+  },
+  "provider": "SIMULATED in tests; no real email, account or domain validation",
+  "liveDelivery": "OFF",
+  "armAndDeployment": "pending at local validation",
+  "additionalFocalChecks": [
+    "Invalid origin port fails closed",
+    "Concurrent revocation cannot restore cancelled payload"
+  ]
+}

@@ -1,8 +1,11 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
+import { t, language } from '../i18n'
+import { invitationLink } from '../api/invitationLink'
 import {
   ownOrganizations,
   organizationMembers,
+  organizationInvitations,
   inviteMember,
   acceptInvitation,
   revokeInvitation,
@@ -10,10 +13,17 @@ import {
   leaveOrganization,
   type Membership,
   type Invitation,
+  type TeamInvitation,
 } from '../api/teams'
 import RequestLoader from './RequestLoader.vue'
 import ConfirmAction from './ConfirmAction.vue'
-defineProps<{ enabled: boolean; userId: string }>()
+const props = defineProps<{
+  enabled: boolean
+  userId: string
+  emailEnabled?: boolean
+  invitationToken?: string
+}>()
+const emit = defineEmits<{ clearInvitation: [] }>()
 const teams = ref<Membership[]>([]),
   loading = ref(true),
   saving = ref(false),
@@ -26,17 +36,60 @@ const selected = ref<Membership | null>(null),
   membersPage = ref(1),
   membersNext = ref(false),
   membersLoading = ref(false)
+const invitations = ref<TeamInvitation[]>([]),
+  invitationsPage = ref(1),
+  invitationsNext = ref(false),
+  invitationsLoading = ref(false),
+  invitationsError = ref('')
 const email = ref(''),
   role = ref<'admin' | 'editor'>('editor'),
+  delivery = ref<'manual' | 'email'>('manual'),
   token = ref(''),
   issued = ref<Invitation | null>(null),
-  issuedFor = ref(''),
   copyError = ref(false)
-const action = ref<{ kind: 'promote' | 'demote' | 'revoke' | 'leave'; member?: Membership } | null>(
-  null,
+const action = ref<{
+  kind: 'promote' | 'demote' | 'revoke' | 'leave' | 'invitation'
+  member?: Membership
+  invitation?: TeamInvitation
+} | null>(null)
+const issuedLink = computed(() =>
+  issued.value ? invitationLink(location.origin, issued.value.token) : '',
+)
+const deliveryLabels = {
+  manual: 'Enlace manual',
+  queued: 'Correo en cola',
+  processing: 'Procesando correo',
+  accepted: 'Admitido por el proveedor; recepción no confirmada',
+  failed: 'No se pudo enviar el correo',
+  cancelled: 'Envío cancelado',
+}
+const stateLabels = {
+  pending: 'Pendiente',
+  accepted: 'Aceptada',
+  expired: 'Caducada',
+  revoked: 'Revocada',
+}
+const date = (value: string) =>
+  new Intl.DateTimeFormat(language.value, { dateStyle: 'medium', timeStyle: 'short' }).format(
+    new Date(value),
+  )
+watch(
+  () => props.invitationToken,
+  (value) => {
+    token.value = value || ''
+  },
+  { immediate: true },
 )
 function message(cause: unknown) {
-  return cause instanceof Error ? cause.message : 'No se pudo completar. Vuelve a intentar.'
+  return cause instanceof Error ? cause.message : t('No se pudo completar. Vuelve a intentar.')
+}
+function clearCode() {
+  issued.value = null
+  copyError.value = false
+}
+function closeTeam() {
+  selected.value = null
+  clearCode()
 }
 async function load(next = page.value) {
   loading.value = true
@@ -54,12 +107,39 @@ async function load(next = page.value) {
     loading.value = false
   }
 }
-async function showMembers(team: Membership, next = 1) {
-  selected.value = team
-  membersLoading.value = true
-  error.value = ''
+async function loadInvitations(next = 1) {
+  const slug = selected.value?.organization.slug
+  if (!slug || selected.value?.role !== 'admin') return
+  invitationsLoading.value = true
+  invitationsError.value = ''
   try {
-    const result = await organizationMembers(team.organization.slug, next)
+    const result = await organizationInvitations(slug, next)
+    if (selected.value?.organization.slug !== slug) return
+    invitations.value = result.results
+    invitationsPage.value = next
+    invitationsNext.value = !!result.next
+  } catch (cause) {
+    invitationsError.value = message(cause)
+  } finally {
+    invitationsLoading.value = false
+  }
+}
+async function showMembers(team: Membership, next = 1) {
+  if (selected.value?.id !== team.id) {
+    clearCode()
+    invitations.value = []
+    members.value = []
+  }
+  selected.value = team
+  error.value = ''
+  if (team.role !== 'admin') return
+  membersLoading.value = true
+  try {
+    const [result] = await Promise.all([
+      organizationMembers(team.organization.slug, next),
+      loadInvitations(),
+    ])
+    if (selected.value?.id !== team.id) return
     members.value = result.results
     membersPage.value = next
     membersNext.value = !!result.next
@@ -80,15 +160,20 @@ async function invite() {
       selected.value.organization.slug,
       email.value.trim(),
       role.value,
+      props.emailEnabled ? delivery.value : 'manual',
     )
-    issuedFor.value = selected.value.organization.slug
     email.value = ''
     copyError.value = false
+    await loadInvitations()
   } catch (cause) {
     error.value = message(cause)
   } finally {
     saving.value = false
   }
+}
+function discardToken() {
+  token.value = ''
+  emit('clearInvitation')
 }
 async function accept() {
   saving.value = true
@@ -96,8 +181,8 @@ async function accept() {
   notice.value = ''
   try {
     await acceptInvitation(token.value)
-    token.value = ''
-    notice.value = 'Invitación aceptada. Tu equipo ya aparece aquí.'
+    discardToken()
+    notice.value = t('Invitación aceptada. Tu equipo ya aparece aquí.')
     await load(1)
   } catch (cause) {
     error.value = message(cause)
@@ -106,32 +191,12 @@ async function accept() {
   }
 }
 async function copy() {
-  if (!issued.value) return
   try {
-    await navigator.clipboard.writeText(issued.value.token)
-    notice.value = 'Código copiado. Compártelo sólo con la persona invitada.'
+    await navigator.clipboard.writeText(issuedLink.value)
+    notice.value = t('Enlace copiado. Compártelo sólo con la persona invitada.')
     copyError.value = false
   } catch {
     copyError.value = true
-  }
-}
-function clearCode() {
-  issued.value = null
-  issuedFor.value = ''
-  copyError.value = false
-}
-async function revoke() {
-  if (!issued.value || !issuedFor.value) return
-  saving.value = true
-  error.value = ''
-  try {
-    await revokeInvitation(issuedFor.value, issued.value.id)
-    clearCode()
-    notice.value = 'Invitación revocada.'
-  } catch (cause) {
-    error.value = message(cause)
-  } finally {
-    saving.value = false
   }
 }
 async function confirm() {
@@ -141,36 +206,38 @@ async function confirm() {
   try {
     if (action.value.kind === 'leave') {
       await leaveOrganization(selected.value.organization.slug)
-      selected.value = null
+      closeTeam()
       await load(1)
-      notice.value = 'Has salido de la organización.'
-    } else if (action.value.member) {
+      notice.value = t('Has salido de la organización.')
+    } else if (action.value.kind === 'invitation' && action.value.invitation) {
+      await revokeInvitation(selected.value.organization.slug, action.value.invitation.id)
+      if (issued.value?.id === action.value.invitation.id) clearCode()
+      await loadInvitations(invitationsPage.value)
+      notice.value = t('Invitación revocada.')
+    } else if (action.value.member && action.value.kind !== 'invitation') {
       await changeMember(
         selected.value.organization.slug,
         action.value.member.id,
         action.value.kind,
       )
       await showMembers(selected.value, membersPage.value)
-      notice.value = 'Se actualizó el acceso del integrante.'
+      notice.value = t('Se actualizó el acceso del integrante.')
     }
-    action.value = null
   } catch (cause) {
     error.value = message(cause)
-    action.value = null
   } finally {
     saving.value = false
+    action.value = null
   }
 }
 function actionTitle() {
-  if (!action.value) return ''
-  const name = action.value.member?.public_name || 'esta persona'
-  return action.value.kind === 'leave'
-    ? `¿Salir de ${selected.value?.organization.name}?`
-    : action.value.kind === 'promote'
-      ? `¿Dar administración a ${name}?`
-      : action.value.kind === 'demote'
-        ? `¿Cambiar a editor a ${name}?`
-        : `¿Revocar el acceso de ${name}?`
+  if (action.value?.kind === 'leave') return t('Salir de esta organización')
+  if (action.value?.kind === 'invitation') return t('Revocar esta invitación')
+  return action.value?.kind === 'promote'
+    ? t('Dar administración')
+    : action.value?.kind === 'demote'
+      ? t('Cambiar a editor')
+      : t('Revocar acceso')
 }
 onMounted(() => void load())
 </script>
@@ -178,52 +245,65 @@ onMounted(() => void load())
   <section id="equipos" class="team-panel" aria-labelledby="teams-title">
     <div class="team-panel__heading">
       <div>
-        <p class="flow-kicker">Trabajar en comunidad</p>
-        <h2 id="teams-title">Equipos y organizaciones</h2>
+        <p class="flow-kicker">{{ t('Trabajar en comunidad') }}</p>
+        <h2 id="teams-title">{{ t('Equipos y organizaciones') }}</h2>
       </div>
       <span aria-hidden="true">↗</span>
     </div>
     <p>
-      Colabora con tu cuenta personal. Las membresías indican qué organización puedes representar al
-      preparar borradores.
+      {{
+        t(
+          'Colabora con tu cuenta personal. Tu membresía permite preparar borradores de una organización; la publicación requiere revisión editorial.',
+        )
+      }}
     </p>
-    <RequestLoader v-if="loading" text="Consultando tus equipos…" />
+    <RequestLoader v-if="loading" :text="t('Consultando tus equipos…')" />
     <template v-else>
       <ul v-if="teams.length" class="team-list">
         <li v-for="team in teams" :key="team.id">
           <div>
             <strong>{{ team.organization.name }}</strong
             ><span
-              >{{ team.role === 'admin' ? 'Administración' : 'Edición' }} ·
+              >{{ t(team.role === 'admin' ? 'Administración' : 'Edición') }} ·
               {{
-                team.organization.verified ? 'Organización verificada' : 'Verificación pendiente'
+                t(team.organization.verified ? 'Organización verificada' : 'Verificación pendiente')
               }}</span
             >
           </div>
-          <button v-if="team.role === 'admin'" type="button" @click="showMembers(team)">
-            Gestionar equipo ↗</button
-          ><a v-else href="/publicar/">Preparar un borrador ↗</a>
+          <button type="button" :disabled="saving" @click="showMembers(team)">
+            {{ t(team.role === 'admin' ? 'Gestionar equipo' : 'Ver mi membresía') }} ↗
+          </button>
         </li>
       </ul>
       <p v-else-if="!error" class="team-panel__empty">
-        Todavía no perteneces a un equipo. Las organizaciones se crean y verifican mediante la
-        coordinación de Radar; después pueden invitarte.
+        {{
+          t(
+            'Todavía no perteneces a un equipo. La coordinación de Radar crea y verifica las organizaciones; después pueden invitarte.',
+          )
+        }}
       </p>
       <div v-if="page > 1 || hasNext" class="team-actions">
-        <button type="button" :disabled="page === 1" @click="load(page - 1)">Anterior</button
-        ><span>Página {{ page }}</span
-        ><button type="button" :disabled="!hasNext" @click="load(page + 1)">Siguiente</button>
+        <button type="button" :disabled="page === 1 || saving" @click="load(page - 1)">
+          {{ t('Anterior') }}</button
+        ><span>{{ t('Página') }} {{ page }}</span
+        ><button type="button" :disabled="!hasNext || saving" @click="load(page + 1)">
+          {{ t('Siguiente') }}
+        </button>
       </div>
     </template>
     <p v-if="!enabled" class="flow-note">
-      La gestión de equipos está temporalmente desactivada. Puedes consultar las membresías
-      existentes.
+      {{
+        t(
+          'Las nuevas contribuciones están pausadas. Puedes consultar tus equipos, revocar accesos y salir, conservando un administrador.',
+        )
+      }}
     </p>
-    <details v-if="enabled" class="team-accept">
-      <summary>Tengo una invitación</summary>
+    <details v-if="enabled" class="team-accept" :open="!!invitationToken">
+      <summary>{{ t('Tengo una invitación') }}</summary>
       <form class="flow-form" @submit.prevent="accept">
         <label for="team-invitation"
-          >Código de invitación<input
+          >{{ t('Código de invitación')
+          }}<input
             id="team-invitation"
             v-model="token"
             type="password"
@@ -234,134 +314,232 @@ onMounted(() => void load())
             spellcheck="false"
         /></label>
         <p class="flow-note">
-          Usa la cuenta del correo al que te invitaron. El código no se guarda en este dispositivo.
+          {{
+            t(
+              'Usa la cuenta del correo destinatario. El código sólo se conserva en esta pantalla; la aceptación es explícita.',
+            )
+          }}
         </p>
-        <button class="flow-button" type="submit" :disabled="saving">Aceptar invitación</button>
+        <div class="team-actions">
+          <button class="flow-button" type="submit" :disabled="saving">
+            {{ t('Aceptar invitación') }}</button
+          ><button v-if="token" type="button" :disabled="saving" @click="discardToken">
+            {{ t('Descartar invitación de esta pantalla') }}
+          </button>
+        </div>
       </form>
     </details>
     <div v-if="selected" class="team-management">
       <div class="team-panel__heading">
         <h3>{{ selected.organization.name }}</h3>
-        <button type="button" aria-label="Cerrar gestión del equipo" @click="selected = null">
-          Cerrar
+        <button type="button" :disabled="saving" @click="closeTeam">
+          {{ t('Cerrar gestión del equipo') }}
         </button>
       </div>
-      <RequestLoader v-if="membersLoading" text="Consultando integrantes…" />
-      <ul v-else class="team-members">
-        <li v-for="member in members" :key="member.id">
-          <div>
-            <strong>{{ member.public_name }}</strong
-            ><span
-              >{{
-                !member.active
-                  ? 'Acceso revocado'
-                  : member.role === 'admin'
-                    ? 'Administración'
-                    : 'Edición'
-              }}{{ member.user_id === userId ? ' · Tú' : '' }}</span
-            >
+      <template v-if="selected.role === 'admin'">
+        <RequestLoader v-if="membersLoading" :text="t('Consultando integrantes…')" />
+        <ul v-else class="team-members">
+          <li v-for="member in members" :key="member.id">
+            <div>
+              <strong>{{ member.public_name }}</strong
+              ><span
+                >{{
+                  t(
+                    !member.active
+                      ? 'Acceso revocado'
+                      : member.role === 'admin'
+                        ? 'Administración'
+                        : 'Edición',
+                  )
+                }}{{ member.user_id === userId ? ` · ${t('Tú')}` : '' }}</span
+              >
+            </div>
+            <div v-if="member.active && member.user_id !== userId" class="team-actions">
+              <button
+                v-if="enabled"
+                type="button"
+                :disabled="saving"
+                @click="action = { kind: member.role === 'admin' ? 'demote' : 'promote', member }"
+              >
+                {{ t(member.role === 'admin' ? 'Cambiar a editor' : 'Dar administración') }}</button
+              ><button
+                type="button"
+                :disabled="saving"
+                @click="action = { kind: 'revoke', member }"
+              >
+                {{ t('Revocar acceso') }}
+              </button>
+            </div>
+          </li>
+        </ul>
+        <div v-if="membersPage > 1 || membersNext" class="team-actions">
+          <button
+            type="button"
+            :disabled="membersPage === 1 || saving"
+            @click="showMembers(selected, membersPage - 1)"
+          >
+            {{ t('Integrantes anteriores') }}</button
+          ><button
+            type="button"
+            :disabled="!membersNext || saving"
+            @click="showMembers(selected, membersPage + 1)"
+          >
+            {{ t('Más integrantes') }}
+          </button>
+        </div>
+        <form
+          v-if="enabled && selected.organization.verified && !issued"
+          class="flow-form team-invite"
+          @submit.prevent="invite"
+        >
+          <h3>{{ t('Invitar a una persona') }}</h3>
+          <label for="team-email"
+            >{{ t('Correo de la persona')
+            }}<input
+              id="team-email"
+              v-model="email"
+              type="email"
+              autocomplete="off"
+              required
+              maxlength="254"
+          /></label>
+          <label for="team-role"
+            >{{ t('Rol')
+            }}<select id="team-role" v-model="role">
+              <option value="editor">{{ t('Edición de borradores') }}</option>
+              <option value="admin">{{ t('Administración del equipo') }}</option>
+            </select></label
+          >
+          <label v-if="emailEnabled" for="team-delivery"
+            >{{ t('Entrega de invitación')
+            }}<select id="team-delivery" v-model="delivery">
+              <option value="manual">{{ t('Compartir enlace privado') }}</option>
+              <option value="email">{{ t('Solicitar envío por correo') }}</option>
+            </select></label
+          >
+          <p v-else class="flow-note">
+            {{ t('El correo automático no está disponible. Podrás compartir un enlace privado.') }}
+          </p>
+          <p class="flow-note">
+            {{
+              t(
+                'Administración permite invitar y gestionar integrantes. No concede permiso editorial para publicar eventos.',
+              )
+            }}
+          </p>
+          <button class="flow-button" type="submit" :disabled="saving">
+            {{ t('Crear invitación') }}
+          </button>
+        </form>
+        <div v-if="issued" class="team-issued">
+          <h3>{{ t('Invitación preparada') }}</h3>
+          <p>
+            {{
+              t(
+                issued.delivery_status === 'queued'
+                  ? 'Correo en cola; todavía no se confirma su recepción. También puedes compartir el enlace privado.'
+                  : 'Comparte el enlace por un canal privado. No se envió ningún correo.',
+              )
+            }}
+          </p>
+          <p>{{ t('Caduca:') }} {{ date(issued.expires_at) }}</p>
+          <button type="button" @click="copy">{{ t('Copiar enlace de invitación') }}</button>
+          <label v-if="copyError" for="team-code"
+            >{{ t('Copia el enlace manualmente')
+            }}<input
+              id="team-code"
+              :value="issuedLink"
+              readonly
+              @focus="($event.target as HTMLInputElement).select()"
+          /></label>
+          <div class="team-actions">
+            <button type="button" @click="clearCode">{{ t('Cerrar este enlace') }}</button>
           </div>
-          <div v-if="enabled && member.active && member.user_id !== userId" class="team-actions">
+        </div>
+        <h3>{{ t('Invitaciones del equipo') }}</h3>
+        <p class="flow-note">
+          {{
+            t(
+              'Sólo la administración ve estos correos. La admisión del proveedor no confirma recepción en el buzón.',
+            )
+          }}
+        </p>
+        <RequestLoader v-if="invitationsLoading" :text="t('Consultando invitaciones…')" />
+        <p v-else-if="invitationsError" class="flow-error" role="alert">
+          {{ invitationsError }}
+          <button type="button" @click="loadInvitations(invitationsPage)">
+            {{ t('Reintentar') }}
+          </button>
+        </p>
+        <ul v-else-if="invitations.length" class="team-members">
+          <li v-for="invitation in invitations" :key="invitation.id">
+            <div>
+              <strong>{{ invitation.email }}</strong
+              ><span
+                >{{ t(invitation.role === 'admin' ? 'Administración' : 'Edición') }} ·
+                {{ t(stateLabels[invitation.state]) }}</span
+              ><span
+                >{{ t(deliveryLabels[invitation.delivery_status]) }} ·
+                {{ date(invitation.expires_at) }}</span
+              >
+            </div>
             <button
+              v-if="invitation.state === 'pending'"
               type="button"
               :disabled="saving"
-              @click="action = { kind: member.role === 'admin' ? 'demote' : 'promote', member }"
+              @click="action = { kind: 'invitation', invitation }"
             >
-              {{ member.role === 'admin' ? 'Cambiar a editor' : 'Dar administración' }}</button
-            ><button type="button" :disabled="saving" @click="action = { kind: 'revoke', member }">
-              Revocar acceso
+              {{ t('Revocar esta invitación') }}
             </button>
-          </div>
-        </li>
-      </ul>
-      <div v-if="membersPage > 1 || membersNext" class="team-actions">
-        <button
-          type="button"
-          :disabled="membersPage === 1"
-          @click="showMembers(selected, membersPage - 1)"
-        >
-          Integrantes anteriores</button
-        ><button
-          type="button"
-          :disabled="!membersNext"
-          @click="showMembers(selected, membersPage + 1)"
-        >
-          Más integrantes
-        </button>
-      </div>
-      <form
-        v-if="enabled && selected.organization.verified && !issued"
-        class="flow-form team-invite"
-        @submit.prevent="invite"
-      >
-        <h3>Invitar a una persona</h3>
-        <label for="team-email"
-          >Correo de la persona<input
-            id="team-email"
-            v-model="email"
-            type="email"
-            autocomplete="off"
-            required
-            maxlength="254" /></label
-        ><label for="team-role"
-          >Rol<select id="team-role" v-model="role">
-            <option value="editor">Edición de borradores</option>
-            <option value="admin">Administración del equipo</option>
-          </select></label
-        >
-        <p class="flow-note">
-          Administración también permite invitar y gestionar integrantes. La publicación de eventos
-          sigue a cargo del equipo editorial de Radar.
-        </p>
-        <button class="flow-button" type="submit" :disabled="saving">Crear invitación</button>
-      </form>
-      <div v-if="issued && issuedFor === selected.organization.slug" class="team-issued">
-        <h3>Invitación preparada</h3>
-        <p>
-          Comparte el código por un canal privado. Sólo se muestra en esta vista; no se envió ningún
-          correo. Caduca el
-          {{
-            new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeStyle: 'short' }).format(
-              new Date(issued.expires_at),
-            )
-          }}.
-        </p>
-        <button type="button" @click="copy">Copiar código de invitación</button
-        ><label v-if="copyError" for="team-code"
-          >Copia el código manualmente<input
-            id="team-code"
-            :value="issued.token"
-            readonly
-            @focus="($event.target as HTMLInputElement).select()"
-        /></label>
-        <div class="team-actions">
-          <button type="button" :disabled="saving" @click="revoke">Revocar esta invitación</button
-          ><button type="button" @click="clearCode">Cerrar este código</button>
+          </li>
+        </ul>
+        <p v-else>{{ t('No hay invitaciones para mostrar.') }}</p>
+        <div v-if="invitationsPage > 1 || invitationsNext" class="team-actions">
+          <button
+            type="button"
+            :disabled="invitationsPage === 1 || saving"
+            @click="loadInvitations(invitationsPage - 1)"
+          >
+            {{ t('Invitaciones anteriores') }}</button
+          ><span>{{ t('Página') }} {{ invitationsPage }}</span
+          ><button
+            type="button"
+            :disabled="!invitationsNext || saving"
+            @click="loadInvitations(invitationsPage + 1)"
+          >
+            {{ t('Más invitaciones') }}
+          </button>
         </div>
-      </div>
+      </template>
+      <a v-if="enabled && selected.organization.verified" href="/publicar/"
+        >{{ t('Preparar un borrador') }} ↗</a
+      >
       <button
-        v-if="enabled"
         class="team-leave"
         type="button"
         :disabled="saving"
         @click="action = { kind: 'leave' }"
       >
-        Salir de esta organización
+        {{ t('Salir de esta organización') }}
       </button>
       <p class="flow-note">
-        Para transferir la administración, da primero ese rol a otra persona. El servidor impide
-        dejar al equipo sin administración.
+        {{
+          t(
+            'Para salir como último administrador, da primero ese rol a otra persona. El servidor protege la continuidad del equipo.',
+          )
+        }}
       </p>
     </div>
     <p v-if="error" class="flow-error" role="alert">
-      {{ error }} <button type="button" @click="load()">Volver a consultar equipos</button>
+      {{ error }}
+      <button type="button" @click="load()">{{ t('Volver a consultar equipos') }}</button>
     </p>
     <p v-if="notice" class="flow-status" role="status">{{ notice }}</p>
     <ConfirmAction
       :open="!!action"
       :title="actionTitle()"
-      description="Cambiará el acceso de la cuenta al equipo y a sus borradores. La publicación editorial conserva sus permisos propios."
-      :action="action?.kind === 'leave' ? 'Salir de la organización' : 'Confirmar cambio de acceso'"
+      :description="`${action?.invitation?.email || action?.member?.public_name || selected?.organization.name || ''}. ${t('Se modificará el acceso al equipo. La publicación editorial conserva sus permisos propios.')}`"
+      :action="t('Confirmar')"
       :busy="saving"
       @confirm="confirm"
       @cancel="action = null"

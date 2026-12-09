@@ -236,3 +236,43 @@ class OrganizationAudit(models.Model):
 
     def __str__(self):
         return f'{self.organization_id} · {self.action} · {self.created_at}'
+
+
+class InvitationDelivery(models.Model):
+    """Private encrypted outbox. No admin registration or public serializer."""
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    invitation = models.OneToOneField(
+        OrganizationInvitation, on_delete=models.CASCADE, related_name='delivery'
+    )
+    state = models.CharField(
+        max_length=12,
+        choices=[(v, v) for v in ('queued', 'processing', 'accepted', 'failed', 'cancelled')],
+        default='queued',
+    )
+    encrypted_payload = models.TextField(editable=False)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    first_attempt_at = models.DateTimeField(null=True, editable=False)
+    next_attempt_at = models.DateTimeField(default=timezone.now, db_index=True)
+    lease_until = models.DateTimeField(null=True, editable=False)
+    lease_id = models.UUIDField(null=True, editable=False)
+    provider_id = models.CharField(max_length=64, blank=True, editable=False)
+    error_code = models.CharField(max_length=32, blank=True, editable=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, editable=False)
+
+    class Meta:
+        indexes = [
+            models.Index(fields=['state', 'next_attempt_at'], name='invitation_delivery_due')
+        ]
+
+    def __str__(self):
+        return f'{self.pk} · {self.state}'
+
+
+class MailDailyBudget(models.Model):
+    day = models.DateField(primary_key=True)
+    reserved = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return str(self.day)

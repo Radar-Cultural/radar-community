@@ -1,0 +1,90 @@
+{
+  "environment": "Local isolated SQLite /tmp/radar-mail-review.sqlite3; FICTICIA organization and users, no real emails",
+  "cases": [
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "privateLink": true,
+      "hashStripped": true,
+      "wrongAccountRejected": true,
+      "registerThenExplicitAccept": true,
+      "editorExit": true,
+      "secretAbsentFromRequestURLs": true,
+      "secretNotInStorage": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "privateLink": true,
+      "hashStripped": true,
+      "wrongAccountRejected": true,
+      "registerThenExplicitAccept": true,
+      "editorExit": true,
+      "secretAbsentFromRequestURLs": true,
+      "secretNotInStorage": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "privateLink": true,
+      "hashStripped": true,
+      "wrongAccountRejected": true,
+      "registerThenExplicitAccept": true,
+      "editorExit": true,
+      "secretAbsentFromRequestURLs": true,
+      "secretNotInStorage": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "privateLink": true,
+      "hashStripped": true,
+      "wrongAccountRejected": true,
+      "registerThenExplicitAccept": true,
+      "editorExit": true,
+      "secretAbsentFromRequestURLs": true,
+      "secretNotInStorage": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "privateLink": true,
+      "hashStripped": true,
+      "wrongAccountRejected": true,
+      "registerThenExplicitAccept": true,
+      "editorExit": true,
+      "secretAbsentFromRequestURLs": true,
+      "secretNotInStorage": true,
+      "overflow": false,
+      "jsErrors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "privateLink": true,
+      "hashStripped": true,
+      "wrongAccountRejected": true,
+      "registerThenExplicitAccept": true,
+      "editorExit": true,
+      "secretAbsentFromRequestURLs": true,
+      "secretNotInStorage": true,
+      "overflow": false,
+      "jsErrors": []
+    }
+  ],
+  "status": "PASS"
+}
