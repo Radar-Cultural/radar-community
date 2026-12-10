@@ -1,0 +1,1215 @@
+{
+  "provider": "LOCAL compiled Vue with empty read-only anonymous API fixture; not a screen reader",
+  "before": {
+    "locale": "en",
+    "active_after_open": "menu button",
+    "aria_label_after_open": "Cerrar menú",
+    "active_after_tab": "first main link",
+    "menu_expanded_after_tab": "false"
+  },
+  "chromium": {
+    "provider": "LOCAL compiled Vue; empty read-only API fixture; no screen reader",
+    "cases": 38,
+    "rows": [
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "light",
+        "locale": "es",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "dark",
+        "locale": "es",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "light",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "dark",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "light",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "dark",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "light",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "dark",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "light",
+        "locale": "en",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "light",
+        "locale": "fr",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "dark",
+        "locale": "fr",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "light",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "dark",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "light",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "dark",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "light",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "dark",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "light",
+        "locale": "pt",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "dark",
+        "locale": "pt",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "light",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "dark",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "light",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "dark",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "light",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "dark",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 1,
+        "theme": "light",
+        "locale": "en",
+        "mobile": false,
+        "metrics": {
+          "width": 1280,
+          "height": 813,
+          "dpr": 1,
+          "scrollWidth": 1280,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 1,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": false,
+        "metrics": {
+          "width": 1280,
+          "height": 813,
+          "dpr": 1,
+          "scrollWidth": 1280,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 2,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 640,
+          "height": 406,
+          "dpr": 2,
+          "scrollWidth": 640,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 2,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 640,
+          "height": 406,
+          "dpr": 2,
+          "scrollWidth": 640,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 4,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 203,
+          "dpr": 4,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 4,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 203,
+          "dpr": 4,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      }
+    ]
+  },
+  "brave": {
+    "provider": "LOCAL compiled Vue; empty read-only API fixture; no screen reader",
+    "cases": 38,
+    "rows": [
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "light",
+        "locale": "es",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "dark",
+        "locale": "es",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "light",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "dark",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "light",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "dark",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "light",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "dark",
+        "locale": "es",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "light",
+        "locale": "en",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "light",
+        "locale": "fr",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "dark",
+        "locale": "fr",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "light",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "dark",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "light",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "dark",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "light",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "dark",
+        "locale": "fr",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "light",
+        "locale": "pt",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 1440,
+        "theme": "dark",
+        "locale": "pt",
+        "mobile": false,
+        "metrics": {
+          "width": 1440,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 1440,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "light",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 768,
+        "theme": "dark",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 768,
+          "height": 1024,
+          "dpr": 1,
+          "scrollWidth": 768,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "light",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 390,
+        "theme": "dark",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 390,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 390,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "light",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "viewport",
+        "width": 320,
+        "theme": "dark",
+        "locale": "pt",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 900,
+          "dpr": 1,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 1,
+        "theme": "light",
+        "locale": "en",
+        "mobile": false,
+        "metrics": {
+          "width": 1280,
+          "height": 763,
+          "dpr": 1,
+          "scrollWidth": 1280,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 1,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": false,
+        "metrics": {
+          "width": 1280,
+          "height": 763,
+          "dpr": 1,
+          "scrollWidth": 1280,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 2,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 640,
+          "height": 381,
+          "dpr": 2,
+          "scrollWidth": 640,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 2,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 640,
+          "height": 381,
+          "dpr": 2,
+          "scrollWidth": 640,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 4,
+        "theme": "light",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 190,
+          "dpr": 4,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      },
+      {
+        "kind": "native_zoom",
+        "factor": 4,
+        "theme": "dark",
+        "locale": "en",
+        "mobile": true,
+        "metrics": {
+          "width": 320,
+          "height": 190,
+          "dpr": 4,
+          "scrollWidth": 320,
+          "scale": 1,
+          "cssZoom": "1"
+        }
+      }
+    ]
+  },
+  "preferences_colors": [
+    {
+      "theme": "light",
+      "color": "rgb(18, 17, 22)",
+      "background": "rgb(239, 239, 239)",
+      "fontSize": "16px",
+      "weight": "400",
+      "contrast_ratio": 16.34,
+      "normal_text_4_5_pass": true
+    },
+    {
+      "theme": "dark",
+      "color": "rgb(247, 245, 240)",
+      "background": "rgb(107, 107, 107)",
+      "fontSize": "16px",
+      "weight": "400",
+      "contrast_ratio": 4.89,
+      "normal_text_4_5_pass": true
+    }
+  ],
+  "limitations": [
+    "Code of conduct body remains Spanish in other locales: #92",
+    "No real screen reader or external person tested",
+    "Browser runner is optional and not run by current CI",
+    "No deployment or production data changes"
+  ],
+  "rapid_normal_motion": [
+    {
+      "browser": "159.0.8154.6",
+      "rapid_double_click_closed": true,
+      "focus_not_hidden": true,
+      "escape_restores": true,
+      "animation": {
+        "name": "menu-enter-c6b45db8",
+        "duration": "0.32s"
+      }
+    },
+    {
+      "browser": "158.0.8127.92",
+      "rapid_double_click_closed": true,
+      "focus_not_hidden": true,
+      "escape_restores": true,
+      "animation": {
+        "name": "menu-enter-c6b45db8",
+        "duration": "0.32s"
+      }
+    }
+  ],
+  "browser_versions": {
+    "chromium": "159.0.8154.6",
+    "brave_browser": "158.1.100.59",
+    "brave_chromium": "158.0.8127.92"
+  }
+}

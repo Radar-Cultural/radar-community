@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { t } from '../i18n'
-import { onMounted, onUnmounted, ref } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref } from 'vue'
 import BrandMark from './BrandMark.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import DisplayPreferences from './DisplayPreferences.vue'
@@ -23,6 +23,13 @@ function openPreferences() {
 }
 function closeMenu() {
   menuOpen.value = false
+}
+async function toggleMenu() {
+  menuOpen.value = !menuOpen.value
+  if (menuOpen.value) {
+    await nextTick()
+    if (menuOpen.value) root.value?.querySelector<HTMLAnchorElement>('.site-nav a[href]')?.focus()
+  }
 }
 function keydown(event: KeyboardEvent) {
   if (event.key === 'Escape' && menuOpen.value) {
@@ -86,8 +93,8 @@ onUnmounted(() => {
           type="button"
           :aria-expanded="menuOpen"
           aria-controls="site-navigation"
-          :aria-label="menuOpen ? 'Cerrar menú' : 'Abrir menú'"
-          @click="menuOpen = !menuOpen"
+          :aria-label="t(menuOpen ? 'Cerrar menú' : 'Abrir menú')"
+          @click="toggleMenu"
         >
           <span></span><span></span>
         </button>
