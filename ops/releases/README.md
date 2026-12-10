@@ -146,6 +146,36 @@ migraciones, que deben repetir el gate. Los dos servicios activos continuaron en
 
 ## Activador remoto preparado: exclusivamente test
 
+### Conservar funcionalidades ya habilitadas en TEST
+
+El modo predeterminado sigue exigiendo funcionalidades cerradas. Si TEST ya tiene registro,
+contribuciones u otras capacidades habilitadas, no se deben apagar para superar ese control.
+El operador puede añadir **ambos** argumentos al plan y a la activación:
+
+```text
+--only-test --preserve-existing-feature-flags
+--expected-test-environment-sha256 SHA256_DEL_ARCHIVO_TEST_INSPECCIONADO
+```
+
+El hash corresponde a los bytes completos de `/etc/radar-community/test.env`, calculado en el
+servidor sin mostrar su contenido. Se rechaza un hash ausente, inválido o distinto, incluso
+si sólo cambió un comentario. Este modo no admite producción, DEBUG ni el módulo institucional
+privado. No habilita flags: conserva los nueve valores existentes, valida sus booleanos y
+comprueba que Django y las capacidades públicas coincidan. Sólo cambia STATIC_ROOT; secretos,
+datos legales y demás líneas permanecen idénticos. El plan muestra el hash y los booleanos,
+no el contenido privado. Un plan válido no acredita por sí solo pruebas, respaldo o activación.
+
+La ventana de TEST contempla exactamente `clean-test`, `luna-sync-test`, `reminders-test` y
+`organization-requests-test`. Sólo pausa sus timers activos, espera sus servicios en curso
+incluso si el timer ya estaba inactivo, y restablece los timers que pausó. Un timer TEST nuevo
+activo o un timer cambiando de estado aborta para revisión. No modifica timers de producción,
+de otras aplicaciones ni el backup compartido; conserva su guarda de proximidad/actividad.
+
+Regresión #135: nueve pruebas nuevas y 46 pruebas locales de herramientas pasan. La fuente
+anterior fallaba los casos nuevos de flags, hash, alcance y timers. CI ejecuta ahora el mismo
+conjunto, Ruff y formato desde el job backend. Son pruebas sintéticas de operación: no
+demuestran entrega de correo/push, restauración real ni un despliegue ejecutado.
+
 `activate_candidate_remote.py` se ejecutó con autorización el 29 de noviembre para
 `20261129-coafina-test-final`; véase [estado y evidencia](../../docs/test-release-2026-11-29.md). El alcance vigente exige `--only-test` tanto para plan como para activación.
 Sin ese selector la CLI aborta antes de leer configuración. No lee el entorno ni consulta la
