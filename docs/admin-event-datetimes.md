@@ -26,3 +26,17 @@ La [reproducción real sanitizada](evidence/2026-12-09-admin-event-datetimes/rea
 registra la omisión de fracciones en inputs y el historial falso al publicar el mismo
 DEMO. El original de pruebas se restauró; la comprobación se hizo en un clon migrado.
 La corrección Vue (#130) y la de tarifas (#129) mantienen PR independientes.
+
+## Tabla de programa y reflujo
+
+La comparación visual con el candidato anterior detectó un desborde de página previo
+en escritorio: 1877/1440px. El widget de quince caracteres lo aumentaba a1957/1440px.
+La tabla se conserva completa, pero `EventAdmin.Media` carga una regla local para
+`#schedule_items-group` que limita su ancho y permite desplazamiento propio. No oculta
+campos, no reduce la precisión ni afecta otros administradores o páginas.
+
+La rama real sirve el asset200 y conserva DateTimeShortcuts: seis vistas390/768/1440
+claro/oscuro sin desborde de página. El candidato combinado con ese CSS aplicado como
+prueba visual también pasa y Tab alcanza verificación de sede y borrar. Ese ensayo
+no acredita por sí solo la carga del archivo en el candidato combinado; su comprobación
+final se registra en el PR después de integrar este ajuste localmente.

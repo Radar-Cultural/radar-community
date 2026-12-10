@@ -68,6 +68,9 @@ class EventPublicationDecisionInline(admin.TabularInline):
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
+    class Media:
+        css = {'all': ('events/admin-datetimes.css',)}
+
     formfield_overrides = {models.DateTimeField: {'widget': PreciseAdminSplitDateTime}}
     list_display = (
         'title',

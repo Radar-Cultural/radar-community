@@ -74,6 +74,7 @@ class AdminDatetimePrecisionTests(TestCase):
         response = self.client.get(path, HTTP_ACCEPT_LANGUAGE=language)
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'admin/js/admin/DateTimeShortcuts.js')
+        self.assertContains(response, 'events/admin-datetimes.css')
         parser = InputValues()
         parser.feed(response.content.decode())
         return path, parser
