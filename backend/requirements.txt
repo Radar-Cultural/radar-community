@@ -18,24 +18,24 @@ charset-normalizer==3.5.3
     # via requests
 cryptography==50.0.2
     # via
-    #   -r backend/requirements.in
+    #   -r requirements.in
     #   http-ece
     #   py-vapid
     #   pywebpush
-django==5.2.20
+django==6.1.4
     # via
-    #   -r backend/requirements.in
+    #   -r requirements.in
     #   djangorestframework
 django-environ==0.14.0
-    # via -r backend/requirements.in
+    # via -r requirements.in
 djangorestframework==3.18.3
-    # via -r backend/requirements.in
+    # via -r requirements.in
 frozenlist==1.8.0
     # via
     #   aiohttp
     #   aiosignal
 gunicorn==23.0.0
-    # via -r backend/requirements.in
+    # via -r requirements.in
 http-ece==1.2.1
     # via pywebpush
 idna==3.20
@@ -49,13 +49,13 @@ multidict==7.2.1
 packaging==26.3
     # via gunicorn
 pillow==13.0.0
-    # via -r backend/requirements.in
+    # via -r requirements.in
 propcache==0.5.4
     # via
     #   aiohttp
     #   yarl
 psycopg[binary]==3.3.9
-    # via -r backend/requirements.in
+    # via -r requirements.in
 psycopg-binary==3.3.9
     # via psycopg
 py-vapid==1.9.6
@@ -63,21 +63,16 @@ py-vapid==1.9.6
 pycparser==3.12
     # via cffi
 pywebpush==2.5.0
-    # via -r backend/requirements.in
+    # via -r requirements.in
 requests==2.34.2
     # via
-    #   -r backend/requirements.in
+    #   -r requirements.in
     #   pywebpush
 sqlparse==0.6.1
     # via django
-typing-extensions==4.16.0
-    # via
-    #   aiohttp
-    #   aiosignal
-    #   psycopg
 urllib3==2.8.0
     # via requests
 whitenoise==6.12.0
-    # via -r backend/requirements.in
+    # via -r requirements.in
 yarl==1.25.1
     # via aiohttp
