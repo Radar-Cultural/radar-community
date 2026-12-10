@@ -40,9 +40,23 @@ FLAGS = (
     'COMMUNITY_PROPOSALS_ENABLED',
     'HARVESTING_ENABLED',
 )
-TIMERS = frozenset(
-    'radar-community-' + suffix + '.timer'
-    for suffix in ('backup', 'clean-production', 'clean-test', 'health', 'heartbeat')
+RUNTIME_FLAGS = FLAGS + (
+    'ORGANIZATION_REQUESTS_ENABLED',
+    'WEB_PUSH_ENABLED',
+    'TRANSACTIONAL_EMAIL_ENABLED',
+    'ACCOUNT_SECURITY_ENABLED',
+    'RADAR_INSTITUTIONAL_ENABLED',
+)
+TEST_TIMERS = frozenset(
+    'radar-community-' + suffix + '-test.timer'
+    for suffix in ('clean', 'luna-sync', 'reminders', 'organization-requests')
+)
+TIMERS = (
+    frozenset(
+        'radar-community-' + suffix + '.timer'
+        for suffix in ('backup', 'clean-production', 'clean-test', 'health', 'heartbeat')
+    )
+    | TEST_TIMERS
 )
 SAFE_OPERATIONS = frozenset(
     (
@@ -70,6 +84,12 @@ CAPABILITIES = (
     'site_integrations_enabled',
     'proposals_enabled',
 )
+CAPABILITY_FLAGS = {
+    'registration_enabled': 'PUBLIC_ACCOUNTS_ENABLED',
+    'contributions_enabled': 'COMMUNITY_CONTRIBUTIONS_ENABLED',
+    'site_integrations_enabled': 'SITE_INTEGRATIONS_ENABLED',
+    'proposals_enabled': 'COMMUNITY_PROPOSALS_ENABLED',
+}
 
 
 class ActivationError(Exception):
@@ -96,9 +116,25 @@ def regular(path, *, private=False):
     return info
 
 
-def read_environment(path):
+def environment_flags(values):
+    flags = {}
+    for key in RUNTIME_FLAGS:
+        value = values.get(key, 'false').casefold()
+        if value not in {'true', '1', 'yes', 'on', 'false', '0', 'no', 'off'}:
+            raise ActivationError('Invalid boolean feature flag')
+        flags[key] = value in {'true', '1', 'yes', 'on'}
+    return flags
+
+
+def read_environment(path, *, preserve_flags=False, expected_sha256=None):
     regular(path, private=True)
     raw = path.read_bytes()
+    if preserve_flags and (
+        not expected_sha256
+        or not re.fullmatch(r'[0-9a-f]{64}', expected_sha256)
+        or hashlib.sha256(raw).hexdigest() != expected_sha256
+    ):
+        raise ActivationError('Protected TEST environment differs from the inspected hash')
     values = {}
     for line in raw.decode('utf-8').splitlines():
         if not line.strip() or line.lstrip().startswith(('#', ';')):
@@ -113,9 +149,13 @@ def read_environment(path):
         if len(parts) > 1 or '\x00' in encoded:
             raise ActivationError('Unsupported environment value')
         values[key] = parts[0] if parts else ''
-    for key in ('DEBUG', *FLAGS):
-        if values.get(key, 'false').casefold() not in {'false', '0', 'no', 'off'}:
-            raise ActivationError('Public/legal flags must remain disabled')
+    if values.get('DEBUG', 'false').casefold() not in {'false', '0', 'no', 'off'}:
+        raise ActivationError('DEBUG must remain disabled')
+    flags = environment_flags(values)
+    if flags['RADAR_INSTITUTIONAL_ENABLED']:
+        raise ActivationError('The private institutional module is outside this release scope')
+    if not preserve_flags and any(flags.values()):
+        raise ActivationError('Public/legal flags must remain disabled')
     try:
         dsn = urlsplit(values['DATABASE_URL'])
         if (
@@ -346,7 +386,7 @@ print(json.dumps({'database':database,'port':port,'database_bytes':size,
  'plan':plan,'plan_sha256':hashlib.sha256(encoded).hexdigest(),
  'debug':settings.DEBUG,'prefix':settings.BACKEND_PATH_PREFIX,'static_root':str(settings.STATIC_ROOT),
  'flags':{key:getattr(settings,key,False) for key in """
-        + repr(FLAGS)
+        + repr(RUNTIME_FLAGS)
         + """}}))
 """
     )
@@ -367,6 +407,15 @@ class Activator:
         self.only_production = getattr(args, 'only_production', False)
         if self.only_test and self.only_production:
             raise ActivationError('Choose exactly one authorized instance')
+        self.preserve_flags = getattr(args, 'preserve_existing_feature_flags', False)
+        self.expected_environment_hash = getattr(args, 'expected_test_environment_sha256', None)
+        if self.preserve_flags:
+            if not self.only_test or not re.fullmatch(
+                r'[0-9a-f]{64}', self.expected_environment_hash or ''
+            ):
+                raise ActivationError('Flag preservation requires TEST scope and an explicit hash')
+        elif self.expected_environment_hash is not None:
+            raise ActivationError('Environment hash requires explicit TEST flag preservation')
         self.protected_test_links = {}
         self.backend_link = ROOT / ('instances/test/current' if self.only_test else 'current')
         self.changed_unit = False
@@ -417,7 +466,7 @@ class Activator:
             }
         else:
             allowed = (
-                {'radar-community-clean-test.timer', 'radar-community-test.service'}
+                TEST_TIMERS | {'radar-community-test.service'}
                 if self.only_test
                 else TIMERS | {item['unit'] for item in self.instances}
             )
@@ -546,7 +595,7 @@ class Activator:
             or result['port'] != PG_PORT
             or result['debug'] is not False
             or result['prefix'] != '/backend'
-            or any(value is not False for value in result['flags'].values())
+            or result['flags'] != self.expected_flags(item)
         ):
             raise ActivationError('Runtime settings or database gate failed')
         for migration in result['plan']:
@@ -554,6 +603,45 @@ class Activator:
             if set(migration['operations']) - SAFE_OPERATIONS - special:
                 raise ActivationError('Migration contains an unreviewed operation')
         return result
+
+    def expected_flags(self, item):
+        if self.preserve_flags:
+            return environment_flags(item['environment'])
+        return dict.fromkeys(RUNTIME_FLAGS, False)
+
+    def verify_capabilities(self, item, capabilities):
+        expected = self.expected_flags(item)
+        if any(
+            capabilities.get(key) is not expected[flag] for key, flag in CAPABILITY_FLAGS.items()
+        ):
+            raise ActivationError('Public/legal capabilities changed')
+
+    def select_timers(self, listing):
+        selected = []
+        for line in listing.splitlines():
+            fields = line.split()
+            if not fields or not fields[0].startswith('radar-community-'):
+                continue
+            unit = fields[0]
+            if self.only_test and unit not in TEST_TIMERS:
+                if (
+                    unit.endswith('-test.timer')
+                    and self.property(unit, 'ActiveState') != 'inactive'
+                ):
+                    raise ActivationError('Unknown TEST writer timer requires review')
+                continue
+            if self.only_production and unit != 'radar-community-clean-production.timer':
+                continue
+            state = self.property(unit, 'ActiveState')
+            if state in {'activating', 'deactivating'}:
+                raise ActivationError('Radar timer is changing state')
+            if state == 'active':
+                if unit not in TIMERS:
+                    raise ActivationError('Active Radar timer is not in the reviewed allowlist')
+                if self.property(unit, 'Unit') != unit.removesuffix('.timer') + '.service':
+                    raise ActivationError('Timer activates an unexpected unit')
+                selected.append(unit)
+        return selected
 
     def plan(self):
         if os.geteuid() != 0:
@@ -638,7 +726,12 @@ class Activator:
         ]
         for name, user, database, host, api_port, nginx_port in selected:
             env_path = ENV_ROOT / (name + '.env')
-            raw, values, actual_database = read_environment(env_path)
+            if self.preserve_flags:
+                raw, values, actual_database = read_environment(
+                    env_path, preserve_flags=True, expected_sha256=self.expected_environment_hash
+                )
+            else:
+                raw, values, actual_database = read_environment(env_path)
             if actual_database != database:
                 raise ActivationError('Database is outside the exact instance allowlist')
             old_static = Path(values.get('DJANGO_STATIC_ROOT', ''))
@@ -697,29 +790,12 @@ class Activator:
                     + '\n'
                 ).encode()
             item['inspection'] = self.inspect_database(item)
+            item['inspection']['environment_sha256'] = hashlib.sha256(raw).hexdigest()
         listing = self.run(
             ['systemctl', 'list-units', '--all', '--type=timer', '--no-legend', '--plain'],
             label='inspect timers',
         ).decode()
-        self.active_timers = []
-        for line in listing.splitlines():
-            fields = line.split()
-            if not fields or not fields[0].startswith('radar-community-'):
-                continue
-            unit = fields[0]
-            if self.only_test and unit != 'radar-community-clean-test.timer':
-                continue
-            if self.only_production and unit != 'radar-community-clean-production.timer':
-                continue
-            state = self.property(unit, 'ActiveState')
-            if state in {'activating', 'deactivating'}:
-                raise ActivationError('Radar timer is changing state')
-            if state == 'active':
-                if unit not in TIMERS:
-                    raise ActivationError('Active Radar timer is not in the reviewed allowlist')
-                if self.property(unit, 'Unit') != unit.removesuffix('.timer') + '.service':
-                    raise ActivationError('Timer activates an unexpected unit')
-                self.active_timers.append(unit)
+        self.active_timers = self.select_timers(listing)
         suffix = self.args.release_id + (
             '-test' if self.only_test else '-production' if self.only_production else ''
         )
@@ -738,6 +814,7 @@ class Activator:
             if self.only_production
             else 'both',
             'global_current_will_change': not self.only_test,
+            'preserve_existing_feature_flags': self.preserve_flags,
             'release_id': self.args.release_id,
             'artifact_sha256': self.verified['archive_sha256'],
             'pause_active_radar_timers': self.active_timers,
@@ -800,10 +877,11 @@ class Activator:
             self.state['paused_timers'] = self.paused
             self.save_state()
         deadline = time.monotonic() + 120
+        waiting = set(self.paused) | (TEST_TIMERS if self.only_test else set())
         while any(
             self.property(unit.removesuffix('.timer') + '.service', 'ActiveState')
             in {'active', 'activating', 'deactivating'}
-            for unit in self.paused
+            for unit in waiting
         ):
             if time.monotonic() > deadline:
                 raise ActivationError('Radar maintenance job did not finish')
@@ -837,8 +915,7 @@ class Activator:
         if status_data.get('status') != 'ok' or status_data.get('service') != 'radar-cultural-api':
             raise ActivationError('Unexpected API health identity')
         capabilities = json.loads(get(item['api_port'], '/backend/api/v1/auth/capabilities/'))
-        if any(capabilities.get(key) is not False for key in CAPABILITIES):
-            raise ActivationError('Public/legal capabilities changed')
+        self.verify_capabilities(item, capabilities)
         events = json.loads(get(item['api_port'], '/backend/api/v1/events/?page_size=1'))
         if not isinstance(events.get('results'), list) or 'count' not in events:
             raise ActivationError('Catalog database read failed')
@@ -1098,6 +1175,8 @@ def main():
     scope.add_argument('--only-test', action='store_true')
     scope.add_argument('--only-production', action='store_true')
     parser.add_argument('--expected-test-current')
+    parser.add_argument('--preserve-existing-feature-flags', action='store_true')
+    parser.add_argument('--expected-test-environment-sha256')
     parser.add_argument('--maintenance-window-seconds', type=int, default=900)
     parser.add_argument('--approved-plan-test')
     parser.add_argument('--approved-plan-production')

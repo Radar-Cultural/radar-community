@@ -119,6 +119,12 @@ jobs:
           python manage.py migrate --noinput
           python manage.py test
 
+      - name: Verify release tools without services or live databases
+        run: |
+          ruff check --config pyproject.toml ../ops/releases
+          ruff format --check --config pyproject.toml ../ops/releases
+          python -m unittest discover -s ../ops/releases -p 'test_*.py' -v
+
       - name: Production security checks
         env:
           DEBUG: "False"
