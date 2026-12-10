@@ -1,0 +1,29 @@
+{
+  "fixture": "FICTICIA / DEMO, clon SQLite local; original intacto",
+  "sourceStarts": "2026-12-17T00:04:30.123456+00:00",
+  "sourceEnds": "2026-12-17T01:34:30.654321+00:00",
+  "inputs": [
+    {
+      "name": "starts_at_0",
+      "value": "16/12/2026"
+    },
+    {
+      "name": "starts_at_1",
+      "value": "18:04:30"
+    },
+    {
+      "name": "ends_at_0",
+      "value": "16/12/2026"
+    },
+    {
+      "name": "ends_at_1",
+      "value": "19:34:30"
+    }
+  ],
+  "dateChanges": [
+    {
+      "previous_start": "2027-03-10 19:00:33.123456",
+      "new_start": "2027-03-10 19:00:33"
+    }
+  ]
+}

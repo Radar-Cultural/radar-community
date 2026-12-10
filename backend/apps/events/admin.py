@@ -1,7 +1,8 @@
 from django.contrib import admin
 from django.core.exceptions import PermissionDenied
-from django.db import transaction
+from django.db import models, transaction
 
+from .admin_widgets import PreciseAdminSplitDateTime
 from .models import (
     CreativeWork,
     Event,
@@ -44,6 +45,7 @@ class EventDateChangeInline(admin.TabularInline):
 class EventScheduleInline(admin.TabularInline):
     model = EventScheduleItem
     extra = 0
+    formfield_overrides = {models.DateTimeField: {'widget': PreciseAdminSplitDateTime}}
 
 
 class EventContributorInline(admin.TabularInline):
@@ -66,6 +68,7 @@ class EventPublicationDecisionInline(admin.TabularInline):
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
+    formfield_overrides = {models.DateTimeField: {'widget': PreciseAdminSplitDateTime}}
     list_display = (
         'title',
         'starts_at',
