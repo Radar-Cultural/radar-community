@@ -1,4 +1,4 @@
 -r requirements.in
-ruff>=0.17.6,<0.18
-PyYAML>=6,<7
+ruff>=0.17.8,<0.18
+PyYAML>=6.0.5,<7
 jsonschema>=4.26,<5
